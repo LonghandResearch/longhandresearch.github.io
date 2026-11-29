@@ -64,11 +64,12 @@ for (const m of markets) {
   const a = m.path[0].close, b = m.path.at(-1).close;
   m.monthPct = +((b / a - 1) * 100).toFixed(2);
   m.rebased = m.path.map((p) => ({ date: p.date, value: +(p.close / a * 100).toFixed(3) }));
-  if (m.fx) { m.fx.movePct = +((m.fx.to / m.fx.from - 1) * 100).toFixed(2); m.usdPct = +(((1 + m.monthPct / 100) / (1 + m.fx.movePct / 100) - 1) * 100).toFixed(2); }
+  // Dollar returns from the raw ratios, not from the rounded percentages.
+  if (m.fx) { m.fx.movePct = +((m.fx.to / m.fx.from - 1) * 100).toFixed(2); m.usdPct = +(((b / a) / (m.fx.to / m.fx.from) - 1) * 100).toFixed(2); }
 }
 const jisdor = { from: 18138, to: 18375, source: 'Bank Indonesia JISDOR, as printed on IDX daily statistics page 1 (USD/IDR BI)' };
 markets[0].fx = { pair: 'IDR per USD', from: jisdor.from, to: jisdor.to, movePct: +((jisdor.to / jisdor.from - 1) * 100).toFixed(2), source: jisdor.source };
-markets[0].usdPct = +(((1 + markets[0].monthPct / 100) / (1 + markets[0].fx.movePct / 100) - 1) * 100).toFixed(2);
+markets[0].usdPct = +(((markets[0].path.at(-1).close / markets[0].path[0].close) / (jisdor.to / jisdor.from) - 1) * 100).toFixed(2);
 
 const usExtra = ['NASDAQ100', 'NASDAQCOM', 'SP500'].map((s) => { const p = fredPath(`${s}.csv`); const a = p[0].close, b = p.at(-1); return { series: s, from: a, to: b.close, toDate: b.date, pct: +((b.close / a - 1) * 100).toFixed(2) }; });
 const out = {

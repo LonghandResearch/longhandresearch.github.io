@@ -1,20 +1,22 @@
 {
-  "title": "Five balloons over Jakarta's exchange district, a storm over distant factories",
+  "title": "Five balloons holding up five bank towers around Jakarta's twin exchange towers, a storm over distant chip factories",
   "created": "2026-11-30",
   "reportId": "ihsg-monthly-2026-11",
-  "method": "Generated with GPT Image 2.5 Sunburst through ElevenLabs Flows (flow xc50n2VU7Xt1NhOzSsoD, generation FMLeIDxA63ViejvoVQzM) at 1024 by 1536 pixels from the prompt below. A first landscape generation was not used. Encoded as WebP with 640 and 320 pixel variants. No cropping or pixel edits.",
+  "method": "Built and rendered by Claude in Blender 5.3, headless, from the scene script scripts/covers/ihsg-balloons-2026-11-27.py run through scripts/covers/render_cli.py. No generative image model, no photograph. Boxes, cylinders, spheres and a balloon mesh of twelve two-colour gores, with a flat toon material and Freestyle ink lines, EEVEE engine, 2048 by 3072 pixels, fixed random seed 1127. The render was downscaled to 1024 by 1536 and encoded as WebP with 640 and 320 pixel variants. No cropping or pixel edits.",
   "width": 1024,
   "height": 1536,
-  "renderSha256": "4ad54e575995b62a5dd205e4390588aa982da9bcc95a3e07e899da3692208fc4",
+  "renderSha256": "07588d51b6a517331c6b61c0b100c20116fc1fe69d16bed11fc16269fa3c65f9",
   "conceptual": true,
-  "caption": "Jakarta's exchange district in clear morning sun. Five striped hot-air balloons hold up five tall office towers around the twin exchange towers, while the rest of the city stands still, and a storm with rain sits over distant factories across the bay. Conceptual editorial artwork, not a documentary scene.",
+  "caption": "Jakarta's exchange district in clear morning sun. Five striped hot-air balloons are tied by ropes to the roofs of five bank towers around the twin exchange towers, while the low city around them stands still. Across the bay on the right a storm with curtains of rain sits over a row of chip factories. A tree-lined boulevard runs across the foreground. Conceptual editorial artwork, not a documentary scene or a named site.",
   "files": [
     "ihsg-balloons-art.webp",
     "ihsg-balloons-art-640.webp",
     "ihsg-balloons-art-320.webp"
   ],
   "typography": "The website supplies the exact catalogue title, date, issue number and Longhand signature. The artwork contains no lettering.",
-  "concept": "Five stocks carried the month. The five balloons are BBCA, BBRI, ASII, BMRI and BBNI, which made 85.66% of IHSG's November gain, while most of the city below did not move. The storm over the factories across the bay is the chip sell-off in Taiwan and South Korea.",
-  "review": "Checked at full size. No lettering, numbers or logos. Small flags on poles are generic. People appear in the street, which the owner may want removed: on 23 November they asked for no person on that week's cover.",
-  "prompt": "Portrait 2:3 book-cover illustration in a bright European ligne-claire comic style: clean even black ink outlines, flat print colours, crisp morning daylight, no gradients, no text, no letters, no logos. Scene: Jakarta's SCBD business district. In the centre, the twin glass towers of the Indonesia Stock Exchange stand tall, firmly on the ground. Five big striped hot-air balloons in teal, cream and ochre float above five grand bank-style office towers around them, each balloon tied by taut ropes to a rooftop, as if helping hold the towers up; every building stands solidly on its foundations. The many smaller city blocks around them are plain and still. Busy, human street life along the bottom: motorbike taxi riders in green jackets, a food cart with a striped umbrella, office workers with lanyards, a blue TransJakarta bus, palm and rain trees. Far away on the right, across a blue bay on the horizon, a row of distant chip factory buildings sits under a heavy grey storm cloud with slanting rain, clearly separate from the sunny city. Keep the top quarter as open pale blue sky with a few small clouds, for a title. Cheerful, specific, believable."
+  "review": "Checked at full size in crops. No lettering, numbers, logos or people. Test renders showed balloons cut by the frame, a fifth balloon that read as tied to the exchange towers, a path through a pond and an empty park, so the banks, camera and foreground were changed and the scene rendered again. On the Library card the title covered the two left balloons, so the camera frame was lifted with a lens shift and the scene rendered again.",
+  "prompt": "No prompt. The scene is defined by the script listed in method.",
+  "sceneScriptSha256": "bd19162e8d1654102a03d6d53185be4c8da0424612218cb38f44881b2532d60c",
+  "ownerRevision": "On 30 November the owner rejected a first cover made with an image generator as too close to AI slop and asked for care and detail. This cover replaces it, built in Blender like the 13 and 20 November covers, with no people, as the owner asked on 23 November.",
+  "concept": "Five stocks carried the month. The five balloons are BBCA, BBRI, ASII, BMRI and BBNI, which made 85.66% of IHSG's November gain, holding up their towers while the low city around them stays still. The storm over the chip factories across the bay is the sell-off in Taiwan and South Korea."
 }

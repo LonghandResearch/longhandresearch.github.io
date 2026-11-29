@@ -7,14 +7,14 @@
  "title": "Asia's Chip Markets Fell Hard. Five Jakarta Stocks Carried the Month.",
  "titleLead": "Asia's chip markets fell hard.",
  "titleEmphasis": "Five Jakarta stocks carried the month.",
- "deck": "November monthly. IHSG rose 5.56% to 5,338.457 while Taiwan fell 13.06% and South Korea 14.22%. Five stocks made 85.66% of the gain and the typical IHSG stock did not move. Foreign investors sold a net Rp1,932.72bn over the month but bought BBCA and ASII. We read seven markets, then set out three paths for December.",
+ "deck": "November monthly. IHSG rose 5.56% to 5,338.457 while Taiwan fell 13.06% and South Korea 14.22%. Five stocks made 85.66% of the gain and the typical IHSG stock did not move. Foreign investors sold a net Rp1,932.72bn over the month but, by our estimate, bought BBCA and ASII. We read seven markets, then set out three paths for December.",
  "description": "Longhand monthly research for November 2026. IHSG against Taiwan, South Korea, Japan, China, the euro area and the United States, every IHSG stock's contribution, foreign flow, the rupiah, a check of last week's call and three testable paths for December.",
  "presentation": "refined",
  "style": "monthly",
  "stats": [
   {
    "label": "IHSG, 30 Oct to 27 Nov",
-   "value": "5,338.46",
+   "value": "5,338.457",
    "note": "+5.56%, the best of the seven markets we read. Lowest close 4,904.287 on 3 November"
   },
   {
@@ -118,11 +118,6 @@
    "label": "Bloomberg News, MSCI discussed avoiding Indonesia downgrade with Prabowo and Dalio, 23 November 2026",
    "url": "https://www.bloombergtechnoz.com/detail-news/128545/prabowo-ray-dalio-msci-cari-cara-hindari-penurunan-ranking-ri",
    "note": "Based on people familiar with the 10 November call. MSCI did not comment."
-  },
-  "cnbcSelloff": {
-   "label": "CNBC, S&P 500 correction: what caused the market sell-off, 20 November 2026",
-   "url": "https://www.cnbc.com/2026/11/20/sp-500-correction-market-sell-off.html",
-   "note": "Nvidia's fall, the break of the 200-day average, rate bets and slower earnings growth."
   },
   "fomc": {
    "label": "Federal Reserve, minutes of the FOMC meeting of 27 and 28 October 2026",
@@ -630,7 +625,7 @@
     "index": "TAIEX",
     "short": "TAIEX",
     "monthPct": -13.06,
-    "usdPct": -14.07,
+    "usdPct": -14.06,
     "fx": {
      "pair": "TWD per USD",
      "from": 32.59,
@@ -673,7 +668,7 @@
     "index": "KOSPI",
     "short": "KOSPI",
     "monthPct": -14.22,
-    "usdPct": -14.19,
+    "usdPct": -14.2,
     "fx": {
      "pair": "KRW per USD",
      "from": 1335.2667,
@@ -714,7 +709,7 @@
     "index": "Nikkei 225",
     "short": "Nikkei",
     "monthPct": -7.23,
-    "usdPct": -8.56,
+    "usdPct": -8.57,
     "fx": {
      "pair": "JPY per USD",
      "from": 157.2503,
@@ -755,7 +750,7 @@
     "index": "Shanghai Composite",
     "short": "Shanghai",
     "monthPct": 0.21,
-    "usdPct": 0.19,
+    "usdPct": 0.18,
     "fx": {
      "pair": "CNY per USD",
      "from": 6.6529,
@@ -796,7 +791,7 @@
     "index": "Euro Stoxx 50",
     "short": "Stoxx 50",
     "monthPct": -0.69,
-    "usdPct": -2.61,
+    "usdPct": -2.6,
     "fx": {
      "pair": "EUR per USD",
      "from": 0.8951,
@@ -4053,7 +4048,7 @@
       "prior",
       "daily"
      ],
-     "text": "On 20 November we stayed cautious and named three things that would make us less so: a week with no new JISDOR record, a week of foreign net buying and a close above 5,344.406. Foreign investors were net buyers in the last week, Rp380.22bn. IHSG closed at 5,338.457, 5.949 points short. JISDOR set new records at 18,303 on 25 November and 18,390 on 26 November. One of three came true, so we stay where we were."
+     "text": "On 20 November we stayed cautious and named three things that would make us less so: a week with no new JISDOR record, a week of foreign net buying and a close above 5,344.406. Foreign investors were net buyers in the last week, Rp380.22bn. IHSG closed at 5,338.457, 5.949 points short. JISDOR set new records at 18,303 on 25 November and 18,390 on 26 November. One of three came true. That is enough to move us from cautious to neutral, not enough to turn positive."
     },
     {
      "type": "closes",
@@ -4110,7 +4105,7 @@
       {
        "state": "leaders",
        "title": "Five stocks, 85.66% of the gain",
-       "text": "BBCA added 98.521 points, BBRI 50.876, ASII 48.632, BMRI 30.731 and BBNI 12.291. Everything else in the index added 40.356 points net."
+       "text": "BBCA added 98.521 points, BBRI 50.876, ASII 48.632, BMRI 30.731 and BBNI 12.291. Everything else, including stocks that left the index in mid November, added 40.356 points."
       },
       {
        "state": "foreign",
@@ -4186,7 +4181,7 @@
       "stocksMonth",
       "idxProfiles"
      ],
-     "text": "The drags were all basic materials stocks in IDX's classification. BRPT fell 26.17% and took 20.166 points off the index. AMMN took 14.349, EMAS 8.049 and TINS 5.166."
+     "text": "The four largest drags were all basic materials stocks in IDX's classification. BRPT fell 26.17% and took 20.166 points off the index. AMMN took 14.349, EMAS 8.049 and TINS 5.166."
     },
     {
      "type": "paragraph",
@@ -4241,7 +4236,7 @@
     {
      "type": "flows",
      "label": "Exhibit 05",
-     "title": "Net selling of Rp1,932.72bn over the month, then Rp1,007.10bn of buying on the last day",
+     "title": "Net selling of Rp1,932.72bn over the month, even after Rp1,007.10bn of buying on the last day",
      "sources": [
       "daily"
      ],
@@ -4258,7 +4253,7 @@
      "rows": [
       [
        "6 November",
-       "−Rp167.10bn",
+       "−Rp167.11bn",
        "−0.13%"
       ],
       [
@@ -4289,7 +4284,7 @@
      "sources": [
       "daily"
      ],
-     "text": "The heavy selling came in the week to 20 November, Rp2,608.57bn, when Asia's chip markets fell hardest. The month ended with Rp1,007.10bn of buying on 27 November, the largest single day of the month. One day does not make a trend. It is the first test of the signposts below."
+     "text": "The heavy selling came in the week to 20 November, Rp2,608.57bn, when Taiwan had its worst week of the month. The month ended with Rp1,007.10bn of buying on 27 November, the largest single day of the month. One day does not make a trend. It is the first test of the signposts below."
     },
     {
      "type": "paragraph",
@@ -4297,7 +4292,7 @@
       "stocksMonth",
       "daily"
      ],
-     "text": "Our stock estimates use foreign shares bought and sold times each day's close, so they are close to IDX's own totals but not the same measure. Summed over every stock they show Rp2,777.42bn of net selling, against the official Rp1,932.72bn."
+     "text": "Our stock estimates use foreign shares bought and sold times each day's close, which is not the measure IDX uses for its official totals. Summed over the 522 IHSG members they show Rp1,790.12bn of net selling, against IDX's official Rp1,932.72bn for the whole market."
     }
    ]
   },
@@ -4365,7 +4360,7 @@
       {
        "show": "all",
        "title": "All seven together",
-       "text": "From the same start, Jakarta finished first and Seoul last. In dollars Jakarta is still first, about 4.20% higher, and Seoul still last, 14.19% lower."
+       "text": "From the same start, Jakarta finished first and Seoul last. In dollars Jakarta is still first, about 4.20% higher, and Seoul still last, 14.20% lower, on a Taiwan dollar rate from 20 November."
       }
      ]
     },
@@ -4375,11 +4370,11 @@
       "nvdaExit",
       "nvdaResults",
       "nvdaReturn",
-      "cnbcSelloff",
       "markets",
-      "weekly"
+      "weekly",
+      "fred"
      ],
-     "text": "The chip and AI story had dated turns. Nvidia said on 12 November that Jensen Huang had resigned as chief executive. It reported quarterly revenue of $115.8bn on 17 November, up 103% from a year earlier, and the AI sell-off went on regardless. Taiwan's worst week of the month, down 17.50%, was the week of the results. On 23 November Nvidia's board reinstated Huang, and Asia rebounded in the last week."
+     "text": "The chip and AI story had dated turns. Nvidia said on 12 November that Jensen Huang had resigned as chief executive. It reported quarterly revenue of $115.8bn on 17 November, up 103% from a year earlier, and chip and AI shares kept falling. The Nasdaq 100 lost 10.43% in the week to 20 November, and Taiwan had its worst week of the month, down 17.50%. On 23 November Nvidia's board reinstated Huang. Asia rebounded in the last week. We cannot say how much of the rebound that explains."
     },
     {
      "type": "paragraph",
@@ -4432,14 +4427,14 @@
        "Shanghai Composite",
        "+0.21%",
        "Yuan 0.02% weaker",
-       "+0.19%"
+       "+0.18%"
       ],
       [
        "Euro area",
        "Euro Stoxx 50",
        "−0.69%",
        "Euro 1.97% weaker",
-       "−2.61%"
+       "−2.60%"
       ],
       [
        "United States",
@@ -4453,21 +4448,21 @@
        "Nikkei 225",
        "−7.23%",
        "Yen 1.46% weaker",
-       "−8.56%"
+       "−8.57%"
       ],
       [
        "Taiwan",
        "TAIEX",
        "−13.06%",
        "Taiwan dollar 1.17% weaker, to 20 November",
-       "−14.07%"
+       "−14.06%"
       ],
       [
        "South Korea",
        "KOSPI",
        "−14.22%",
        "Won 0.03% stronger",
-       "−14.19%"
+       "−14.20%"
       ]
      ]
     }
@@ -4494,7 +4489,7 @@
       "technozRupiah",
       "jisdor"
      ],
-     "text": "Bank Indonesia raised its rate by 25 basis points to 6.00% on 18 November, when most economists had expected a hold at 5.75%. JISDOR firmed that day, then set new records within a week. A higher local rate did not stop the slide. We read that as pressure from outside, from the strong dollar and foreign selling, more than from the rate gap."
+     "text": "Bank Indonesia raised its rate by 25 basis points to 6.00% on 18 November, when the market consensus, Bloomberg Technoz reported, was a hold at 5.75%. JISDOR firmed that day, then set new records within a week. A higher local rate did not stop the slide. We read that as pressure from outside, from the strong dollar and foreign selling, more than from the rate gap."
     },
     {
      "type": "paragraph",
@@ -4527,7 +4522,7 @@
       "cnbciMsciDenial",
       "bloombergMsci"
      ],
-     "text": "One cloud sits over every path. On 24 November MSCI said its proposal to move Indonesia from emerging to standalone status had not changed, after a report that it might reconsider. The decision is due by the end of June 2027, so it shapes foreign money all through December."
+     "text": "One cloud sits over every path. On 24 November MSCI said its proposal to move Indonesia from emerging to standalone status had not changed, after a report that it might reconsider. The decision is due by the end of June 2027, so it can weigh on foreign money through December."
     },
     {
      "type": "explorer",
@@ -4582,8 +4577,7 @@
        "label": "What we would see first"
       }
      ],
-     "noMatch": "Between paths, so watch the signposts",
-     "method": "Each path names the direction it needs on the three things that decided November for Jakarta. Your view sits closest to the path that matches it on the most of them. A tie shows both. The matching is a reading aid, not a model, and it carries no probabilities.",
+     "method": "Each path names the direction it needs on the three things that decided November for Jakarta. Your view sits closest to the path that matches it on the most of them, and a tie shows every tied path. The matching is a reading aid, not a model, and it carries no probabilities.",
      "paths": [
       {
        "name": "The rally broadens",
@@ -4658,7 +4652,7 @@
     },
     {
      "type": "table",
-     "caption": "Exhibit 11. Dates that can move the paths in December",
+     "caption": "Exhibit 10. Dates that can move the paths in December",
      "sources": [
       "fedCalendar",
       "biCalendar",
@@ -4695,7 +4689,7 @@
     },
     {
      "type": "table",
-     "caption": "Exhibit 10. Where the signposts stand at the end of November",
+     "caption": "Exhibit 11. Where the signposts stand at the end of November",
      "sources": [
       "daily",
       "jisdor",
@@ -4891,10 +4885,6 @@
     {
      "source": "technozRupiah",
      "label": "Bloomberg Technoz on the rupiah"
-    },
-    {
-     "source": "cnbcSelloff",
-     "label": "CNBC on the sell-off"
     }
    ],
    "note": "Two outlets for each press fact, or the single outlet named in the text."

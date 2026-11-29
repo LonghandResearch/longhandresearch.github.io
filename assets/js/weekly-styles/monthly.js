@@ -228,9 +228,11 @@
       form.querySelectorAll('.mo-seg').forEach((seg) => { const i = [...seg.querySelectorAll('input')].findIndex((x) => x.checked); seg.querySelector('.mo-thumb').style.transform = `translateX(${i * 100}%)`; });
       const scores = block.paths.map((p) => block.controls.filter((c) => p.needs[c.id] === v[c.id]).length);
       const best = Math.max(...scores), win = scores.map((s, i) => (s === best ? i : -1)).filter((i) => i >= 0);
-      const p = block.paths[win[0]];
-      const head = best === 0 ? block.noMatch : win.length > 1 ? `Between ${win.map((i) => block.paths[i].name.toLowerCase()).join(' and ')}` : p.name;
-      out.innerHTML = `<div class="mo-swap"><p class="mo-result-kicker">Your view sits closest to</p><h3>${esc(head)}</h3><dl>${block.fields.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(p[f.key])}</dd></div>`).join('')}</dl><div class="mo-meter" role="img" aria-label="${best} of ${block.controls.length} signals match">${block.controls.map((_, i) => `<span class="${i < best ? 'is-on' : ''}"></span>`).join('')}</div></div>`;
+      // Every path tied for the best match is shown, so a tie never hides a path.
+      const shown = win.map((i) => block.paths[i]);
+      const head = shown.length === block.paths.length ? 'Split across all the paths' : shown.length > 1 ? `Between ${shown.map((p) => p.name.toLowerCase()).join(' and ')}` : shown[0].name;
+      const detail = shown.map((p) => `${shown.length > 1 ? `<h4>${esc(p.name)}</h4>` : ''}<dl>${block.fields.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(p[f.key])}</dd></div>`).join('')}</dl>`).join('');
+      out.innerHTML = `<div class="mo-swap"><p class="mo-result-kicker">Your view sits closest to</p><h3>${esc(head)}</h3>${detail}<div class="mo-meter" role="img" aria-label="${best} of ${block.controls.length} signals match">${block.controls.map((_, i) => `<span class="${i < best ? 'is-on' : ''}"></span>`).join('')}</div></div>`;
     };
     form.addEventListener('change', update); update();
   }
