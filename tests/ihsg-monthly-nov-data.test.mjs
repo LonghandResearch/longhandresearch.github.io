@@ -100,5 +100,5 @@ test('seven markets, currencies and dollar returns', () => {
 });
 
 test('frozen source files are the ones recorded', () => {
-  for (const [name, hash] of Object.entries(markets.files)) assert.equal(createHash('sha256').update(file(`weekly/sources-2026-11/${name}`)).digest('hex'), hash, name);
+  for (const [name, hash] of Object.entries(markets.files)) assert.equal(createHash('sha256').update(file(`weekly/sources-2026-11/${name}`).toString('latin1').replace(/\r\n/g, '\n'), 'latin1').digest('hex'), hash, name);
 });

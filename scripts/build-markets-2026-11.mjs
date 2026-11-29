@@ -11,7 +11,8 @@ import { createHash } from 'node:crypto';
 const root = new URL('../', import.meta.url);
 const file = (p) => readFileSync(new URL(p, root));
 const json = (p) => JSON.parse(file(p));
-const sha = (p) => createHash('sha256').update(file(p)).digest('hex');
+// Hash with line endings normalised, so a Windows checkout and CI agree.
+const sha = (p) => createHash('sha256').update(file(p).toString('latin1').replace(/\r\n/g, '\n'), 'latin1').digest('hex');
 const src = 'weekly/sources-2026-11/';
 
 // IDX page 8, 23 to 27 November 2026, "This Week" column, read from the image.
