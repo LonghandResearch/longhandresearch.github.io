@@ -20,7 +20,7 @@
 
   // An edition may name a style ("style": "<name>"). Every style except the built-in crayon look lives in
   // assets/css/weekly-styles/<name>.css and assets/js/weekly-styles/<name>.js, loaded only for that edition.
-  const STYLE_VERSION = '2026-11-30n';
+  const STYLE_VERSION = '2026-11-30o';
   const styleModule = data => (data.style && window.IHSGWeeklyStyles?.[data.style]) || null;
   function loadStyle(name) {
     if (!/^[a-z][a-z0-9-]*$/.test(name) || name === 'crayon') return Promise.resolve();
