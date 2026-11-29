@@ -121,7 +121,27 @@ for (const r of reports) {
           else if (Object.values(sources).some(s => !s.label || !/^https:\/\//.test(s.url))) weeklyBad('every source needs a label and an https URL');
           if (!Array.isArray(sections) || !sections.length) weeklyBad('sections are missing');
           else if (sections.some(s => !s.id || !s.title || !Array.isArray(s.blocks))) weeklyBad('a section is missing its id, title or blocks list');
-          const allowedBlocks = ['paragraph', 'heading', 'callout', 'closes', 'flows', 'sectors', 'stocks', 'fxLab', 'table', 'riskChart', 'exitLab', 'sankey'];
+          // An edition style other than the built-in crayon look must ship its own stylesheet and script,
+          // and may add its own block types.
+          const styleBlocks = { monthly: ['unitScrolly', 'marketScrolly', 'marketBoard', 'explorer'] };
+          if (data.style != null && data.style !== 'crayon') {
+            if (!/^[a-z][a-z0-9-]*$/.test(String(data.style))) weeklyBad(`style "${data.style}" is not a valid style name`);
+            else for (const asset of [`assets/css/weekly-styles/${data.style}.css`, `assets/js/weekly-styles/${data.style}.js`]) if (!existsExactly(asset)) weeklyBad(`style "${data.style}" needs ${asset}`);
+          }
+          if (types.has('unitScrolly')) {
+            const u = arrays.units;
+            if (!u || !Array.isArray(u.rows) || u.rows.length < 10 || u.rows.some(row => typeof row[0] !== 'string' || !Number.isFinite(row[1]))) weeklyBad('the stock squares need rows of ticker and numeric points');
+          }
+          if (types.has('marketScrolly') || types.has('marketBoard')) {
+            const m = arrays.markets;
+            if (!Array.isArray(m) || m.length < 2 || m.some(k => !k.id || !k.name || !Number.isFinite(k.monthPct) || !Array.isArray(k.rebased) || k.rebased.length !== m[0].rebased.length || k.rebased.some(p => !p.label || !Number.isFinite(p.value)))) weeklyBad('market observations need a name, a month change and rebased readings of equal length');
+            else m.forEach(k => { const implied = (k.rebased.at(-1).value / k.rebased[0].value - 1) * 100; if (Math.abs(implied - k.monthPct) > 0.011) weeklyBad(`market ${k.id} month change ${k.monthPct} does not match its rebased readings`); });
+          }
+          if (types.has('explorer')) {
+            const ex = blocks.filter(b => b.type === 'explorer');
+            if (ex.some(b => !Array.isArray(b.controls) || !Array.isArray(b.paths) || !b.paths.length || b.paths.some(p => b.controls.some(c => !c.options.includes(p.needs?.[c.id]))))) weeklyBad('every explorer path must name one listed option for each control');
+          }
+          const allowedBlocks = ['paragraph', 'heading', 'callout', 'closes', 'flows', 'sectors', 'stocks', 'fxLab', 'table', 'riskChart', 'exitLab', 'sankey', ...(styleBlocks[data.style] || [])];
           const unknownBlock = blocks.find(block => !allowedBlocks.includes(block.type));
           if (unknownBlock) weeklyBad(`unknown block type "${unknownBlock.type}"`);
           const unknownSource = blocks.flatMap(block => Array.isArray(block.sources) ? block.sources : []).find(key => !sources[key]);

@@ -18,6 +18,25 @@
     return `<div class="market-table-wrap${refined && headers.length <= 3 ? ' weekly-table-short' : ''}" role="region" aria-label="${esc(caption || headers.join(' and '))} table, scroll horizontally" tabindex="0"><table class="market-table">${caption ? `<caption>${esc(caption)}</caption>` : ''}<thead><tr>${headers.map((h, i) => `<th scope="col"${cellClass(i)}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map((cell, i) => i === 0 ? `<th scope="row"${cellClass(i)}>${esc(cell)}</th>` : `<td${cellClass(i)}>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   };
 
+  // An edition may name a style ("style": "<name>"). Every style except the built-in crayon look lives in
+  // assets/css/weekly-styles/<name>.css and assets/js/weekly-styles/<name>.js, loaded only for that edition.
+  const STYLE_VERSION = '2026-11-30n';
+  const styleModule = data => (data.style && window.IHSGWeeklyStyles?.[data.style]) || null;
+  function loadStyle(name) {
+    if (!/^[a-z][a-z0-9-]*$/.test(name) || name === 'crayon') return Promise.resolve();
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = `assets/css/weekly-styles/${name}.css?v=${STYLE_VERSION}`;
+    document.head.append(link);
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = `assets/js/weekly-styles/${name}.js?v=${STYLE_VERSION}`;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error(`The ${name} style did not load.`));
+      document.head.append(script);
+    });
+  }
+
   function dataTable(headers, rows, caption = '') {
     return `<details class="weekly-data-detail"><summary>View exact observations</summary>${table(headers, rows, caption)}</details>`;
   }
@@ -35,7 +54,7 @@
       requireField(/^[a-z][a-z0-9-]*$/.test(section.id) && !sectionIds.has(section.id) && section.title && Array.isArray(section.blocks), 'A section is incomplete or has a repeated id.');
       sectionIds.add(section.id);
       for (const block of section.blocks) {
-        requireField(['paragraph', 'heading', 'callout', 'closes', 'flows', 'sectors', 'stocks', 'fxLab', 'table', 'riskChart', 'exitLab', 'sankey'].includes(block.type), `Unknown block type: ${block.type}`);
+        requireField(['paragraph', 'heading', 'callout', 'closes', 'flows', 'sectors', 'stocks', 'fxLab', 'table', 'riskChart', 'exitLab', 'sankey'].includes(block.type) || Boolean(styleModule(data)?.blocks?.[block.type]), `Unknown block type: ${block.type}`);
         if (block.sources) requireField(Array.isArray(block.sources) && block.sources.every(key => data.sources[key]), `Unknown source in ${section.id}.`);
         if (block.type === 'sectors' && block.rows) requireField(/^[a-zA-Z]+$/.test(block.rows) && Array.isArray(data.observations?.[block.rows]) && data.observations[block.rows].length && data.observations[block.rows].every(r => r.name && Number.isFinite(r.weekly)), `Bar observations ${block.rows} are incomplete.`);
         if (block.type === 'riskChart') requireField(window.IHSGWeeklyRisk && ['limits', 'valuation'].includes(block.kind) && data.riskParameters, 'Risk chart assumptions are missing.');
@@ -50,6 +69,7 @@
     if (need.has('stocks')) requireField(Array.isArray(observed.stocks) && observed.stocks.length > 0 && observed.stocks.every(r => r.ticker && finite(r.points)), 'Stock-contribution observations are incomplete.');
     if (need.has('fxLab')) requireField(Array.isArray(observed.jisdor) && observed.jisdor.length >= 2 && observed.jisdor.every(r => date(r.date) && positive(r.rate)), 'JISDOR observations are incomplete.');
     if (need.has('sankey')) validateSankey(observed.sankey);
+    styleModule(data)?.validate?.(data, requireField);
   }
 
   // A Sankey must balance: what enters a middle node equals what leaves it, so a typing slip cannot draw a false picture.
@@ -216,7 +236,7 @@
       case 'table': return table(block.headers, block.rows, block.caption);
       case 'riskChart': return riskFigure(data, block);
       case 'exitLab': return exitLab(data, block);
-      default: return '';
+      default: return styleModule(data)?.blocks?.[block.type]?.(block, data) || '';
     }
   }
 
@@ -261,8 +281,9 @@
     main.classList.toggle('weekly-risk-edition', Boolean(data.riskParameters));
     // Optional crayon look for an edition that asks for it ("style": "crayon"). Values and labels stay
     // plain text, only the drawn marks pick up a paper-tooth grain and slightly rough edges.
-    const crayon = data.style === 'crayon';
+    const crayon = data.style === 'crayon' || Boolean(styleModule(data)?.crayon);
     main.classList.toggle('weekly-crayon', crayon);
+    if (data.style && data.style !== 'crayon') main.classList.add(`weekly-${data.style}`);
     if (crayon && !document.getElementById('weekly-crayon-defs')) document.body.insertAdjacentHTML('beforeend', '<svg id="weekly-crayon-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><filter id="weekly-crayon" x="-3%" y="-12%" width="106%" height="124%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="11" result="tooth"/><feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9" result="grain"/><feComposite in="SourceGraphic" in2="grain" operator="in" result="speckle"/><feComponentTransfer in="SourceGraphic" result="base"><feFuncA type="linear" slope="0.5"/></feComponentTransfer><feMerge result="crayon"><feMergeNode in="base"/><feMergeNode in="speckle"/></feMerge><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="3" result="wobble"/><feDisplacementMap in="crayon" in2="wobble" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>');
     const sectionLinks = data.sections.map((section, i) => `<a href="#${esc(section.id)}">${String(i + 1).padStart(2, '0')} <span>${esc(section.nav || section.title)}</span></a>`).join('');
     const sections = data.sections.map((section, i) => `<section id="${esc(section.id)}" class="market-section"><p class="market-number">${String(i + 1).padStart(2, '0')} ${esc(section.nav || section.title)}</p><h2>${esc(section.title)}</h2>${section.blocks.map(block => renderBlock(data, block)).join('')}</section>`).join('');
@@ -351,6 +372,7 @@
       lab.querySelector('#weekly-fx-reset').addEventListener('click', () => { [equity.value, fx.value] = initial; update(); });
       update();
     });
+    styleModule(data)?.enhance?.(main, data);
   }
 
   try {
@@ -359,6 +381,7 @@
     requireField(response.ok, `No weekly data found for ${week}.`);
     const data = await response.json();
     requireField(window.IHSGWeeklyMath, 'The calculation module did not load.');
+    if (data.style) await loadStyle(data.style);
     validate(data);
     render(data);
   } catch (error) {

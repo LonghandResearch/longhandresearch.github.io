@@ -111,6 +111,25 @@ window.LONGHAND_REPORTS = [
   ]
 },
 {
+  "id": "ihsg-monthly-2026-11",
+  "ticker": "IHSG",
+  "exchange": "IDX",
+  "company": "Indonesia and six global markets",
+  "sector": "Macro and equities",
+  "category": "Macro",
+  "title": "Asia's Chip Markets Fell Hard. Five Jakarta Stocks Carried the Month.",
+  "date": "2026-11-30",
+  "blurb": "IHSG rose 5.56% in November while Taiwan fell 13.06% and South Korea 14.22%. Five stocks made 85.66% of the gain, the typical stock did not move and foreign investors were net sellers.",
+  "summary": "Monthly research for November 2026. IHSG against Taiwan, South Korea, Japan, China, the euro area and the United States, every IHSG stock's contribution, foreign flow, the rupiah, a check of last week's call and three testable paths for December.",
+  "tags": ["IHSG", "Monthly", "Global markets", "Taiwan", "South Korea", "Japan", "China", "Euro area", "United States", "Foreign flow", "Banks", "Rupiah", "AI"],
+  "rating": null,
+  "currency": "IDR",
+  "price": null,
+  "targetPrice": null,
+  "upside": null,
+  "page": "ihsg-weekly.html?week=2026-11-27"
+},
+{
   "id": "ihsg-weekly-2026-11-20",
   "ticker": "IHSG",
   "exchange": "IDX",

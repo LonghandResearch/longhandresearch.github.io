@@ -1,0 +1,104 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+// The November 2026 monthly edition (weekly/2026-11-27.json): frozen files reconcile with the edition,
+// and every derived number in its prose is recomputed here.
+const file = (p) => readFileSync(new URL(`../${p}`, import.meta.url));
+const read = (name) => JSON.parse(file(`weekly/${name}.json`));
+const edition = read('2026-11-27');
+const weeks = ['2026-11-06', '2026-11-13', '2026-11-20', '2026-11-27'].map((w) => read(`market-${w}`));
+const markets = read('markets-2026-11');
+const rows = file('weekly/idx-month-stocks-2026-11-27.csv').toString().trim().split('\n').slice(1).map((l) => l.split(','))
+  .map((r) => ({ t: r[0], p: +r[1], ret: r[2] === '' ? null : +r[2], f: +r[3], close0: +r[7], close1: +r[8] }));
+const text = JSON.stringify(edition.sections) + JSON.stringify(edition.stats) + edition.deck;
+const has = (fragment) => assert.ok(text.includes(fragment), `missing: ${fragment}`);
+const fmt = (v, d = 2) => Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const daily = weeks.flatMap((w) => w.daily);
+const start = 5057.05, end = 5338.457;
+
+test('the four frozen weeks chain into one November and match the edition', () => {
+  weeks.forEach((w) => assert.ok(w.checks.length === 23 && w.checks.every((c) => c.ok)));
+  assert.equal(daily.length, 20);
+  assert.equal(daily[0].previous, start);
+  daily.forEach((d, i) => {
+    if (i) assert.equal(d.previous, daily[i - 1].close);
+    assert.equal(edition.observations.closes[i + 1].close, d.close);
+    assert.equal(edition.observations.foreignFlow[i].netBn, d.officialNetBn);
+    assert.equal(edition.observations.jisdor[i + 1].rate, d.biUsdIdr);
+  });
+  assert.equal(daily.at(-1).close, end);
+  assert.equal(weeks.at(-1).weekly.ihsg.thisWeek, end);
+});
+
+test('IHSG month, range and last-week call', () => {
+  has(`${((end / start - 1) * 100).toFixed(2)}%`);
+  has(fmt(end - start, 3));
+  const low = daily.reduce((a, b) => (b.close < a.close ? b : a)), high = daily.reduce((a, b) => (b.close > a.close ? b : a));
+  assert.equal(low.date, '2026-11-03'); has(fmt(low.close, 3));
+  assert.equal(high.date, '2026-11-13'); has(fmt(high.close, 3));
+  has(`${fmt(5344.406 - end, 3)} points short`);
+});
+
+test('every stock: concentration, breadth and the median', () => {
+  assert.equal(rows.length, 522);
+  rows.forEach((r) => { if (r.close0) assert.equal(((r.close1 / r.close0 - 1) * 100).toFixed(2).replace('-0.00', '0.00'), r.ret.toFixed(2)); });
+  const five = ['BBCA', 'BBRI', 'ASII', 'BMRI', 'BBNI'].map((t) => rows.find((r) => r.t === t));
+  const fivePts = five.reduce((a, r) => a + r.p, 0);
+  has(fmt(fivePts, 3)); has(`${(fivePts / (end - start) * 100).toFixed(2)}%`); has(`+${fmt(fivePts, 2)} points`);
+  has(fmt(end - start - fivePts, 3));
+  const sorted = [...rows].sort((a, b) => b.p - a.p);
+  assert.deepEqual(sorted.slice(0, 5).map((r) => r.t), ['BBCA', 'BBRI', 'ASII', 'BMRI', 'BBNI']);
+  assert.deepEqual(sorted.slice(-4).reverse().map((r) => r.t), ['BRPT', 'AMMN', 'EMAS', 'TINS']);
+  const up = rows.filter((r) => r.ret > 0).length, down = rows.filter((r) => r.ret < 0).length, flat = rows.filter((r) => r.ret === 0).length;
+  assert.deepEqual([up, down, flat], [229, 207, 86]); has('229 rose, 207 fell and 86');
+  const rets = rows.map((r) => r.ret).sort((a, b) => a - b);
+  assert.equal(rets[Math.floor(rets.length / 2)], 0); assert.equal(rets[Math.floor((rets.length - 1) / 2)], 0);
+  const topFlows = [...rows].sort((a, b) => Math.abs(b.f) - Math.abs(a.f)).slice(0, 12).map((r) => r.t);
+  ['BBCA', 'ASII', 'TLKM', 'GOTO', 'BRPT', 'BBRI'].forEach((t) => assert.ok(topFlows.includes(t), t));
+  const estAll = rows.reduce((a, r) => a + r.f, 0);
+  assert.ok(Math.abs(estAll) > 0);
+});
+
+test('foreign flow for the month and by week', () => {
+  const month = daily.reduce((a, d) => a + d.officialNetBn, 0);
+  has(`Rp${fmt(month)}bn`); has(`Rp${fmt(Math.round(month), 0)}bn`);
+  const byWeek = weeks.map((w) => w.daily.reduce((a, d) => a + d.officialNetBn, 0));
+  has(`Rp${fmt(byWeek[0])}bn`); has(`Rp${fmt(byWeek[2])}bn`); has(`Rp${fmt(byWeek[3])}bn`);
+  assert.equal(Math.max(...daily.map((d) => d.officialNetBn)), 1007.1);
+});
+
+test('sector and size indices chained over four weeks', () => {
+  const chain = (get) => ((weeks.reduce((a, w) => a * (1 + get(w) / 100), 1) - 1) * 100).toFixed(2);
+  has(`LQ45 rose ${chain((w) => w.sectorIndices.otherIndices.LQ45)}%`);
+  has(`IDX30 ${chain((w) => w.sectorIndices.otherIndices.IDX30)}%`);
+  has(`fell ${chain((w) => w.sectorIndices.otherIndices['IDX SMC Composite']).replace('-', '')}%`);
+  const sec = Object.fromEntries(edition.observations.monthSectors.map((s) => [s.name, s.weekly]));
+  for (const name of Object.keys(sec)) assert.equal(String(sec[name]), String(+chain((w) => w.sectorIndices.weeklyPct[name])));
+  has(`Industrials rose ${sec.Industrials}%`); has(`Technology fell ${fmt(sec.Technology)}%`);
+});
+
+test('seven markets, currencies and dollar returns', () => {
+  const by = Object.fromEntries(markets.markets.map((m) => [m.id, m]));
+  for (const m of markets.markets) {
+    const a = m.path[0].close, b = m.path.at(-1).close;
+    assert.equal(m.monthPct, +((b / a - 1) * 100).toFixed(2));
+    has(`${fmt(m.monthPct)}%`);
+  }
+  // Weekly moves named in the prose: market id and the week numbers (1 to 4) the text quotes.
+  const week = (id, n) => fmt((by[id].path[n].close / by[id].path[n - 1].close - 1) * 100);
+  for (const [id, ns] of Object.entries({ id: [1, 2, 3, 4], tw: [1, 3, 4], kr: [1, 3, 4], jp: [1, 3], cn: [3], eu: [3, 4], us: [3] })) ns.forEach((n) => has(`${week(id, n)}%`));
+  for (const id of ['id', 'tw', 'kr', 'jp', 'cn', 'eu']) has(`${fmt(by[id].usdPct)}%`);
+  assert.equal(by.id.fx.from, 18138); assert.equal(by.id.fx.to, daily.at(-1).biUsdIdr);
+  has(`${fmt((18375 / 18138 - 1) * 100)}% weaker`);
+  const rank = [...markets.markets].sort((a, b) => b.monthPct - a.monthPct).map((m) => m.id);
+  assert.equal(rank[0], 'id'); assert.equal(rank.at(-1), 'kr');
+  const usdRank = markets.markets.filter((m) => m.usdPct != null).sort((a, b) => b.usdPct - a.usdPct).map((m) => m.id);
+  assert.equal(usdRank[0], 'id'); assert.equal(usdRank.at(-1), 'kr');
+  has(`${fmt(markets.usExtra.find((u) => u.series === 'NASDAQ100').pct)}%`);
+});
+
+test('frozen source files are the ones recorded', () => {
+  for (const [name, hash] of Object.entries(markets.files)) assert.equal(createHash('sha256').update(file(`weekly/sources-2026-11/${name}`)).digest('hex'), hash, name);
+});

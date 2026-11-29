@@ -97,6 +97,9 @@
     link(id, 'country', ['ID'], 'primary', catalogue(id), 'Indonesia equity-market update');
     link(id, 'sector', ['rates-macro'], 'primary', catalogue(id), 'Market and currency observations; IHSG is an index, not a company');
   });
+  link('ihsg-monthly-2026-11', 'country', ['ID'], 'primary', catalogue('ihsg-monthly-2026-11'), 'Indonesia equity market, read month by month');
+  link('ihsg-monthly-2026-11', 'country', ['TW', 'KR', 'JP', 'CN', 'US'], 'material', catalogue('ihsg-monthly-2026-11'), 'Index, currency and dollar returns compared with Jakarta');
+  link('ihsg-monthly-2026-11', 'sector', ['rates-macro'], 'primary', catalogue('ihsg-monthly-2026-11'), 'Market and currency observations; IHSG is an index, not a company');
   link('us-treasury-update-2026-10-08', 'country', ['US'], 'primary', catalogue('us-treasury-update-2026-10-08'), 'US Treasury and economic-activity study');
   link('us-treasury-update-2026-10-08', 'sector', ['rates-macro'], 'primary', catalogue('us-treasury-update-2026-10-08'), 'Rates and financial conditions');
   link('macro-2026-09-24', 'country', ['ID', 'US'], 'primary', catalogue('macro-2026-09-24'), 'Bank Indonesia and Federal Reserve policy in the published abstract');

@@ -1,0 +1,691 @@
+{
+  "weekEnding": "2026-11-27",
+  "sourceFiles": [
+    {
+      "file": "ds_261123.pdf",
+      "sha256": "4a8a3f52ffed73503fabd125c305cc8560890babddd969fe45fded7956592b9e"
+    },
+    {
+      "file": "ds_261124.pdf",
+      "sha256": "a9c2b6a48efc9c089b4de6442b1ed13e8adfa4e9b78bd431ece1fe5c83620059"
+    },
+    {
+      "file": "ds_261125.pdf",
+      "sha256": "375bd51c92374bf644eeed6a3311e312e05ad5504e7a273c970735b7e8ee2f98"
+    },
+    {
+      "file": "ds_261126.pdf",
+      "sha256": "510c0d7c19e05b6d85dc0f86e0808d14e075eee0eba9f174625b342af73d7754"
+    },
+    {
+      "file": "ds_261127.pdf",
+      "sha256": "efdcde1a03fb71ffe68ac9ba7122d89e7619a0eb21070e2bc8a7bbe41c4296dc"
+    },
+    {
+      "file": "ws_261127.pdf",
+      "sha256": "63d7f46a4c600beac7db3145e25db66708718f5b4d5a266f4cc258a49ae0ba47"
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-11-23",
+      "close": 5215.85,
+      "previous": 5146.326,
+      "change": 69.524,
+      "changePct": 1.35,
+      "high": 5244.354,
+      "low": 5062.086,
+      "biUsdIdr": 18223,
+      "officialNetBn": -673.1,
+      "ytdNetBn": -100907.66,
+      "marketPer": 10.65,
+      "marketPbv": 1.29,
+      "idxMarketCapTn": 8844,
+      "ihsgFreeFloatCapTn": 1696,
+      "ihsgMarketCapTn": 5378,
+      "markets": {
+        "RG": {
+          "volume": 33516886600,
+          "valueIdr": 10493788590800,
+          "frequency": 1440640
+        },
+        "TN": {
+          "volume": 1700,
+          "valueIdr": 317900,
+          "frequency": 1
+        },
+        "NG": {
+          "volume": 1204154095,
+          "valueIdr": 503450242316,
+          "frequency": 558
+        }
+      },
+      "breadthTextOrder": [
+        [
+          "126",
+          "13"
+        ],
+        [
+          "152",
+          "16"
+        ],
+        [
+          "269",
+          "28"
+        ],
+        [
+          "166",
+          "18"
+        ],
+        [
+          "232",
+          "25"
+        ]
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "close": 5241.587,
+      "previous": 5215.85,
+      "change": 25.737,
+      "changePct": 0.49,
+      "high": 5314.737,
+      "low": 5198.641,
+      "biUsdIdr": 18204,
+      "officialNetBn": 143.54,
+      "ytdNetBn": -100764.13,
+      "marketPer": 10.78,
+      "marketPbv": 1.3,
+      "idxMarketCapTn": 8915,
+      "ihsgFreeFloatCapTn": 1705,
+      "ihsgMarketCapTn": 5408,
+      "markets": {
+        "RG": {
+          "volume": 28462048100,
+          "valueIdr": 11007824319900,
+          "frequency": 1426174
+        },
+        "TN": {
+          "volume": 1100,
+          "valueIdr": 450000,
+          "frequency": 2
+        },
+        "NG": {
+          "volume": 1470837492,
+          "valueIdr": 736597145614,
+          "frequency": 502
+        }
+      },
+      "breadthTextOrder": [
+        [
+          "167",
+          "18"
+        ],
+        [
+          "154",
+          "16"
+        ],
+        [
+          "298",
+          "32"
+        ],
+        [
+          "183",
+          "19"
+        ],
+        [
+          "143",
+          "15"
+        ]
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "close": 5197.614,
+      "previous": 5241.587,
+      "change": -43.973,
+      "changePct": -0.84,
+      "high": 5246.792,
+      "low": 5165.665,
+      "biUsdIdr": 18303,
+      "officialNetBn": -336.22,
+      "ytdNetBn": -101100.34,
+      "marketPer": 10.58,
+      "marketPbv": 1.29,
+      "idxMarketCapTn": 8826,
+      "ihsgFreeFloatCapTn": 1691,
+      "ihsgMarketCapTn": 5360,
+      "markets": {
+        "RG": {
+          "volume": 22455860700,
+          "valueIdr": 7123785923700,
+          "frequency": 1075415
+        },
+        "TN": {
+          "volume": 4000,
+          "valueIdr": 436000,
+          "frequency": 1
+        },
+        "NG": {
+          "volume": 774224498,
+          "valueIdr": 765927614805,
+          "frequency": 531
+        }
+      },
+      "breadthTextOrder": [
+        [
+          "240",
+          "25"
+        ],
+        [
+          "213",
+          "23"
+        ],
+        [
+          "298",
+          "32"
+        ],
+        [
+          "115",
+          "12"
+        ],
+        [
+          "79",
+          "8"
+        ]
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "close": 5242.172,
+      "previous": 5197.614,
+      "change": 44.558,
+      "changePct": 0.86,
+      "high": 5297.464,
+      "low": 5214.57,
+      "biUsdIdr": 18390,
+      "officialNetBn": 238.9,
+      "ytdNetBn": -100861.44,
+      "marketPer": 10.63,
+      "marketPbv": 1.29,
+      "idxMarketCapTn": 8862,
+      "ihsgFreeFloatCapTn": 1705,
+      "ihsgMarketCapTn": 5406,
+      "markets": {
+        "RG": {
+          "volume": 20841260800,
+          "valueIdr": 7862300535000,
+          "frequency": 1086204
+        },
+        "TN": {
+          "volume": 700,
+          "valueIdr": 741000,
+          "frequency": 4
+        },
+        "NG": {
+          "volume": 924968089,
+          "valueIdr": 541921633755,
+          "frequency": 308
+        }
+      },
+      "breadthTextOrder": [
+        [
+          "132",
+          "14"
+        ],
+        [
+          "191",
+          "20"
+        ],
+        [
+          "313",
+          "33"
+        ],
+        [
+          "195",
+          "21"
+        ],
+        [
+          "114",
+          "12"
+        ]
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "close": 5338.457,
+      "previous": 5242.172,
+      "change": 96.285,
+      "changePct": 1.84,
+      "high": 5340.317,
+      "low": 5245.869,
+      "biUsdIdr": 18375,
+      "officialNetBn": 1007.1,
+      "ytdNetBn": -99854.35,
+      "marketPer": 10.74,
+      "marketPbv": 1.31,
+      "idxMarketCapTn": 8972,
+      "ihsgFreeFloatCapTn": 1736,
+      "ihsgMarketCapTn": 5510,
+      "markets": {
+        "RG": {
+          "volume": 28962997900,
+          "valueIdr": 8248604592800,
+          "frequency": 1125992
+        },
+        "TN": {
+          "volume": 1300,
+          "valueIdr": 724000,
+          "frequency": 6
+        },
+        "NG": {
+          "volume": 1756966659,
+          "valueIdr": 649598238438,
+          "frequency": 460
+        }
+      },
+      "breadthTextOrder": [
+        [
+          "96",
+          "10"
+        ],
+        [
+          "147",
+          "16"
+        ],
+        [
+          "278",
+          "29"
+        ],
+        [
+          "229",
+          "24"
+        ],
+        [
+          "195",
+          "21"
+        ]
+      ]
+    }
+  ],
+  "weekly": {
+    "avgDailyValueBn": {
+      "lastWeek": 12347,
+      "thisWeek": 9587
+    },
+    "idxMarketCapTn": {
+      "lastWeek": 8725,
+      "thisWeek": 8972
+    },
+    "ihsg": {
+      "lastWeek": 5146.326,
+      "thisWeek": 5338.457,
+      "change": 192.131,
+      "changePct": 3.73
+    },
+    "officialNetBn": {
+      "thisWeek": 380.22,
+      "lastWeek": -2608.57
+    },
+    "marketTotals": {
+      "RG": {
+        "volume": 134239054100,
+        "valueIdr": 44736303962200,
+        "frequency": 6154425
+      },
+      "TN": {
+        "volume": 8800,
+        "valueIdr": 2668900,
+        "frequency": 14
+      },
+      "NG": {
+        "volume": 6131150833,
+        "valueIdr": 3197494874928,
+        "frequency": 2359
+      }
+    },
+    "foreign": {
+      "buyIdr": 17568193073542,
+      "sellIdr": 17187974648777
+    },
+    "breadthTextOrder": [
+      [
+        "207",
+        "12"
+      ],
+      [
+        "118",
+        "22"
+      ],
+      [
+        "197",
+        "21"
+      ],
+      [
+        "135",
+        "14"
+      ],
+      [
+        "288",
+        "30"
+      ]
+    ]
+  },
+  "weeklyForeign": {
+    "buyIdr": 17568193073542,
+    "sellIdr": 17187974648777
+  },
+  "weeklyBreadth": null,
+  "lastDayBreadth": null,
+  "breadthMethod": "Not filled by this script. Read the counts from weekly page 4 and the last daily page 5 by colour against the legend, then recompute every share from the counts.",
+  "checks": [
+    {
+      "check": "last daily file is the week ending",
+      "ok": true,
+      "detail": "2026-11-27 vs 2026-11-27"
+    },
+    {
+      "check": "first Previous equals the prior week's close",
+      "ok": true,
+      "detail": "5146.326 vs 5146.326"
+    },
+    {
+      "check": "2026-11-24 Previous equals 2026-11-23 close",
+      "ok": true,
+      "detail": "5215.85 vs 5215.85"
+    },
+    {
+      "check": "2026-11-24 YTD foreign net chains",
+      "ok": true,
+      "detail": "-100907.66 + 143.54 vs -100764.13"
+    },
+    {
+      "check": "2026-11-25 Previous equals 2026-11-24 close",
+      "ok": true,
+      "detail": "5241.587 vs 5241.587"
+    },
+    {
+      "check": "2026-11-25 YTD foreign net chains",
+      "ok": true,
+      "detail": "-100764.13 + -336.22 vs -101100.34"
+    },
+    {
+      "check": "2026-11-26 Previous equals 2026-11-25 close",
+      "ok": true,
+      "detail": "5197.614 vs 5197.614"
+    },
+    {
+      "check": "2026-11-26 YTD foreign net chains",
+      "ok": true,
+      "detail": "-101100.34 + 238.9 vs -100861.44"
+    },
+    {
+      "check": "2026-11-27 Previous equals 2026-11-26 close",
+      "ok": true,
+      "detail": "5242.172 vs 5242.172"
+    },
+    {
+      "check": "2026-11-27 YTD foreign net chains",
+      "ok": true,
+      "detail": "-100861.44 + 1007.1 vs -99854.35"
+    },
+    {
+      "check": "weekly close equals the last daily close",
+      "ok": true,
+      "detail": "5338.457 vs 5338.457"
+    },
+    {
+      "check": "weekly last-week close equals the prior close",
+      "ok": true,
+      "detail": "5146.326 vs 5146.326"
+    },
+    {
+      "check": "daily RG volume sums to the weekly table",
+      "ok": true,
+      "detail": "134239054100 vs 134239054100"
+    },
+    {
+      "check": "daily RG valueIdr sums to the weekly table",
+      "ok": true,
+      "detail": "44736303962200 vs 44736303962200"
+    },
+    {
+      "check": "daily RG frequency sums to the weekly table",
+      "ok": true,
+      "detail": "6154425 vs 6154425"
+    },
+    {
+      "check": "daily TN volume sums to the weekly table",
+      "ok": true,
+      "detail": "8800 vs 8800"
+    },
+    {
+      "check": "daily TN valueIdr sums to the weekly table",
+      "ok": true,
+      "detail": "2668900 vs 2668900"
+    },
+    {
+      "check": "daily TN frequency sums to the weekly table",
+      "ok": true,
+      "detail": "14 vs 14"
+    },
+    {
+      "check": "daily NG volume sums to the weekly table",
+      "ok": true,
+      "detail": "6131150833 vs 6131150833"
+    },
+    {
+      "check": "daily NG valueIdr sums to the weekly table",
+      "ok": true,
+      "detail": "3197494874928 vs 3197494874928"
+    },
+    {
+      "check": "daily NG frequency sums to the weekly table",
+      "ok": true,
+      "detail": "2359 vs 2359"
+    },
+    {
+      "check": "weekly buy less sell matches the printed weekly net",
+      "ok": true,
+      "detail": "380.218425 vs 380.22"
+    },
+    {
+      "check": "rounded daily nets sum to the weekly net",
+      "ok": true,
+      "detail": "380.22 vs 380.218425"
+    }
+  ],
+  "sectorIndices": {
+    "source": "Weekly page 7, read from the rendered image",
+    "weeklyPct": {
+      "Energy": 5.23,
+      "Basic materials": 6.22,
+      "Industrials": 3.45,
+      "Consumer non-cyclicals": 0.94,
+      "Consumer cyclicals": 2.15,
+      "Healthcare": 2.19,
+      "Financials": 1.88,
+      "Property": 1.01,
+      "Technology": -0.41,
+      "Infrastructure": 0.23,
+      "Transport and logistics": 1.95
+    },
+    "otherIndices": {
+      "LQ45": 3.98,
+      "IDX30": 3.91,
+      "IDX SMC Composite": 1.74,
+      "IDX SMC Liquid": 2,
+      "IDX High Dividend 20": 3.31,
+      "IDX BUMN20": 1.12,
+      "IDX80": 4.16,
+      "IDX Commodity 20": 9.63,
+      "JII": 4.28,
+      "Main Board": 3.77,
+      "Development Board": 1.4,
+      "Acceleration Board": -3.28
+    },
+    "closes": {
+      "IHSG": 5338.457,
+      "Energy": 2416.86,
+      "Basic materials": 1228.697,
+      "Industrials": 1334.657,
+      "Consumer non-cyclicals": 619.04,
+      "Consumer cyclicals": 728.412,
+      "Healthcare": 1281.002,
+      "Financials": 1267.476,
+      "Property": 656.129,
+      "Technology": 4309.192,
+      "Infrastructure": 1224.052,
+      "Transport and logistics": 1514.792
+    }
+  },
+  "globalComparison": {
+    "source": "Weekly page 8, read from the rendered image. IDX records each index at its latest close before the Jakarta report. The US entry is the Wednesday 25 November New York close (Thursday was a US holiday), and its last-week value is the Friday 20 November close. The European entries also lag a day. Selected rows.",
+    "columns": [
+      "region",
+      "country",
+      "index",
+      "lastWeek",
+      "thisWeek",
+      "pct"
+    ],
+    "rows": [
+      [
+        "ASEAN",
+        "Philippines",
+        "PSEi",
+        5306.98,
+        5611.97,
+        5.75
+      ],
+      [
+        "ASEAN",
+        "Indonesia",
+        "IDX Composite",
+        5146.33,
+        5338.46,
+        3.73
+      ],
+      [
+        "ASEAN",
+        "Malaysia",
+        "FTSE Bursa Malaysia KLCI",
+        1556.51,
+        1589.24,
+        2.1
+      ],
+      [
+        "ASEAN",
+        "Singapore",
+        "Straits Times",
+        4975.17,
+        4995.23,
+        0.4
+      ],
+      [
+        "ASEAN",
+        "Thailand",
+        "SET",
+        1453.28,
+        1440.29,
+        -0.89
+      ],
+      [
+        "ASEAN",
+        "Vietnam",
+        "VN-Index",
+        1688.79,
+        1653.9,
+        -2.07
+      ],
+      [
+        "Asia Pacific",
+        "Taiwan",
+        "TSE Weighted",
+        36033.29,
+        39308.08,
+        9.09
+      ],
+      [
+        "Asia Pacific",
+        "Japan",
+        "Nikkei 225",
+        56436.65,
+        58711.11,
+        4.03
+      ],
+      [
+        "Asia Pacific",
+        "Australia",
+        "All Ordinaries",
+        8692.8,
+        8943.7,
+        2.89
+      ],
+      [
+        "Asia Pacific",
+        "China",
+        "SSE Composite",
+        3533.79,
+        3606.49,
+        2.06
+      ],
+      [
+        "Asia Pacific",
+        "Hong Kong",
+        "Hang Seng",
+        22410.8,
+        22694.77,
+        1.27
+      ],
+      [
+        "Asia Pacific",
+        "Korea",
+        "KOSPI",
+        4869.96,
+        4915.68,
+        0.94
+      ],
+      [
+        "Asia Pacific",
+        "India",
+        "S&P BSE SENSEX",
+        83919.71,
+        83333.52,
+        -0.7
+      ],
+      [
+        "America",
+        "US",
+        "Dow Jones Industrial Average",
+        48147.33,
+        50182.95,
+        4.23
+      ],
+      [
+        "EMEA",
+        "UK",
+        "FTSE 100",
+        10346.3,
+        10679.82,
+        3.22
+      ],
+      [
+        "EMEA",
+        "France",
+        "CAC 40",
+        7927.75,
+        8131.44,
+        2.57
+      ],
+      [
+        "EMEA",
+        "Germany",
+        "DAX",
+        24802.78,
+        25414.34,
+        2.47
+      ]
+    ]
+  }
+}

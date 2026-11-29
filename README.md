@@ -191,6 +191,12 @@ The 25 September report remains at its original address. [Its data-only example]
 4. Read the owner's IDX files with `python -I scripts/extract-ihsg-week.py <folder> weekly/market-YYYY-MM-DD.json --prior-close <last close> --render <scratch folder>`. It records file hashes and the daily and weekly figures, and fails unless the files reconcile with each other (Previous closes, YTD foreign net, daily market tables against the weekly table, buy less sell against the weekly net). Read breadth, sectors and index contributions from the rendered pages, not the text layer.
 5. Run `node scripts/check-site.mjs` and `node scripts/build-feed.mjs`, then preview the new URL at desktop and phone width. Review every figure, source and editorial claim using `QA.md` before merging. The checker verifies that the dated data file exists and matches the URL, but it cannot establish whether market facts are correct.
 
+### Edition styles and the November monthly
+
+An edition may name its own look with `"style"`. `crayon` is built in. Any other style ships its own stylesheet and script under `assets/css/weekly-styles/` and `assets/js/weekly-styles/`, loaded only by that edition, and may add block types. See [edition styles](docs/edition-styles.md). The site check refuses a style without its files.
+
+The November 2026 monthly (`ihsg-weekly.html?week=2026-11-27`) is the first edition with `"style": "monthly"`. It reads IHSG against Taiwan, South Korea, Japan, China, the euro area and the United States. Its observations are written by `node scripts/build-monthly-edition-2026-11.mjs` from frozen files, and the seven-market file by `node scripts/build-markets-2026-11.mjs`. Run both again after any change to the inputs. The source record is `audits/RPT-027-2026-11-27.md`.
+
 ### Optional Flowless stock context
 
 The 16 October edition also demonstrates optional `riskChart` blocks with
