@@ -123,18 +123,20 @@ for (const r of reports) {
           else if (sections.some(s => !s.id || !s.title || !Array.isArray(s.blocks))) weeklyBad('a section is missing its id, title or blocks list');
           // An edition style other than the built-in crayon look must ship its own stylesheet and script,
           // and may add its own block types.
-          const styleBlocks = { monthly: ['unitScrolly', 'marketScrolly', 'marketBoard', 'explorer', 'monthCloses', 'monthFlows', 'monthBars'] };
+          const styleBlocks = { monthly: ['unitScrolly', 'marketScrolly', 'marketBoard', 'explorer', 'monthCloses', 'monthFlows', 'monthBars', 'sectorCards'] };
           blocks.filter(b => b.type === 'monthBars').forEach(b => { if (!/^[a-zA-Z]+$/.test(String(b.rows)) || !Array.isArray(arrays[b.rows]) || !arrays[b.rows].length) weeklyBad(`month bars need observations ${b.rows}`); });
-          if (types.has('monthCloses') && !numeric(arrays.closes, 'close', 5)) weeklyBad('the month closes chart needs at least five numeric closes');
+          blocks.filter(b => b.type === 'sectorCards').forEach(b => { const s = arrays[b.rows]; if (!Array.isArray(s) || !s.length || s.some(x => !x.name || !Number.isFinite(x.pct) || !Array.isArray(x.top) || !x.top.length || x.top.some(n => !n.ticker || !Number.isFinite(n.pct)))) weeklyBad(`sector cards need observations ${b.rows} with names`); });
+          blocks.filter(b => b.type === 'monthCloses').forEach(b => { if (!numeric(arrays[b.rows || 'closes'], 'close', 5)) weeklyBad('the month closes chart needs at least five numeric closes'); });
+          blocks.filter(b => b.type === 'monthBars').forEach(b => { if (Array.isArray(arrays[b.rows]) && !arrays[b.rows].every(r => Number.isFinite(r[b.value]))) weeklyBad(`month bars need numeric ${b.value} in ${b.rows}`); });
           if (types.has('monthFlows') && !numeric(arrays.foreignFlow, 'netBn', 5)) weeklyBad('the month flows chart needs at least five numeric daily nets');
           if (data.style != null && data.style !== 'crayon') {
             if (!/^[a-z][a-z0-9-]*$/.test(String(data.style))) weeklyBad(`style "${data.style}" is not a valid style name`);
             else for (const asset of [`assets/css/weekly-styles/${data.style}.css`, `assets/js/weekly-styles/${data.style}.js`]) if (!existsExactly(asset)) weeklyBad(`style "${data.style}" needs ${asset}`);
           }
-          if (types.has('unitScrolly')) {
-            const u = arrays.units;
+          blocks.filter(b => b.type === 'unitScrolly').forEach(b => {
+            const u = arrays[b.units || 'units'];
             if (!u || !Array.isArray(u.rows) || u.rows.length < 10 || u.rows.some(row => typeof row[0] !== 'string' || !Number.isFinite(row[1]))) weeklyBad('the stock squares need rows of ticker and numeric points');
-          }
+          });
           if (types.has('marketScrolly') || types.has('marketBoard')) {
             const m = arrays.markets;
             if (!Array.isArray(m) || m.length < 2 || m.some(k => !k.id || !k.name || !Number.isFinite(k.monthPct) || !Array.isArray(k.rebased) || k.rebased.length !== m[0].rebased.length || k.rebased.some(p => !p.label || !Number.isFinite(p.value)))) weeklyBad('market observations need a name, a month change and rebased readings of equal length');

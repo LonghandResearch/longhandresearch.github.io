@@ -57,11 +57,12 @@
   function steps(block) {
     return block.steps.map((s, i) => `<article class="mo-step" data-step="${i}">${i === 0 && block.kicker ? `<p class="mo-step-kicker">${esc(block.kicker)}</p>` : ''}<h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`).join('');
   }
+  // block.units names the observations to draw (default "units"): rows of [ticker, points, price change, foreign].
   function unitScrolly(block, data) {
-    const u = data.observations.units;
+    const key = block.units || 'units', u = data.observations[key], label = block.pointsLabel || 'IHSG points';
     const rows = [...u.rows].sort((a, b) => b[1] - a[1]);
-    const table = `<details class="weekly-data-detail mo-detail"><summary>View all ${u.rows.length} stocks</summary><div class="market-table-wrap" role="region" aria-label="Every IHSG stock, points and return" tabindex="0"><table class="market-table"><thead><tr><th scope="col">Stock</th><th scope="col">IHSG points</th><th scope="col">Price change</th></tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${fmt(r[1], 3)}</td><td>${r[2] === null ? 'n/a' : pct(r[2])}</td></tr>`).join('')}</tbody></table></div></details>`;
-    return `<div class="mo-scrolly mo-units" data-mo-units data-mo-block="${esc(JSON.stringify({ highlight: block.highlight || [], steps: block.steps.map((s) => s.state) }))}"><div class="mo-stage"><canvas class="mo-canvas" role="img" aria-label="${esc(block.alt || 'One square per IHSG stock')}"></canvas><div class="mo-legend" data-mo-legend></div></div><div class="mo-steps">${steps(block)}</div></div>${table}`;
+    const table = `<details class="weekly-data-detail mo-detail"><summary>View all ${u.rows.length} stocks</summary><div class="market-table-wrap" role="region" aria-label="Every stock, ${esc(label)} and price change" tabindex="0"><table class="market-table"><thead><tr><th scope="col">Stock</th><th scope="col">${esc(label)}</th><th scope="col">Price change</th></tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${fmt(r[1], 3)}</td><td>${r[2] === null ? 'n/a' : pct(r[2])}</td></tr>`).join('')}</tbody></table></div></details>`;
+    return `<div class="mo-scrolly mo-units" data-mo-units data-mo-block="${esc(JSON.stringify({ units: key, highlight: block.highlight || [], steps: block.steps.map((s) => s.state) }))}"><div class="mo-stage"><canvas class="mo-canvas" role="img" aria-label="${esc(block.alt || 'One square per IHSG stock')}"></canvas><div class="mo-legend" data-mo-legend></div></div><div class="mo-steps">${steps(block)}</div></div>${table}`;
   }
   function marketScrolly(block, data) {
     const m = data.observations.markets;
@@ -108,18 +109,19 @@
     const cfg = JSON.parse(root.dataset.moBlock);
     let P = palette(root);
     let g = fit(cv);
-    const st = data.observations.units.rows.map((r) => ({ t: r[0], p: r[1], r: r[2], f: r[3] }));
+    const st = data.observations[cfg.units || 'units'].rows.map((r) => ({ t: r[0], p: r[1], r: r[2], f: r[3] }));
     const maxRet = 25; // colour saturates at a 25% move so a few outliers do not wash out the rest
     const colorOf = (s) => (s.r === null || s.r === 0) ? P.flat : mix(P.flat, s.r > 0 ? P.up : P.down, 0.45 + 0.55 * Math.sqrt(Math.min(1, Math.abs(s.r) / maxRet)));
     const shuffled = st.map((s) => [rand(), s]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
     const byPoints = [...st].sort((a, b) => b.p - a.p);
     const byReturn = [...st].sort((a, b) => (b.r ?? 0) - (a.r ?? 0));
     const highlight = new Set(cfg.highlight);
+    const maxPts = Math.max(...st.map((s) => Math.abs(s.p))) || 1;
     const fTop = new Set([...st].filter((s) => s.f !== null).sort((a, b) => Math.abs(b.f) - Math.abs(a.f)).slice(0, 12).map((s) => s.t));
     let state = null, animStart = 0;
     st.forEach((s) => Object.assign(s, { x: g.w / 2, y: g.h / 2, a: 0, col: P.flat, ring: 0, s: 8 }));
     // Leave room above the grid for the ticker labels of the leaders and foreign steps.
-    const area = () => g.w > 900 ? { x: g.w * 0.42, y: g.h * 0.1 + 24, w: g.w * 0.54, h: g.h * 0.8 - 24 } : { x: g.w * 0.04, y: g.h * 0.04 + 46, w: g.w * 0.92, h: g.h * 0.84 - 46 };
+    const area = () => g.w > 900 ? { x: g.w * 0.42, y: g.h * 0.1 + 24, w: g.w * 0.54, h: g.h * 0.8 - 70 } : { x: g.w * 0.04, y: g.h * 0.04 + 46, w: g.w * 0.92, h: g.h * 0.84 - 96 };
     function layout(order) {
       const a = area(), n = order.length, cols = Math.ceil(Math.sqrt(n * a.w / a.h)), size = Math.min(a.w / cols, a.h / Math.ceil(n / cols));
       const s = size - Math.max(1.5, size * 0.16), rows = Math.ceil(n / cols), ox = a.x + (a.w - cols * size) / 2, oy = a.y + (a.h - rows * size) / 2;
@@ -129,14 +131,17 @@
       const sw = (c, t) => `<span><i style="background:${c}"></i>${t}</span>`;
       if (name === 'grid') return '';
       if (name === 'foreign') return sw(P.ink, 'Large foreign selling, estimate') + sw(P.blue, 'Large foreign buying, estimate');
-      if (name === 'leaders') return sw(P.up, 'The stocks named in the text');
-      return sw(P.up, 'Rose') + sw(P.flat, 'Unchanged') + sw(P.down, 'Fell');
+      const flat = st.some((s) => s.r === null || s.r === 0);
+      if (name === 'leaders') return sw(P.up, 'Rose') + sw(P.down, 'Fell') + '<span>Labelled: named in the text</span>';
+      return sw(P.up, 'Rose') + (flat ? sw(P.flat, 'Unchanged') : '') + sw(P.down, 'Fell');
     }
     function set(i) {
       const name = cfg.steps[i] || 'grid'; if (name === state) return; state = name;
       layout(name === 'sorted' || name === 'leaders' || name === 'foreign' ? byPoints : name === 'byReturn' ? byReturn : shuffled);
       for (const s of st) {
         s.ta = 1; s.tcol = name === 'grid' ? P.flat : colorOf(s); s.tring = 0;
+        // Sorted by points: fade each square by how much it did, so the few that did most of the work stand out.
+        if (name === 'sorted') s.ta = 0.18 + 0.82 * Math.sqrt(Math.abs(s.p) / maxPts);
         if (name === 'leaders' && !highlight.has(s.t)) s.ta = 0.14;
         if (name === 'foreign') { if (fTop.has(s.t)) s.tring = s.f < 0 ? -1 : 1; else s.ta = 0.16; }
       }
@@ -159,14 +164,18 @@
       g.ctx.clearRect(0, 0, g.w, g.h);
       for (const s of st) {
         tile(g.ctx, s.x, s.y, s.s, s.col, s.a);
-        if (s.ring && s.a > 0.5) { g.ctx.lineWidth = Math.max(1.5, s.s * 0.18); g.ctx.strokeStyle = s.ring < 0 ? P.ink : P.blue; g.ctx.strokeRect(s.x - 1.5, s.y - 1.5, s.s + 3, s.s + 3); }
+        if (s.ring && s.a > 0.5) { g.ctx.lineWidth = Math.max(2, s.s * 0.22); g.ctx.strokeStyle = s.ring < 0 ? P.ink : P.blue; g.ctx.setLineDash(s.ring > 0 ? [3, 2] : []); g.ctx.strokeRect(s.x - 1.5, s.y - 1.5, s.s + 3, s.s + 3); g.ctx.setLineDash([]); }
       }
       // Crayon tooth: knock tiny specks out of the paint, like wax on rough paper. Values stay in the text.
       g.ctx.save(); g.ctx.globalCompositeOperation = 'destination-out'; g.ctx.fillStyle = tooth(g.ctx); g.ctx.fillRect(0, 0, g.w, g.h); g.ctx.restore();
       if (state === 'leaders' || state === 'foreign') {
-        const named = state === 'leaders' ? byPoints.filter((s) => highlight.has(s.t)) : byPoints.filter((s) => fTop.has(s.t)).slice(0, 8);
-        g.ctx.font = '600 12px "Libre Franklin", system-ui, sans-serif'; g.ctx.fillStyle = P.ink; g.ctx.textBaseline = 'bottom';
-        named.forEach((s, i) => { const y = s.y - 6 - (i % 3) * 15; g.ctx.globalAlpha = 0.45; g.ctx.fillRect(s.x + s.s / 2, y, 1, s.y - y); g.ctx.globalAlpha = 1; g.ctx.fillText(s.t, s.x, y); });
+        const named = state === 'leaders' ? byPoints.filter((s) => highlight.has(s.t)) : byPoints.filter((s) => fTop.has(s.t));
+        // Labels go above squares in the top half of the grid and below those in the bottom half, off the grid.
+        const a = area(), mid = a.y + a.h / 2, top = named.filter((s) => s.y < mid), low = named.filter((s) => s.y >= mid);
+        const bottom = Math.max(...st.map((s) => s.y + s.s));
+        g.ctx.font = '600 12px "Libre Franklin", system-ui, sans-serif'; g.ctx.fillStyle = P.ink;
+        top.forEach((s, i) => { const y = s.y - 6 - (i % 3) * 15; g.ctx.textBaseline = 'bottom'; g.ctx.globalAlpha = 0.45; g.ctx.fillRect(s.x + s.s / 2, y, 1, s.y - y); g.ctx.globalAlpha = 1; g.ctx.fillText(s.t, s.x, y); });
+        low.forEach((s, i) => { const y = bottom + 8 + (i % 3) * 15; g.ctx.textBaseline = 'top'; g.ctx.globalAlpha = 0.45; g.ctx.fillRect(s.x + s.s / 2, s.y + s.s, 1, y - s.y - s.s); g.ctx.globalAlpha = 1; g.ctx.fillText(s.t, s.x, y); });
       }
     }
     watch(root, set);
@@ -178,7 +187,7 @@
 
   function lines(root, data) {
     const svg = root.querySelector('svg'), ns = 'http://www.w3.org/2000/svg', cfg = JSON.parse(root.dataset.moBlock);
-    const narrow = innerWidth < 700, W = narrow ? 440 : 900, H = narrow ? 470 : 560, m = narrow ? { l: 34, r: 118, t: 16, b: 30 } : { l: 52, r: 150, t: 20, b: 40 };
+    const narrow = innerWidth < 700, W = narrow ? Math.round(innerWidth * 0.96) : 900, H = narrow ? 470 : 560, m = narrow ? { l: 34, r: 118, t: 16, b: 30 } : { l: 52, r: 150, t: 20, b: 40 };
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.toggle('is-narrow', narrow);
     const markets = data.observations.markets;
     const colors = markets.map((k, i) => `var(--mo-line-${i + 1}, var(--mo-ink))`);
@@ -244,13 +253,22 @@
     const o = data.observations || {};
     const types = new Set(data.sections.flatMap((s) => s.blocks.map((b) => b.type)));
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthBars')) requireField(/^[a-zA-Z]+$/.test(b.rows) && Array.isArray(o[b.rows]) && o[b.rows].length > 0, `Bar observations ${b.rows} are missing.`);
-    if (types.has('monthCloses')) requireField(Array.isArray(o.closes) && o.closes.length >= 5 && o.closes.every((r) => r.date && r.label && Number.isFinite(r.close)), 'Month closes are incomplete.');
+    for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthCloses')) { const c = o[b.rows || 'closes']; requireField(/^[a-zA-Z]+$/.test(b.rows || 'closes') && Array.isArray(c) && c.length >= 5 && c.every((r) => r.date && r.label && Number.isFinite(r.close)), 'Month closes are incomplete.'); }
+    for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthBars')) requireField(o[b.rows].every((r) => Number.isFinite(r[b.value])), `Bar values ${b.value} are missing.`);
+    for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'sectorCards')) requireField(/^[a-zA-Z]+$/.test(b.rows) && Array.isArray(o[b.rows]) && o[b.rows].every((s) => s.name && Number.isFinite(s.pct) && Array.isArray(s.top) && s.top.length && s.top.every((n) => n.ticker && Number.isFinite(n.pct))), 'Sector cards are incomplete.');
     if (types.has('monthFlows')) requireField(Array.isArray(o.foreignFlow) && o.foreignFlow.length >= 5 && o.foreignFlow.every((r) => r.date && r.label && Number.isFinite(r.netBn)), 'Month foreign flows are incomplete.');
-    if (types.has('unitScrolly')) requireField(o.units && Array.isArray(o.units.rows) && o.units.rows.length > 10 && o.units.rows.every((r) => typeof r[0] === 'string' && Number.isFinite(r[1])), 'Stock observations for the squares are incomplete.');
+    for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'unitScrolly')) { const u = o[b.units || 'units']; requireField(/^[a-zA-Z]+$/.test(b.units || 'units') && u && Array.isArray(u.rows) && u.rows.length > 10 && u.rows.every((r) => typeof r[0] === 'string' && Number.isFinite(r[1])), 'Stock observations for the squares are incomplete.'); }
     if (types.has('marketScrolly') || types.has('marketBoard')) requireField(Array.isArray(o.markets) && o.markets.length >= 2 && o.markets.every((k) => k.id && k.name && Number.isFinite(k.monthPct) && Array.isArray(k.rebased) && k.rebased.length === o.markets[0].rebased.length && k.rebased.every((p) => p.label && Number.isFinite(p.value))), 'Market observations are incomplete.');
   }
 
+  function lineCrayon() {
+    const defs = document.getElementById('weekly-crayon-defs');
+    if (!defs || document.getElementById('weekly-crayon-line')) return;
+    defs.insertAdjacentHTML('beforeend', '<filter id="weekly-crayon-line" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="7" result="tooth"/><feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.0" result="grain"/><feComposite in="SourceGraphic" in2="grain" operator="in" result="speckle"/><feComponentTransfer in="SourceGraphic" result="base"><feFuncA type="linear" slope="0.55"/></feComponentTransfer><feMerge result="crayon"><feMergeNode in="base"/><feMergeNode in="speckle"/></feMerge><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="5" result="wobble"/><feDisplacementMap in="crayon" in2="wobble" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>');
+  }
+
   function enhance(main, data) {
+    lineCrayon();
     main.querySelectorAll('[data-mo-units]').forEach((r) => units(r, data));
     main.querySelectorAll('[data-mo-lines]').forEach((r) => lines(r, data));
     main.querySelectorAll('.mo-board').forEach(board);
@@ -273,19 +291,21 @@
 
   // Phones get their own geometry, so text stays near its CSS size instead of shrinking with a 900 wide drawing.
   const isNarrow = () => typeof innerWidth === 'number' && innerWidth < 700;
+  // A figure's plot is the viewport less about 74 px of page and card padding on a phone.
+  const narrowW = () => Math.max(260, Math.min(640, Math.round(innerWidth - 74)));
 
   function monthCloses(block, data) {
-    const narrow = isNarrow(), rows = data.observations.closes;
-    const W = narrow ? 420 : 900, H = narrow ? 300 : 340, m = narrow ? { l: 46, r: 92, t: 30, b: 40 } : { l: 64, r: 120, t: 26, b: 44 };
+    const narrow = isNarrow(), rows = data.observations[block.rows || 'closes'], series = block.series || 'IHSG', dp = block.decimals ?? 3;
+    const W = narrow ? narrowW() : 900, H = narrow ? 280 : 340, m = narrow ? { l: 44, r: 78, t: 30, b: 40 } : { l: 64, r: 120, t: 26, b: 44 };
     const vals = rows.map((r) => r.close), lo = Math.floor(Math.min(...vals) / 100) * 100 - 50, hi = Math.ceil(Math.max(...vals) / 100) * 100 + 50;
     const X = (i) => m.l + (i / (rows.length - 1)) * (W - m.l - m.r), Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
     const iLow = vals.indexOf(Math.min(...vals.slice(1))), iHigh = vals.indexOf(Math.max(...vals)), last = rows.length - 1;
     const path = rows.map((r, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(r.close).toFixed(1)}`).join('');
     const area = `${path}L${X(last).toFixed(1)},${(H - m.b).toFixed(1)}L${X(0).toFixed(1)},${(H - m.b).toFixed(1)}Z`;
     const ticks = []; for (let v = Math.ceil(lo / 200) * 200; v <= hi; v += 200) ticks.push(v);
-    const weeks = mondays(rows), dpv = narrow ? 0 : 3;
+    const weeks = mondays(rows), dpv = narrow ? 0 : dp;
     const mark = (i, text, dy, anchor = 'middle') => `<circle class="mo-dot" cx="${X(i)}" cy="${Y(vals[i])}" r="${narrow ? 5 : 6}"/><text class="mo-callout" x="${X(i)}" y="${Y(vals[i]) + dy}" text-anchor="${anchor}">${esc(text)}</text>`;
-    const svg = `<div class="mo-chart-plot"><svg class="${narrow ? 'is-narrow' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(block.title)}. IHSG daily closes from ${esc(rows[0].label)} to ${esc(rows[last].label)}. The scale does not start at zero. Exact values follow in the table.">
+    const svg = `<div class="mo-chart-plot"><svg class="${narrow ? 'is-narrow' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(block.title)}. ${esc(series)} daily closes from ${esc(rows[0].label)} to ${esc(rows[last].label)}. The scale does not start at zero. Exact values follow in the table.">
       ${weeks.map((i, k) => `<rect class="mo-weekband${k % 2 ? ' alt' : ''}" x="${X(i) - 4}" y="${m.t}" width="${(weeks[k + 1] ? X(weeks[k + 1]) : X(last) + 8) - X(i)}" height="${H - m.t - m.b}"/>`).join('')}
       ${ticks.map((v) => `<line class="mo-rule" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="mo-axis" x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v, 0)}</text>`).join('')}
       <line class="mo-base" x1="${m.l}" x2="${W - m.r}" y1="${Y(vals[0])}" y2="${Y(vals[0])}"/>
@@ -293,10 +313,10 @@
       ${weeks.map((i) => `<text class="mo-axis" x="${X(i)}" y="${H - 16}" text-anchor="middle">${esc(rows[i].label)}</text>`).join('')}
       ${mark(iLow, `Low ${fmt(vals[iLow], dpv)}`, narrow ? 22 : 26, narrow ? 'start' : 'middle')}${mark(iHigh, `High ${fmt(vals[iHigh], dpv)}`, -14)}
       <circle class="mo-dot end" cx="${X(last)}" cy="${Y(vals[last])}" r="${narrow ? 6 : 7}"/><text class="mo-end-value" x="${X(last) + 10}" y="${Y(vals[last]) + 5}">${fmt(vals[last], dpv)}</text>
-      <text class="mo-end-note" x="${X(last) + 10}" y="${Y(vals[last]) + 22}">${pct((vals[last] / vals[0] - 1) * 100)}${narrow ? '' : ' on the month'}</text>
-      <text class="mo-axis" x="${W - m.r - 6}" y="${Y(vals[0]) + 18}" text-anchor="end">${esc(rows[0].label)} close ${fmt(vals[0], narrow ? 0 : 2)}</text>
+      <text class="mo-end-note ${vals[last] >= vals[0] ? 'up' : 'down'}" x="${X(last) + 10}" y="${Y(vals[last]) + 22}">${pct((vals[last] / vals[0] - 1) * 100)}${narrow ? '' : ' on the month'}</text>
+      ${narrow ? '' : `<text class="mo-axis" x="${W - m.r - 6}" y="${Y(vals[0]) + 18}" text-anchor="end">${esc(rows[0].label)} close ${fmt(vals[0], dp)}</text>`}
     </svg></div>`;
-    return fig(block, svg + detail(['Date', 'IHSG close', 'Change on the day'], rows.map((r, i) => [r.label, fmt(r.close, 3), i ? pct((r.close / rows[i - 1].close - 1) * 100) : 'Start'])));
+    return fig(block, svg + detail(['Date', `${series} close`, 'Change on the day'], rows.map((r, i) => [r.label, fmt(r.close, dp), i ? pct((r.close / rows[i - 1].close - 1) * 100) : 'Start'])));
   }
 
   // Horizontal crayon bars. Names sit in their own column. When some values are negative, a gutter between
@@ -304,8 +324,18 @@
   // breaks: row indexes before which a dotted rule is drawn (week starts).
   function hbars(rows, { dp, unit = '', narrow, breaks = [] }) {
     const neg = Math.max(0, ...rows.map((r) => -r.v)), pos = Math.max(0, ...rows.map((r) => r.v));
+    if (narrow) {
+      const W = narrowW(), rowH = 36, left = 8 + (neg > 0 ? 52 : 0), right = 56, t = 6, H = t + 6 + rows.length * rowH;
+      const scale = (W - left - right) / (neg + pos || 1), x0 = left + neg * scale;
+      const body = rows.map((r, i) => {
+        const y = t + i * rowH, w = Math.max(2, Math.abs(r.v) * scale), x = r.v >= 0 ? x0 : x0 - w, tx = r.v >= 0 ? x0 + w + 6 : x0 - w - 6;
+        const rule = breaks.includes(i) ? `<line class="mo-weekline" x1="4" x2="${W - 4}" y1="${y - 1}" y2="${y - 1}"/>` : '';
+        return `${rule}<text class="mo-bar-name" x="8" y="${y + 12}">${esc(r.name)}</text><rect class="mo-bar ${r.v >= 0 ? 'up' : 'down'}" x="${x}" y="${y + 17}" width="${w}" height="13" rx="3"/><text class="mo-bar-num" x="${tx}" y="${y + 28}" text-anchor="${r.v >= 0 ? 'start' : 'end'}">${r.v > 0 ? '+' : ''}${fmt(r.v, dp)}${unit}</text>`;
+      }).join('');
+      return { W, H, body: `<line class="mo-zero" x1="${x0}" x2="${x0}" y1="${t + 14}" y2="${H - 4}"/>${body}` };
+    }
     const longest = Math.max(...rows.map((r) => String(r.name).length));
-    const W = narrow ? 420 : 900, rowH = narrow ? 24 : 30, gutter = neg > 0 ? (narrow ? 56 : 70) : 0, right = narrow ? 58 : 90;
+    const W = narrow ? 420 : 900, rowH = narrow ? (rows.length > 16 ? 21 : 24) : (rows.length > 16 ? 23 : 30), gutter = neg > 0 ? (narrow ? 56 : 70) : 0, right = narrow ? 58 : 90;
     const nameX = narrow ? Math.ceil(8 + longest * 7.4) : (neg > 0 ? 214 : 194);
     const m = { l: nameX + (narrow ? 10 : 16) + gutter, r: right, t: 10, b: 10 }, H = m.t + m.b + rows.length * rowH;
     const scale = (W - m.l - m.r) / (neg + pos), x0 = m.l + neg * scale;
@@ -344,9 +374,21 @@
     return fig(block, svg + table);
   }
 
+  // One card per sector: the sector's weight and change, then a crayon bar for each of its largest names.
+  // Every card uses the same scale, so a bar in one card can be compared with a bar in another.
+  function sectorCards(block, data) {
+    const secs = data.observations[block.rows], unit = '%';
+    const max = Math.max(...secs.flatMap((s) => s.top.map((n) => Math.abs(n.pct))));
+    const scale = Math.ceil(max / 5) * 5;
+    const bar = (v) => { const w = (Math.abs(v) / scale) * 50; return `<span class="mo-sc-track"><span class="mo-sc-zero"></span><span class="mo-sc-bar ${v >= 0 ? 'up' : 'down'}" style="${v >= 0 ? 'left:50%' : `left:${50 - w}%`};width:${Math.max(0.6, w)}%"></span></span>`; };
+    const cards = secs.map((s) => `<article class="mo-sc-card"><header><h4>${esc(s.name)}</h4><p><span class="${s.pct >= 0 ? 'up' : 'down'}">${pct(s.pct)}</span> ${fmt(s.weight)}% of the basket</p></header><ol>${s.top.map((n) => `<li><span class="mo-sc-name">${esc(n.label || n.ticker)}</span>${bar(n.pct)}<span class="mo-sc-num ${n.pct >= 0 ? 'up' : 'down'}">${pct(n.pct)}</span></li>`).join('')}</ol><p class="mo-sc-foot">${s.top.length} largest names, ${fmt(s.topShare, 1)}% of the sector</p></article>`).join('');
+    const rows = secs.flatMap((s) => s.top.map((n) => [s.name, n.label || n.ticker, `${fmt(n.weight)}%`, pct(n.pct)]));
+    return fig(block, `<div class="mo-sc-grid">${cards}</div><p class="mo-sc-scale">Bars share one scale, ${MINUS}${scale}% to +${scale}%.</p>` + detail(['Sector', 'Stock', 'Weight in the basket', 'Change over the month'], rows));
+  }
+
   // Ranked list: stocks by IHSG points, or sectors by their month change.
   function monthBars(block, data) {
-    const rows = data.observations[block.rows].map((r) => ({ name: r.ticker || r.name, v: block.value === 'points' ? r.points : r.weekly }));
+    const rows = data.observations[block.rows].map((r) => ({ name: r[block.nameField || (r.ticker ? 'ticker' : 'name')], v: r[block.value] }));
     const unit = block.unit || '', dp = block.decimals ?? 2, narrow = isNarrow();
     const g = hbars(rows, { dp, unit, narrow });
     const svg = `<div class="mo-chart-plot"><svg class="${narrow ? 'is-narrow' : ''}" viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="${esc(block.title)}. Exact values follow in the table.">${g.body}</svg></div>`;
@@ -356,7 +398,7 @@
   window.IHSGWeeklyStyles.monthly = {
     crayon: true,
     labels: { series: 'Longhand Monthly', category: 'Macro', period: 'Period' },
-    blocks: { unitScrolly, marketScrolly, marketBoard, explorer, monthCloses, monthFlows, monthBars },
+    blocks: { unitScrolly, marketScrolly, marketBoard, explorer, monthCloses, monthFlows, monthBars, sectorCards },
     validate,
     enhance,
   };

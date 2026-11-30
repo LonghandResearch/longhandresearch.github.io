@@ -56,7 +56,8 @@ const markets = [
   { id: 'jp', name: 'Japan', index: 'Nikkei 225', path: idxPath('Japan'), fx: fx('JPY'), source: 'IDX weekly statistics, page 8' },
   { id: 'cn', name: 'China', index: 'Shanghai Composite', path: idxPath('China'), fx: fx('CNY'), source: 'IDX weekly statistics, page 8' },
   { id: 'eu', name: 'Euro area', index: 'Euro Stoxx 50', path: fridays.map((d) => ({ date: d, close: stoxx[d] })), fx: fx('EUR'), source: 'STOXX history file h_3msx5e.txt' },
-  { id: 'us', name: 'United States', index: 'Dow Jones', path: fredPath('DJIA.csv'), fx: null, source: 'FRED DJIA' },
+  // The S&P 500 is the US headline. FRED had not published 27 November, so that close is from Longhand Office.
+  { id: 'us', name: 'United States', index: 'S&P 500', path: fridays.map((d) => ({ date: d, close: { ...csv('SP500-longhand-office.csv'), ...csv('SP500.csv') }[d] })), fx: null, source: 'FRED SP500, 27 November from Longhand Office' },
 ];
 // Indonesia's 30 October and 27 November closes at three decimals from IDX daily statistics.
 markets[0].path[0].close = 5057.05; markets[0].path.at(-1).close = 5338.457;
@@ -71,16 +72,15 @@ const jisdor = { from: 18138, to: 18375, source: 'Bank Indonesia JISDOR, as prin
 markets[0].fx = { pair: 'IDR per USD', from: jisdor.from, to: jisdor.to, movePct: +((jisdor.to / jisdor.from - 1) * 100).toFixed(2), source: jisdor.source };
 markets[0].usdPct = +(((markets[0].path.at(-1).close / markets[0].path[0].close) / (jisdor.to / jisdor.from) - 1) * 100).toFixed(2);
 
-// The other US indices run from 30 October to their last published close on or before 27 November. FRED had
-// not published the S&P 500 for 27 November when these files were frozen, so it ends on 25 November.
-const usNames = { SP500: 'S&P 500', NASDAQCOM: 'Nasdaq Composite', NASDAQ100: 'Nasdaq 100' };
-const usExtra = ['NASDAQ100', 'NASDAQCOM', 'SP500'].map((s) => {
+// The other US indices run from 30 October to their last FRED close on or before 27 November.
+const usNames = { DJIA: 'Dow Jones', NASDAQCOM: 'Nasdaq Composite', NASDAQ100: 'Nasdaq 100' };
+const usExtra = ['NASDAQ100', 'NASDAQCOM', 'DJIA'].map((s) => {
   const c = csv(`${s}.csv`), last = Object.keys(c).filter((d) => d <= '2026-11-27').sort().at(-1), a = c['2026-10-30'];
   return { series: s, index: usNames[s], from: a, to: c[last], toDate: last, pct: +((c[last] / a - 1) * 100).toFixed(2) };
 });
 const out = {
   note: 'Seven markets, 30 October to 27 November 2026. Asian closes are IDX\'s Friday readings. Returns are price returns in local currency. Dollar returns divide by the currency move and leave out dividends and costs.',
-  files: Object.fromEntries(['SP500.csv', 'NASDAQCOM.csv', 'NASDAQ100.csv', 'DJIA.csv', 'sx5e.txt', 'ecb.csv', 'DEXTAUS.csv'].map((f) => [f, sha(src + f)])),
+  files: Object.fromEntries(['SP500.csv', 'SP500-longhand-office.csv', 'NASDAQCOM.csv', 'NASDAQ100.csv', 'DJIA.csv', 'sx5e.txt', 'ecb.csv', 'DEXTAUS.csv'].map((f) => [f, sha(src + f)])),
   idxPage8Nov27: idx1127,
   markets,
   usExtra,

@@ -2,6 +2,7 @@
  "note": "Seven markets, 30 October to 27 November 2026. Asian closes are IDX's Friday readings. Returns are price returns in local currency. Dollar returns divide by the currency move and leave out dividends and costs.",
  "files": {
   "SP500.csv": "624b37710f73e532dae9a50be59b8c05576a6283cdcb540a90ed84ff9be0cdd6",
+  "SP500-longhand-office.csv": "fba6d1f6290e5f24ac0054311e94957e0b1bf2a9a1d98ea1562885d49e02442d",
   "NASDAQCOM.csv": "32b63e0189a42bc52c6fec510ffb650b0826dbc20a7247d585427cf580f7e8d1",
   "NASDAQ100.csv": "33fed6938555c126f1fa8b6154283fd2fa2f9f4624bdb81dcf0a7b5be7e9e06f",
   "DJIA.csv": "c214699ed3c4c5b71397c10b23ef4c16494968b9ccabbd4afa27732f5493555d",
@@ -375,32 +376,32 @@
   {
    "id": "us",
    "name": "United States",
-   "index": "Dow Jones",
+   "index": "S&P 500",
    "path": [
     {
      "date": "2026-10-30",
-     "close": 51770.31
+     "close": 7580.07
     },
     {
      "date": "2026-11-06",
-     "close": 51285.73
+     "close": 7376.86
     },
     {
      "date": "2026-11-13",
-     "close": 52347.55
+     "close": 7561.67
     },
     {
      "date": "2026-11-20",
-     "close": 48147.33
+     "close": 6910.39
     },
     {
      "date": "2026-11-27",
-     "close": 50774.94
+     "close": 7297.49
     }
    ],
    "fx": null,
-   "source": "FRED DJIA",
-   "monthPct": -1.92,
+   "source": "FRED SP500, 27 November from Longhand Office",
+   "monthPct": -3.73,
    "rebased": [
     {
      "date": "2026-10-30",
@@ -408,19 +409,19 @@
     },
     {
      "date": "2026-11-06",
-     "value": 99.064
+     "value": 97.319
     },
     {
      "date": "2026-11-13",
-     "value": 101.115
+     "value": 99.757
     },
     {
      "date": "2026-11-20",
-     "value": 93.002
+     "value": 91.165
     },
     {
      "date": "2026-11-27",
-     "value": 98.077
+     "value": 96.272
     }
    ]
   }
@@ -443,12 +444,12 @@
    "pct": -5.14
   },
   {
-   "series": "SP500",
-   "index": "S&P 500",
-   "from": 7580.07,
-   "to": 7182.78,
-   "toDate": "2026-11-25",
-   "pct": -5.24
+   "series": "DJIA",
+   "index": "Dow Jones",
+   "from": 51770.31,
+   "to": 50774.94,
+   "toDate": "2026-11-27",
+   "pct": -1.92
   }
  ]
 }
