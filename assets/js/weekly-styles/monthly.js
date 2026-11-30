@@ -57,11 +57,12 @@
   function steps(block) {
     return block.steps.map((s, i) => `<article class="mo-step" data-step="${i}">${i === 0 && block.kicker ? `<p class="mo-step-kicker">${esc(block.kicker)}</p>` : ''}<h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`).join('');
   }
+  // block.units names the observations to draw (default "units"): rows of [ticker, points, price change, foreign].
   function unitScrolly(block, data) {
-    const u = data.observations.units;
+    const key = block.units || 'units', u = data.observations[key], label = block.pointsLabel || 'IHSG points';
     const rows = [...u.rows].sort((a, b) => b[1] - a[1]);
-    const table = `<details class="weekly-data-detail mo-detail"><summary>View all ${u.rows.length} stocks</summary><div class="market-table-wrap" role="region" aria-label="Every IHSG stock, points and return" tabindex="0"><table class="market-table"><thead><tr><th scope="col">Stock</th><th scope="col">IHSG points</th><th scope="col">Price change</th></tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${fmt(r[1], 3)}</td><td>${r[2] === null ? 'n/a' : pct(r[2])}</td></tr>`).join('')}</tbody></table></div></details>`;
-    return `<div class="mo-scrolly mo-units" data-mo-units data-mo-block="${esc(JSON.stringify({ highlight: block.highlight || [], steps: block.steps.map((s) => s.state) }))}"><div class="mo-stage"><canvas class="mo-canvas" role="img" aria-label="${esc(block.alt || 'One square per IHSG stock')}"></canvas><div class="mo-legend" data-mo-legend></div></div><div class="mo-steps">${steps(block)}</div></div>${table}`;
+    const table = `<details class="weekly-data-detail mo-detail"><summary>View all ${u.rows.length} stocks</summary><div class="market-table-wrap" role="region" aria-label="Every stock, ${esc(label)} and price change" tabindex="0"><table class="market-table"><thead><tr><th scope="col">Stock</th><th scope="col">${esc(label)}</th><th scope="col">Price change</th></tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${fmt(r[1], 3)}</td><td>${r[2] === null ? 'n/a' : pct(r[2])}</td></tr>`).join('')}</tbody></table></div></details>`;
+    return `<div class="mo-scrolly mo-units" data-mo-units data-mo-block="${esc(JSON.stringify({ units: key, highlight: block.highlight || [], steps: block.steps.map((s) => s.state) }))}"><div class="mo-stage"><canvas class="mo-canvas" role="img" aria-label="${esc(block.alt || 'One square per IHSG stock')}"></canvas><div class="mo-legend" data-mo-legend></div></div><div class="mo-steps">${steps(block)}</div></div>${table}`;
   }
   function marketScrolly(block, data) {
     const m = data.observations.markets;
@@ -108,7 +109,7 @@
     const cfg = JSON.parse(root.dataset.moBlock);
     let P = palette(root);
     let g = fit(cv);
-    const st = data.observations.units.rows.map((r) => ({ t: r[0], p: r[1], r: r[2], f: r[3] }));
+    const st = data.observations[cfg.units || 'units'].rows.map((r) => ({ t: r[0], p: r[1], r: r[2], f: r[3] }));
     const maxRet = 25; // colour saturates at a 25% move so a few outliers do not wash out the rest
     const colorOf = (s) => (s.r === null || s.r === 0) ? P.flat : mix(P.flat, s.r > 0 ? P.up : P.down, 0.45 + 0.55 * Math.sqrt(Math.min(1, Math.abs(s.r) / maxRet)));
     const shuffled = st.map((s) => [rand(), s]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
@@ -247,7 +248,7 @@
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthCloses')) { const c = o[b.rows || 'closes']; requireField(/^[a-zA-Z]+$/.test(b.rows || 'closes') && Array.isArray(c) && c.length >= 5 && c.every((r) => r.date && r.label && Number.isFinite(r.close)), 'Month closes are incomplete.'); }
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthBars')) requireField(o[b.rows].every((r) => Number.isFinite(r[b.value])), `Bar values ${b.value} are missing.`);
     if (types.has('monthFlows')) requireField(Array.isArray(o.foreignFlow) && o.foreignFlow.length >= 5 && o.foreignFlow.every((r) => r.date && r.label && Number.isFinite(r.netBn)), 'Month foreign flows are incomplete.');
-    if (types.has('unitScrolly')) requireField(o.units && Array.isArray(o.units.rows) && o.units.rows.length > 10 && o.units.rows.every((r) => typeof r[0] === 'string' && Number.isFinite(r[1])), 'Stock observations for the squares are incomplete.');
+    for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'unitScrolly')) { const u = o[b.units || 'units']; requireField(/^[a-zA-Z]+$/.test(b.units || 'units') && u && Array.isArray(u.rows) && u.rows.length > 10 && u.rows.every((r) => typeof r[0] === 'string' && Number.isFinite(r[1])), 'Stock observations for the squares are incomplete.'); }
     if (types.has('marketScrolly') || types.has('marketBoard')) requireField(Array.isArray(o.markets) && o.markets.length >= 2 && o.markets.every((k) => k.id && k.name && Number.isFinite(k.monthPct) && Array.isArray(k.rebased) && k.rebased.length === o.markets[0].rebased.length && k.rebased.every((p) => p.label && Number.isFinite(p.value))), 'Market observations are incomplete.');
   }
 

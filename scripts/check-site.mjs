@@ -132,10 +132,10 @@ for (const r of reports) {
             if (!/^[a-z][a-z0-9-]*$/.test(String(data.style))) weeklyBad(`style "${data.style}" is not a valid style name`);
             else for (const asset of [`assets/css/weekly-styles/${data.style}.css`, `assets/js/weekly-styles/${data.style}.js`]) if (!existsExactly(asset)) weeklyBad(`style "${data.style}" needs ${asset}`);
           }
-          if (types.has('unitScrolly')) {
-            const u = arrays.units;
+          blocks.filter(b => b.type === 'unitScrolly').forEach(b => {
+            const u = arrays[b.units || 'units'];
             if (!u || !Array.isArray(u.rows) || u.rows.length < 10 || u.rows.some(row => typeof row[0] !== 'string' || !Number.isFinite(row[1]))) weeklyBad('the stock squares need rows of ticker and numeric points');
-          }
+          });
           if (types.has('marketScrolly') || types.has('marketBoard')) {
             const m = arrays.markets;
             if (!Array.isArray(m) || m.length < 2 || m.some(k => !k.id || !k.name || !Number.isFinite(k.monthPct) || !Array.isArray(k.rebased) || k.rebased.length !== m[0].rebased.length || k.rebased.some(p => !p.label || !Number.isFinite(p.value)))) weeklyBad('market observations need a name, a month change and rebased readings of equal length');

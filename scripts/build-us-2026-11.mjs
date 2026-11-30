@@ -59,9 +59,39 @@ const yields = Object.fromEntries(Object.entries(y).map(([k, s]) => [k, { start:
 const vix = series('VIXCLS.csv'), vixPeak = Object.entries(vix).filter(([d]) => d > START && d <= END).reduce((a, b) => (b[1] > a[1] ? b : a));
 const wti = series('DCOILWTICO.csv'), wtiLast = Object.keys(wti).filter((d) => d <= END).sort().at(-1);
 
+// ---- S&P 500 basket: what each stock and sector did to a value-weighted index ----
+// Members and sectors: the eleven SPDR sector funds on 25 November. Weight: market value on 30 October, shares
+// outstanding times close (Longhand Office), so weights use all shares, not the index's free float. A stock's
+// contribution is its weight times its price change, in percentage points of the basket. The basket's own
+// change is checked against the S&P 500 below.
+const sectorName = { XLK: 'Technology', XLF: 'Financials', XLV: 'Health care', XLY: 'Consumer discretionary', XLC: 'Communication services', XLI: 'Industrials', XLP: 'Consumer staples', XLE: 'Energy', XLU: 'Utilities', XLRE: 'Real estate', XLB: 'Materials' };
+const members = file(src + 'longhand-office-basket.csv').toString().trim().split(/\r?\n/).slice(1).map((l) => l.split(','))
+  .map(([t, f, c0, c1, sh, mcNow]) => ({ ticker: t, fund: f, c0: +c0 || null, c1: +c1 || null, shares: +sh || null, mcNow: +mcNow || null }));
+const priced = members.filter((m) => m.c0 && m.c1 && m.shares);
+const value0 = priced.reduce((a, m) => a + m.shares * m.c0, 0);
+const missingValue = members.filter((m) => !priced.includes(m)).reduce((a, m) => a + (m.mcNow || 0), 0);
+const stocks = priced.map((m) => { const w = m.shares * m.c0 / value0, r = (m.c1 / m.c0 - 1) * 100; return { ticker: m.ticker, fund: m.fund, weight: w * 100, pct: r, contrib: w * r }; });
+const basketPct = stocks.reduce((a, s) => a + s.contrib, 0);
+if (Math.abs(basketPct - pct(sp[START], sp[END])) > 0.25) throw new Error(`The basket moved ${basketPct}%, too far from the S&P 500`);
+const bySector = Object.keys(sectorName).map((f) => {
+  const g = stocks.filter((s) => s.fund === f), w = g.reduce((a, s) => a + s.weight, 0), c = g.reduce((a, s) => a + s.contrib, 0);
+  const top = [...g].sort((a, b) => b.weight - a.weight).slice(0, 4).map((s) => ({ ticker: s.ticker, weight: +s.weight.toFixed(2), pct: +s.pct.toFixed(2) }));
+  return { fund: f, name: sectorName[f], stocks: g.length, held: members.filter((m) => m.fund === f).length, weight: +w.toFixed(2), pct: +(c / w * 100).toFixed(2), contrib: +c.toFixed(2), top };
+}).sort((a, b) => b.pct - a.pct);
+const rets = stocks.map((s) => s.pct).sort((a, b) => a - b);
+const basket = {
+  members: members.length, priced: priced.length, coverage: +(value0 / (value0 + missingValue) * 100).toFixed(1), pct: +basketPct.toFixed(2),
+  rose: stocks.filter((s) => s.pct > 0).length, fell: stocks.filter((s) => s.pct < 0).length, flat: stocks.filter((s) => s.pct === 0).length,
+  median: +((rets[Math.floor((rets.length - 1) / 2)] + rets[Math.ceil((rets.length - 1) / 2)]) / 2).toFixed(2),
+  equalWeight: +(rets.reduce((a, b) => a + b, 0) / rets.length).toFixed(2),
+  sectors: bySector,
+  stocks: stocks.map((s) => ({ ticker: s.ticker, fund: s.fund, weight: +s.weight.toFixed(3), pct: +s.pct.toFixed(2), contrib: +s.contrib.toFixed(3) })).sort((a, b) => b.contrib - a.contrib),
+};
+
 const out = {
   note: 'US close-up for the November 2026 monthly, 30 October to 27 November. See scripts/build-us-2026-11.mjs for the method.',
-  files: Object.fromEntries(['longhand-office-us.csv', 'treasury-yields.csv', 'VIXCLS.csv', 'DCOILWTICO.csv', 'DJIA.csv', 'SP500.csv', 'SP500-longhand-office.csv', 'NASDAQ100.csv'].map((f) => [f, sha(src + f)])),
+  basket,
+  files: Object.fromEntries(['spdr-holdings.csv', 'longhand-office-basket.csv', 'longhand-office-us.csv', 'treasury-yields.csv', 'VIXCLS.csv', 'DCOILWTICO.csv', 'DJIA.csv', 'SP500.csv', 'SP500-longhand-office.csv', 'NASDAQ100.csv'].map((f) => [f, sha(src + f)])),
   dow: { start: djia[START], end: djia[END], change: +dowChange.toFixed(2), divisor: +D.toFixed(10), divisorSpread: spread, pointsSum: +pointsSum.toFixed(4), days: divisor.length, stocks: dowStocks,
     rose: dowStocks.filter((s) => s.pct > 0).length, fell: dowStocks.filter((s) => s.pct < 0).length },
   sp500: { start: sp[START], end: sp[END], pct: pct(sp[START], sp[END]), low: spCloses.reduce((a, b) => (b.close < a.close ? b : a)), closes: spCloses },
@@ -77,3 +107,6 @@ console.log('S&P', out.sp500.pct, 'low', out.sp500.low.date, out.sp500.low.close
 console.log('sectors', sectors.map((s) => `${s.name} ${s.pct}`).join(', '));
 console.log('size', size.map((s) => `${s.ticker} ${s.pct}`).join(', '), '| large', large.map((s) => `${s.ticker} ${s.pct}`).join(', '));
 console.log('yields', JSON.stringify(yields), '10y high', tenHigh, '| vix', JSON.stringify(out.vix), '| wti', JSON.stringify(out.wti));
+console.log(`basket ${basket.priced} of ${basket.members}, coverage ${basket.coverage}%, ${basket.pct}% vs S&P ${out.sp500.pct}%, rose ${basket.rose} fell ${basket.fell} flat ${basket.flat}, median ${basket.median}, equal ${basket.equalWeight}`);
+for (const s of basket.sectors) console.log(`  ${s.name.padEnd(24)} ${s.stocks}/${s.held} w ${s.weight} pct ${s.pct} contrib ${s.contrib} | ${s.top.map((t) => `${t.ticker} ${t.pct}`).join(', ')}`);
+console.log('top', basket.stocks.slice(0, 8).map((s) => `${s.ticker} ${s.contrib}`).join(', '), '| bottom', basket.stocks.slice(-8).map((s) => `${s.ticker} ${s.contrib}`).join(', '));

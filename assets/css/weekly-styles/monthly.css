@@ -82,6 +82,8 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
 .weekly-monthly .market-table thead th:first-child { width: 18%; }
 .weekly-monthly .market-table th:last-child, .weekly-monthly .market-table td:last-child { width: auto; }
 .weekly-monthly .market-table .weekly-table-text:last-child { text-align: left; }
+/* A five-column table whose last column is text (names) gives that column the room. */
+.weekly-monthly .market-table thead th.weekly-table-text:last-child:nth-child(5) { width: 38%; }
 .weekly-monthly .market-table th, .weekly-monthly .market-table td { white-space: normal; vertical-align: top; line-height: 1.45; padding-top: 10px; padding-bottom: 10px; }
 .weekly-monthly .market-table th[scope="row"] { min-width: 9em; }
 
