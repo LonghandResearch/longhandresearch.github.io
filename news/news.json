@@ -1,6 +1,116 @@
 {
- "updated": "2026-11-29T19:20:11.998Z",
+ "updated": "2026-11-30T01:57:24.099Z",
  "items": [
+  {
+   "title": "Bank of Japan flags monthly core inflation could exceed 3% in 2027",
+   "url": "https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html",
+   "source": "CNBC",
+   "topic": "Macro",
+   "time": "2026-11-30T01:56:07.000Z"
+  },
+  {
+   "title": "Oil heads for first monthly loss in five on Middle East exports",
+   "url": "https://www.investing.com/news/commodities-news/oil-heads-for-first-monthly-loss-in-five-on-middle-east-exports-5054808",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-11-30T01:49:08.000Z"
+  },
+  {
+   "title": "6 Fakta Prabowo Sindir Orang Kaya Masih Main Goreng Saham, Rakyat Jadi Korban",
+   "url": "https://economy.okezone.com/read/2026/11/29/320/3256955/6-fakta-prabowo-sindir-orang-kaya-masih-main-goreng-saham-rakyat-jadi-korban",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-11-30T01:30:54.000Z"
+  },
+  {
+   "title": "Oil heads for first monthly drop since June as Gulf exports recover, surplus looms",
+   "url": "https://www.investing.com/news/commodities-news/oil-heads-for-first-monthly-drop-since-june-as-gulf-exports-recover-surplus-looms-5054795",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-11-30T01:17:47.000Z"
+  },
+  {
+   "title": "Prabowo Sentil Profesor Ekonomi yang Ramal Rupiah Kolaps: Bukan Meramal, tapi Berdoa!",
+   "url": "https://economy.okezone.com/read/2026/11/30/320/3257001/prabowo-sentil-profesor-ekonomi-yang-ramal-rupiah-kolaps-bukan-meramal-tapi-berdoa",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-11-30T01:08:46.000Z"
+  },
+  {
+   "title": "IHSG Pekan Ini Diprediksi Menguat Terbatas, Investor Cermati Data Ekonomi dan The Fed",
+   "url": "https://economy.okezone.com/read/2026/11/30/278/3257000/ihsg-pekan-ini-diprediksi-menguat-terbatas-investor-cermati-data-ekonomi-dan-the-fed",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-11-30T00:59:39.000Z"
+  },
+  {
+   "title": "5 Fakta Danantara Tanam Mayoritas Investasi Rp60,6 Triliun di Saham Negara Maju",
+   "url": "https://economy.okezone.com/read/2026/11/29/320/3256952/5-fakta-danantara-tanam-mayoritas-investasi-rp60-6-triliun-di-saham-negara-maju",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-11-30T00:32:01.000Z"
+  },
+  {
+   "title": "Azerbaijan’s Oil Decline Is Changing Europe’s Favourite Barrel",
+   "url": "https://oilprice.com/Energy/Crude-Oil/Azerbaijans-Oil-Decline-Is-Changing-Europes-Favourite-Barrel.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-11-30T00:00:00.000Z"
+  },
+  {
+   "title": "Daftar Harga BBM yang Berlaku Hari Ini Jelang 1 Desember 2026",
+   "url": "https://economy.okezone.com/read/2026/11/29/320/3256951/daftar-harga-bbm-yang-berlaku-hari-ini-jelang-1-desember-2026",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-11-29T23:28:23.000Z"
+  },
+  {
+   "title": "Anthropic lattice breakthrough report, K-shaped crypto recovery: Hodler’s Digest",
+   "url": "https://cointelegraph.com/magazine/anthropic-lattice-breakthrough-report-but-many-rumors-wrong-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-11-29T23:10:47.000Z"
+  },
+  {
+   "title": "Airlines Sell Their Own Jets to Survive the Fuel Shock",
+   "url": "https://oilprice.com/Energy/Energy-General/Airlines-Sell-Their-Own-Jets-to-Survive-the-Fuel-Shock.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-11-29T23:00:00.000Z"
+  },
+  {
+   "title": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
+   "url": "https://www.coindesk.com/policy/2026/11/28/russia-s-crypto-pivot-shows-sanctions-work-as-evasion-networks-evolve-latvia-fiu-says",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-11-29T22:37:00.000Z"
+  },
+  {
+   "title": "Prediction market court moves will take some time: State of Crypto",
+   "url": "https://www.coindesk.com/policy/2026/11/29/prediction-market-court-moves-will-take-some-time-state-of-crypto",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-11-29T22:22:44.000Z"
+  },
+  {
+   "title": "Qatar’s LNG Recovery Falls Short as Winter Gas Demand Rises",
+   "url": "https://oilprice.com/Energy/Energy-General/Qatars-LNG-Recovery-Falls-Short-as-Winter-Gas-Demand-Rises.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-11-29T22:00:00.000Z"
+  },
+  {
+   "title": "Falklands Oil Boom Reignites Tensions Between Britain and Argentina",
+   "url": "https://oilprice.com/Energy/Energy-General/Falklands-Oil-Boom-Reignites-Tensions-Between-Britain-and-Argentina.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-11-29T20:00:00.000Z"
+  },
   {
    "title": "Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption",
    "url": "https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption",
@@ -1678,114 +1788,6 @@
    "topic": "Markets",
    "lang": "id",
    "time": "2026-11-26T14:51:53.000Z"
-  },
-  {
-   "title": "Leaders wrestle over EU’s budget, Ukraine financing, as Le Pen focuses minds",
-   "url": "https://www.investing.com/news/commodities-news/leaders-wrestle-over-eus-budget-ukraine-financing-as-le-pen-focuses-minds-5052559",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-11-26T14:48:51.000Z"
-  },
-  {
-   "title": "One Crew Member Dies as Diesel Tanker Sinks off Ibiza",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/One-Crew-Member-Dies-as-Diesel-Tanker-Sinks-off-Ibiza.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-11-26T14:30:00.000Z"
-  },
-  {
-   "title": "BEI Perkuat Sistem Pengawasan Perdagangan Saham Lewat Teknologi Nasdaq",
-   "url": "https://economy.okezone.com/read/2026/11/26/278/3256473/bei-perkuat-sistem-pengawasan-perdagangan-saham-lewat-teknologi-nasdaq",
-   "source": "Okezone",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-11-26T14:23:12.000Z"
-  },
-  {
-   "title": "Spain gives anti-laundering unit power to freeze crypto accounts without a judge",
-   "url": "https://www.coindesk.com/business/2026/11/26/spain-gives-anti-laundering-unit-power-to-freeze-crypto-accounts-without-a-judge",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-11-26T14:05:58.000Z"
-  },
-  {
-   "title": "Iran’s supreme leader urges Guards-linked Basij volunteers to broaden social reach",
-   "url": "https://www.investing.com/news/commodities-news/irans-supreme-leader-urges-guardslinked-basij-volunteers-to-broaden-social-reach-5052527",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-11-26T13:48:21.000Z"
-  },
-  {
-   "title": "Nasdaq exec pushes for common EU rules on tokenized securities",
-   "url": "https://cointelegraph.com/news/nasdaq-exec-eu-wide-legal-framework-tokenized-securities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-11-26T13:47:56.000Z"
-  },
-  {
-   "title": "Gold spot prices slip as dollar firms, while U.S. futures gain",
-   "url": "https://www.investing.com/news/commodities-news/gold-eases-as-us-inflation-data-reinforces-fed-ratehike-bets-5051964",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-11-26T13:42:53.000Z"
-  },
-  {
-   "title": "7 bizarre things crypto whales spent a fortune on",
-   "url": "https://cointelegraph.com/magazine/7-bizarre-things-crypto-whales-spent-a-fortune-on?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-11-26T13:30:00.000Z"
-  },
-  {
-   "title": "Dutch Gas Network Operator Proposes Creation of Strategic Reserve",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Dutch-Gas-Network-Operator-Proposes-Creation-of-Strategic-Reserve.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-11-26T13:30:00.000Z"
-  },
-  {
-   "title": "Program PLTS 100 GWp Butuh Rp1.140 Triliun, Ini Tantangan Investasinya",
-   "url": "https://ekonomi.republika.co.id/berita/tp41bh416/program-plts-100-gwp-butuh-rp1140-triliun-ini-tantangan-investasinya",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-11-26T13:13:25.000Z"
-  },
-  {
-   "title": "Oil edges higher as Hormuz attacks threaten Persian Gulf supply recovery",
-   "url": "https://www.investing.com/news/commodities-news/oil-steadies-as-hormuz-attacks-threaten-supply-recovery-inventory-build-weighs-5051937",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-11-26T12:57:21.000Z"
-  },
-  {
-   "title": "Rupiah Tertekan ke Rp18.400 per Dolar AS, BI Tak Otomatis Naikkan Suku Bunga",
-   "url": "https://economy.okezone.com/read/2026/11/26/320/3256457/rupiah-tertekan-ke-rp18-400-per-dolar-as-bi-tak-otomatis-naikkan-suku-bunga",
-   "source": "Okezone",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-11-26T12:51:33.000Z"
-  },
-  {
-   "title": "U.S. tariff-hike threats pile pressure on partners to sign trade deals",
-   "url": "https://www.cnbc.com/2026/11/26/us-tariffs-hike-trade-agreement.html",
-   "source": "CNBC",
-   "topic": "Macro",
-   "time": "2026-11-26T12:46:55.000Z"
-  },
-  {
-   "title": "Minerals 260 chooses NRW for Bullabulling gold project in Australia",
-   "url": "https://www.mining-technology.com/news/minerals-260-chooses-nrw-bullabulling-project/",
-   "source": "Mining Technology",
-   "topic": "Commodities",
-   "time": "2026-11-26T12:40:04.000Z"
-  },
-  {
-   "title": "Standard Chartered's Zodia Custody suffers data breach, exposing client information",
-   "url": "https://www.coindesk.com/tech/2026/11/26/standard-chartered-s-zodia-custody-suffers-data-breach-exposing-client-information",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-11-26T12:38:51.000Z"
   }
  ]
 }
