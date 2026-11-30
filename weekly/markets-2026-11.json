@@ -376,32 +376,32 @@
   {
    "id": "us",
    "name": "United States",
-   "index": "Dow Jones",
+   "index": "S&P 500",
    "path": [
     {
      "date": "2026-10-30",
-     "close": 51770.31
+     "close": 7580.07
     },
     {
      "date": "2026-11-06",
-     "close": 51285.73
+     "close": 7376.86
     },
     {
      "date": "2026-11-13",
-     "close": 52347.55
+     "close": 7561.67
     },
     {
      "date": "2026-11-20",
-     "close": 48147.33
+     "close": 6910.39
     },
     {
      "date": "2026-11-27",
-     "close": 50774.94
+     "close": 7297.49
     }
    ],
    "fx": null,
-   "source": "FRED DJIA",
-   "monthPct": -1.92,
+   "source": "FRED SP500, 27 November from Longhand Office",
+   "monthPct": -3.73,
    "rebased": [
     {
      "date": "2026-10-30",
@@ -409,19 +409,19 @@
     },
     {
      "date": "2026-11-06",
-     "value": 99.064
+     "value": 97.319
     },
     {
      "date": "2026-11-13",
-     "value": 101.115
+     "value": 99.757
     },
     {
      "date": "2026-11-20",
-     "value": 93.002
+     "value": 91.165
     },
     {
      "date": "2026-11-27",
-     "value": 98.077
+     "value": 96.272
     }
    ]
   }
@@ -444,12 +444,12 @@
    "pct": -5.14
   },
   {
-   "series": "SP500",
-   "index": "S&P 500",
-   "from": 7580.07,
-   "to": 7297.49,
+   "series": "DJIA",
+   "index": "Dow Jones",
+   "from": 51770.31,
+   "to": 50774.94,
    "toDate": "2026-11-27",
-   "pct": -3.73
+   "pct": -1.92
   }
  ]
 }

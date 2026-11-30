@@ -69,10 +69,9 @@ const members = file(src + 'longhand-office-basket.csv').toString().trim().split
   .map(([t, f, c0, c1, sh, mcNow]) => ({ ticker: t, fund: f, c0: +c0 || null, c1: +c1 || null, shares: +sh || null, mcNow: +mcNow || null }));
 const priced = members.filter((m) => m.c0 && m.c1 && m.shares);
 const value0 = priced.reduce((a, m) => a + m.shares * m.c0, 0);
-const missingValue = members.filter((m) => !priced.includes(m)).reduce((a, m) => a + (m.mcNow || 0), 0);
 const stocks = priced.map((m) => { const w = m.shares * m.c0 / value0, r = (m.c1 / m.c0 - 1) * 100; return { ticker: m.ticker, fund: m.fund, weight: w * 100, pct: r, contrib: w * r }; });
 const basketPct = stocks.reduce((a, s) => a + s.contrib, 0);
-if (Math.abs(basketPct - pct(sp[START], sp[END])) > 0.25) throw new Error(`The basket moved ${basketPct}%, too far from the S&P 500`);
+if (Math.abs(basketPct - pct(sp[START], sp[END])) > 0.1) throw new Error(`The basket moved ${basketPct}%, too far from the S&P 500`);
 const bySector = Object.keys(sectorName).map((f) => {
   const g = stocks.filter((s) => s.fund === f), w = g.reduce((a, s) => a + s.weight, 0), c = g.reduce((a, s) => a + s.contrib, 0);
   // The names shown for a sector: its largest stocks by market value, added until they make at least half of
@@ -88,7 +87,7 @@ const bySector = Object.keys(sectorName).map((f) => {
 }).sort((a, b) => b.pct - a.pct);
 const rets = stocks.map((s) => s.pct).sort((a, b) => a - b);
 const basket = {
-  members: members.length, priced: priced.length, coverage: +(value0 / (value0 + missingValue) * 100).toFixed(1), pct: +basketPct.toFixed(2),
+  members: members.length, priced: priced.length, coverage: +(members.filter((m) => priced.includes(m)).reduce((a, m) => a + (m.mcNow || 0), 0) / members.reduce((a, m) => a + (m.mcNow || 0), 0) * 100).toFixed(1), pct: +basketPct.toFixed(2),
   rose: stocks.filter((s) => s.pct > 0).length, fell: stocks.filter((s) => s.pct < 0).length, flat: stocks.filter((s) => s.pct === 0).length,
   median: +((rets[Math.floor((rets.length - 1) / 2)] + rets[Math.ceil((rets.length - 1) / 2)]) / 2).toFixed(2),
   equalWeight: +(rets.reduce((a, b) => a + b, 0) / rets.length).toFixed(2),

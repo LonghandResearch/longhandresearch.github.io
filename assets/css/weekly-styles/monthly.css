@@ -68,7 +68,7 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
 .mo-axis text { font: 500 12px var(--font-sans); fill: var(--ink-3); }
 .mo-base { stroke: var(--ink); stroke-dasharray: 3 5; opacity: 0.5; }
 .mo-series { transition: opacity 0.6s; }
-.mo-series path { fill: none; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; filter: url(#weekly-crayon); transition: opacity 0.6s, stroke-width 0.6s; }
+.mo-series path { fill: none; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; filter: url(#weekly-crayon-line); transition: opacity 0.6s, stroke-width 0.6s; }
 .mo-series.is-off { opacity: 0; }
 .mo-series.is-dim path { opacity: 0.18; stroke-width: 1.6; }
 .mo-series.is-dim circle, .mo-series.is-dim .mo-end { opacity: 0.3; }
@@ -98,12 +98,13 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
 .mo-weekband.alt { fill: transparent; }
 .mo-weekline { stroke: var(--ink); stroke-dasharray: 2 6; opacity: 0.35; }
 .mo-area { fill: var(--viz-3); opacity: 0.16; filter: url(#weekly-crayon); }
-.mo-line { fill: none; stroke: var(--viz-3); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; filter: url(#weekly-crayon); }
-.mo-dot { fill: var(--bg); stroke: var(--viz-3); stroke-width: 3; }
+.mo-line { fill: none; stroke: var(--viz-3); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: url(#weekly-crayon-line); }
+.mo-dot { fill: var(--bg); stroke: var(--viz-3); stroke-width: 3; filter: url(#weekly-crayon-line); }
 .mo-dot.end { fill: var(--viz-3); }
 .mo-callout { font: 600 12.5px var(--font-sans); fill: var(--ink); }
 .mo-end-value { font: 400 22px var(--font-serif, Georgia, serif); fill: var(--ink); }
 .mo-end-note { font: 500 12px var(--font-sans); fill: var(--viz-up-ink); }
+.mo-end-note.down { fill: var(--viz-down-ink); }
 .mo-bar.up { fill: var(--viz-up); filter: url(#weekly-crayon); }
 .mo-bar.down { fill: var(--viz-down); filter: url(#weekly-crayon); }
 .mo-bar-value { font: 600 12px var(--font-sans); }
@@ -111,14 +112,14 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
 .mo-bar-num { font: 600 13px var(--font-sans); fill: var(--ink); font-variant-numeric: tabular-nums; }
 .mo-bar-value.up { fill: var(--viz-up-ink); }
 .mo-bar-value.down { fill: var(--viz-down-ink); }
-/* Phone geometry: the drawing is about 420 wide, so these sizes land close to their CSS size. */
+/* Phone geometry: the drawing is as wide as the chart on screen, so these sizes are the sizes a reader sees. */
 .mo-chart-plot svg.is-narrow .mo-axis, .mo-chart-plot svg.is-narrow .mo-end-note { font-size: 12.5px; }
 .mo-chart-plot svg.is-narrow .mo-callout, .mo-chart-plot svg.is-narrow .mo-bar-name, .mo-chart-plot svg.is-narrow .mo-bar-num { font-size: 13px; }
 .mo-chart-plot svg.is-narrow .mo-end-value { font-size: 19px; }
 
 /* Sector cards: the largest names in each sector, crayon bars on one scale */
 .mo-sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 18px; }
-.mo-sc-card { background: var(--mo-card); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 14px 10px; }
+.mo-sc-card { display: flex; flex-direction: column; background: var(--mo-card); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 14px 10px; }
 .mo-sc-card header h4 { margin: 0; font: 600 12px/1.2 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
 .mo-sc-card header p { margin: 6px 0 10px; font-size: 12px; color: var(--ink-3); }
 .mo-sc-card header p span { font: 400 22px/1 var(--font-serif, Georgia, serif); margin-right: 6px; font-variant-numeric: tabular-nums; }
@@ -133,7 +134,7 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
 .mo-sc-bar { position: absolute; top: 1px; bottom: 1px; border-radius: 2px; filter: url(#weekly-crayon); }
 .mo-sc-bar.up { background: var(--viz-up); }
 .mo-sc-bar.down { background: var(--viz-down); }
-.mo-sc-foot { margin: 8px 0 0; font-size: 11px; color: var(--ink-3); }
+.mo-sc-foot { margin: auto 0 0; padding-top: 8px; font-size: 11px; color: var(--ink-3); }
 .mo-sc-scale { margin: 10px 0 0; font-size: 12px; color: var(--ink-3); }
 
 /* World board */
@@ -156,7 +157,7 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
 .mo-card-sub { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-3); min-height: 36px; }
 .mo-card-also { margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .mo-card svg { width: 100%; height: 36px; margin-top: 8px; }
-.mo-card polyline { fill: none; stroke-width: 2; filter: url(#weekly-crayon); }
+.mo-card polyline { fill: none; stroke-width: 3; filter: url(#weekly-crayon-line); }
 .mo-card.is-up polyline { stroke: var(--viz-up); }
 .mo-card.is-down polyline { stroke: var(--viz-down); }
 
@@ -167,7 +168,7 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
 .mo-control legend { font: 600 13px/1.3 var(--font-sans); margin-bottom: 10px; padding: 0; }
 .mo-seg { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); background: color-mix(in srgb, var(--ink) 7%, transparent); border-radius: 10px; padding: 4px; }
 .mo-seg input { position: absolute; opacity: 0; pointer-events: none; }
-.mo-seg label { position: relative; z-index: 1; text-align: center; font: 500 13px/1 var(--font-sans); padding: 11px 4px; cursor: pointer; border-radius: 7px; color: var(--ink-2); transition: color 0.3s; }
+.mo-seg label { position: relative; z-index: 1; text-align: center; font: 500 13px/1 var(--font-sans); padding: 15px 4px; cursor: pointer; border-radius: 7px; color: var(--ink-2); transition: color 0.3s; }
 .mo-seg input:checked + label { color: var(--bg); }
 .mo-seg input:focus-visible + label { outline: 2px solid var(--viz-3); outline-offset: 2px; }
 .mo-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); background: var(--ink); border-radius: 7px; transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1); }
@@ -186,6 +187,9 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
 .mo-rules { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
 
 @media (max-width: 1100px) { .mo-board { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Warm paper: deepen the bar colours so crayon bars keep at least 3:1 against the paper. */
+html:not([data-theme="dark"]) .weekly-monthly :is(.mo-bar, .mo-sc-bar).up { fill: color-mix(in srgb, var(--viz-up) 78%, var(--ink)); background: color-mix(in srgb, var(--viz-up) 78%, var(--ink)); }
+html:not([data-theme="dark"]) .weekly-monthly :is(.mo-bar, .mo-sc-bar).down { fill: color-mix(in srgb, var(--viz-down) 80%, var(--ink)); background: color-mix(in srgb, var(--viz-down) 80%, var(--ink)); }
 @media (max-width: 900px) {
   .mo-stage { height: 54svh; }
   .mo-steps { margin-top: -54svh; padding-top: 58svh; }
@@ -194,6 +198,8 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
   .mo-svg.is-narrow .mo-axis text, .mo-svg.is-narrow .mo-end { font-size: 12px; }
   .mo-legend { bottom: 8px; right: 8px; font-size: 11px; gap: 10px; }
   .mo-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mo-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .mo-card-index { white-space: normal; }
   /* Two cards a row on a phone: keep the month change on one line, sized to the card. */
   .mo-card-value { white-space: nowrap; font-size: clamp(22px, 6.8vw, 30px); }
   .mo-explorer { grid-template-columns: 1fr; }
@@ -211,8 +217,7 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
   .weekly-monthly .mo-stack tr { border-top: 1px solid var(--rule); padding: 12px 0 10px; }
   .weekly-monthly .mo-stack th[scope="row"] { display: block; width: auto; border: 0; padding: 0 0 6px; font-size: 13.5px; font-weight: 600; color: var(--ink); letter-spacing: 0; }
   .weekly-monthly .mo-stack td { display: grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr); gap: 12px; white-space: normal; width: auto !important; min-width: 0; border: 0; padding: 3px 0; text-align: left !important; font-size: 13px; }
-  .weekly-monthly .mo-stack td::before { white-space: normal; min-width: 0; overflow-wrap: break-word; content: attr(data-label); font-size: 10px; line-height: 1.6; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
-}
+  .weekly-monthly .mo-stack td::before { white-space: normal; min-width: 0; overflow-wrap: break-word; content: attr(data-label); font-size: 11px; line-height: 1.55; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); }
 }
 @media (prefers-reduced-motion: reduce) {
   .mo-step, .mo-card { opacity: 1; transform: none; transition: none; }

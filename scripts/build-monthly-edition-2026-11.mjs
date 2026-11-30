@@ -32,12 +32,12 @@ const monthSectors = sectorNames.map((name) => {
 }).sort((a, b) => b.weekly - a.weekly);
 
 const mk = json('weekly/markets-2026-11.json');
-const shortName = { IHSG: 'IHSG', TAIEX: 'TAIEX', KOSPI: 'KOSPI', 'Nikkei 225': 'Nikkei', 'Shanghai Composite': 'Shanghai', 'Euro Stoxx 50': 'Stoxx 50', 'Dow Jones': 'Dow' };
+const shortName = { IHSG: 'IHSG', TAIEX: 'TAIEX', KOSPI: 'KOSPI', 'Nikkei 225': 'Nikkei', 'Shanghai Composite': 'Shanghai', 'Euro Stoxx 50': 'Stoxx 50', 'S&P 500': 'S&P 500' };
 const markets = mk.markets.map((k) => ({
   id: k.id, name: k.name, index: k.index, short: shortName[k.index], monthPct: k.monthPct, usdPct: k.usdPct ?? null,
   fx: k.fx ? { pair: k.fx.pair, from: k.fx.from, to: k.fx.to, movePct: k.fx.movePct, ...(k.fx.toDate ? { toDate: k.fx.toDate, toLabel: label(k.fx.toDate) } : {}) } : null,
   rebased: k.rebased.map((p) => ({ date: p.date, label: label(p.date), value: p.value })),
-  ...(k.id === 'us' ? { also: ['SP500', 'NASDAQCOM', 'NASDAQ100'].map((s) => mk.usExtra.find((u) => u.series === s)).map((u) => ({ index: u.index, pct: u.pct, toDate: u.toDate, toLabel: label(u.toDate) })) } : {}),
+  ...(k.id === 'us' ? { also: ['DJIA', 'NASDAQCOM', 'NASDAQ100'].map((s) => mk.usExtra.find((u) => u.series === s)).map((u) => ({ index: u.index, pct: u.pct, toDate: u.toDate, toLabel: label(u.toDate) })) } : {}),
 }));
 
 // The US close-up, from weekly/us-2026-11.json (scripts/build-us-2026-11.mjs).

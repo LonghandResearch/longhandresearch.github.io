@@ -217,6 +217,11 @@
    "label": "State Street, daily holdings of the eleven Select Sector SPDR funds, as of 25 November 2026",
    "url": "https://www.ssga.com/us/en/intermediary/etfs/the-select-sector-spdr-trust",
    "note": "Read 30 November. Together the funds hold the S&P 500 split by sector. Used for each stock's sector."
+  },
+  "spdjiDow": {
+   "label": "S&P Dow Jones Indices, Alphabet set to join the Dow Jones Industrial Average, 23 June 2026",
+   "url": "https://press.spglobal.com/2026-06-23-Alphabet-Set-to-Join-and-Honeywell-International-to-Remain-in-Dow-Jones-Industrial-Average",
+   "note": "Alphabet replaced Verizon from 29 June 2026. Read 30 November."
   }
  },
  "observations": {
@@ -863,9 +868,9 @@
    {
     "id": "us",
     "name": "United States",
-    "index": "Dow Jones",
-    "short": "Dow",
-    "monthPct": -1.92,
+    "index": "S&P 500",
+    "short": "S&P 500",
+    "monthPct": -3.73,
     "usdPct": null,
     "fx": null,
     "rebased": [
@@ -877,28 +882,28 @@
      {
       "date": "2026-11-06",
       "label": "6 Nov",
-      "value": 99.064
+      "value": 97.319
      },
      {
       "date": "2026-11-13",
       "label": "13 Nov",
-      "value": 101.115
+      "value": 99.757
      },
      {
       "date": "2026-11-20",
       "label": "20 Nov",
-      "value": 93.002
+      "value": 91.165
      },
      {
       "date": "2026-11-27",
       "label": "27 Nov",
-      "value": 98.077
+      "value": 96.272
      }
     ],
     "also": [
      {
-      "index": "S&P 500",
-      "pct": -3.73,
+      "index": "Dow Jones",
+      "pct": -1.92,
       "toDate": "2026-11-27",
       "toLabel": "27 Nov"
      },
@@ -1036,7 +1041,7 @@
     ],
     [
      "WMT",
-     0.118,
+     0.117,
      7.79,
      null
     ],
@@ -1599,6 +1604,12 @@
      null
     ],
     [
+     "DLTR",
+     0.004,
+     10.95,
+     null
+    ],
+    [
      "HSY",
      0.004,
      10.36,
@@ -1890,6 +1901,12 @@
      "KR",
      0.002,
      3.89,
+     null
+    ],
+    [
+     "DG",
+     0.002,
+     4.94,
      null
     ],
     [
@@ -2890,7 +2907,7 @@
     ],
     [
      "LLY",
-     -0.035,
+     -0.034,
      -1.77,
      null
     ],
@@ -3016,7 +3033,7 @@
     ],
     [
      "MRVL",
-     -0.076,
+     -0.075,
      -28.44,
      null
     ],
@@ -3046,7 +3063,7 @@
     ],
     [
      "SNDK",
-     -0.103,
+     -0.102,
      -40.67,
      null
     ],
@@ -3064,7 +3081,7 @@
     ],
     [
      "AMD",
-     -0.205,
+     -0.204,
      -15.9,
      null
     ],
@@ -3076,13 +3093,13 @@
     ],
     [
      "MU",
-     -0.416,
+     -0.415,
      -26.88,
      null
     ],
     [
      "NVDA",
-     -2.014,
+     -2.013,
      -26.46,
      null
     ]
@@ -3092,16 +3109,16 @@
    {
     "name": "Consumer discretionary",
     "fund": "XLY",
-    "weight": 9.76,
+    "weight": 9.75,
     "pct": 4.03,
     "contrib": 0.39
    },
    {
     "name": "Consumer staples",
     "fund": "XLP",
-    "weight": 5.44,
-    "pct": 3.9,
-    "contrib": 0.21
+    "weight": 5.52,
+    "pct": 3.96,
+    "contrib": 0.22
    },
    {
     "name": "Real estate",
@@ -3113,14 +3130,14 @@
    {
     "name": "Communication services",
     "fund": "XLC",
-    "weight": 8.96,
+    "weight": 8.95,
     "pct": 1.74,
     "contrib": 0.16
    },
    {
     "name": "Financials",
     "fund": "XLF",
-    "weight": 11.79,
+    "weight": 11.78,
     "pct": 0.79,
     "contrib": 0.09
    },
@@ -3134,28 +3151,28 @@
    {
     "name": "Utilities",
     "fund": "XLU",
-    "weight": 1.78,
+    "weight": 1.77,
     "pct": -0.08,
     "contrib": 0
    },
    {
     "name": "Health care",
     "fund": "XLV",
-    "weight": 10.25,
+    "weight": 10.24,
     "pct": -0.73,
     "contrib": -0.08
    },
    {
     "name": "Industrials",
     "fund": "XLI",
-    "weight": 7.66,
+    "weight": 7.65,
     "pct": -1.61,
     "contrib": -0.12
    },
    {
     "name": "Technology",
     "fund": "XLK",
-    "weight": 37.57,
+    "weight": 37.54,
     "pct": -10.62,
     "contrib": -3.99
    },
@@ -3171,13 +3188,13 @@
    {
     "name": "Technology",
     "fund": "XLK",
-    "weight": 37.57,
+    "weight": 37.54,
     "pct": -10.62,
     "topShare": 67.2,
     "top": [
      {
       "ticker": "AAPL",
-      "weight": 7.72,
+      "weight": 7.71,
       "pct": 4.04
      },
      {
@@ -3205,7 +3222,7 @@
    {
     "name": "Financials",
     "fund": "XLF",
-    "weight": 11.79,
+    "weight": 11.78,
     "pct": 0.79,
     "topShare": 53.1,
     "top": [
@@ -3254,13 +3271,13 @@
    {
     "name": "Health care",
     "fund": "XLV",
-    "weight": 10.25,
+    "weight": 10.24,
     "pct": -0.73,
     "topShare": 51.6,
     "top": [
      {
       "ticker": "LLY",
-      "weight": 1.95,
+      "weight": 1.94,
       "pct": -1.77
      },
      {
@@ -3293,7 +3310,7 @@
    {
     "name": "Consumer discretionary",
     "fund": "XLY",
-    "weight": 9.76,
+    "weight": 9.75,
     "pct": 4.03,
     "topShare": 76.5,
     "top": [
@@ -3327,7 +3344,7 @@
    {
     "name": "Communication services",
     "fund": "XLC",
-    "weight": 8.96,
+    "weight": 8.95,
     "pct": 1.74,
     "topShare": 89.2,
     "top": [
@@ -3362,7 +3379,7 @@
    {
     "name": "Industrials",
     "fund": "XLI",
-    "weight": 7.66,
+    "weight": 7.65,
     "pct": -1.61,
     "topShare": 40.6,
     "top": [
@@ -3378,7 +3395,7 @@
      },
      {
       "ticker": "RTX",
-      "weight": 0.42,
+      "weight": 0.41,
       "pct": -0.66
      },
      {
@@ -3421,9 +3438,9 @@
    {
     "name": "Consumer staples",
     "fund": "XLP",
-    "weight": 5.44,
-    "pct": 3.9,
-    "topShare": 71.7,
+    "weight": 5.52,
+    "pct": 3.96,
+    "topShare": 70.6,
     "top": [
      {
       "ticker": "WMT",
@@ -3489,7 +3506,7 @@
    {
     "name": "Utilities",
     "fund": "XLU",
-    "weight": 1.78,
+    "weight": 1.77,
     "pct": -0.08,
     "topShare": 52.6,
     "top": [
@@ -3534,7 +3551,7 @@
     "top": [
      {
       "ticker": "WELL",
-      "weight": 0.27,
+      "weight": 0.26,
       "pct": 6.43
      },
      {
@@ -7059,7 +7076,7 @@
       "fred",
       "spxOffice"
      ],
-     "note": "Weekly readings rebased to 100 on 30 October. Asian readings are the Friday closes in IDX weekly statistics. The Euro Stoxx 50 is from STOXX and the Dow Jones from FRED, both on the same Fridays.",
+     "note": "Weekly readings rebased to 100 on 30 October. Asian readings are the Friday closes in IDX weekly statistics. The Euro Stoxx 50 is from STOXX and the S&P 500 from FRED, with its 27 November close from Longhand Office, both on the same Fridays.",
      "steps": [
       {
        "show": "id",
@@ -7094,7 +7111,7 @@
       {
        "show": "us",
        "title": "United States",
-       "text": "The Dow Jones fell 1.92%, after losing 8.02% in the week to 20 November. The S&P 500 fell 3.73%. The Nasdaq Composite fell 5.14% and the Nasdaq 100, heavier in chip and AI stocks, 5.84%."
+       "text": "The S&P 500 fell 3.73%, after losing 8.61% in the week to 20 November. The Dow Jones fell 1.92%, the Nasdaq Composite 5.14% and the Nasdaq 100, heavier in chip and AI stocks, 5.84%."
       },
       {
        "show": "all",
@@ -7180,17 +7197,17 @@
       ],
       [
        "United States",
-       "Dow Jones",
-       "−1.92%",
-       "Dollar",
-       "−1.92%"
-      ],
-      [
-       "United States",
        "S&P 500",
        "−3.73%",
        "Dollar",
        "−3.73%"
+      ],
+      [
+       "United States",
+       "Dow Jones",
+       "−1.92%",
+       "Dollar",
+       "−1.92%"
       ],
       [
        "United States",
@@ -7234,7 +7251,7 @@
   {
    "id": "us",
    "nav": "America",
-   "title": "America sold technology and oil. The typical stock rose",
+   "title": "Technology and oil fell. The median stock in our data rose",
    "blocks": [
     {
      "type": "paragraph",
@@ -7256,7 +7273,8 @@
       "fred",
       "spxOffice"
      ],
-     "note": "S&P 500 daily closes from 30 October to 27 November, from FRED, with the 27 November close from Longhand Office. Shaded bands are trading weeks. The dashed line is the 30 October close. The scale does not start at zero."
+     "note": "S&P 500 daily closes from 30 October to 27 November, from FRED, with the 27 November close from Longhand Office. Shaded bands are trading weeks. The dashed line is the 30 October close. The scale does not start at zero.",
+     "decimals": 2
     },
     {
      "type": "paragraph",
@@ -7267,7 +7285,7 @@
       "nvdaExit",
       "nvdaResults"
      ],
-     "text": "Almost all of the fall came in one week. In the week to 20 November the S&P 500 lost 8.61%, the Nasdaq 100 10.43% and the Dow 8.02%. Nvidia reported its results on 17 November, five days after it said Jensen Huang had resigned as chief executive. The CBOE volatility index closed at 35.89 on 20 November, up from 19.42 on 30 October."
+     "text": "More than the whole month's fall came in one week. In the week to 20 November the S&P 500 lost 8.61%, the Nasdaq 100 10.43% and the Dow 8.02%. Nvidia reported its results on 17 November, five days after it said Jensen Huang had resigned as chief executive. The CBOE volatility index closed at 35.89 on 20 November, up from 19.42 on 30 October."
     },
     {
      "type": "unitScrolly",
@@ -7287,32 +7305,32 @@
       "officeUs",
       "spdr"
      ],
-     "alt": "One square for each of 344 S&P 500 stocks, coloured by its November price change and sorted by what it did to a value-weighted basket",
+     "alt": "One square for each of 346 S&P 500 stocks, coloured by its November price change and sorted by what it did to a value-weighted basket",
      "steps": [
       {
        "state": "grid",
        "title": "One square, one stock",
-       "text": "Each square is one of the 344 S&P 500 stocks with prices in our data. Together they are 95.9% of the index by market value."
+       "text": "Each square is one of the 346 S&P 500 stocks with prices in our data, about 96% of the combined market value of the index's stocks by our measure. Alphabet's two share classes have a square each."
       },
       {
        "state": "returns",
        "title": "Up or down",
-       "text": "Coloured by price change from 30 October to 27 November. 185 rose and 159 fell."
+       "text": "Coloured by price change from 30 October to 27 November. 187 rose and 159 fell."
       },
       {
        "state": "byReturn",
        "title": "Lined up by price change",
-       "text": "Sorted from the largest rise to the largest fall. The median stock rose 0.88%. Weighted equally, the 344 stocks fell 0.97%."
+       "text": "Sorted from the largest rise to the largest fall. The median stock rose 0.91%. Weighted equally, the 346 stocks fell 0.92%."
       },
       {
        "state": "sorted",
        "title": "Lined up by what they did to the index",
-       "text": "Now sorted by points of the basket, each stock's weight times its price change. The basket fell 3.79%, against 3.73% for the S&P 500. The last few squares did most of it."
+       "text": "Now sorted by points of the basket, each stock's weight times its price change. The basket fell 3.78%, against 3.73% for the S&P 500. The last few squares did most of it."
       },
       {
        "state": "leaders",
        "title": "A handful of chip and software names",
-       "text": "Nvidia alone took 2.01 points off the basket, 53.17% of its 3.79% fall. Micron took 0.42, Microsoft 0.33 and AMD 0.20. Apple and Amazon added the most, 0.31 and 0.23."
+       "text": "Nvidia alone took 2.01 points off the basket, about 53% of its 3.78% fall. Micron took 0.42, Microsoft 0.33 and AMD 0.20. Apple and Amazon added the most, 0.31 and 0.23."
       }
      ]
     },
@@ -7324,7 +7342,7 @@
       "spdr",
       "fred"
      ],
-     "text": "How we counted. The S&P 500's own weights are licensed, so we rebuilt it. The eleven SPDR sector funds hold the index split by sector. For the 344 of their 501 stocks with prices in our data, 95.9% of the value, we weighted each by its market value on 30 October and multiplied by its price change. That basket fell 3.79%, close to the index's 3.73%."
+     "text": "How we counted. The S&P 500's own weights are licensed, so we rebuilt it. The eleven SPDR sector funds hold the index split by sector. For the 346 of their 503 stocks with prices in our data, about 96% of their combined market value by our measure, we weighted each by its market value on 30 October, from the shares outstanding in our data, and multiplied by its price change. That basket fell 3.78%, close to the index's 3.73%."
     },
     {
      "type": "monthBars",
@@ -7341,7 +7359,7 @@
       "officeUs",
       "spdr"
      ],
-     "note": "Value-weighted price change of the basket's stocks in each sector, 30 October to 27 November. Sectors follow the SPDR sector funds."
+     "note": "Value-weighted price change of the basket's stocks in each sector, 30 October to 27 November. Sectors follow the SPDR sector funds. Our data miss some smaller members, most in materials, real estate and utilities. In materials and utilities our figure and the SPDR fund move in opposite directions."
     },
     {
      "type": "monthBars",
@@ -7352,7 +7370,7 @@
      "rowLabel": "Sector",
      "valueLabel": "Points of the basket",
      "label": "Exhibit 11",
-     "title": "Technology took 3.99 points off a basket that fell 3.79",
+     "title": "Technology took 3.99 points off a basket that fell 3.78%",
      "sources": [
       "usFile",
       "officeUs",
@@ -7368,7 +7386,7 @@
       "spdr",
       "fredWti"
      ],
-     "text": "Technology is 37.57% of the basket by value and fell 10.62%. The other ten sectors together rose 0.32%. Energy fell 12.66% while WTI crude fell 23.54% from 30 October to 24 November, the last day FRED had published. Consumer discretionary rose 4.03% and consumer staples 3.90%, with Amazon up 5.73%, Walmart 7.79% and Costco 8.45%."
+     "text": "Technology is 37.54% of the basket by value and fell 10.62%. The other ten sectors together rose 0.33%. Energy fell 12.66% while WTI crude fell 23.54% from 30 October to 24 November, the last day FRED had published. Consumer discretionary rose 4.03% and consumer staples 3.96%, with Amazon up 5.73%, Walmart 7.79% and Costco 8.45%."
     },
     {
      "type": "sectorCards",
@@ -7388,14 +7406,15 @@
       "officeUs",
       "usFile"
      ],
-     "text": "The selling had a target. The fund of smaller companies fell 1.98%, less than the Nasdaq 100 fund's 5.72%. Among the largest technology stocks Nvidia lost 26.46% while Amazon gained 5.73% and Apple 4.04%."
+     "text": "The fund of smaller companies fell 1.98%, less than the Nasdaq 100 fund's 5.72%. Among the largest technology stocks Nvidia lost 26.46% while Amazon gained 5.73% and Apple 4.04%."
     },
     {
      "type": "paragraph",
      "sources": [
       "officeUs",
       "fred",
-      "usFile"
+      "usFile",
+      "spdjiDow"
      ],
      "text": "The Dow fell 1.92%, or 995.37 points, and adds up share prices rather than company values. So Goldman Sachs, its most expensive share at $894.55 on 30 October, took 485.47 points with a fall of 9.13%, more than Nvidia's 321.85 with a fall of 26.46%."
     },
@@ -7405,7 +7424,7 @@
       "treasury",
       "fomc"
      ],
-     "text": "Bonds did not panic either. The 10-year Treasury yield ended where it began, at 4.94%, after reaching 5.15% on 13 November. The 2-year yield rose 13 basis points to 4.69% and the 3-month yield 19 basis points to 4.35%. The Federal Reserve did not meet in November, and the minutes of its October meeting showed two members voting for a rise. We read short yields rising under a flat 10-year as a market that has stopped expecting cuts soon."
+     "text": "Bonds did not panic. The 10-year Treasury yield ended where it began, at 4.94%, after reaching 5.15% on 13 November. The 2-year yield rose 13 basis points to 4.69% and the 3-month yield 19 basis points to 4.35%. The Federal Reserve did not meet in November, and the minutes of its October meeting showed two members voting for a rise. That 3-month yield sits above the top of the Fed's target range of 3.75% to 4.00%. With the 10-year flat, we read it as a market pricing a rise rather than a cut."
     },
     {
      "type": "callout",
@@ -7415,7 +7434,7 @@
       "treasury",
       "priorWeeks"
      ],
-     "text": "Neutral on the index, cautious on the AI leaders. November repriced one theme. Technology took more off the basket than the whole basket lost, the median stock rose and the 10-year yield did not fall. That is not a recession trade. For Jakarta the link runs through foreign money. The week the Nasdaq 100 lost 10.43% was the week foreign investors sold Rp2,608.57bn of Indonesian stocks. We turn more cautious if the S&P 500 closes below its 20 November low of 6,910.39 while the consumer sectors fall too, which would mean the selling has spread. We turn positive if technology wins back its November loss with the 2-year yield below its 30 October level of 4.56%."
+     "text": "Neutral on the index, cautious on the AI leaders. November repriced one theme. Technology took more off the basket than the whole basket lost, the median stock in our data rose and the 10-year yield did not fall. We do not read that as a recession trade. For Jakarta the link runs through foreign money. The week the Nasdaq 100 lost 10.43% was the week foreign investors sold Rp2,608.57bn of Indonesian stocks. We turn more cautious if the S&P 500 closes below its 20 November low of 6,910.39 while the consumer sectors fall too, which would mean the selling has spread. We turn positive if technology wins back its November loss with the 2-year yield below its 30 October level of 4.56%."
     }
    ]
   },

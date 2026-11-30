@@ -20,8 +20,8 @@ for path in sorted(glob.glob(os.path.join(folder, '*.xlsx'))):
         name, ticker, weight, shares = r[0], r[1], r[4], r[6]
         if not ticker or weight is None or not str(ticker).replace('.', '').isalpha() or not str(ticker).isupper():
             continue
-        if any(w in str(name) for w in ('MONEY MARKET', 'DOLLAR', 'EMINI', 'STERLING')):
-            continue
+        # Cash and currency lines have the ticker "-" and futures carry digits, so the ticker test above drops
+        # them. No filter on names: a name filter on "DOLLAR" once dropped Dollar General and Dollar Tree.
         out.append([fund, ticker, name, weight, shares, as_of])
     print(fund, as_of, hashlib.sha256(open(path, 'rb').read()).hexdigest())
 with open('weekly/sources-2026-11/spdr-holdings.csv', 'w', newline='\n', encoding='utf-8') as f:

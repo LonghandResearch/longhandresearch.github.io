@@ -89,6 +89,7 @@ test('seven markets, currencies and dollar returns', () => {
   }
   // Weekly moves named in the prose: market id and the week numbers (1 to 4) the text quotes.
   const week = (id, n) => fmt((by[id].path[n].close / by[id].path[n - 1].close - 1) * 100);
+  assert.equal(by.us.index, 'S&P 500');
   for (const [id, ns] of Object.entries({ id: [1, 2, 3, 4], tw: [1, 3, 4], kr: [1, 3, 4], jp: [1, 3], cn: [3], eu: [3, 4], us: [3] })) ns.forEach((n) => has(`${week(id, n)}%`));
   for (const id of ['id', 'tw', 'kr', 'jp', 'cn', 'eu']) {
     const k = by[id], usd = ((k.path.at(-1).close / k.path[0].close) / (k.fx.to / k.fx.from) - 1) * 100;
@@ -103,20 +104,22 @@ test('seven markets, currencies and dollar returns', () => {
   has(`${fmt(markets.usExtra.find((u) => u.series === 'NASDAQ100').pct)}%`);
   const ndx = Object.fromEntries(file('weekly/sources-2026-11/NASDAQ100.csv').toString().trim().split(/\r?\n/).slice(1).map((l) => l.split(',')));
   has(`Nasdaq 100 lost ${fmt((ndx['2026-11-20'] / ndx['2026-11-13'] - 1) * 100)}%`);
-  // The other US indices: each to its last FRED close on or before 27 November (the S&P 500 stops on 25 November).
+  // The headline S&P 500 runs to 27 November with the Longhand Office close. The other US indices run to their
+  // last FRED close on or before 27 November.
   const fred = (f) => Object.fromEntries(file(`weekly/sources-2026-11/${f}.csv`).toString().trim().split(/\r?\n/).slice(1).map((l) => l.split(',')).filter((r) => r[1]).map((r) => [r[0], +r[1]]));
-  for (const [series, name] of [['SP500', 'S&P 500'], ['NASDAQCOM', 'Nasdaq Composite'], ['NASDAQ100', 'Nasdaq 100']]) {
-    const c = series === 'SP500' ? { ...fred('SP500-longhand-office'), ...fred(series) } : fred(series), last = Object.keys(c).filter((d) => d <= '2026-11-27').sort().at(-1), v = (c[last] / c['2026-10-30'] - 1) * 100;
+  const spx = { ...fred('SP500-longhand-office'), ...fred('SP500') };
+  assert.equal(by.us.monthPct, +((spx['2026-11-27'] / spx['2026-10-30'] - 1) * 100).toFixed(2));
+  for (const [series, name] of [['DJIA', 'Dow Jones'], ['NASDAQCOM', 'Nasdaq Composite'], ['NASDAQ100', 'Nasdaq 100']]) {
+    const c = fred(series), last = Object.keys(c).filter((d) => d <= '2026-11-27').sort().at(-1), v = (c[last] / c['2026-10-30'] - 1) * 100;
     const a = edition.observations.markets.find((m) => m.id === 'us').also.find((x) => x.index === name);
-    assert.equal(a.pct, +v.toFixed(2), name); assert.equal(a.toDate, last, name); has(`${fmt(v)}%`);
+    assert.equal(a.pct, +v.toFixed(2), name); assert.equal(a.toDate, last, name); assert.equal(last, '2026-11-27'); has(`${fmt(v)}%`);
   }
   // The Longhand Office closes (Yahoo data) match FRED on every day both have, and fill only 27 November.
   const fr = fred('SP500'), lo = fred('SP500-longhand-office');
   const shared = Object.keys(fr).filter((dd) => lo[dd] !== undefined);
   assert.ok(shared.length >= 21); shared.forEach((dd) => assert.equal(lo[dd], fr[dd], dd));
   assert.equal(fr['2026-11-27'], undefined); assert.equal(lo['2026-11-27'], 7297.49);
-  assert.equal(edition.observations.markets.find((m) => m.id === 'us').also[0].toDate, '2026-11-27');
-  has('The S&P 500 fell 3.73%');
+  has('The S&P 500 fell 3.73%, after losing 8.61% in the week to 20 November');
 });
 
 test('Monday outlook: Wall Street since Jakarta last closed, and the November lean', () => {
@@ -163,13 +166,17 @@ test('United States close-up: S&P 500 basket, sectors, Dow, yields', () => {
   has(`the S&P 500 lost ${pp((sp['2026-11-20'] / sp['2026-11-13'] - 1) * 100)}%, the Nasdaq 100 ${pp((ndx['2026-11-20'] / ndx['2026-11-13'] - 1) * 100)}% and the Dow ${pp((djia['2026-11-20'] / djia['2026-11-13'] - 1) * 100)}%`);
 
   // The basket: SPDR members with closes and shares, weighted by market value on 30 October.
-  const holdings = src('spdr-holdings.csv'); assert.equal(holdings.length, 501);
-  const rows = src('longhand-office-basket.csv'); assert.equal(rows.length, 501);
+  const holdings = src('spdr-holdings.csv'); assert.equal(holdings.length, 503);
+  // A name filter once dropped Dollar General and Dollar Tree. Both must be in the consumer staples fund.
+  assert.ok(['DG', 'DLTR'].every((t) => holdings.some((h) => h[0] === 'XLP' && h[1] === t)));
+  const rows = src('longhand-office-basket.csv'); assert.equal(rows.length, 503);
   const priced = rows.filter((r) => r[2] && r[3] && r[4]);
-  const v0 = priced.reduce((a, r) => a + r[4] * r[2], 0), missing = rows.filter((r) => !priced.includes(r)).reduce((a, r) => a + +r[5], 0);
+  const v0 = priced.reduce((a, r) => a + r[4] * r[2], 0);
+  // Coverage: current market value of the priced members over that of all members, both from the same date.
+  const cover = (priced.reduce((a, r) => a + +r[5], 0) / rows.reduce((a, r) => a + +r[5], 0)) * 100;
   const st = priced.map((r) => ({ t: r[0], f: r[1], w: (r[4] * r[2]) / v0, ret: (r[3] / r[2] - 1) * 100 })).map((s) => ({ ...s, c: s.w * s.ret }));
   const total = st.reduce((a, s) => a + s.c, 0), by = Object.fromEntries(st.map((s) => [s.t, s]));
-  has(`one of the ${priced.length} S&P 500 stocks`); has(`${((v0 / (v0 + missing)) * 100).toFixed(1)}% of the index by market value`);
+  has(`one of the ${priced.length} S&P 500 stocks`); has(`about ${Math.round(cover)}% of the combined market value`); assert.equal(us.basket.coverage, +cover.toFixed(1));
   has(`For the ${priced.length} of their ${rows.length} stocks`);
   has(`basket fell ${pp(total)}%, against ${pp(spPct)}% for the S&P 500`); assert.ok(Math.abs(total - spPct) < 0.1);
   const rose = st.filter((s) => s.ret > 0).length, fell = st.filter((s) => s.ret < 0).length; has(`${rose} rose and ${fell} fell`);
@@ -179,7 +186,7 @@ test('United States close-up: S&P 500 basket, sectors, Dow, yields', () => {
   const sorted = [...st].sort((a, b) => a.c - b.c);
   assert.deepEqual(sorted.slice(0, 4).map((s) => s.t), ['NVDA', 'MU', 'MSFT', 'AMD']);
   assert.deepEqual(sorted.slice(-2).reverse().map((s) => s.t), ['AAPL', 'AMZN']);
-  has(`Nvidia alone took ${pp(by.NVDA.c)} points off the basket, ${fmt((by.NVDA.c / total) * 100)}% of its ${pp(total)}% fall`);
+  has(`Nvidia alone took ${pp(by.NVDA.c)} points off the basket, about ${Math.round((by.NVDA.c / total) * 100)}% of its ${pp(total)}% fall`);
   has(`Micron took ${pp(by.MU.c)}, Microsoft ${pp(by.MSFT.c)} and AMD ${pp(by.AMD.c)}`); has(`added the most, ${fmt(by.AAPL.c)} and ${fmt(by.AMZN.c)}`);
   edition.observations.usUnits.rows.forEach(([t, c, ret]) => { assert.equal(c, +by[t].c.toFixed(3) + 0); assert.equal(ret, +by[t].ret.toFixed(2) + 0); });
   // Sectors: all eleven, weights, changes and points add up.
@@ -225,6 +232,8 @@ test('United States close-up: S&P 500 basket, sectors, Dow, yields', () => {
   const hi = Object.entries(y10).filter(([d]) => d > A && d <= B).reduce((a, b) => (b[1] > a[1] ? b : a)); assert.equal(hi[0], '2026-11-13'); has(`reaching ${hi[1].toFixed(2)}% on 13 November`);
   has(`rose ${Math.round((y2[B] - y2[A]) * 100)} basis points to ${y2[B].toFixed(2)}%`); has(`${Math.round((y3m[B] - y3m[A]) * 100)} basis points to ${y3m[B].toFixed(2)}%`);
   has(`30 October level of ${y2[A].toFixed(2)}%`);
+  has(`That 3-month yield sits above the top of the Fed's target range of 3.75% to 4.00%`); assert.ok(y3m[B] > 4.0);
+  has("More than the whole month's fall came in one week"); assert.ok(Math.abs((sp['2026-11-20'] / sp['2026-11-13'] - 1) * 100) > Math.abs(spPct));
   const vix = csvOf('VIXCLS.csv'); const vp = Object.entries(vix).filter(([d]) => d > A && d <= B).reduce((a, b) => (b[1] > a[1] ? b : a));
   assert.equal(vp[0], '2026-11-20'); has(`closed at ${vp[1].toFixed(2)} on 20 November, up from ${vix[A].toFixed(2)}`);
   const wti = csvOf('DCOILWTICO.csv'); has(`WTI crude fell ${pp((wti['2026-11-24'] / wti[A] - 1) * 100)}% from 30 October to 24 November`);
