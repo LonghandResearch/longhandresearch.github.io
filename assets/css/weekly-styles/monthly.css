@@ -266,3 +266,14 @@ html:not([data-theme="dark"]) .weekly-monthly :is(.mo-bar, .mo-sc-bar).down { fi
   .mo-steps { margin: 0; padding: 0; }
   .mo-step { opacity: 1; transform: none; margin: 12px 0; box-shadow: none; }
 }
+
+/* Point bridge: totals in the house blue, steps in the up and down colours, dashed links carry each level on. */
+.mo-bar.up.total { fill: var(--viz-3); filter: url(#weekly-crayon); }
+.mo-bar-value.total { fill: var(--ink); font: 700 13px var(--font-sans); font-variant-numeric: tabular-nums; }
+.mo-bridge .mo-bar-value { font-size: 13px; font-variant-numeric: tabular-nums; }
+.mo-bridge-name { font-weight: 700; fill: var(--ink-2); }
+.mo-bridge-link { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: 0.45; }
+.mo-break { fill: none; stroke: var(--bg); stroke-width: 3.5; stroke-linejoin: round; }
+.mo-anim .mo-bridge .mo-bar { transition-duration: .75s; transition-delay: calc(var(--i, 0) * 150ms); }
+.mo-anim .mo-chart .mo-bridge :is(.mo-bridge-link, .mo-break) { transition: opacity .5s ease 1.5s; }
+.mo-anim .mo-chart:not(.is-in) .mo-bridge :is(.mo-bridge-link, .mo-break) { opacity: 0; }

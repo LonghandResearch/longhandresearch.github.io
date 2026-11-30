@@ -3,34 +3,34 @@
  "weekEnding": "2026-11-27",
  "published": "2026-11-30",
  "reviewed": "2026-11-30",
- "period": "November 2026, 2 to 27 November",
+ "period": "November 2026, 2 to 30 November",
  "title": "Asia's Chip Markets Fell Hard. Five Jakarta Stocks Carried the Month.",
  "titleLead": "Asia's chip markets fell hard.",
  "titleEmphasis": "Five Jakarta stocks carried the month.",
- "deck": "November monthly. IHSG rose 5.56% to 5,338.457 while Taiwan fell 13.06% and South Korea 14.22%. Five stocks made 85.66% of the gain and the typical IHSG stock did not move. Foreign investors sold a net Rp1,932.72bn over the month but, by our estimate, bought BBCA and ASII. We read seven markets, take the United States apart stock by stock, then set out three paths for December.",
+ "deck": "November monthly. IHSG rose 6.67% to 5,394.297 while Taiwan fell 9.05% and South Korea 8.89%. Five stocks made 72.65% of the gain and the typical IHSG stock did not move. Foreign investors sold a net Rp2,756.96bn over the month but, by our estimate, bought BBCA and ASII. We read seven markets, take the United States apart stock by stock, then set out three paths for December.",
  "description": "Longhand monthly research for November 2026. IHSG against Taiwan, South Korea, Japan, China, the euro area and the United States, every IHSG stock's contribution, foreign flow, the rupiah, a check of last week's call and three testable paths for December.",
  "presentation": "refined",
  "style": "monthly",
  "stats": [
   {
-   "label": "IHSG, 30 Oct to 27 Nov",
-   "value": "5,338.457",
-   "note": "+5.56%, the best of the seven markets we read. Lowest close 4,904.287 on 3 November"
+   "label": "IHSG, 30 Oct to 30 Nov",
+   "value": "5,394.297",
+   "note": "+6.67%, the best of the seven markets we read and the highest close of the month. Lowest close 4,904.287 on 3 November"
   },
   {
    "label": "Five stocks",
-   "value": "+241.05 points",
-   "note": "BBCA, BBRI, ASII, BMRI and BBNI, 85.66% of IHSG's gain"
+   "value": "+245.02 points",
+   "note": "BBCA, BBRI, ASII, BMRI and BBNI, 72.65% of IHSG's gain"
   },
   {
    "label": "Official foreign net, November",
-   "value": "−Rp1,933bn",
-   "note": "Sum of the daily nets from 2 to 27 November. Foreign buying in the last week, Rp380bn"
+   "value": "−Rp2,757bn",
+   "note": "Sum of the daily nets from 2 to 30 November. Net selling of Rp824bn on the last day, as MSCI's changes took effect"
   },
   {
    "label": "JISDOR, Rp per USD",
-   "value": "18,375",
-   "note": "1.31% weaker over the month. In dollars IHSG rose about 4.20%"
+   "value": "18,392",
+   "note": "A record on the last day, 1.40% weaker over the month. In dollars IHSG rose about 5.20%"
   }
  ],
  "sources": {
@@ -40,9 +40,9 @@
    "note": "Owner-supplied ws_261127. Page 1 activity and range, page 2 foreign flow, page 7 sector and board indices, page 8 global comparison, read from the rendered images."
   },
   "daily": {
-   "label": "IDX Daily Statistics, 2 to 27 November 2026",
+   "label": "IDX Daily Statistics, 2 to 30 November 2026",
    "url": "https://www.idx.co.id/en/market-data/statistical-reports/statistics",
-   "note": "Owner-supplied daily files for every November trading day, already frozen week by week. Page 1 closes, foreign net and the USD/IDR BI rate."
+   "note": "Owner-supplied daily files for every November trading day. Page 1 closes, foreign net and the USD/IDR BI rate. For 30 November, ds_261130 page 4 index leaders and page 7 world table were read from the rendered images."
   },
   "observations": {
    "label": "Frozen week, 23 to 27 November",
@@ -55,14 +55,14 @@
    "note": "The three earlier frozen weeks of the month, each with 23 passed checks."
   },
   "stockSummary": {
-   "label": "IDX stock summary, 30 October and every November trading day to 27 November",
+   "label": "IDX stock summary, 30 October and every November trading day",
    "url": "https://www.idx.co.id/en/market-data/trading-summary/stock-summary",
-   "note": "Read on idx.co.id on 30 November. Each day's index points rebuild IHSG's daily change to 0.002 point."
+   "note": "Read on idx.co.id on 30 November, and for 30 November on 1 December. Each day's index points rebuild IHSG's daily change to 0.002 point."
   },
   "stocksMonth": {
    "label": "Frozen stock file for November",
-   "url": "https://longhandresearch.github.io/weekly/idx-month-stocks-2026-11-27.csv",
-   "note": "Every IHSG member on 27 November: points over the month, price change, estimated foreign net, market value and trading value."
+   "url": "https://longhandresearch.github.io/weekly/idx-month-stocks-2026-11-30.csv",
+   "note": "Every IHSG member on 30 November: points over the month, price change, estimated foreign net, market value and trading value."
   },
   "markets": {
    "label": "Frozen seven-market file",
@@ -72,12 +72,12 @@
   "stoxx": {
    "label": "STOXX, Euro Stoxx 50 daily history",
    "url": "https://www.stoxx.com/document/Indices/Current/HistoricalData/h_3msx5e.txt",
-   "note": "Read 30 November."
+   "note": "Read 1 December."
   },
   "fred": {
    "label": "FRED, Dow Jones, Nasdaq Composite, Nasdaq 100 and S&P 500 daily closes",
    "url": "https://fred.stlouisfed.org/series/DJIA",
-   "note": "Read 30 November. The S&P 500 series stopped at 25 November when read."
+   "note": "Read 1 December. FRED had published the S&P 500 and the two Nasdaq indices only to 27 November."
   },
   "ecb": {
    "label": "European Central Bank, euro reference rates",
@@ -87,7 +87,7 @@
   "fredTwd": {
    "label": "FRED, New Taiwan dollars per US dollar (H.10)",
    "url": "https://fred.stlouisfed.org/series/DEXTAUS",
-   "note": "Latest published value 20 November when read."
+   "note": "Latest published value 23 November when read."
   },
   "prior": {
    "label": "Longhand, IHSG weekly for 16 to 20 November 2026",
@@ -107,7 +107,7 @@
   "jisdor": {
    "label": "Bank Indonesia JISDOR",
    "url": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx",
-   "note": "The USD/IDR BI line on each IDX daily file. 18,278 on 20 November was a record, so the higher readings of 25 and 26 November are new records."
+   "note": "The USD/IDR BI line on each IDX daily file. 18,278 on 20 November was a record, so the higher readings of 25 and 26 November are new records. 18,392 on 30 November is above 18,390, so it is a record too."
   },
   "technozRupiah": {
    "label": "Bloomberg Technoz, rupiah closes firmer after the BI-Rate rise, 18 November 2026",
@@ -185,7 +185,7 @@
    "note": "Single outlet read for the Indonesian names. Changes take effect at the 30 November close."
   },
   "spxOffice": {
-   "label": "Yahoo Finance S&P 500 history, as stored in the owner's Longhand Office on 29 November 2026. Used only for the 27 November close, 7,297.49, which FRED had not published. It matches FRED on all 21 days both have from 1 October to 25 November",
+   "label": "Yahoo Finance S&P 500 history, as stored in the owner's Longhand Office on 1 December 2026. Used only for the 30 November close, 7,344.73, which FRED had not published. It matches FRED on every day both have from 1 October to 27 November",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/history/"
   },
   "usFile": {
@@ -194,24 +194,24 @@
    "note": "Dow members, divisor and points, S&P 500 closes, sector and size funds, yields, volatility and oil, with the hash of every source file."
   },
   "officeUs": {
-   "label": "Yahoo Finance closes and shares outstanding for S&P 500 stocks and for the SPY, QQQ and IWM funds, as stored in the owner's Longhand Office on 29 November 2026",
+   "label": "Yahoo Finance closes and shares outstanding for S&P 500 stocks and for the SPY, QQQ and IWM funds, as stored in the owner's Longhand Office on 1 December 2026",
    "url": "https://finance.yahoo.com/",
    "note": "Unadjusted closes. The 30 Dow closes add, through one divisor, to FRED's Dow Jones every day of the month."
   },
   "treasury": {
    "label": "US Treasury, daily par yield curve rates, October and November 2026",
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611",
-   "note": "Read 30 November."
+   "note": "Read 1 December."
   },
   "fredVix": {
    "label": "FRED, CBOE Volatility Index (VIXCLS)",
    "url": "https://fred.stlouisfed.org/series/VIXCLS",
-   "note": "Read 30 November."
+   "note": "Read 1 December."
   },
   "fredWti": {
    "label": "FRED, crude oil prices, West Texas Intermediate (DCOILWTICO)",
    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
-   "note": "Read 30 November. The series stopped at 24 November when read."
+   "note": "Read 1 December. The series stopped at 24 November when read."
   },
   "spdr": {
    "label": "State Street, daily holdings of the eleven Select Sector SPDR funds, as of 25 November 2026",
@@ -222,6 +222,16 @@
    "label": "S&P Dow Jones Indices, Alphabet set to join the Dow Jones Industrial Average, 23 June 2026",
    "url": "https://press.spglobal.com/2026-06-23-Alphabet-Set-to-Join-and-Honeywell-International-to-Remain-in-Dow-Jones-Industrial-Average",
    "note": "Alphabet replaced Verizon from 29 June 2026. Read 30 November."
+  },
+  "day30": {
+   "label": "Frozen last trading day, 30 November",
+   "note": "IDX daily statistics for 30 November with the file hash, the 522 IHSG members from the stock summary, the index summary and the world table.",
+   "url": "https://longhandresearch.github.io/weekly/idx-day-2026-11-30.json"
+  },
+  "nasdaq": {
+   "label": "Nasdaq, Nasdaq 100 and Nasdaq Composite index quotes, 30 November 2026",
+   "note": "Read 1 December, before FRED had published 30 November. Nasdaq's previous closes equal FRED's 27 November closes.",
+   "url": "https://www.nasdaq.com/market-activity/index/ndx"
   }
  },
  "observations": {
@@ -330,6 +340,11 @@
     "date": "2026-11-27",
     "close": 5338.457,
     "label": "27 Nov"
+   },
+   {
+    "date": "2026-11-30",
+    "close": 5394.297,
+    "label": "30 Nov"
    }
   ],
   "foreignFlow": [
@@ -432,6 +447,11 @@
     "date": "2026-11-27",
     "netBn": 1007.1,
     "label": "27 Nov"
+   },
+   {
+    "date": "2026-11-30",
+    "netBn": -824.24,
+    "label": "30 Nov"
    }
   ],
   "jisdor": [
@@ -518,102 +538,156 @@
    {
     "date": "2026-11-27",
     "rate": 18375
+   },
+   {
+    "date": "2026-11-30",
+    "rate": 18392
    }
   ],
   "stocks": [
    {
     "ticker": "BBCA",
-    "points": 98.52
-   },
-   {
-    "ticker": "BBRI",
-    "points": 50.88
+    "points": 93.54
    },
    {
     "ticker": "ASII",
     "points": 48.63
    },
    {
+    "ticker": "BBRI",
+    "points": 45.54
+   },
+   {
     "ticker": "BMRI",
-    "points": 30.73
+    "points": 42.39
    },
    {
     "ticker": "BBNI",
-    "points": 12.29
+    "points": 14.92
    },
    {
-    "ticker": "ICBP",
-    "points": 10.75
-   },
-   {
-    "ticker": "AADI",
-    "points": -3.64
+    "ticker": "BUMI",
+    "points": 14.54
    },
    {
     "ticker": "JPFA",
-    "points": -4.01
+    "points": -3.5
+   },
+   {
+    "ticker": "AADI",
+    "points": -3.75
    },
    {
     "ticker": "TINS",
-    "points": -5.17
+    "points": -4.38
+   },
+   {
+    "ticker": "AMMN",
+    "points": -5.21
    },
    {
     "ticker": "EMAS",
     "points": -8.05
    },
    {
-    "ticker": "AMMN",
-    "points": -14.35
-   },
-   {
     "ticker": "BRPT",
-    "points": -20.17
+    "points": -21.72
    }
   ],
+  "bridge": {
+   "unit": "IHSG points",
+   "start": {
+    "label": "30 Oct",
+    "value": 5057.05
+   },
+   "end": {
+    "label": "30 Nov",
+    "value": 5394.297
+   },
+   "steps": [
+    {
+     "name": "BBCA",
+     "v": 93.54
+    },
+    {
+     "name": "ASII",
+     "v": 48.632
+    },
+    {
+     "name": "BBRI",
+     "v": 45.542
+    },
+    {
+     "name": "BMRI",
+     "v": 42.39
+    },
+    {
+     "name": "BBNI",
+     "v": 14.919
+    },
+    {
+     "name": "247 others",
+     "sub": "added",
+     "v": 178.181,
+     "count": 247
+    },
+    {
+     "name": "199 others",
+     "sub": "took away",
+     "v": -96.807,
+     "count": 199
+    },
+    {
+     "name": "Left the index",
+     "sub": "and rounding",
+     "v": 10.85
+    }
+   ]
+  },
   "monthSectors": [
    {
-    "name": "Industrials",
-    "weekly": 6.08
+    "name": "Financials",
+    "weekly": 6.54
    },
    {
-    "name": "Financials",
-    "weekly": 5.79
+    "name": "Industrials",
+    "weekly": 5.31
    },
    {
     "name": "Consumer non-cyclicals",
-    "weekly": 4.06
-   },
-   {
-    "name": "Transport and logistics",
-    "weekly": 0.51
-   },
-   {
-    "name": "Consumer cyclicals",
-    "weekly": -0.03
+    "weekly": 5.09
    },
    {
     "name": "Energy",
-    "weekly": -0.2
+    "weekly": 2.47
+   },
+   {
+    "name": "Consumer cyclicals",
+    "weekly": 0.97
+   },
+   {
+    "name": "Transport and logistics",
+    "weekly": 0.52
    },
    {
     "name": "Healthcare",
-    "weekly": -0.43
-   },
-   {
-    "name": "Property",
-    "weekly": -2.13
-   },
-   {
-    "name": "Basic materials",
-    "weekly": -3.21
+    "weekly": -0.13
    },
    {
     "name": "Infrastructure",
-    "weekly": -3.23
+    "weekly": -0.62
+   },
+   {
+    "name": "Basic materials",
+    "weekly": -1.33
+   },
+   {
+    "name": "Property",
+    "weekly": -1.39
    },
    {
     "name": "Technology",
-    "weekly": -9.37
+    "weekly": -10.81
    }
   ],
   "markets": [
@@ -622,13 +696,13 @@
     "name": "Indonesia",
     "index": "IHSG",
     "short": "IHSG",
-    "monthPct": 5.56,
-    "usdPct": 4.2,
+    "monthPct": 6.67,
+    "usdPct": 5.2,
     "fx": {
      "pair": "IDR per USD",
      "from": 18138,
-     "to": 18375,
-     "movePct": 1.31
+     "to": 18392,
+     "movePct": 1.4
     },
     "rebased": [
      {
@@ -655,6 +729,11 @@
       "date": "2026-11-27",
       "label": "27 Nov",
       "value": 105.565
+     },
+     {
+      "date": "2026-11-30",
+      "label": "30 Nov",
+      "value": 106.669
      }
     ]
    },
@@ -663,15 +742,15 @@
     "name": "Taiwan",
     "index": "TAIEX",
     "short": "TAIEX",
-    "monthPct": -13.06,
-    "usdPct": -14.06,
+    "monthPct": -9.05,
+    "usdPct": -9.83,
     "fx": {
      "pair": "TWD per USD",
      "from": 32.59,
-     "to": 32.97,
-     "movePct": 1.17,
-     "toDate": "2026-11-20",
-     "toLabel": "20 Nov"
+     "to": 32.87,
+     "movePct": 0.86,
+     "toDate": "2026-11-23",
+     "toLabel": "23 Nov"
     },
     "rebased": [
      {
@@ -698,6 +777,11 @@
       "date": "2026-11-27",
       "label": "27 Nov",
       "value": 86.942
+     },
+     {
+      "date": "2026-11-30",
+      "label": "30 Nov",
+      "value": 90.949
      }
     ]
    },
@@ -706,13 +790,13 @@
     "name": "South Korea",
     "index": "KOSPI",
     "short": "KOSPI",
-    "monthPct": -14.22,
-    "usdPct": -14.2,
+    "monthPct": -8.89,
+    "usdPct": -8.59,
     "fx": {
      "pair": "KRW per USD",
      "from": 1335.2667,
-     "to": 1334.9001,
-     "movePct": -0.03
+     "to": 1330.8886,
+     "movePct": -0.33
     },
     "rebased": [
      {
@@ -739,6 +823,11 @@
       "date": "2026-11-27",
       "label": "27 Nov",
       "value": 85.777
+     },
+     {
+      "date": "2026-11-30",
+      "label": "30 Nov",
+      "value": 91.108
      }
     ]
    },
@@ -747,13 +836,13 @@
     "name": "Japan",
     "index": "Nikkei 225",
     "short": "Nikkei",
-    "monthPct": -7.23,
-    "usdPct": -8.57,
+    "monthPct": -5.09,
+    "usdPct": -6.51,
     "fx": {
      "pair": "JPY per USD",
      "from": 157.2503,
-     "to": 159.5418,
-     "movePct": 1.46
+     "to": 159.6383,
+     "movePct": 1.52
     },
     "rebased": [
      {
@@ -780,6 +869,11 @@
       "date": "2026-11-27",
       "label": "27 Nov",
       "value": 92.765
+     },
+     {
+      "date": "2026-11-30",
+      "label": "30 Nov",
+      "value": 94.913
      }
     ]
    },
@@ -788,13 +882,13 @@
     "name": "China",
     "index": "Shanghai Composite",
     "short": "Shanghai",
-    "monthPct": 0.21,
-    "usdPct": 0.18,
+    "monthPct": 2.1,
+    "usdPct": 2.1,
     "fx": {
      "pair": "CNY per USD",
      "from": 6.6529,
-     "to": 6.6544,
-     "movePct": 0.02
+     "to": 6.6525,
+     "movePct": -0.01
     },
     "rebased": [
      {
@@ -821,6 +915,11 @@
       "date": "2026-11-27",
       "label": "27 Nov",
       "value": 100.208
+     },
+     {
+      "date": "2026-11-30",
+      "label": "30 Nov",
+      "value": 102.097
      }
     ]
    },
@@ -829,13 +928,13 @@
     "name": "Euro area",
     "index": "Euro Stoxx 50",
     "short": "Stoxx 50",
-    "monthPct": -0.69,
-    "usdPct": -2.6,
+    "monthPct": -0.64,
+    "usdPct": -3.11,
     "fx": {
      "pair": "EUR per USD",
      "from": 0.8951,
-     "to": 0.9127,
-     "movePct": 1.97
+     "to": 0.9179,
+     "movePct": 2.55
     },
     "rebased": [
      {
@@ -862,6 +961,11 @@
       "date": "2026-11-27",
       "label": "27 Nov",
       "value": 99.313
+     },
+     {
+      "date": "2026-11-30",
+      "label": "30 Nov",
+      "value": 99.36
      }
     ]
    },
@@ -870,7 +974,7 @@
     "name": "United States",
     "index": "S&P 500",
     "short": "S&P 500",
-    "monthPct": -3.73,
+    "monthPct": -3.1,
     "usdPct": null,
     "fx": null,
     "rebased": [
@@ -898,26 +1002,31 @@
       "date": "2026-11-27",
       "label": "27 Nov",
       "value": 96.272
+     },
+     {
+      "date": "2026-11-30",
+      "label": "30 Nov",
+      "value": 96.895
      }
     ],
     "also": [
      {
       "index": "Dow Jones",
-      "pct": -1.92,
-      "toDate": "2026-11-27",
-      "toLabel": "27 Nov"
+      "pct": -1.83,
+      "toDate": "2026-11-30",
+      "toLabel": "30 Nov"
      },
      {
       "index": "Nasdaq Composite",
-      "pct": -5.14,
-      "toDate": "2026-11-27",
-      "toLabel": "27 Nov"
+      "pct": -3.77,
+      "toDate": "2026-11-30",
+      "toLabel": "30 Nov"
      },
      {
       "index": "Nasdaq 100",
-      "pct": -5.84,
-      "toDate": "2026-11-27",
-      "toLabel": "27 Nov"
+      "pct": -4.65,
+      "toDate": "2026-11-30",
+      "toLabel": "30 Nov"
      }
     ]
    }
@@ -1022,1071 +1131,1022 @@
     "date": "2026-11-27",
     "label": "27 Nov",
     "close": 7297.49
+   },
+   {
+    "date": "2026-11-30",
+    "label": "30 Nov",
+    "close": 7344.73
    }
   ],
   "usUnits": {
    "note": "S&P 500 basket on 30 October: ticker, points of the basket (weight times price change), price change, no foreign column",
    "rows": [
     [
-     "AAPL",
-     0.311,
-     4.04,
-     null
-    ],
-    [
      "AMZN",
-     0.229,
-     5.73,
+     0.306,
+     7.65,
      null
     ],
     [
-     "WMT",
+     "AAPL",
+     0.21,
+     2.72,
+     null
+    ],
+    [
+     "GOOGL",
+     0.139,
+     5.47,
+     null
+    ],
+    [
+     "GOOG",
      0.117,
-     7.79,
+     4.87,
      null
     ],
     [
-     "BRK.B",
-     0.083,
-     7.06,
+     "TSLA",
+     0.085,
+     3.48,
      null
     ],
     [
      "APP",
-     0.079,
-     74.71,
+     0.084,
+     78.95,
      null
     ],
     [
-     "COST",
-     0.058,
-     8.45,
+     "WMT",
+     0.08,
+     5.28,
      null
     ],
     [
-     "HD",
-     0.051,
-     10.01,
+     "BRK.B",
+     0.068,
+     5.83,
      null
     ],
     [
      "META",
-     0.048,
-     2.27,
-     null
-    ],
-    [
-     "DIS",
-     0.043,
-     14.69,
-     null
-    ],
-    [
-     "V",
-     0.042,
-     3.86,
-     null
-    ],
-    [
-     "PG",
-     0.04,
-     6.99,
-     null
-    ],
-    [
-     "MA",
-     0.039,
-     4.54,
+     0.063,
+     3,
      null
     ],
     [
      "GE",
-     0.035,
-     7.34,
+     0.048,
+     9.91,
      null
     ],
     [
-     "MCD",
-     0.027,
-     9.49,
+     "PANW",
+     0.048,
+     10.41,
      null
     ],
     [
-     "SYK",
-     0.025,
-     14.53,
+     "DIS",
+     0.046,
+     15.91,
      null
     ],
     [
-     "QCOM",
-     0.024,
-     8.79,
+     "COST",
+     0.046,
+     6.66,
+     null
+    ],
+    [
+     "PG",
+     0.041,
+     7.05,
+     null
+    ],
+    [
+     "V",
+     0.04,
+     3.67,
+     null
+    ],
+    [
+     "HD",
+     0.04,
+     7.93,
+     null
+    ],
+    [
+     "MA",
+     0.034,
+     4.04,
+     null
+    ],
+    [
+     "ANET",
+     0.026,
+     7.86,
      null
     ],
     [
      "LOW",
      0.024,
-     13.1,
+     13.2,
+     null
+    ],
+    [
+     "MCD",
+     0.022,
+     7.86,
      null
     ],
     [
      "TMUS",
-     0.022,
-     8.79,
+     0.021,
+     8.09,
      null
     ],
     [
-     "KO",
-     0.022,
-     3.53,
+     "SYK",
+     0.02,
+     11.97,
      null
     ],
     [
      "IDXX",
-     0.02,
-     30.48,
+     0.019,
+     28.67,
      null
     ],
     [
      "T",
-     0.019,
-     8.41,
+     0.018,
+     7.89,
      null
     ],
     [
      "VZ",
-     0.018,
-     6.28,
-     null
-    ],
-    [
-     "WELL",
-     0.017,
-     6.43,
-     null
-    ],
-    [
-     "CMCSA",
      0.016,
-     12.32,
+     5.63,
      null
     ],
     [
      "SCHW",
-     0.016,
-     6.83,
-     null
-    ],
-    [
-     "ADP",
-     0.016,
-     8.71,
-     null
-    ],
-    [
-     "PEP",
      0.015,
-     5.29,
+     6.55,
+     null
+    ],
+    [
+     "MCK",
+     0.015,
+     8.25,
+     null
+    ],
+    [
+     "TTWO",
+     0.014,
+     24.95,
+     null
+    ],
+    [
+     "HWM",
+     0.014,
+     11.08,
      null
     ],
     [
      "MSI",
      0.014,
-     10.84,
+     11.23,
      null
     ],
     [
-     "MCK",
+     "MRNA",
      0.014,
-     8.15,
+     9.96,
      null
     ],
     [
-     "LIN",
+     "CMCSA",
      0.013,
-     3.57,
+     10.25,
      null
     ],
     [
-     "MRSH",
+     "ADP",
      0.013,
-     8.68,
+     7.26,
      null
     ],
     [
      "MMM",
-     0.013,
-     9.69,
+     0.012,
+     9.01,
      null
     ],
     [
-     "TTWO",
+     "KO",
      0.012,
-     21.06,
+     1.98,
      null
     ],
     [
      "TGT",
      0.012,
-     11.39,
+     10.76,
      null
     ],
     [
-     "GILD",
+     "WELL",
      0.012,
-     3.7,
+     4.58,
+     null
+    ],
+    [
+     "LIN",
+     0.011,
+     3.13,
      null
     ],
     [
      "CAH",
-     0.012,
-     12.93,
+     0.011,
+     12.11,
      null
     ],
     [
      "EW",
-     0.012,
-     15.2,
+     0.011,
+     14.05,
      null
     ],
     [
      "SHW",
-     0.011,
-     9.21,
-     null
-    ],
-    [
-     "HWM",
-     0.011,
-     9.13,
-     null
-    ],
-    [
-     "ANET",
-     0.011,
-     3.48,
-     null
-    ],
-    [
-     "CMG",
-     0.011,
-     17.03,
-     null
-    ],
-    [
-     "CB",
      0.01,
-     4.64,
+     8.1,
      null
     ],
     [
-     "REGN",
+     "MRSH",
      0.01,
-     6.92,
+     7.04,
      null
     ],
     [
-     "ORLY",
+     "QCOM",
      0.01,
-     9.26,
+     3.6,
      null
     ],
     [
-     "ABNB",
+     "COHR",
      0.01,
-     8.98,
+     15.37,
      null
     ],
     [
-     "AON",
-     0.009,
-     8.32,
-     null
-    ],
-    [
-     "FISV",
-     0.009,
-     22.93,
-     null
-    ],
-    [
-     "SPG",
-     0.009,
-     8.05,
-     null
-    ],
-    [
-     "JNJ",
-     0.009,
-     0.85,
-     null
-    ],
-    [
-     "HCA",
-     0.009,
-     5.87,
-     null
-    ],
-    [
-     "BDX",
-     0.009,
-     10.86,
+     "PEP",
+     0.01,
+     3.53,
      null
     ],
     [
      "SBUX",
+     0.01,
+     5.39,
+     null
+    ],
+    [
+     "CMG",
+     0.01,
+     16.71,
+     null
+    ],
+    [
+     "FTNT",
      0.009,
-     4.95,
+     6.13,
      null
     ],
     [
      "MAR",
      0.009,
-     5.44,
+     5.42,
+     null
+    ],
+    [
+     "ABNB",
+     0.009,
+     8.35,
+     null
+    ],
+    [
+     "CB",
+     0.008,
+     3.6,
+     null
+    ],
+    [
+     "CME",
+     0.008,
+     4.63,
      null
     ],
     [
      "ICE",
      0.008,
-     5.71,
+     5.51,
+     null
+    ],
+    [
+     "MPWR",
+     0.008,
+     8.6,
+     null
+    ],
+    [
+     "SPG",
+     0.008,
+     7.11,
+     null
+    ],
+    [
+     "GILD",
+     0.008,
+     2.57,
+     null
+    ],
+    [
+     "BDX",
+     0.008,
+     9.56,
+     null
+    ],
+    [
+     "ORLY",
+     0.008,
+     7.35,
+     null
+    ],
+    [
+     "AON",
+     0.007,
+     6.43,
+     null
+    ],
+    [
+     "APO",
+     0.007,
+     6.68,
+     null
+    ],
+    [
+     "FISV",
+     0.007,
+     17.13,
      null
     ],
     [
      "WM",
-     0.008,
-     5.59,
+     0.007,
+     4.99,
+     null
+    ],
+    [
+     "REGN",
+     0.007,
+     4.5,
      null
     ],
     [
      "CRH",
-     0.007,
-     8.04,
-     null
-    ],
-    [
-     "CHTR",
-     0.007,
-     38.01,
-     null
-    ],
-    [
-     "PGR",
-     0.007,
-     3.4,
-     null
-    ],
-    [
-     "PCAR",
-     0.007,
-     7.91,
-     null
-    ],
-    [
-     "HONA",
-     0.007,
-     8.73,
-     null
-    ],
-    [
-     "FERG",
-     0.007,
-     9.73,
-     null
-    ],
-    [
-     "AMGN",
-     0.007,
-     1.73,
-     null
-    ],
-    [
-     "COR",
-     0.007,
-     7.1,
-     null
-    ],
-    [
-     "BSX",
-     0.007,
-     7.79,
+     0.006,
+     6.24,
      null
     ],
     [
      "AJG",
      0.006,
-     5.95,
+     5.13,
      null
     ],
     [
-     "APO",
+     "PH",
      0.006,
-     6.16,
+     3.45,
      null
     ],
     [
-     "CPAY",
+     "UPS",
      0.006,
-     14.31,
+     4.91,
      null
     ],
     [
-     "MDLZ",
+     "HCA",
      0.006,
-     4.36,
+     3.69,
      null
     ],
     [
-     "GEHC",
+     "BSX",
      0.006,
-     10.51,
+     6.72,
      null
     ],
     [
-     "TJX",
+     "RCL",
      0.006,
-     2.47,
-     null
-    ],
-    [
-     "AZO",
-     0.006,
-     7.24,
-     null
-    ],
-    [
-     "BLK",
-     0.005,
-     1.69,
-     null
-    ],
-    [
-     "CME",
-     0.005,
-     3.29,
-     null
-    ],
-    [
-     "ALL",
-     0.005,
-     4.86,
+     4.48,
      null
     ],
     [
      "WTW",
      0.005,
-     10.92,
+     9.78,
      null
     ],
     [
-     "UPS",
+     "CPAY",
      0.005,
-     4.05,
-     null
-    ],
-    [
-     "CTAS",
-     0.005,
-     3.99,
+     13.01,
      null
     ],
     [
      "HON",
      0.005,
-     4.65,
+     4.51,
      null
     ],
     [
      "GWW",
      0.005,
-     5.35,
+     5.39,
      null
     ],
     [
-     "DAL",
+     "PCAR",
      0.005,
-     5.83,
+     5.53,
      null
     ],
     [
-     "HPQ",
+     "HONA",
      0.005,
-     11.71,
+     6.87,
      null
     ],
     [
-     "CL",
+     "FERG",
      0.005,
-     4.69,
+     7.23,
      null
     ],
     [
-     "O",
+     "COR",
      0.005,
-     6.29,
+     5.44,
      null
     ],
     [
-     "CBRE",
+     "GEHC",
      0.005,
-     8.5,
+     8.66,
      null
     ],
     [
-     "DUK",
-     0.005,
-     3.55,
-     null
-    ],
-    [
-     "ABT",
-     0.005,
-     1.76,
-     null
-    ],
-    [
-     "YUM",
-     0.005,
-     7.45,
-     null
-    ],
-    [
-     "ECL",
+     "BLK",
      0.004,
-     2.87,
+     1.42,
      null
     ],
     [
      "BX",
      0.004,
-     2.91,
+     2.7,
      null
     ],
     [
-     "UBER",
+     "CBOE",
      0.004,
-     2.11,
+     6.89,
+     null
+    ],
+    [
+     "CTAS",
+     0.004,
+     2.72,
      null
     ],
     [
      "RSG",
      0.004,
-     3.78,
+     3.15,
      null
     ],
     [
-     "WAB",
+     "DAL",
      0.004,
-     5.92,
+     4.59,
      null
     ],
     [
-     "CPRT",
+     "CL",
      0.004,
-     10.19,
+     3.58,
      null
     ],
     [
-     "FTNT",
+     "MDLZ",
      0.004,
-     2.5,
-     null
-    ],
-    [
-     "MPWR",
-     0.004,
-     4.41,
-     null
-    ],
-    [
-     "COHR",
-     0.004,
-     6.4,
-     null
-    ],
-    [
-     "DLTR",
-     0.004,
-     10.95,
-     null
-    ],
-    [
-     "HSY",
-     0.004,
-     10.36,
-     null
-    ],
-    [
-     "KHC",
-     0.004,
-     8.83,
-     null
-    ],
-    [
-     "PSA",
-     0.004,
-     4.14,
+     3.11,
      null
     ],
     [
      "VMRK",
      0.004,
-     5.91,
+     5.22,
+     null
+    ],
+    [
+     "O",
+     0.004,
+     4.73,
+     null
+    ],
+    [
+     "CBRE",
+     0.004,
+     7.02,
      null
     ],
     [
      "NEE",
      0.004,
-     1.48,
+     1.54,
+     null
+    ],
+    [
+     "DUK",
+     0.004,
+     2.74,
      null
     ],
     [
      "PCG",
      0.004,
-     9.48,
-     null
-    ],
-    [
-     "MRNA",
-     0.004,
-     3.12,
+     8.65,
      null
     ],
     [
      "HLT",
      0.004,
-     3.65,
+     3.34,
      null
     ],
     [
      "GRMN",
      0.004,
-     5.42,
+     5.26,
      null
     ],
     [
-     "DHI",
+     "YUM",
      0.004,
-     7.4,
+     5.93,
      null
     ],
     [
      "DRI",
      0.004,
-     10.49,
+     10.94,
      null
     ],
     [
-     "VMC",
+     "ECL",
      0.003,
-     4.91,
+     2.22,
      null
     ],
     [
-     "BNY",
+     "KKR",
      0.003,
-     1.73,
-     null
-    ],
-    [
-     "TRV",
-     0.003,
-     2.79,
-     null
-    ],
-    [
-     "AFL",
-     0.003,
-     2.87,
+     2.16,
      null
     ],
     [
      "PYPL",
      0.003,
-     3.74,
+     3.77,
+     null
+    ],
+    [
+     "NDAQ",
+     0.003,
+     2.97,
      null
     ],
     [
      "PRU",
      0.003,
-     4.83,
-     null
-    ],
-    [
-     "HIG",
-     0.003,
-     5.27,
-     null
-    ],
-    [
-     "CBOE",
-     0.003,
-     4.65,
+     4.22,
      null
     ],
     [
      "ARES",
      0.003,
-     6.48,
+     7.59,
      null
     ],
     [
-     "CINF",
+     "ITW",
      0.003,
-     6.58,
+     2.3,
      null
     ],
     [
-     "WRB",
+     "TDG",
      0.003,
-     7.38,
+     3.29,
      null
     ],
     [
-     "FAST",
+     "WAB",
      0.003,
-     2.89,
-     null
-    ],
-    [
-     "PAYX",
-     0.003,
-     5.36,
+     4.84,
      null
     ],
     [
      "VLTO",
      0.003,
-     8.06,
+     7.19,
      null
     ],
     [
      "IR",
      0.003,
-     6.32,
+     7.01,
      null
     ],
     [
-     "ROP",
+     "CPRT",
      0.003,
-     3.83,
+     6.04,
      null
     ],
     [
-     "VTR",
+     "HPQ",
      0.003,
-     4.47,
+     6.53,
+     null
+    ],
+    [
+     "HSY",
+     0.003,
+     7.52,
      null
     ],
     [
      "EXR",
      0.003,
-     6.91,
+     5.57,
      null
     ],
     [
      "AWK",
      0.003,
-     6.5,
+     5.65,
      null
     ],
     [
-     "RMD",
+     "A",
      0.003,
-     5.64,
+     3.65,
      null
     ],
     [
-     "BKNG",
+     "CVNA",
      0.003,
-     1.53,
+     3.95,
      null
     ],
     [
-     "RCL",
-     0.003,
-     2.66,
-     null
-    ],
-    [
-     "PPG",
+     "VMC",
      0.002,
-     4.48,
+     3.44,
      null
     ],
     [
      "LYV",
      0.002,
-     2.53,
+     3.32,
      null
     ],
     [
-     "KKR",
+     "FOXA",
      0.002,
-     1.47,
+     5.68,
      null
     ],
     [
-     "NDAQ",
+     "TKO",
      0.002,
-     2.74,
+     9.39,
+     null
+    ],
+    [
+     "TRV",
+     0.002,
+     1.87,
+     null
+    ],
+    [
+     "ALL",
+     0.002,
+     2.34,
+     null
+    ],
+    [
+     "AFL",
+     0.002,
+     1.93,
      null
     ],
     [
      "MSCI",
      0.002,
-     2.25,
+     2.37,
      null
     ],
     [
      "AMP",
      0.002,
-     3.32,
+     2.76,
      null
     ],
     [
-     "ACGL",
+     "HIG",
      0.002,
-     3.73,
+     3.45,
+     null
+    ],
+    [
+     "IBKR",
+     0.002,
+     2.8,
+     null
+    ],
+    [
+     "CINF",
+     0.002,
+     4.8,
      null
     ],
     [
      "RJF",
      0.002,
-     5.04,
+     3.96,
      null
     ],
     [
-     "PH",
+     "WRB",
      0.002,
-     1.39,
+     5.27,
      null
     ],
     [
-     "ITW",
+     "UBER",
      0.002,
-     2.01,
+     0.9,
      null
     ],
     [
-     "TDG",
+     "FAST",
      0.002,
-     2.49,
+     1.83,
      null
     ],
     [
-     "UAL",
+     "PAYX",
      0.002,
-     3.69,
+     2.84,
      null
     ],
     [
      "OTIS",
      0.002,
-     4.95,
+     3.85,
      null
     ],
     [
-     "TEL",
+     "ROP",
      0.002,
-     2.25,
+     3.33,
      null
     ],
     [
      "VRSN",
      0.002,
-     4.23,
+     5.22,
      null
     ],
     [
-     "KR",
+     "OKTA",
      0.002,
-     3.89,
+     3.82,
      null
     ],
     [
      "DG",
      0.002,
-     4.94,
+     4.29,
      null
     ],
     [
-     "SO",
+     "EL",
      0.002,
-     1.42,
+     5.23,
+     null
+    ],
+    [
+     "KHC",
+     0.002,
+     4.15,
+     null
+    ],
+    [
+     "PSA",
+     0.002,
+     2.58,
+     null
+    ],
+    [
+     "VTR",
+     0.002,
+     3.25,
      null
     ],
     [
      "D",
      0.002,
-     1.98,
-     null
-    ],
-    [
-     "XEL",
-     0.002,
-     2.07,
-     null
-    ],
-    [
-     "ED",
-     0.002,
-     3.03,
-     null
-    ],
-    [
-     "WEC",
-     0.002,
-     2.59,
-     null
-    ],
-    [
-     "AEE",
-     0.002,
-     3.9,
-     null
-    ],
-    [
-     "A",
-     0.002,
-     2.96,
+     2.28,
      null
     ],
     [
      "BIIB",
      0.002,
-     4.17,
+     2.87,
      null
     ],
     [
-     "ZTS",
+     "RMD",
      0.002,
-     3.42,
-     null
-    ],
-    [
-     "DXCM",
-     0.002,
-     3.48,
+     4.03,
      null
     ],
     [
      "DGX",
      0.002,
-     4.55,
+     4.44,
      null
     ],
     [
-     "CVNA",
+     "BKNG",
      0.002,
-     2.62,
+     1.19,
+     null
+    ],
+    [
+     "AZO",
+     0.002,
+     3.04,
+     null
+    ],
+    [
+     "DHI",
+     0.002,
+     3.92,
      null
     ],
     [
      "APD",
      0.001,
-     0.84,
+     0.56,
      null
     ],
     [
-     "FOXA",
+     "BNY",
      0.001,
-     3.76,
-     null
-    ],
-    [
-     "TKO",
-     0.001,
-     7.21,
+     0.8,
      null
     ],
     [
      "MET",
      0.001,
-     1.05,
-     null
-    ],
-    [
-     "AIG",
-     0.001,
-     0.79,
+     0.84,
      null
     ],
     [
      "XYZ",
      0.001,
-     1.92,
+     1.08,
      null
     ],
     [
-     "IBKR",
+     "ACGL",
      0.001,
-     1.73,
+     2.59,
      null
     ],
     [
-     "NOC",
+     "TT",
      0.001,
      0.7,
      null
     ],
     [
+     "FDX",
+     0.001,
+     0.88,
+     null
+    ],
+    [
      "CARR",
      0.001,
-     1.72,
+     1.62,
+     null
+    ],
+    [
+     "UAL",
+     0.001,
+     2.45,
      null
     ],
     [
      "ODFL",
      0.001,
-     2,
+     1.93,
      null
     ],
     [
-     "PANW",
+     "TEL",
      0.001,
-     0.24,
+     0.8,
      null
     ],
     [
-     "ADSK",
+     "SO",
      0.001,
-     0.91,
+     0.74,
      null
     ],
     [
-     "KMB",
+     "XEL",
      0.001,
-     1.08,
+     1.2,
      null
     ],
     [
-     "EL",
+     "ED",
      0.001,
-     2.55,
+     2.1,
      null
     ],
     [
-     "VICI",
+     "WEC",
      0.001,
-     2.7,
+     1.57,
      null
     ],
     [
-     "EXC",
+     "AEE",
      0.001,
-     1.08,
-     null
-    ],
-    [
-     "PEG",
-     0.001,
-     1.33,
+     3.12,
      null
     ],
     [
      "DTE",
      0.001,
-     1.78,
+     1.44,
+     null
+    ],
+    [
+     "WAT",
+     0.001,
+     1.77,
+     null
+    ],
+    [
+     "ZTS",
+     0.001,
+     2.04,
+     null
+    ],
+    [
+     "MTD",
+     0.001,
+     1.71,
      null
     ],
     [
@@ -2096,1535 +2156,1571 @@
      null
     ],
     [
-     "TSLA",
+     "ULTA",
      0.001,
-     0.05,
-     null
-    ],
-    [
-     "NEM",
-     0,
-     0.24,
+     1.46,
      null
     ],
     [
      "MLM",
      0,
-     0.4,
+     0.68,
      null
     ],
     [
-     "USB",
+     "PGR",
      0,
-     -0.27,
+     0.16,
+     null
+    ],
+    [
+     "AIG",
+     0,
+     0.05,
      null
     ],
     [
      "NTRS",
      0,
-     0.11,
+     -0.07,
      null
     ],
     [
-     "DOV",
+     "NOC",
      0,
-     -0.39,
+     0.19,
      null
     ],
     [
-     "OKTA",
+     "APH",
      0,
-     -0.37,
+     -0.03,
      null
     ],
     [
-     "SYY",
+     "KMB",
      0,
-     0.49,
+     -0.13,
+     null
+    ],
+    [
+     "KR",
+     0,
+     0.45,
+     null
+    ],
+    [
+     "EXC",
+     0,
+     -0.5,
+     null
+    ],
+    [
+     "PEG",
+     0,
+     0.47,
      null
     ],
     [
      "ATO",
      0,
-     0.44,
+     -0.64,
      null
     ],
     [
      "FE",
      0,
-     0.92,
+     0.13,
      null
     ],
     [
-     "WAT",
+     "AMGN",
      0,
-     -0.4,
+     0.11,
      null
     ],
     [
-     "MTD",
+     "ABT",
      0,
-     0.34,
+     0.03,
+     null
+    ],
+    [
+     "HUM",
+     0,
+     -0.34,
+     null
+    ],
+    [
+     "DXCM",
+     0,
+     0.27,
      null
     ],
     [
      "F",
      0,
-     0.65,
+     0.49,
      null
     ],
     [
-     "TFC",
-     -0.001,
-     -0.59,
+     "CCL",
+     0,
+     -0.66,
      null
     ],
     [
      "MTB",
      -0.001,
-     -1.74,
+     -2.99,
      null
     ],
     [
-     "TT",
+     "BA",
      -0.001,
-     -0.94,
+     -0.31,
      null
     ],
     [
-     "FDX",
+     "NXPI",
      -0.001,
-     -0.54,
+     -0.72,
      null
     ],
     [
      "TDY",
      -0.001,
-     -1.93,
+     -1.44,
      null
     ],
     [
      "CTSH",
      -0.001,
-     -2.6,
+     -2.64,
      null
     ],
     [
-     "KDP",
+     "SYY",
      -0.001,
-     -1.09,
+     -1.83,
      null
     ],
     [
-     "ISRG",
+     "BMY",
      -0.001,
-     -0.42,
+     -0.53,
      null
     ],
     [
-     "CCL",
+     "CNC",
      -0.001,
-     -2.36,
+     -2.78,
+     null
+    ],
+    [
+     "NEM",
+     -0.002,
+     -0.98,
      null
     ],
     [
      "SPGI",
      -0.002,
-     -1.14,
+     -0.96,
      null
     ],
     [
-     "MCO",
+     "USB",
      -0.002,
-     -1.21,
+     -1.3,
+     null
+    ],
+    [
+     "TFC",
+     -0.002,
+     -1.93,
      null
     ],
     [
      "STT",
      -0.002,
-     -2.99,
+     -3.5,
      null
     ],
     [
-     "HBAN",
+     "RTX",
      -0.002,
-     -4.69,
+     -0.39,
      null
     ],
     [
      "CSX",
      -0.002,
-     -1.17,
+     -1.4,
      null
     ],
     [
      "EMR",
      -0.002,
-     -1.61,
+     -1.35,
      null
     ],
     [
-     "NXPI",
+     "AME",
      -0.002,
-     -2.47,
+     -2.09,
      null
     ],
     [
-     "VYLR",
+     "EME",
      -0.002,
-     -2.51,
+     -4.18,
      null
     ],
     [
      "PLD",
      -0.002,
-     -0.8,
+     -1.02,
      null
     ],
     [
      "AMT",
      -0.002,
-     -1.52,
+     -1.71,
      null
     ],
     [
-     "AEP",
+     "CCI",
      -0.002,
-     -1.95,
+     -4.08,
      null
     ],
     [
      "ETR",
      -0.002,
-     -1.96,
+     -2.01,
      null
     ],
     [
-     "MDT",
+     "ISRG",
      -0.002,
-     -1.17,
+     -0.74,
      null
     ],
     [
-     "HUM",
-     -0.002,
-     -2.18,
-     null
-    ],
-    [
-     "CNC",
-     -0.002,
-     -3.9,
-     null
-    ],
-    [
-     "ROST",
-     -0.002,
-     -1.78,
+     "NFLX",
+     -0.003,
+     -0.81,
      null
     ],
     [
      "EQT",
      -0.003,
-     -6.36,
+     -6.12,
      null
     ],
     [
      "AXP",
      -0.003,
-     -0.85,
+     -1.02,
      null
     ],
     [
-     "PNC",
+     "MCO",
      -0.003,
-     -2.26,
+     -2.27,
      null
     ],
     [
      "FITB",
      -0.003,
-     -3.34,
+     -4.66,
      null
     ],
     [
-     "RTX",
+     "HBAN",
      -0.003,
-     -0.66,
+     -5.58,
      null
     ],
     [
      "LHX",
      -0.003,
-     -4.15,
+     -3.67,
      null
     ],
     [
-     "EME",
+     "ADSK",
      -0.003,
-     -6.56,
+     -3.23,
      null
     ],
     [
-     "MO",
+     "AEP",
      -0.003,
-     -1.46,
+     -2.45,
      null
     ],
     [
-     "CCI",
+     "IQV",
      -0.003,
-     -5.06,
+     -4.73,
      null
     ],
     [
-     "GM",
+     "TJX",
      -0.003,
-     -2.52,
-     null
-    ],
-    [
-     "NKE",
-     -0.003,
-     -3.49,
+     -1.11,
      null
     ],
     [
      "GD",
      -0.004,
-     -2.48,
+     -2.55,
      null
     ],
     [
-     "AME",
+     "FIX",
      -0.004,
-     -4.47,
+     -6.46,
      null
     ],
     [
-     "EQIX",
+     "TWLO",
      -0.004,
-     -2.84,
+     -8.56,
+     null
+    ],
+    [
+     "MO",
+     -0.004,
+     -2.05,
+     null
+    ],
+    [
+     "KDP",
+     -0.004,
+     -4.83,
      null
     ],
     [
      "DHR",
      -0.004,
-     -1.44,
+     -1.4,
      null
     ],
     [
-     "BMY",
+     "MDT",
      -0.004,
-     -2.18,
+     -1.86,
      null
     ],
     [
-     "WFC",
-     -0.005,
-     -1.34,
+     "GM",
+     -0.004,
+     -3.4,
      null
     ],
     [
-     "BA",
+     "NKE",
+     -0.004,
+     -6.21,
+     null
+    ],
+    [
+     "NUE",
      -0.005,
-     -2.51,
+     -5.48,
+     null
+    ],
+    [
+     "PNC",
+     -0.005,
+     -3.44,
+     null
+    ],
+    [
+     "UNP",
+     -0.005,
+     -1.62,
      null
     ],
     [
      "NSC",
      -0.005,
-     -4.45,
+     -4.59,
      null
     ],
     [
-     "WDAY",
+     "BE",
      -0.005,
-     -8.03,
+     -5.29,
      null
     ],
     [
-     "TWLO",
+     "KEYS",
      -0.005,
-     -9.47,
+     -6.48,
      null
     ],
     [
-     "IQV",
+     "VYLR",
      -0.005,
-     -6.71,
+     -6.66,
      null
     ],
     [
-     "NUE",
-     -0.006,
-     -6.25,
+     "EQIX",
+     -0.005,
+     -3,
      null
     ],
     [
-     "STLD",
-     -0.006,
-     -11.48,
+     "IRM",
+     -0.005,
+     -9.8,
+     null
+    ],
+    [
+     "TMO",
+     -0.005,
+     -1.31,
+     null
+    ],
+    [
+     "ILMN",
+     -0.005,
+     -9.75,
      null
     ],
     [
      "KMI",
      -0.006,
-     -5.31,
+     -5.58,
      null
     ],
     [
-     "UNP",
+     "PWR",
      -0.006,
-     -2.01,
+     -3.94,
      null
     ],
     [
-     "FIX",
+     "WDAY",
      -0.006,
-     -8.44,
+     -10.22,
      null
     ],
     [
-     "IRM",
+     "FLEX",
      -0.006,
-     -10.46,
+     -12.96,
      null
     ],
     [
-     "EBAY",
+     "VST",
      -0.006,
-     -6.83,
+     -8.31,
      null
     ],
     [
-     "NFLX",
+     "ROST",
+     -0.006,
+     -5.16,
+     null
+    ],
+    [
+     "EXPE",
+     -0.006,
+     -13.02,
+     null
+    ],
+    [
+     "STLD",
      -0.007,
-     -1.85,
+     -12.5,
+     null
+    ],
+    [
+     "DE",
+     -0.007,
+     -2.45,
      null
     ],
     [
      "ROK",
      -0.007,
-     -9.62,
-     null
-    ],
-    [
-     "KEYS",
-     -0.007,
-     -9.26,
+     -9.29,
      null
     ],
     [
      "ADM",
      -0.007,
-     -11.82,
+     -12.89,
      null
     ],
     [
      "SRE",
      -0.007,
-     -8.15,
-     null
-    ],
-    [
-     "ILMN",
-     -0.007,
-     -12.82,
+     -8.37,
      null
     ],
     [
      "DASH",
      -0.007,
-     -6.2,
+     -6.07,
      null
     ],
     [
-     "EXPE",
-     -0.007,
-     -13.75,
+     "TRGP",
+     -0.008,
+     -7.99,
      null
     ],
     [
      "AXON",
      -0.008,
-     -15.03,
+     -14.33,
      null
     ],
     [
-     "NTAP",
+     "JNJ",
      -0.008,
-     -13.31,
+     -0.82,
      null
     ],
     [
-     "DLR",
+     "EBAY",
      -0.008,
-     -7.49,
-     null
-    ],
-    [
-     "VST",
-     -0.008,
-     -11.36,
-     null
-    ],
-    [
-     "ABBV",
-     -0.008,
-     -1.02,
-     null
-    ],
-    [
-     "TMO",
-     -0.008,
-     -2,
-     null
-    ],
-    [
-     "SLB",
-     -0.009,
-     -7.67,
+     -10.07,
      null
     ],
     [
      "OKE",
      -0.009,
-     -9.61,
+     -9.45,
      null
     ],
     [
-     "DE",
+     "WFC",
      -0.009,
-     -3.14,
-     null
-    ],
-    [
-     "PWR",
-     -0.009,
-     -6.46,
-     null
-    ],
-    [
-     "ADBE",
-     -0.009,
-     -6.17,
-     null
-    ],
-    [
-     "VRTX",
-     -0.009,
-     -4.35,
-     null
-    ],
-    [
-     "ELV",
-     -0.009,
-     -6.39,
-     null
-    ],
-    [
-     "SKYD",
-     -0.01,
-     -16.73,
-     null
-    ],
-    [
-     "BAC",
-     -0.01,
-     -1.88,
-     null
-    ],
-    [
-     "CDNS",
-     -0.01,
-     -7.31,
-     null
-    ],
-    [
-     "VEEV",
-     -0.01,
-     -13.22,
-     null
-    ],
-    [
-     "TRGP",
-     -0.011,
-     -10.93,
+     -2.41,
      null
     ],
     [
      "LMT",
-     -0.011,
-     -4.88,
+     -0.009,
+     -4.13,
      null
     ],
     [
      "JCI",
+     -0.009,
+     -6.21,
+     null
+    ],
+    [
+     "URI",
+     -0.009,
+     -7.72,
+     null
+    ],
+    [
+     "CDNS",
+     -0.009,
+     -6.4,
+     null
+    ],
+    [
+     "TER",
+     -0.009,
+     -13.77,
+     null
+    ],
+    [
+     "NTAP",
+     -0.009,
+     -15.05,
+     null
+    ],
+    [
+     "SLB",
+     -0.01,
+     -8.04,
+     null
+    ],
+    [
+     "CIEN",
+     -0.01,
+     -13.82,
+     null
+    ],
+    [
+     "DLR",
+     -0.01,
+     -9.2,
+     null
+    ],
+    [
+     "ABBV",
+     -0.01,
+     -1.29,
+     null
+    ],
+    [
+     "ELV",
+     -0.01,
+     -7.08,
+     null
+    ],
+    [
+     "SKYD",
      -0.011,
-     -7.96,
+     -17.74,
+     null
+    ],
+    [
+     "EOG",
+     -0.011,
+     -8.47,
+     null
+    ],
+    [
+     "BKR",
+     -0.011,
+     -13.29,
+     null
+    ],
+    [
+     "P",
+     -0.011,
+     -16.4,
      null
     ],
     [
      "CI",
      -0.011,
-     -8.75,
+     -9.03,
      null
     ],
     [
-     "BKR",
+     "SNPS",
      -0.012,
-     -14.05,
+     -8.6,
      null
     ],
     [
-     "URI",
+     "CEG",
      -0.012,
-     -10.91,
+     -8.64,
      null
     ],
     [
-     "TER",
+     "VEEV",
      -0.012,
-     -18.74,
+     -15.37,
      null
     ],
     [
-     "EOG",
+     "WMB",
      -0.013,
-     -10.17,
+     -9,
      null
     ],
     [
      "FANG",
      -0.013,
-     -14.06,
+     -13.77,
      null
     ],
     [
-     "COIN",
+     "AVGO",
      -0.013,
-     -25.43,
-     null
-    ],
-    [
-     "P",
-     -0.013,
-     -20.1,
-     null
-    ],
-    [
-     "CEG",
-     -0.013,
-     -9.25,
-     null
-    ],
-    [
-     "WMB",
-     -0.014,
-     -9.71,
-     null
-    ],
-    [
-     "IBM",
-     -0.014,
-     -3.77,
-     null
-    ],
-    [
-     "SNPS",
-     -0.014,
-     -10.17,
-     null
-    ],
-    [
-     "CIEN",
-     -0.014,
-     -20,
+     -0.55,
      null
     ],
     [
      "MCHP",
-     -0.014,
-     -21.94,
+     -0.013,
+     -19.91,
      null
     ],
     [
-     "MNST",
+     "DVN",
      -0.014,
-     -10.03,
+     -15.76,
      null
     ],
     [
      "OXY",
-     -0.015,
-     -15.36,
+     -0.014,
+     -13.86,
+     null
+    ],
+    [
+     "C",
+     -0.014,
+     -4.5,
+     null
+    ],
+    [
+     "COIN",
+     -0.014,
+     -27.61,
      null
     ],
     [
      "CMI",
-     -0.015,
-     -13.78,
+     -0.014,
+     -13.02,
      null
     ],
     [
-     "ACN",
+     "ADBE",
+     -0.014,
+     -9.51,
+     null
+    ],
+    [
+     "BAC",
      -0.015,
-     -6.35,
+     -2.74,
+     null
+    ],
+    [
+     "MNST",
+     -0.015,
+     -10.5,
      null
     ],
     [
      "CVS",
      -0.015,
-     -8.47,
+     -8.53,
      null
     ],
     [
-     "DVN",
+     "VRTX",
      -0.016,
-     -17.85,
-     null
-    ],
-    [
-     "APH",
-     -0.016,
-     -5.25,
-     null
-    ],
-    [
-     "C",
-     -0.018,
-     -5.75,
-     null
-    ],
-    [
-     "COF",
-     -0.018,
-     -9.72,
-     null
-    ],
-    [
-     "BE",
-     -0.018,
-     -19.76,
+     -7.36,
      null
     ],
     [
      "PFE",
-     -0.018,
-     -6.55,
+     -0.017,
+     -6.32,
      null
     ],
     [
-     "NOW",
-     -0.02,
-     -11.72,
+     "IBM",
+     -0.018,
+     -4.88,
+     null
+    ],
+    [
+     "ACN",
+     -0.018,
+     -7.7,
+     null
+    ],
+    [
+     "COF",
+     -0.019,
+     -10.24,
      null
     ],
     [
      "HOOD",
-     -0.021,
-     -20.08,
-     null
-    ],
-    [
-     "PSX",
-     -0.024,
-     -14.39,
+     -0.019,
+     -18.45,
      null
     ],
     [
      "GLW",
-     -0.024,
-     -14.78,
+     -0.02,
+     -11.93,
      null
     ],
     [
      "HPE",
-     -0.025,
-     -22.38,
+     -0.021,
+     -18.95,
+     null
+    ],
+    [
+     "PSX",
+     -0.022,
+     -13.05,
+     null
+    ],
+    [
+     "TXN",
+     -0.023,
+     -5.45,
+     null
+    ],
+    [
+     "NOW",
+     -0.023,
+     -13.74,
+     null
+    ],
+    [
+     "ETN",
+     -0.024,
+     -10.68,
+     null
+    ],
+    [
+     "CRWD",
+     -0.024,
+     -6.07,
+     null
+    ],
+    [
+     "KLAC",
+     -0.024,
+     -7.56,
      null
     ],
     [
      "FCX",
      -0.026,
-     -18.73,
-     null
-    ],
-    [
-     "ETN",
-     -0.026,
-     -11.91,
-     null
-    ],
-    [
-     "TXN",
-     -0.027,
-     -6.31,
-     null
-    ],
-    [
-     "INTU",
-     -0.028,
-     -20.27,
+     -18.83,
      null
     ],
     [
      "VLO",
-     -0.03,
-     -17.58,
-     null
-    ],
-    [
-     "COP",
-     -0.031,
-     -11.19,
-     null
-    ],
-    [
-     "MRK",
-     -0.031,
-     -5.48,
-     null
-    ],
-    [
-     "MS",
-     -0.032,
-     -7.28,
-     null
-    ],
-    [
-     "VRT",
-     -0.032,
-     -23.14,
-     null
-    ],
-    [
-     "KLAC",
-     -0.034,
-     -10.8,
-     null
-    ],
-    [
-     "LLY",
-     -0.034,
-     -1.77,
-     null
-    ],
-    [
-     "MPC",
-     -0.036,
-     -19.1,
-     null
-    ],
-    [
-     "GS",
-     -0.036,
-     -9.13,
-     null
-    ],
-    [
-     "DDOG",
-     -0.036,
-     -29.55,
-     null
-    ],
-    [
-     "CRM",
-     -0.039,
-     -13.51,
-     null
-    ],
-    [
-     "PLTR",
-     -0.042,
-     -6.49,
-     null
-    ],
-    [
-     "CAT",
-     -0.043,
-     -9.8,
+     -0.026,
+     -15.02,
      null
     ],
     [
      "WDC",
-     -0.043,
-     -20.21,
+     -0.026,
+     -12.15,
      null
     ],
     [
-     "GOOGL",
-     -0.044,
-     -1.74,
+     "VRT",
+     -0.027,
+     -19.25,
      null
     ],
     [
-     "CSCO",
-     -0.045,
-     -7.15,
+     "COP",
+     -0.028,
+     -10.1,
      null
     ],
     [
-     "LITE",
-     -0.046,
-     -38.79,
+     "GS",
+     -0.028,
+     -7.16,
+     null
+    ],
+    [
+     "MRK",
+     -0.028,
+     -4.92,
+     null
+    ],
+    [
+     "MS",
+     -0.029,
+     -6.6,
      null
     ],
     [
      "STX",
-     -0.048,
-     -20.93,
+     -0.029,
+     -12.56,
      null
     ],
     [
-     "GOOG",
-     -0.05,
-     -2.08,
+     "INTU",
+     -0.029,
+     -20.68,
+     null
+    ],
+    [
+     "MPC",
+     -0.031,
+     -16.43,
+     null
+    ],
+    [
+     "LLY",
+     -0.032,
+     -1.64,
      null
     ],
     [
      "GEV",
-     -0.05,
-     -14.29,
+     -0.033,
+     -9.51,
      null
     ],
     [
-     "PM",
-     -0.05,
-     -10.05,
+     "DDOG",
+     -0.033,
+     -27.38,
+     null
+    ],
+    [
+     "CAT",
+     -0.036,
+     -8.1,
+     null
+    ],
+    [
+     "CSCO",
+     -0.039,
+     -6.1,
+     null
+    ],
+    [
+     "LITE",
+     -0.041,
+     -34.49,
+     null
+    ],
+    [
+     "CRM",
+     -0.045,
+     -15.54,
      null
     ],
     [
      "DELL",
-     -0.052,
-     -25.3,
-     null
-    ],
-    [
-     "CRWD",
-     -0.053,
-     -13.27,
+     -0.047,
+     -22.6,
      null
     ],
     [
      "ADI",
-     -0.053,
-     -17.05,
-     null
-    ],
-    [
-     "JPM",
-     -0.058,
-     -4.18,
+     -0.049,
+     -15.88,
      null
     ],
     [
      "INTC",
-     -0.068,
-     -12.71,
+     -0.054,
+     -9.98,
      null
     ],
     [
-     "CVX",
-     -0.069,
-     -9.8,
+     "PLTR",
+     -0.056,
+     -8.54,
+     null
+    ],
+    [
+     "JPM",
+     -0.06,
+     -4.37,
+     null
+    ],
+    [
+     "PM",
+     -0.062,
+     -12.37,
      null
     ],
     [
      "MRVL",
-     -0.075,
-     -28.44,
+     -0.07,
+     -26.21,
      null
     ],
     [
-     "UNH",
-     -0.077,
-     -13.65,
+     "CVX",
+     -0.071,
+     -9.99,
      null
     ],
     [
      "AMAT",
-     -0.083,
-     -17.44,
+     -0.071,
+     -14.99,
+     null
+    ],
+    [
+     "UNH",
+     -0.072,
+     -12.74,
      null
     ],
     [
      "LRCX",
-     -0.089,
-     -19.41,
-     null
-    ],
-    [
-     "AVGO",
-     -0.101,
-     -4.21,
+     -0.079,
+     -17.16,
      null
     ],
     [
      "SNDK",
-     -0.102,
-     -40.67,
+     -0.095,
+     -37.56,
      null
     ],
     [
      "ORCL",
-     -0.113,
-     -18.01,
+     -0.097,
+     -15.48,
      null
     ],
     [
      "XOM",
-     -0.17,
-     -14.46,
+     -0.162,
+     -13.75,
      null
     ],
     [
      "AMD",
-     -0.204,
-     -15.9,
-     null
-    ],
-    [
-     "MSFT",
-     -0.332,
-     -5.57,
+     -0.196,
+     -15.26,
      null
     ],
     [
      "MU",
-     -0.415,
-     -26.88,
+     -0.34,
+     -21.96,
+     null
+    ],
+    [
+     "MSFT",
+     -0.397,
+     -6.65,
      null
     ],
     [
      "NVDA",
-     -2.013,
-     -26.46,
+     -1.938,
+     -25.45,
      null
     ]
    ]
   },
   "usSectors": [
    {
+    "name": "Communication services",
+    "fund": "XLC",
+    "weight": 8.94,
+    "pct": 5.83,
+    "contrib": 0.52
+   },
+   {
     "name": "Consumer discretionary",
     "fund": "XLY",
-    "weight": 9.75,
-    "pct": 4.03,
-    "contrib": 0.39
+    "weight": 9.8,
+    "pct": 5.27,
+    "contrib": 0.52
    },
    {
     "name": "Consumer staples",
     "fund": "XLP",
-    "weight": 5.52,
-    "pct": 3.96,
-    "contrib": 0.22
+    "weight": 5.49,
+    "pct": 2.17,
+    "contrib": 0.12
    },
    {
     "name": "Real estate",
     "fund": "XLRE",
-    "weight": 1.53,
-    "pct": 1.78,
-    "contrib": 0.03
-   },
-   {
-    "name": "Communication services",
-    "fund": "XLC",
-    "weight": 8.95,
-    "pct": 1.74,
-    "contrib": 0.16
+    "weight": 1.49,
+    "pct": 0.86,
+    "contrib": 0.01
    },
    {
     "name": "Financials",
     "fund": "XLF",
-    "weight": 11.78,
-    "pct": 0.79,
-    "contrib": 0.09
-   },
-   {
-    "name": "Materials",
-    "fund": "XLB",
-    "weight": 1.43,
-    "pct": 0.25,
-    "contrib": 0
+    "weight": 11.8,
+    "pct": 0.36,
+    "contrib": 0.04
    },
    {
     "name": "Utilities",
     "fund": "XLU",
-    "weight": 1.77,
-    "pct": -0.08,
-    "contrib": 0
+    "weight": 1.78,
+    "pct": -0.38,
+    "contrib": -0.01
    },
    {
-    "name": "Health care",
-    "fund": "XLV",
-    "weight": 10.24,
-    "pct": -0.73,
-    "contrib": -0.08
+    "name": "Materials",
+    "fund": "XLB",
+    "weight": 1.39,
+    "pct": -0.48,
+    "contrib": -0.01
    },
    {
     "name": "Industrials",
     "fund": "XLI",
-    "weight": 7.65,
-    "pct": -1.61,
-    "contrib": -0.12
+    "weight": 7.62,
+    "pct": -0.65,
+    "contrib": -0.05
+   },
+   {
+    "name": "Health care",
+    "fund": "XLV",
+    "weight": 10.25,
+    "pct": -1.06,
+    "contrib": -0.11
    },
    {
     "name": "Technology",
     "fund": "XLK",
-    "weight": 37.54,
-    "pct": -10.62,
-    "contrib": -3.99
+    "weight": 37.62,
+    "pct": -9.79,
+    "contrib": -3.68
    },
    {
     "name": "Energy",
     "fund": "XLE",
-    "weight": 3.82,
-    "pct": -12.66,
-    "contrib": -0.48
+    "weight": 3.83,
+    "pct": -11.82,
+    "contrib": -0.45
    }
   ],
   "usSectorNames": [
    {
     "name": "Technology",
     "fund": "XLK",
-    "weight": 37.54,
-    "pct": -10.62,
-    "topShare": 67.2,
+    "weight": 37.62,
+    "pct": -9.79,
+    "topShare": 67.1,
     "top": [
      {
       "ticker": "AAPL",
-      "weight": 7.71,
-      "pct": 4.04
+      "weight": 7.72,
+      "pct": 2.72
      },
      {
       "ticker": "NVDA",
       "weight": 7.61,
-      "pct": -26.46
+      "pct": -25.45
      },
      {
       "ticker": "MSFT",
       "weight": 5.97,
-      "pct": -5.57
+      "pct": -6.65
      },
      {
       "ticker": "AVGO",
       "weight": 2.4,
-      "pct": -4.21
+      "pct": -0.55
      },
      {
       "ticker": "MU",
       "weight": 1.55,
-      "pct": -26.88
+      "pct": -21.96
      }
     ]
    },
    {
     "name": "Financials",
     "fund": "XLF",
-    "weight": 11.78,
-    "pct": 0.79,
+    "weight": 11.8,
+    "pct": 0.36,
     "topShare": 53.1,
     "top": [
      {
       "ticker": "JPM",
       "weight": 1.38,
-      "pct": -4.18
+      "pct": -4.37
      },
      {
       "ticker": "BRK.B",
       "weight": 1.17,
-      "pct": 7.06
+      "pct": 5.83
      },
      {
       "ticker": "V",
       "weight": 1.1,
-      "pct": 3.86
+      "pct": 3.67
      },
      {
       "ticker": "MA",
       "weight": 0.85,
-      "pct": 4.54
+      "pct": 4.04
      },
      {
       "ticker": "BAC",
       "weight": 0.53,
-      "pct": -1.88
+      "pct": -2.74
      },
      {
       "ticker": "MS",
       "weight": 0.44,
-      "pct": -7.28
+      "pct": -6.6
      },
      {
       "ticker": "GS",
       "weight": 0.4,
-      "pct": -9.13
+      "pct": -7.16
      },
      {
       "ticker": "WFC",
       "weight": 0.39,
-      "pct": -1.34
+      "pct": -2.41
      }
     ]
    },
    {
     "name": "Health care",
     "fund": "XLV",
-    "weight": 10.24,
-    "pct": -0.73,
+    "weight": 10.25,
+    "pct": -1.06,
     "topShare": 51.6,
     "top": [
      {
       "ticker": "LLY",
-      "weight": 1.94,
-      "pct": -1.77
+      "weight": 1.95,
+      "pct": -1.64
      },
      {
       "ticker": "JNJ",
       "weight": 1.01,
-      "pct": 0.85
+      "pct": -0.82
      },
      {
       "ticker": "ABBV",
       "weight": 0.8,
-      "pct": -1.02
+      "pct": -1.29
      },
      {
       "ticker": "MRK",
       "weight": 0.57,
-      "pct": -5.48
+      "pct": -4.92
      },
      {
       "ticker": "UNH",
       "weight": 0.56,
-      "pct": -13.65
+      "pct": -12.74
      },
      {
       "ticker": "TMO",
       "weight": 0.4,
-      "pct": -2
+      "pct": -1.31
      }
     ]
    },
    {
     "name": "Consumer discretionary",
     "fund": "XLY",
-    "weight": 9.75,
-    "pct": 4.03,
-    "topShare": 76.5,
+    "weight": 9.8,
+    "pct": 5.27,
+    "topShare": 76.2,
     "top": [
      {
       "ticker": "AMZN",
       "weight": 4,
-      "pct": 5.73
+      "pct": 7.65
      },
      {
       "ticker": "TSLA",
       "weight": 2.43,
-      "pct": 0.05
+      "pct": 3.48
      },
      {
       "ticker": "HD",
       "weight": 0.51,
-      "pct": 10.01
+      "pct": 7.93
      },
      {
       "ticker": "MCD",
       "weight": 0.28,
-      "pct": 9.49
+      "pct": 7.86
      },
      {
       "ticker": "TJX",
       "weight": 0.24,
-      "pct": 2.47
+      "pct": -1.11
      }
     ]
    },
    {
     "name": "Communication services",
     "fund": "XLC",
-    "weight": 8.95,
-    "pct": 1.74,
-    "topShare": 89.2,
+    "weight": 8.94,
+    "pct": 5.83,
+    "topShare": 89.4,
     "top": [
      {
       "ticker": "GOOGL",
       "label": "Alphabet",
       "weight": 4.93,
-      "pct": -1.91
+      "pct": 5.18
      },
      {
       "ticker": "META",
       "weight": 2.1,
-      "pct": 2.27
+      "pct": 3
      },
      {
       "ticker": "NFLX",
       "weight": 0.39,
-      "pct": -1.85
+      "pct": -0.81
      },
      {
       "ticker": "DIS",
       "weight": 0.29,
-      "pct": 14.69
+      "pct": 15.91
      },
      {
       "ticker": "VZ",
       "weight": 0.29,
-      "pct": 6.28
+      "pct": 5.63
      }
     ]
    },
    {
     "name": "Industrials",
     "fund": "XLI",
-    "weight": 7.65,
-    "pct": -1.61,
-    "topShare": 40.6,
+    "weight": 7.62,
+    "pct": -0.65,
+    "topShare": 40.8,
     "top": [
      {
       "ticker": "GE",
       "weight": 0.48,
-      "pct": 7.34
+      "pct": 9.91
      },
      {
       "ticker": "CAT",
       "weight": 0.44,
-      "pct": -9.8
+      "pct": -8.1
      },
      {
       "ticker": "RTX",
-      "weight": 0.41,
-      "pct": -0.66
+      "weight": 0.42,
+      "pct": -0.39
      },
      {
       "ticker": "GEV",
       "weight": 0.35,
-      "pct": -14.29
+      "pct": -9.51
      },
      {
       "ticker": "DE",
       "weight": 0.28,
-      "pct": -3.14
+      "pct": -2.45
      },
      {
       "ticker": "UNP",
       "weight": 0.28,
-      "pct": -2.01
+      "pct": -1.62
      },
      {
       "ticker": "LMT",
       "weight": 0.23,
-      "pct": -4.88
+      "pct": -4.13
      },
      {
       "ticker": "ETN",
       "weight": 0.22,
-      "pct": -11.91
+      "pct": -10.68
      },
      {
       "ticker": "BA",
       "weight": 0.21,
-      "pct": -2.51
+      "pct": -0.31
      },
      {
       "ticker": "UBER",
       "weight": 0.21,
-      "pct": 2.11
+      "pct": 0.9
      }
     ]
    },
    {
     "name": "Consumer staples",
     "fund": "XLP",
-    "weight": 5.52,
-    "pct": 3.96,
-    "topShare": 70.6,
+    "weight": 5.49,
+    "pct": 2.17,
+    "topShare": 71.1,
     "top": [
      {
       "ticker": "WMT",
       "weight": 1.51,
-      "pct": 7.79
+      "pct": 5.28
      },
      {
       "ticker": "COST",
       "weight": 0.69,
-      "pct": 8.45
+      "pct": 6.66
      },
      {
       "ticker": "KO",
       "weight": 0.62,
-      "pct": 3.53
+      "pct": 1.98
      },
      {
       "ticker": "PG",
       "weight": 0.58,
-      "pct": 6.99
+      "pct": 7.05
      },
      {
       "ticker": "PM",
       "weight": 0.5,
-      "pct": -10.05
+      "pct": -12.37
      }
     ]
    },
    {
     "name": "Energy",
     "fund": "XLE",
-    "weight": 3.82,
-    "pct": -12.66,
+    "weight": 3.83,
+    "pct": -11.82,
     "topShare": 66,
     "top": [
      {
       "ticker": "XOM",
       "weight": 1.18,
-      "pct": -14.46
+      "pct": -13.75
      },
      {
       "ticker": "CVX",
       "weight": 0.71,
-      "pct": -9.8
+      "pct": -9.99
      },
      {
       "ticker": "COP",
       "weight": 0.28,
-      "pct": -11.19
+      "pct": -10.1
      },
      {
       "ticker": "MPC",
       "weight": 0.19,
-      "pct": -19.1
+      "pct": -16.43
      },
      {
       "ticker": "VLO",
       "weight": 0.17,
-      "pct": -17.58
+      "pct": -15.02
      }
     ]
    },
    {
     "name": "Utilities",
     "fund": "XLU",
-    "weight": 1.77,
-    "pct": -0.08,
+    "weight": 1.78,
+    "pct": -0.38,
     "topShare": 52.6,
     "top": [
      {
       "ticker": "NEE",
       "weight": 0.27,
-      "pct": 1.48
+      "pct": 1.54
      },
      {
       "ticker": "SO",
       "weight": 0.17,
-      "pct": 1.42
+      "pct": 0.74
      },
      {
       "ticker": "DUK",
       "weight": 0.15,
-      "pct": 3.55
+      "pct": 2.74
      },
      {
       "ticker": "CEG",
       "weight": 0.14,
-      "pct": -9.25
+      "pct": -8.64
      },
      {
       "ticker": "AEP",
       "weight": 0.11,
-      "pct": -1.95
+      "pct": -2.45
      },
      {
       "ticker": "D",
       "weight": 0.09,
-      "pct": 1.98
+      "pct": 2.28
      }
     ]
    },
    {
     "name": "Real estate",
     "fund": "XLRE",
-    "weight": 1.53,
-    "pct": 1.78,
-    "topShare": 55.4,
+    "weight": 1.49,
+    "pct": 0.86,
+    "topShare": 56.9,
     "top": [
      {
       "ticker": "WELL",
-      "weight": 0.26,
-      "pct": 6.43
+      "weight": 0.27,
+      "pct": 4.58
      },
      {
       "ticker": "PLD",
       "weight": 0.19,
-      "pct": -0.8
+      "pct": -1.02
      },
      {
       "ticker": "EQIX",
       "weight": 0.15,
-      "pct": -2.84
+      "pct": -3
      },
      {
       "ticker": "AMT",
       "weight": 0.13,
-      "pct": -1.52
+      "pct": -1.71
      },
      {
       "ticker": "SPG",
       "weight": 0.11,
-      "pct": 8.05
+      "pct": 7.11
      }
     ]
    },
    {
     "name": "Materials",
     "fund": "XLB",
-    "weight": 1.43,
-    "pct": 0.25,
-    "topShare": 64.6,
+    "weight": 1.39,
+    "pct": -0.48,
+    "topShare": 66.5,
     "top": [
      {
       "ticker": "LIN",
       "weight": 0.36,
-      "pct": 3.57
+      "pct": 3.13
      },
      {
       "ticker": "NEM",
       "weight": 0.17,
-      "pct": 0.24
+      "pct": -0.98
      },
      {
       "ticker": "FCX",
       "weight": 0.14,
-      "pct": -18.73
+      "pct": -18.83
      },
      {
       "ticker": "ECL",
       "weight": 0.13,
-      "pct": 2.87
+      "pct": 2.22
      },
      {
       "ticker": "SHW",
       "weight": 0.12,
-      "pct": 9.21
+      "pct": 8.1
      }
     ]
    }
   ],
   "units": {
-   "note": "IHSG members on 27 November: ticker, IHSG points over the month, price change from 30 October, estimated foreign net in Rp bn",
+   "note": "IHSG members on 30 November: ticker, IHSG points over the month, price change from 30 October, estimated foreign net in Rp bn",
    "rows": [
     [
      "AADI",
-     -3.638,
-     -7.84,
-     -345.72
+     -3.747,
+     -8.06,
+     -431.43
     ],
     [
      "AALI",
-     -0.209,
-     -1.82,
-     2.14
+     -0.359,
+     -3.12,
+     -2.23
     ],
     [
      "ABBA",
@@ -3634,15 +3730,15 @@
     ],
     [
      "ABMM",
-     0.202,
-     6.15,
-     -1.42
+     0.291,
+     8.85,
+     -1.76
     ],
     [
      "ACES",
      0.683,
      10.49,
-     16.64
+     16.81
     ],
     [
      "ACRO",
@@ -3658,39 +3754,39 @@
     ],
     [
      "ADMR",
-     -1.326,
-     -6.8,
-     -112.14
+     -1.476,
+     -7.6,
+     -122.96
     ],
     [
      "ADRO",
-     0.648,
-     1.25,
-     -194.22
+     1.591,
+     2.92,
+     -187.81
     ],
     [
      "AGRO",
      0.048,
      4.63,
-     0.03
+     0.04
     ],
     [
      "AHAP",
      -0.001,
      0,
-     0.96
+     0.99
     ],
     [
      "AIMS",
-     0.03,
-     46.15,
-     0.2
+     0.024,
+     38.46,
+     0.12
     ],
     [
      "AISA",
-     0.021,
-     3.19,
-     -0.17
+     0.014,
+     2.13,
+     -0.15
     ],
     [
      "AKKU",
@@ -3700,14 +3796,14 @@
     ],
     [
      "AKRA",
-     -1.485,
-     -5.82,
-     -26.32
+     -1.687,
+     -6.55,
+     -22.75
     ],
     [
      "ALDO",
-     0.315,
-     20.22,
+     0.321,
+     20.58,
      -0.02
     ],
     [
@@ -3724,57 +3820,57 @@
     ],
     [
      "AMMN",
-     -14.349,
-     -7.67,
-     28.07
+     -5.215,
+     -2.74,
+     47.75
     ],
     [
      "AMRT",
-     6.495,
-     14.21,
-     20.84
+     8.84,
+     19.13,
+     69.53
     ],
     [
      "ANDI",
-     -0.001,
-     0,
-     1.27
+     0.008,
+     3.45,
+     1.31
     ],
     [
      "ANTM",
-     2.283,
-     3.82,
-     -248.5
+     2.54,
+     4.2,
+     -211.47
     ],
     [
      "APEX",
-     0.001,
-     0,
-     -1.06
+     0.011,
+     2.16,
+     -1.12
     ],
     [
      "APIC",
-     -0.286,
-     -3.64,
-     -1.22
+     -0.241,
+     -3.18,
+     -1.25
     ],
     [
      "APLN",
-     0.023,
-     3.7,
-     -0.68
+     0.031,
+     4.94,
+     -0.67
     ],
     [
      "ARCI",
-     -0.245,
-     -1.73,
-     -48.75
+     0.001,
+     0.58,
+     -56.76
     ],
     [
      "ARII",
      0.811,
      43.17,
-     -1.14
+     -1.15
     ],
     [
      "ARKA",
@@ -3784,9 +3880,9 @@
     ],
     [
      "ARKO",
-     -0.144,
-     -4.72,
-     -5.36
+     0.088,
+     1.57,
+     -4.37
     ],
     [
      "ARMY",
@@ -3798,7 +3894,7 @@
      "ARNA",
      0.07,
      2,
-     -0.4
+     -0.54
     ],
     [
      "ARTI",
@@ -3808,15 +3904,15 @@
     ],
     [
      "ARTO",
-     0.449,
-     7.84,
-     -5.65
+     0.564,
+     9.8,
+     -4.87
     ],
     [
      "ASGR",
-     0.189,
-     8.82,
-     -6.29
+     0.216,
+     10.08,
+     -10.93
     ],
     [
      "ASHA",
@@ -3828,7 +3924,7 @@
      "ASII",
      48.632,
      19.79,
-     1005.87
+     1106.03
     ],
     [
      "ASJT",
@@ -3844,50 +3940,50 @@
     ],
     [
      "ASLI",
-     -0.356,
-     -21.09,
-     -0.91
+     -0.328,
+     -19.53,
+     -0.88
     ],
     [
      "ASMI",
-     -0.027,
-     -8.33,
+     -0.042,
+     -12.5,
      -0.21
     ],
     [
      "ASPI",
-     -0.049,
-     -6.38,
-     0.5
+     -0.013,
+     -1.42,
+     0.53
     ],
     [
      "ASPR",
-     0.157,
-     46.1,
-     4.53
+     0.182,
+     53.19,
+     4.12
     ],
     [
      "ASRI",
      -0.037,
      -2.08,
-     0.49
+     0.1
     ],
     [
      "ASSA",
-     -0.011,
-     0,
-     -3.79
+     0.017,
+     1.23,
+     -3.4
     ],
     [
      "ATAP",
-     0.039,
-     13,
+     0.025,
+     8.5,
      0.09
     ],
     [
      "ATIC",
-     -0.063,
-     -9.13,
+     -0.026,
+     -3.85,
      -0.01
     ],
     [
@@ -3898,26 +3994,26 @@
     ],
     [
      "AUTO",
-     -0.769,
-     -8.23,
-     -27.42
+     -0.799,
+     -8.54,
+     -28.58
     ],
     [
      "AVIA",
      1.068,
      14.09,
-     -35.19
+     -41.34
     ],
     [
      "AYAM",
-     0.093,
-     6.85,
-     15.66
+     0.151,
+     11,
+     17.03
     ],
     [
      "AYLS",
-     0.003,
-     2.31,
+     0,
+     0,
      -0.25
     ],
     [
@@ -3928,33 +4024,33 @@
     ],
     [
      "BACA",
-     0.028,
-     2.33,
-     -0.16
+     0.044,
+     3.49,
+     -0.17
     ],
     [
      "BACH",
-     -0.019,
-     -4.67,
-     0.32
+     -0.023,
+     -5.61,
+     0.54
     ],
     [
      "BAIK",
-     0.003,
-     2.82,
-     1.24
+     0.002,
+     2.26,
+     1.28
     ],
     [
      "BANK",
-     0.017,
-     -0.53,
-     -2.72
+     0.077,
+     1.05,
+     -2.97
     ],
     [
      "BAPA",
-     -0.003,
-     -3.57,
-     0.01
+     -0.004,
+     -4.76,
+     0.02
     ],
     [
      "BAPI",
@@ -3970,45 +4066,45 @@
     ],
     [
      "BAYU",
-     -0.024,
-     -4.13,
+     -0.016,
+     -2.89,
      -0.04
     ],
     [
      "BBCA",
-     98.521,
-     20.48,
-     2716.51
+     93.54,
+     19.48,
+     2782.52
     ],
     [
      "BBKP",
-     -0.248,
-     -8.57,
-     -2.44
+     -0.079,
+     -2.86,
+     -0.87
     ],
     [
      "BBNI",
-     12.291,
-     8.73,
-     -92.88
+     14.919,
+     10.54,
+     3.71
     ],
     [
      "BBRI",
-     50.876,
-     10.71,
-     -485.76
+     45.542,
+     9.64,
+     -622.49
     ],
     [
      "BBTN",
-     1.957,
-     15,
-     -59.1
+     2.407,
+     18.33,
+     -56.42
     ],
     [
      "BBYB",
-     0.494,
-     18.06,
-     -1.54
+     0.514,
+     18.75,
+     -2.39
     ],
     [
      "BCAP",
@@ -4030,39 +4126,39 @@
     ],
     [
      "BEEF",
-     0.085,
-     8.11,
-     -0.69
+     0.097,
+     9.19,
+     -0.78
     ],
     [
      "BEER",
-     0.003,
-     4.35,
+     -0.001,
+     0,
      0.35
     ],
     [
      "BEKS",
      0.047,
      4,
-     0.63
+     0.61
     ],
     [
      "BELL",
-     0.016,
-     10.61,
-     -1.14
+     0.021,
+     13.64,
+     -0.81
     ],
     [
      "BEST",
-     0.035,
-     3.03,
-     -0.43
+     0.059,
+     5.05,
+     -0.54
     ],
     [
      "BFIN",
-     1.1,
-     7.38,
-     0.47
+     1.305,
+     8.72,
+     -4.58
     ],
     [
      "BGTG",
@@ -4084,9 +4180,9 @@
     ],
     [
      "BIPI",
-     0.477,
-     10.53,
-     -2.48
+     0.606,
+     13.16,
+     1.39
     ],
     [
      "BIPP",
@@ -4096,9 +4192,9 @@
     ],
     [
      "BIRD",
-     -0.008,
-     -0.34,
-     -6.93
+     0.014,
+     0.34,
+     -7.77
     ],
     [
      "BISI",
@@ -4108,63 +4204,63 @@
     ],
     [
      "BJBR",
-     0.161,
-     2.78,
-     -3.05
+     0.121,
+     2.08,
+     -3.49
     ],
     [
      "BJTM",
      0.1,
      2.23,
-     3.88
+     2.77
     ],
     [
      "BKSL",
-     0.158,
-     5.26,
-     3.16
+     0.251,
+     7.89,
+     3.62
     ],
     [
      "BLTA",
-     0.07,
-     7.14,
+     0.031,
+     3.57,
      0.48
     ],
     [
      "BMHS",
-     0.033,
-     1.54,
-     0.79
+     0.09,
+     4.62,
+     1.15
     ],
     [
      "BMRI",
-     30.731,
-     8.06,
-     -249.8
+     42.39,
+     11.02,
+     126.02
     ],
     [
      "BMSR",
-     -0.01,
-     -2.96,
+     -0.007,
+     -2.22,
      0
     ],
     [
      "BMTR",
-     0.317,
-     25.45,
-     7.21
+     0.364,
+     29.09,
+     7.64
     ],
     [
      "BNBR",
      0.356,
      4.88,
-     -13.67
+     -8.5
     ],
     [
      "BOGA",
      -0.989,
      -6.65,
-     0.38
+     0.35
     ],
     [
      "BOLA",
@@ -4180,50 +4276,50 @@
     ],
     [
      "BRMS",
-     -1.338,
-     -2.41,
-     -167.2
+     -2.231,
+     -3.61,
+     -667.87
     ],
     [
      "BRPT",
-     -20.166,
-     -26.17,
-     -512.75
+     -21.72,
+     -28.04,
+     -913.34
     ],
     [
      "BRRC",
-     -0.001,
-     -2.22,
+     -0.003,
+     -4.44,
      0.01
     ],
     [
      "BSBK",
-     -0.008,
-     -2.86,
+     0,
+     0,
      -0.25
     ],
     [
      "BSDE",
-     -0.159,
-     -2.89,
-     -19.16
+     -0.283,
+     -4.96,
+     -20.02
     ],
     [
      "BSIM",
-     0.094,
-     1.31,
-     -0.01
+     -0.254,
+     -1.96,
+     0
     ],
     [
      "BSML",
-     -0.383,
-     -59.82,
-     -3.84
+     -0.385,
+     -60.04,
+     -4.1
     ],
     [
      "BTEK",
-     -0.004,
-     0,
+     0.062,
+     10,
      -0.28
     ],
     [
@@ -4234,33 +4330,33 @@
     ],
     [
      "BTPS",
-     0.938,
-     13.5,
-     -9.51
+     0.69,
+     10,
+     -10.19
     ],
     [
      "BUKA",
-     1.861,
-     21.65,
-     -30.39
+     1.77,
+     20.62,
+     -32.48
     ],
     [
      "BULL",
-     0.603,
-     8.77,
-     9.35
+     0.667,
+     9.65,
+     14.28
     ],
     [
      "BUMI",
-     10.603,
-     18.49,
-     -12.44
+     14.541,
+     25.21,
+     -12.64
     ],
     [
      "BUVA",
-     -0.191,
-     -1.91,
-     25.52
+     -0.13,
+     -1.27,
+     27.35
     ],
     [
      "BVIC",
@@ -4270,33 +4366,33 @@
     ],
     [
      "BWPT",
-     0.086,
-     5.19,
-     -2.2
+     0.109,
+     6.49,
+     -3.08
     ],
     [
      "CARE",
-     0.015,
-     -0.53,
+     0.081,
+     0,
      -0.88
     ],
     [
      "CARS",
-     0.037,
-     1.19,
+     0.12,
+     3.57,
      -3.19
     ],
     [
      "CASA",
      3.882,
      3.87,
-     -0.32
+     -0.34
     ],
     [
      "CBDK",
-     -1.118,
-     -18.97,
-     -1.32
+     -0.848,
+     -14.48,
+     -0.66
     ],
     [
      "CBMF",
@@ -4306,26 +4402,26 @@
     ],
     [
      "CBRE",
-     -0.69,
-     -32.71,
+     -0.764,
+     -36.07,
      -0.96
     ],
     [
      "CFIN",
-     0.016,
-     1.2,
-     -6.72
+     0.006,
+     0.6,
+     -6.75
     ],
     [
      "CGAS",
      0.002,
      0.83,
-     0.01
+     0
     ],
     [
      "CHEK",
-     0.021,
-     9.18,
+     0.023,
+     10.2,
      0.02
     ],
     [
@@ -4336,21 +4432,21 @@
     ],
     [
      "CINT",
-     0.002,
-     1.73,
+     0.003,
+     2.31,
      0.01
     ],
     [
      "CLPI",
-     0.001,
-     0.32,
+     0.002,
+     0.64,
      -0.06
     ],
     [
      "CMRY",
-     0.181,
-     0.95,
-     6.51
+     0.815,
+     4.27,
+     -0.61
     ],
     [
      "CNKO",
@@ -4366,21 +4462,21 @@
     ],
     [
      "COCO",
-     -0.124,
-     -7.59,
-     -6.78
+     -0.103,
+     -6.33,
+     -7
     ],
     [
      "COIN",
-     1.259,
-     22.6,
-     18.76
+     1.454,
+     26.03,
+     19.01
     ],
     [
      "CPIN",
-     -1.712,
-     -9.02,
-     -71.08
+     -1.013,
+     -5.49,
+     -53.05
     ],
     [
      "CPRI",
@@ -4392,43 +4488,43 @@
      "CPRO",
      0.094,
      3.13,
-     2.91
+     2.97
     ],
     [
      "CSIS",
-     -0.007,
-     -5.76,
+     -0.006,
+     -5.04,
      0.05
     ],
     [
      "CSMI",
-     -0.319,
-     -58.06,
-     -3.09
+     -0.334,
+     -60.78,
+     -3.1
     ],
     [
      "CTRA",
-     -2.186,
-     -16.49,
-     -34.97
+     -2.576,
+     -19.3,
+     -100.36
     ],
     [
      "CTTH",
-     -0.003,
-     -2.86,
+     0,
+     0,
      -0.1
     ],
     [
      "CUAN",
-     -0.921,
-     -3.66,
-     -56.28
+     0.62,
+     2.62,
+     -46.16
     ],
     [
      "CYBR",
-     0.253,
-     7.34,
-     3.31
+     0.272,
+     7.91,
+     2.93
     ],
     [
      "DADA",
@@ -4438,9 +4534,9 @@
     ],
     [
      "DATA",
-     -0.051,
-     -7.26,
-     -0.59
+     -0.055,
+     -7.82,
+     -0.58
     ],
     [
      "DEAL",
@@ -4452,19 +4548,19 @@
      "DEFI",
      0.009,
      8.82,
-     -0.15
+     -0.22
     ],
     [
      "DEWA",
-     2.826,
-     22.43,
-     5.67
+     3.075,
+     24.3,
+     -24.96
     ],
     [
      "DEWI",
-     0.055,
-     12.84,
-     -1.04
+     0.059,
+     13.76,
+     -1.52
     ],
     [
      "DFAM",
@@ -4474,14 +4570,14 @@
     ],
     [
      "DGIK",
-     0.091,
-     23.53,
-     -0.08
+     0.1,
+     25.74,
+     -0.62
     ],
     [
      "DGNS",
-     0.037,
-     10.79,
+     0.09,
+     25.9,
      0.02
     ],
     [
@@ -4492,57 +4588,57 @@
     ],
     [
      "DILD",
-     0.068,
-     3.96,
-     -0.27
+     0.103,
+     5.94,
+     -0.45
     ],
     [
      "DIVA",
-     0.002,
-     3.41,
+     0.004,
+     5.68,
      -0.55
     ],
     [
      "DKFT",
-     0.372,
-     10.69,
-     24.51
+     0.231,
+     6.87,
+     23.04
     ],
     [
      "DKHH",
-     -0.029,
-     -16.24,
-     -1.45
+     -0.014,
+     -8.55,
+     -1.55
     ],
     [
      "DMAS",
-     -0.422,
-     -9.29,
-     -11.67
+     -0.448,
+     -9.84,
+     -12.57
     ],
     [
      "DMMX",
-     -0.038,
-     -8.59,
-     -0.18
+     -0.035,
+     -7.81,
+     -0.21
     ],
     [
      "DOID",
      -0.459,
      -29.33,
-     -1.48
-    ],
-    [
-     "DOOH",
-     0.001,
-     1,
      -1.55
     ],
     [
+     "DOOH",
+     0.048,
+     4,
+     -0.6
+    ],
+    [
      "DOSS",
-     -0.006,
-     -5,
-     0.25
+     -0.001,
+     -1.43,
+     0.27
     ],
     [
      "DPNS",
@@ -4554,79 +4650,79 @@
      "DPUM",
      -0.051,
      -12.37,
-     -0.62
+     -0.6
     ],
     [
      "DRMA",
-     -0.004,
-     0,
-     3.34
+     -0.058,
+     -2.11,
+     3.51
     ],
     [
      "DSFI",
-     0.003,
-     2.86,
+     0.005,
+     4.29,
      0.01
     ],
     [
      "DSNG",
-     -1.917,
-     -12.58,
-     1.03
+     -2.51,
+     -16.13,
+     0.74
     ],
     [
      "DYAN",
      0.005,
      2.94,
-     -0.16
+     -0.15
     ],
     [
      "EAST",
-     0.014,
-     3.49,
+     0.019,
+     4.65,
      0.2
     ],
     [
      "ELIT",
      0.038,
      15.03,
-     0.17
+     0.18
     ],
     [
      "ELSA",
-     -0.024,
-     -0.8,
-     -14.78
+     0.024,
+     0,
+     -13.94
     ],
     [
      "ELTY",
      0.002,
      0,
-     3.42
+     3.08
     ],
     [
      "EMAS",
      -8.049,
      -13.03,
-     -25.28
+     -31.54
     ],
     [
      "EMMI",
-     -0.006,
-     -1.49,
-     0
+     -0.002,
+     -0.5,
+     -0.01
     ],
     [
      "EMTK",
      -1.167,
      -9.46,
-     -37.49
+     -45.26
     ],
     [
      "ENRG",
-     -1.618,
-     -5.65,
-     56.24
+     4.35,
+     15.32,
+     73.37
     ],
     [
      "ENZO",
@@ -4636,39 +4732,39 @@
     ],
     [
      "EPAC",
-     -0.004,
-     -2.22,
-     -0.81
+     -0.008,
+     -4.44,
+     -0.89
     ],
     [
      "ERAA",
-     0.623,
-     6.85,
-     -34.3
+     0.721,
+     7.88,
+     -35.36
     ],
     [
      "ERAL",
      -0.005,
      -0.67,
-     0.36
+     0.31
     ],
     [
      "ESIP",
      0.023,
      22.97,
-     -0.03
+     -0.04
     ],
     [
      "ESSA",
-     0.567,
-     4,
-     -3.08
+     0.431,
+     3,
+     -10.59
     ],
     [
      "EXCL",
-     0.523,
-     0.87,
-     114.73
+     2.494,
+     7.85,
+     117.13
     ],
     [
      "FIRE",
@@ -4678,26 +4774,26 @@
     ],
     [
      "FOLK",
-     0.121,
-     48.44,
-     -0.41
+     0.117,
+     46.88,
+     -0.8
     ],
     [
      "FUJI",
-     0.082,
-     41.67,
-     0.48
+     0.086,
+     43.52,
+     0.77
     ],
     [
      "FUTR",
-     -0.115,
-     -10,
-     4.09
+     -0.019,
+     -1.67,
+     4.96
     ],
     [
      "FWCT",
-     -0.003,
-     -4,
+     -0.002,
+     -2.67,
      0.19
     ],
     [
@@ -4714,69 +4810,69 @@
     ],
     [
      "GGRM",
-     -0.245,
-     -1.83,
-     -14.17
+     0.728,
+     4.27,
+     -3.63
     ],
     [
      "GJTL",
-     0.311,
-     8.29,
-     -5.57
+     0.24,
+     6.45,
+     -6.95
     ],
     [
      "GLVA",
-     -0.024,
-     -3.92,
+     -0.017,
+     -2.61,
      0
     ],
     [
      "GOOD",
-     -0.558,
-     -7.59,
-     -0.93
+     -0.666,
+     -8.97,
+     -0.95
     ],
     [
      "GOTO",
      4.392,
      8.33,
-     -615.19
+     -606.83
     ],
     [
      "GPRA",
-     0,
-     0,
+     -0.009,
+     -2.22,
      -1.33
     ],
     [
      "GPSO",
-     -0.005,
-     -2.63,
-     -0.85
+     0,
+     -0.53,
+     -0.86
     ],
     [
      "GRPH",
-     -0.001,
-     -1.1,
-     -0.1
+     0.001,
+     2.2,
+     -0.12
     ],
     [
      "GTSI",
-     0.001,
-     0,
+     0.023,
+     4.23,
      -0.84
     ],
     [
      "GULA",
-     0.074,
-     11.59,
-     0.03
+     0.084,
+     13.04,
+     1.44
     ],
     [
      "GZCO",
-     0.053,
-     9.35,
-     -0.27
+     0.059,
+     10.28,
+     -0.44
     ],
     [
      "HADE",
@@ -4786,8 +4882,8 @@
     ],
     [
      "HAIS",
-     0.002,
-     0.63,
+     0.005,
+     1.89,
      -0.01
     ],
     [
@@ -4798,26 +4894,26 @@
     ],
     [
      "HEAL",
-     -0.529,
-     -5.63,
-     3.64
+     -0.569,
+     -6.02,
+     3.23
     ],
     [
      "HELI",
-     0.016,
-     26.95,
+     0.012,
+     20.96,
      0
     ],
     [
      "HEXA",
-     0.048,
-     3.01,
-     -0.25
+     0.053,
+     3.34,
+     -0.28
     ],
     [
      "HGII",
-     0.027,
-     7.38,
+     0.017,
+     4.92,
      0
     ],
     [
@@ -4836,7 +4932,7 @@
      "HOKI",
      -0.024,
      -8.57,
-     0.1
+     0.12
     ],
     [
      "HOME",
@@ -4848,37 +4944,37 @@
      "HOPE",
      -0.076,
      -13.56,
-     -1.9
+     -1.85
     ],
     [
      "HRME",
-     0.058,
-     79.31,
-     0.03
+     0.055,
+     75.86,
+     0.04
     ],
     [
      "HRTA",
-     -0.454,
-     -7.69,
-     -0.37
+     -0.334,
+     -5.59,
+     -1.31
     ],
     [
      "HRUM",
-     -0.039,
-     -0.74,
-     -5.9
+     0.068,
+     1.47,
+     -5.58
     ],
     [
      "HUMI",
-     0.073,
-     12,
-     0.19
+     0.081,
+     13.33,
+     0.22
     ],
     [
      "IATA",
      -0.004,
      0,
-     0.43
+     0.47
     ],
     [
      "IBFN",
@@ -4888,15 +4984,15 @@
     ],
     [
      "ICBP",
-     10.753,
-     29.68,
-     25.85
+     11.102,
+     30.59,
+     46.77
     ],
     [
      "ICON",
-     0.003,
-     3.75,
-     0
+     0.006,
+     7.5,
+     -0.05
     ],
     [
      "IIKP",
@@ -4906,26 +5002,26 @@
     ],
     [
      "IKAI",
-     -0.032,
-     -5.26,
+     -0.064,
+     -10.53,
      0.37
     ],
     [
      "IKAN",
-     0.008,
-     10.17,
+     0.007,
+     8.47,
      0.01
     ],
     [
      "IMPC",
-     -0.629,
-     -2.05,
-     4.26
+     -1.685,
+     -6.16,
+     1.38
     ],
     [
      "INAI",
      -0.004,
-     -7.76,
+     -6.9,
      0
     ],
     [
@@ -4942,15 +5038,15 @@
     ],
     [
      "INCO",
-     0.406,
-     2.34,
-     -144.27
+     1.727,
+     8.19,
+     -116.45
     ],
     [
      "INDF",
      10.026,
      12.5,
-     88.7
+     106.36
     ],
     [
      "INDX",
@@ -4960,38 +5056,38 @@
     ],
     [
      "INDY",
-     -1.224,
-     -15.17,
-     37.51
+     -0.868,
+     -10.67,
+     43.75
     ],
     [
      "INET",
-     0.702,
-     18.67,
-     -15.32
+     0.838,
+     22,
+     -14.43
     ],
     [
      "INKP",
-     -1.817,
-     -4.18,
-     66.09
+     -2.818,
+     -6.46,
+     70.01
     ],
     [
      "INOV",
-     0.014,
-     10.49,
-     -0.11
+     0.012,
+     9.09,
+     -0.09
     ],
     [
      "INPC",
-     0.19,
-     7.21,
-     -0.15
+     0.141,
+     5.41,
+     -0.16
     ],
     [
      "INPS",
-     0.234,
-     45.54,
+     0.309,
+     60.09,
      0
     ],
     [
@@ -5002,21 +5098,21 @@
     ],
     [
      "INTP",
-     3.061,
-     13,
-     21.26
+     3.493,
+     14.8,
+     26.44
     ],
     [
      "IOTF",
      0.02,
      11.11,
-     -0.03
+     -0.1
     ],
     [
      "IPCC",
-     -0.01,
-     -1,
-     -3.16
+     -0.016,
+     -1.49,
+     -3.33
     ],
     [
      "IPPE",
@@ -5028,25 +5124,25 @@
      "IPTV",
      -0.053,
      -5.56,
-     0.28
+     0.29
     ],
     [
      "IRRA",
      0.017,
      6.86,
-     -0.05
+     -0.03
     ],
     [
      "IRSX",
-     0.136,
-     10.1,
-     -0.84
+     0.163,
+     12.12,
+     -0.31
     ],
     [
      "ISAT",
-     0.25,
-     1.47,
-     -94.15
+     0.492,
+     2.56,
+     -78.16
     ],
     [
      "ISEA",
@@ -5056,68 +5152,68 @@
     ],
     [
      "ISSP",
-     -0.103,
-     -3.77,
-     0.51
+     -0.147,
+     -5.19,
+     0.38
     ],
     [
      "ITIC",
-     0,
-     0,
+     -0.001,
+     -1.18,
      -0.04
     ],
     [
      "ITMA",
-     -0.028,
-     -5.26,
+     -0.039,
+     -7.18,
      -0.05
     ],
     [
      "ITMG",
-     0.047,
-     0,
-     -193.81
+     0.48,
+     1.71,
+     -188.62
     ],
     [
      "JAST",
      0,
      0,
-     -0.14
+     -0.12
     ],
     [
      "JATI",
-     -0.006,
-     -5.41,
-     -0.45
+     -0.004,
+     -4.05,
+     -0.41
     ],
     [
      "JAYA",
-     0.007,
-     9.48,
+     0.008,
+     11.21,
      -0.04
     ],
     [
      "JECX",
-     -0.228,
-     -10.14,
-     -1.09
+     -0.216,
+     -9.66,
+     -1.04
     ],
     [
      "JELI",
-     -0.014,
-     -7.89,
-     -0.07
+     -0.012,
+     -7.02,
+     -0.09
     ],
     [
      "JGLE",
      0.019,
      3.33,
-     0.71
+     1.51
     ],
     [
      "JIHD",
-     0.019,
-     3.97,
+     0.026,
+     5.3,
      0.1
     ],
     [
@@ -5134,9 +5230,9 @@
     ],
     [
      "JPFA",
-     -4.011,
-     -16.67,
-     -226.19
+     -3.499,
+     -14.66,
+     -228.18
     ],
     [
      "JSKY",
@@ -5146,21 +5242,21 @@
     ],
     [
      "JSMR",
-     -1.252,
-     -8.16,
-     -44.11
+     -1.752,
+     -11.35,
+     -110.31
     ],
     [
      "JTPE",
      -0.136,
      -6.48,
-     -4.4
+     -4.51
     ],
     [
      "KAQI",
-     -0.006,
-     -7.81,
-     0.03
+     -0.002,
+     -3.13,
+     0
     ],
     [
      "KARW",
@@ -5182,15 +5278,15 @@
     ],
     [
      "KBLI",
-     0.03,
-     1.19,
-     0.12
+     -0.006,
+     -0.6,
+     0.11
     ],
     [
      "KBLV",
-     0.042,
-     21.43,
-     0.04
+     0.057,
+     28.57,
+     0.02
     ],
     [
      "KBRI",
@@ -5200,57 +5296,57 @@
     ],
     [
      "KDTN",
-     0,
-     -1.6,
-     2.02
+     -0.001,
+     -2.4,
+     2.13
     ],
     [
      "KEEN",
-     0.091,
-     7.05,
-     -0.85
+     0.054,
+     4.49,
+     -0.71
     ],
     [
      "KETR",
-     -0.047,
-     -2.55,
-     -12.21
+     0.044,
+     4.26,
+     -9.96
     ],
     [
      "KICI",
      -0.002,
-     -4.9,
+     -3.92,
      -0.07
     ],
     [
      "KIJA",
-     0.019,
-     0.93,
-     -12.37
+     0.16,
+     4.63,
+     -14.16
     ],
     [
      "KIOS",
-     0.009,
-     8.47,
+     0.011,
+     10.17,
      -0.03
     ],
     [
      "KJEN",
      0.003,
-     7.63,
-     0.15
+     8.47,
+     0.13
     ],
     [
      "KKES",
-     -0.001,
-     -1.85,
+     -0.003,
+     -3.7,
      -0.15
     ],
     [
      "KKGI",
-     0.084,
-     11.72,
-     0.15
+     0.113,
+     15.86,
+     0.95
     ],
     [
      "KLAS",
@@ -5262,31 +5358,31 @@
      "KLBF",
      4.802,
      12.33,
-     43.95
+     50.92
     ],
     [
      "KMDS",
-     -0.007,
-     -2.81,
+     -0.005,
+     -2.01,
      -0.04
     ],
     [
      "KOCI",
-     0.021,
-     18.46,
-     -0.9
+     0.017,
+     15.38,
+     -0.66
     ],
     [
      "KOKA",
-     -0.005,
-     -2.5,
-     1.12
+     -0.003,
+     -1.67,
+     1.27
     ],
     [
      "KOTA",
-     -0.108,
-     -10.81,
-     0.2
+     -0.092,
+     -9.46,
+     -4.82
     ],
     [
      "KPIG",
@@ -5296,9 +5392,9 @@
     ],
     [
      "KRAS",
-     -0.038,
-     -1.88,
-     -0.12
+     0.438,
+     23.12,
+     -1.01
     ],
     [
      "KREN",
@@ -5310,7 +5406,7 @@
      "KRYA",
      -0.006,
      -4.65,
-     0.02
+     0.05
     ],
     [
      "KUAS",
@@ -5320,32 +5416,32 @@
     ],
     [
      "LABA",
-     0.001,
-     0,
+     0.012,
+     5.56,
      0
     ],
     [
      "LABS",
-     0.024,
-     12.2,
+     0.032,
+     16.26,
      0.01
     ],
     [
      "LAJU",
-     -0.004,
-     -4.55,
+     -0.002,
+     -2.27,
      0.01
     ],
     [
      "LAND",
-     0.005,
-     5.26,
+     0.007,
+     7.89,
      -0.01
     ],
     [
      "LAPD",
-     -0.079,
-     -27.45,
+     -0.085,
+     -29.41,
      0.53
     ],
     [
@@ -5356,14 +5452,14 @@
     ],
     [
      "LEAD",
-     0.006,
-     1.45,
-     0.28
+     0.013,
+     2.9,
+     0.31
     ],
     [
      "LIVE",
-     -0.006,
-     -1.92,
+     -0.009,
+     -2.88,
      0.01
     ],
     [
@@ -5382,19 +5478,19 @@
      "LPKR",
      -0.01,
      0,
-     -7.3
+     -7.78
     ],
     [
      "LPLI",
-     0,
-     0,
-     0.04
+     -0.001,
+     -0.54,
+     0.05
     ],
     [
      "LPPF",
-     0.168,
-     3.45,
-     -6.37
+     0.184,
+     3.76,
+     -6.59
     ],
     [
      "LPPS",
@@ -5404,20 +5500,20 @@
     ],
     [
      "LSIP",
-     1.275,
-     11.27,
-     26.75
+     0.769,
+     7.04,
+     20.31
     ],
     [
      "LTLS",
-     -0.074,
-     -5.68,
+     -0.037,
+     -2.84,
      0.02
     ],
     [
      "LUCK",
-     0.001,
-     2.35,
+     0.002,
+     3.53,
      0
     ],
     [
@@ -5430,19 +5526,19 @@
      "MAHA",
      0.02,
      1.57,
-     -0.1
+     -0.08
     ],
     [
      "MAIN",
      -0.037,
      -4.35,
-     0.04
+     0.07
     ],
     [
      "MAPA",
-     1.699,
-     11.3,
-     29.95
+     2.498,
+     16.52,
+     46.58
     ],
     [
      "MARI",
@@ -5452,51 +5548,51 @@
     ],
     [
      "MARK",
-     -0.307,
-     -12.61,
-     4.46
+     -0.319,
+     -13.04,
+     5.21
     ],
     [
      "MAXI",
-     -0.008,
-     -5,
+     -0.017,
+     -10,
      0
     ],
     [
      "MBMA",
-     4.66,
-     18.12,
-     32.19
+     5.89,
+     22.82,
+     35.87
     ],
     [
      "MBTO",
-     -0.002,
-     -1.87,
+     0.001,
+     0.93,
      -0.03
     ],
     [
      "MCAS",
-     -0.002,
-     -0.56,
+     -0.005,
+     -2.22,
      -0.1
     ],
     [
      "MDIY",
-     -0.183,
-     -1.99,
-     -0.1
+     -0.123,
+     -1.32,
+     -0.18
     ],
     [
      "MDKA",
-     -0.129,
-     0.27,
-     59.77
+     6.583,
+     10.51,
+     58.6
     ],
     [
      "MDLN",
      0.03,
      5.88,
-     0.08
+     0.06
     ],
     [
      "MDRN",
@@ -5506,51 +5602,51 @@
     ],
     [
      "MEDC",
-     -1.914,
-     -8.99,
-     45.85
+     -2.675,
+     -12.23,
+     62.28
     ],
     [
      "MEDS",
      0.007,
      5.17,
-     -0.2
+     -0.18
     ],
     [
      "MERI",
-     0.006,
-     9.76,
+     0.007,
+     12.2,
      0.01
     ],
     [
      "MHKI",
-     0.03,
-     13.68,
-     -0.18
+     0.014,
+     6.32,
+     -0.08
     ],
     [
      "MICE",
-     -0.005,
-     -2.06,
+     -0.011,
+     -4.12,
      -0.03
     ],
     [
      "MIDI",
-     -0.166,
-     -4.65,
-     2.57
+     -0.02,
+     -0.78,
+     3.72
     ],
     [
      "MIKA",
-     1.296,
-     13.74,
-     -68.55
+     1.472,
+     15.65,
+     -69.4
     ],
     [
      "MINA",
-     0.173,
-     12.31,
-     -0.84
+     0.211,
+     14.62,
+     -0.21
     ],
     [
      "MIRA",
@@ -5560,39 +5656,39 @@
     ],
     [
      "MITI",
-     -0.048,
-     -9.82,
+     -0.044,
+     -8.93,
      0.72
     ],
     [
      "MLPL",
-     -0.054,
-     -5.17,
-     0.82
+     -0.073,
+     -6.9,
+     0.83
     ],
     [
      "MMIX",
-     -2.051,
-     -64.03,
-     -15.71
+     -2.135,
+     -66.54,
+     -18.2
     ],
     [
      "MNCN",
-     0.056,
-     2.44,
-     -3.1
+     0.099,
+     4.88,
+     -2.29
     ],
     [
      "MPIX",
-     0.015,
-     6.02,
-     12.69
+     0.019,
+     7.83,
+     12.79
     ],
     [
      "MPMX",
-     0.209,
-     4.9,
-     11.02
+     0.164,
+     3.92,
+     9.64
     ],
     [
      "MPOW",
@@ -5608,8 +5704,8 @@
     ],
     [
      "MRAT",
-     -0.002,
-     -1.55,
+     -0.001,
+     -1.04,
      -0.03
     ],
     [
@@ -5620,21 +5716,21 @@
     ],
     [
      "MSIN",
-     -0.037,
-     -1.9,
-     4.94
+     0.017,
+     -0.95,
+     5.83
     ],
     [
      "MSKY",
-     -0.003,
-     -3.13,
-     -0.16
+     -0.001,
+     0,
+     -0.18
     ],
     [
      "MTDL",
-     -0.086,
-     -1.8,
-     -1.55
+     -0.146,
+     -2.7,
+     -1.61
     ],
     [
      "MTFN",
@@ -5644,8 +5740,8 @@
     ],
     [
      "MTLA",
-     0.158,
-     4.48,
+     0.214,
+     5.97,
      0.02
     ],
     [
@@ -5656,87 +5752,87 @@
     ],
     [
      "MUTU",
-     0.016,
-     3.96,
-     0.17
+     0.02,
+     4.95,
+     0.16
     ],
     [
      "MYOR",
-     1.559,
-     12.59,
-     38.76
+     1.798,
+     14.44,
+     39.06
     ],
     [
      "NAIK",
-     0.025,
-     14.52,
+     0.022,
+     12.9,
      0.02
     ],
     [
      "NASA",
-     0.03,
-     7.41,
+     0.014,
+     3.7,
      0.17
     ],
     [
      "NASI",
-     0.035,
-     42.64,
-     2.5
+     0.039,
+     47.29,
+     4.23
     ],
     [
      "NATO",
-     -0.646,
-     -4.5,
+     -0.969,
+     -6.5,
      0.07
     ],
     [
      "NFCX",
-     -0.047,
-     -5.71,
+     -0.058,
+     -7.14,
      0
     ],
     [
      "NICL",
-     -0.165,
-     -7.83,
-     -6.05
+     -0.111,
+     -5.22,
+     -6.19
     ],
     [
      "NIKL",
-     0.001,
-     0.7,
-     0.07
+     0.007,
+     4.2,
+     0.04
     ],
     [
      "NIRO",
-     -0.048,
-     -2.29,
+     -0.031,
+     -1.53,
      -0.01
     ],
     [
      "NPGF",
-     -0.004,
-     -4.26,
+     -0.002,
+     -2.13,
      0
     ],
     [
      "NRCA",
-     0.011,
-     1.99,
-     0.13
+     0.017,
+     2.99,
+     0.05
     ],
     [
      "NSSS",
-     3.288,
-     45.23,
-     2.66
+     3.522,
+     48.34,
+     4.01
     ],
     [
      "NTBK",
      0.051,
      31.11,
-     -0.06
+     0.03
     ],
     [
      "NUSA",
@@ -5746,9 +5842,9 @@
     ],
     [
      "OASA",
-     0.23,
-     14.29,
-     -1.05
+     0.178,
+     11.18,
+     -0.75
     ],
     [
      "OBAT",
@@ -5758,44 +5854,44 @@
     ],
     [
      "OBMD",
-     -0.009,
-     -9.49,
+     -0.008,
+     -8.23,
      0
     ],
     [
      "OILS",
-     -0.005,
-     -3.33,
-     -0.62
+     -0.002,
+     -0.83,
+     -0.7
     ],
     [
      "OKAS",
-     0.028,
-     17.44,
-     0.41
+     0.032,
+     19.77,
+     0.42
     ],
     [
      "OPMS",
-     0.004,
-     6.49,
+     0.005,
+     7.79,
      -0.03
     ],
     [
      "PADA",
-     -0.014,
-     -5.49,
-     0.81
+     -0.006,
+     -2.2,
+     0.88
     ],
     [
      "PADI",
-     0.023,
-     3.57,
-     0.37
+     0.063,
+     7.14,
+     0.01
     ],
     [
      "PAMG",
-     -0.005,
-     -4.65,
+     -0.002,
+     -2.33,
      0
     ],
     [
@@ -5806,69 +5902,69 @@
     ],
     [
      "PART",
-     -0.101,
-     -36.84,
-     0.24
+     -0.061,
+     -22.81,
+     -0.29
     ],
     [
      "PBRX",
-     0.128,
-     19.05,
+     0.095,
+     14.29,
      0.53
     ],
     [
      "PCAR",
-     -0.011,
-     -8.7,
-     -0.8
+     -0.009,
+     -7.25,
+     -0.84
     ],
     [
      "PEGE",
-     -0.028,
-     -6.67,
-     0.49
+     0.004,
+     0,
+     2.12
     ],
     [
      "PEHA",
-     0.015,
-     7.87,
-     0.13
+     0.02,
+     10.24,
+     0.15
     ],
     [
      "PGAS",
-     6.593,
-     16.67,
-     45.96
+     6.275,
+     15.91,
+     63.63
     ],
     [
      "PGLI",
-     -0.01,
-     -15.67,
+     -0.012,
+     -17.91,
      0
     ],
     [
      "PICO",
-     0.005,
-     8.62,
+     0.011,
+     18.1,
      -0.01
     ],
     [
      "PIPA",
      -0.023,
      -4.94,
-     1.56
+     1.65
     ],
     [
      "PJHB",
-     -0.005,
-     -2.59,
+     -0.006,
+     -3.45,
      -0.02
     ],
     [
      "PKPK",
-     0.383,
-     8.11,
-     -14.57
+     0.313,
+     6.56,
+     -13.69
     ],
     [
      "PMMP",
@@ -5878,27 +5974,27 @@
     ],
     [
      "PNBN",
-     0.538,
-     8.11,
-     6.49
+     0.494,
+     7.43,
+     6.45
     ],
     [
      "PNIN",
      0.077,
      4.55,
-     -0.94
+     -0.97
     ],
     [
      "PNLF",
      0.258,
      4.94,
-     -7.92
+     -7.96
     ],
     [
      "POLA",
      0.034,
      27.85,
-     0.27
+     0.68
     ],
     [
      "POLY",
@@ -5920,39 +6016,39 @@
     ],
     [
      "POWR",
-     -0.397,
-     -5.21,
-     -4.7
+     -0.436,
+     -5.73,
+     -6.92
     ],
     [
      "PPRE",
-     0.019,
-     6.35,
-     0.02
+     0.04,
+     12.7,
+     -0.34
     ],
     [
      "PPRI",
-     -0.014,
-     -17.44,
-     -0.09
+     -0.018,
+     -22.09,
+     -0.06
     ],
     [
      "PPRO",
      -0.038,
      -7.14,
-     0.47
+     0.45
     ],
     [
      "PRDA",
      -0.19,
      -7.5,
-     -6.93
+     -6.75
     ],
     [
      "PRDL",
-     -0.016,
-     -9.65,
-     0.01
+     -0.014,
+     -8.77,
+     0.02
     ],
     [
      "PRIM",
@@ -5964,13 +6060,13 @@
      "PSKT",
      0.393,
      42.14,
-     -0.58
+     -0.59
     ],
     [
      "PTBA",
-     -2.726,
-     -7.41,
-     -55.35
+     -2.03,
+     -5.56,
+     -42.22
     ],
     [
      "PTDU",
@@ -5980,8 +6076,8 @@
     ],
     [
      "PTMP",
-     -0.002,
-     -2.63,
+     0,
+     0,
      -0.49
     ],
     [
@@ -5992,33 +6088,33 @@
     ],
     [
      "PTPS",
-     -0.009,
-     -5.51,
+     -0.006,
+     -3.94,
      0.01
     ],
     [
      "PTRO",
-     -0.043,
-     0,
-     21.57
+     2.097,
+     10.78,
+     123.76
     ],
     [
      "PTSP",
-     -0.079,
-     -15.08,
-     -0.16
+     -0.081,
+     -15.48,
+     -0.1
     ],
     [
      "PUDP",
-     0,
-     0.51,
+     0.001,
+     2.54,
      0
     ],
     [
      "PURA",
-     -0.03,
-     -10.34,
-     0.27
+     -0.02,
+     -6.9,
+     0.18
     ],
     [
      "PURE",
@@ -6029,26 +6125,26 @@
     [
      "PURI",
      -0.001,
-     -1.83,
+     -0.92,
      0
     ],
     [
      "PWON",
-     1.411,
-     10.64,
-     49.11
+     2.6,
+     19.86,
+     81.77
     ],
     [
      "PYFA",
      -0.027,
      -2.26,
-     0.16
+     0.35
     ],
     [
      "PZZA",
      0.001,
      0.64,
-     0.2
+     0.28
     ],
     [
      "RAFI",
@@ -6058,27 +6154,27 @@
     ],
     [
      "RAJA",
-     0.498,
-     10.66,
-     -102.42
+     0.557,
+     11.68,
+     -116.26
     ],
     [
      "RALS",
-     0.017,
-     1.09,
-     -1.69
+     -0.001,
+     0,
+     -1.29
     ],
     [
      "RANS",
-     -0.185,
-     -23.15,
-     5.28
+     -0.177,
+     -22.22,
+     5.3
     ],
     [
      "RATU",
-     0.165,
-     4.91,
-     -25.7
+     0.346,
+     8.53,
+     -24.88
     ],
     [
      "RBMS",
@@ -6088,20 +6184,20 @@
     ],
     [
      "REAL",
-     -0.047,
-     -18.75,
+     -0.039,
+     -15.63,
      0.7
     ],
     [
      "RGAS",
-     0.013,
-     11.48,
-     -0.03
+     0.011,
+     9.84,
+     -0.08
     ],
     [
      "RICY",
-     -0.001,
-     -1.69,
+     -0.003,
+     -5.08,
      0
     ],
     [
@@ -6118,9 +6214,9 @@
     ],
     [
      "RMKE",
-     0.328,
-     4.76,
-     -13.04
+     0.656,
+     8.84,
+     -12.14
     ],
     [
      "RMKO",
@@ -6130,27 +6226,27 @@
     ],
     [
      "RUIS",
-     -0.002,
-     -2.73,
+     -0.001,
+     -1.64,
      0
     ],
     [
      "SAGE",
-     -0.043,
-     -34.62,
+     -0.038,
+     -30.77,
      -0.14
     ],
     [
      "SBMA",
-     -0.007,
-     -9.65,
-     -0.03
+     -0.006,
+     -7.89,
+     -0.04
     ],
     [
      "SCMA",
-     0.11,
-     3.85,
-     -3.51
+     0.182,
+     6.15,
+     -3.72
     ],
     [
      "SDMU",
@@ -6160,33 +6256,33 @@
     ],
     [
      "SEMA",
-     -0.097,
-     -25,
-     0.23
+     -0.093,
+     -23.96,
+     0.77
     ],
     [
      "SFAN",
-     -0.024,
-     -1.53,
-     -0.07
+     -0.02,
+     -1.28,
+     -0.08
     ],
     [
      "SGER",
-     -1.751,
-     -23.57,
-     -7.22
+     -1.701,
+     -22.93,
+     -7.94
     ],
     [
      "SICO",
-     -0.002,
-     -3.06,
+     -0.001,
+     -1.02,
      0.01
     ],
     [
      "SIDO",
-     0.215,
-     3.7,
-     2.73
+     0.178,
+     3.09,
+     0.63
     ],
     [
      "SIMA",
@@ -6196,33 +6292,33 @@
     ],
     [
      "SIMP",
-     0.342,
-     12,
-     2.78
+     0.312,
+     11,
+     0.94
     ],
     [
      "SINI",
-     1.195,
-     12.46,
-     -14.95
+     1.14,
+     11.9,
+     -15.98
     ],
     [
      "SLIS",
-     0.021,
-     9.62,
+     0.017,
+     7.69,
      -0.1
     ],
     [
      "SMBR",
-     -0.005,
-     -0.83,
-     -0.11
+     0.036,
+     5.83,
+     -0.44
     ],
     [
      "SMDR",
-     -0.332,
-     -10.17,
-     -17.96
+     -0.313,
+     -9.6,
+     -19.94
     ],
     [
      "SMGA",
@@ -6232,15 +6328,15 @@
     ],
     [
      "SMGR",
-     2.526,
-     19.85,
-     51.26
+     1.878,
+     14.98,
+     48.75
     ],
     [
      "SMLE",
-     -0.326,
-     -50.43,
-     0.24
+     -0.311,
+     -48.29,
+     0.14
     ],
     [
      "SMMA",
@@ -6250,9 +6346,9 @@
     ],
     [
      "SMRA",
-     0.974,
-     17.07,
-     -19.52
+     0.926,
+     16.26,
+     -20.68
     ],
     [
      "SMRU",
@@ -6262,27 +6358,27 @@
     ],
     [
      "SMSM",
-     0.737,
-     6.69,
-     -8.56
+     0.882,
+     7.96,
+     -9.01
     ],
     [
      "SNLK",
-     -0.021,
-     -34.72,
-     -1.38
+     -0.02,
+     -32.41,
+     -1.44
     ],
     [
      "SOCI",
-     -0.13,
-     -10.33,
-     -9.65
+     -0.075,
+     -6.1,
+     -9.27
     ],
     [
      "SOLA",
      0.013,
      11.67,
-     -0.12
+     -0.07
     ],
     [
      "SPMA",
@@ -6292,39 +6388,39 @@
     ],
     [
      "SPTO",
-     -0.056,
-     -3.36,
-     2.65
+     -0.07,
+     -4.2,
+     2.63
     ],
     [
      "SQMI",
      -0.047,
      -4.55,
-     0.38
+     1.23
     ],
     [
      "SRSN",
-     -0.093,
-     -16.16,
-     -7.58
+     -0.099,
+     -17.17,
+     -7.15
     ],
     [
      "SSIA",
-     -0.124,
-     -1.37,
-     1.53
+     -0.013,
+     0,
+     0.98
     ],
     [
      "STAR",
-     -0.634,
-     -21.43,
+     -0.614,
+     -20.78,
      -0.02
     ],
     [
      "STRK",
-     -0.131,
-     -17.27,
-     -2.74
+     -0.124,
+     -16.36,
+     -2.52
     ],
     [
      "SULI",
@@ -6334,8 +6430,8 @@
     ],
     [
      "SURI",
-     -0.01,
-     -6.25,
+     -0.005,
+     -3.13,
      0.01
     ],
     [
@@ -6346,15 +6442,15 @@
     ],
     [
      "TAMA",
-     0.021,
-     18.33,
+     0.019,
+     16.67,
      0
     ],
     [
      "TAPG",
-     -1.161,
-     -8.71,
-     -19.89
+     -1.517,
+     -11.35,
+     -32.13
     ],
     [
      "TARA",
@@ -6376,15 +6472,15 @@
     ],
     [
      "TBLA",
-     0.03,
-     0.97,
+     -0.007,
+     0,
      -0.4
     ],
     [
      "TEBE",
-     0.022,
-     1.94,
-     -4.39
+     0.027,
+     2.26,
+     -4.01
     ],
     [
      "TECH",
@@ -6396,7 +6492,7 @@
      "TFAS",
      -0.01,
      -10.64,
-     -0.18
+     -0.2
     ],
     [
      "TGRA",
@@ -6408,13 +6504,13 @@
      "TGUK",
      0.013,
      7.41,
-     0.59
+     0.58
     ],
     [
      "TINS",
-     -5.166,
-     -18.03,
-     -111.95
+     -4.379,
+     -15.3,
+     -89.2
     ],
     [
      "TIRT",
@@ -6424,15 +6520,15 @@
     ],
     [
      "TLKM",
-     6.202,
-     3.03,
-     -938.26
+     11.078,
+     5.05,
+     -838.82
     ],
     [
      "TMPO",
-     0.024,
-     19.35,
-     0.28
+     0.045,
+     33.33,
+     -0.33
     ],
     [
      "TNCA",
@@ -6442,14 +6538,14 @@
     ],
     [
      "TOBA",
-     0.014,
-     0,
-     -4.24
+     0.058,
+     1.52,
+     -4.69
     ],
     [
      "TOOL",
-     0.002,
-     5.26,
+     0.003,
+     7.89,
      0.01
     ],
     [
@@ -6466,27 +6562,27 @@
     ],
     [
      "TOTL",
-     -0.882,
-     -19.44,
-     -21.11
+     -0.866,
+     -19.1,
+     -21.55
     ],
     [
      "TOWR",
-     0.389,
-     2.19,
-     12.2
+     0.886,
+     4.92,
+     24.17
     ],
     [
      "TPIA",
-     1.722,
-     1.95,
-     -283.46
+     5.441,
+     6.25,
+     -276.25
     ],
     [
      "TPMA",
-     -0.189,
-     -17.78,
-     -0.15
+     -0.183,
+     -17.22,
+     -0.14
     ],
     [
      "TRAM",
@@ -6496,33 +6592,33 @@
     ],
     [
      "TRIM",
-     -0.054,
-     -0.81,
-     0
+     -0.161,
+     -2.44,
+     0.01
     ],
     [
      "TRIN",
-     0.263,
-     73.08,
-     -1.69
+     0.253,
+     70.19,
+     -2.69
     ],
     [
      "TRON",
      0.053,
      23.08,
-     -0.67
+     -0.28
     ],
     [
      "TRST",
-     0.008,
-     0.81,
+     -0.013,
+     -1.22,
      -0.03
     ],
     [
      "TRUE",
-     0.051,
-     23.33,
-     -0.72
+     0.038,
+     16.67,
+     -0.68
     ],
     [
      "TRUK",
@@ -6532,129 +6628,129 @@
     ],
     [
      "TUGU",
-     -0.084,
-     -3.21,
-     4.24
+     -0.095,
+     -3.61,
+     4.23
     ],
     [
      "UCID",
-     -0.079,
-     -7.84,
-     0.86
+     -0.069,
+     -6.86,
+     0.85
     ],
     [
      "ULTJ",
-     -0.46,
-     -5.21,
-     -84.36
+     -0.482,
+     -5.45,
+     -89.44
     ],
     [
      "UNIC",
-     -0.024,
-     -0.54,
+     -0.002,
+     0,
      0.01
     ],
     [
      "UNIQ",
-     0.033,
-     22.86,
-     0.53
+     0.021,
+     15,
+     0.97
     ],
     [
      "UNSP",
-     -0.416,
-     -9.17,
-     0.85
+     -0.339,
+     -7.5,
+     0.84
     ],
     [
      "UNTD",
-     0.016,
-     5,
-     0.15
+     0.021,
+     6.67,
+     0.2
     ],
     [
      "UNTR",
-     -1.555,
-     -1.65,
-     -273.71
+     -2.206,
+     -2.38,
+     -327.98
     ],
     [
      "UNVR",
-     4.365,
-     19.78,
-     26.41
+     4.777,
+     21.58,
+     14.59
     ],
     [
      "UVCR",
-     -0.007,
-     -1.15,
-     -8.53
+     -0.003,
+     -0.57,
+     -8.61
     ],
     [
      "VICO",
-     -0.033,
-     -3.55,
+     -0.019,
+     -2.13,
      0.01
     ],
     [
      "VISI",
-     -0.174,
-     -15.75,
-     -0.09
+     -0.072,
+     -7.09,
+     -0.1
     ],
     [
      "VIVA",
-     0.109,
-     14.81,
-     -0.04
+     0.053,
+     7.41,
+     -0.4
     ],
     [
      "VKTR",
-     1.389,
-     7.14,
-     -8.46
+     2.476,
+     12.14,
+     -5.49
     ],
     [
      "VTNY",
      -0.033,
      -20,
-     -1.9
+     -1.88
     ],
     [
      "WAPO",
-     0.015,
-     10.69,
-     -0.04
+     0.014,
+     10.06,
+     -0.03
     ],
     [
      "WEGE",
-     0.007,
-     3.57,
-     0
+     0.015,
+     7.14,
+     -0.02
     ],
     [
      "WEHA",
-     0.001,
-     1.11,
+     0.004,
+     4.44,
      0.07
     ],
     [
      "WIFI",
-     -0.549,
-     -10.99,
-     -51.14
+     -0.057,
+     -2.2,
+     -35.95
     ],
     [
      "WIIM",
-     -0.011,
-     -0.33,
-     3.14
+     0.081,
+     2.94,
+     3.62
     ],
     [
      "WINE",
-     -0.023,
-     -13.82,
-     -0.03
+     -0.024,
+     -14.63,
+     -0.02
     ],
     [
      "WINR",
@@ -6664,38 +6760,38 @@
     ],
     [
      "WINS",
-     -0.1,
-     -3.7,
-     -3.37
+     -0.076,
+     -2.78,
+     -3.43
     ],
     [
      "WIRG",
-     0.06,
-     5.26,
-     -1.97
+     0.026,
+     2.63,
+     -2.12
     ],
     [
      "WMPP",
      0.044,
      9.52,
-     0.2
+     0.25
     ],
     [
      "WMUU",
-     0.388,
-     58.62,
-     -3.37
+     0.482,
+     72.41,
+     -0.04
     ],
     [
      "WOOD",
-     0.031,
-     4.76,
+     0.04,
+     6.12,
      -0.02
     ],
     [
      "WOWS",
-     -0.009,
-     -4.55,
+     -0.001,
+     0,
      -0.01
     ],
     [
@@ -6712,9 +6808,9 @@
     ],
     [
      "WTON",
-     0.03,
-     4.92,
-     0.18
+     0.02,
+     3.28,
+     0.32
     ],
     [
      "YELO",
@@ -6726,7 +6822,7 @@
      "YOII",
      0.006,
      3.33,
-     -0.01
+     0
     ],
     [
      "YULE",
@@ -6736,8 +6832,8 @@
     ],
     [
      "ZATA",
-     0.013,
-     5.41,
+     0.02,
+     8.11,
      -0.98
     ],
     [
@@ -6760,32 +6856,36 @@
      "sources": [
       "daily",
       "markets",
-      "weekly"
+      "weekly",
+      "day30"
      ],
-     "text": "IHSG rose 5.56% in November, 281.407 points, to 5,338.457 at the 27 November close. Over the same four weeks Taiwan's TAIEX fell 13.06%, South Korea's KOSPI 14.22% and Japan's Nikkei 225 7.23%. Of the seven markets we read, Jakarta did best.",
+     "text": "IHSG rose 6.67% in November, 337.247 points, to 5,394.297 at the 30 November close, its highest close of the month. Over the same month Taiwan's TAIEX fell 9.05%, South Korea's KOSPI 8.89% and Japan's Nikkei 225 5.09%. Of the seven markets we read, Jakarta did best.",
      "lede": true
     },
     {
      "type": "paragraph",
      "sources": [
       "stockSummary",
-      "stocksMonth"
+      "stocksMonth",
+      "day30"
      ],
-     "text": "The gain was narrow. BBCA, BBRI, ASII, BMRI and BBNI added 241.051 points between them, 85.66% of the whole. Of the 522 stocks in IHSG at the end of the month, 229 rose, 207 fell and 86 did not move. The median stock was flat."
+     "text": "The gain was narrow. BBCA, BBRI, ASII, BMRI and BBNI added 245.023 points between them, 72.65% of the whole. Of the 522 stocks in IHSG at the end of the month, 245 rose, 190 fell and 87 did not move. The median stock was flat."
     },
     {
      "type": "paragraph",
      "sources": [
       "daily",
-      "stocksMonth"
+      "stocksMonth",
+      "day30"
      ],
-     "text": "Foreign investors did not buy the market. Their official net for the month was a sale of Rp1,932.72bn. By our estimate they bought Rp2,716.51bn of BBCA and Rp1,005.87bn of ASII, and sold TLKM, GOTO, BRPT and BBRI."
+     "text": "Foreign investors did not buy the market. Their official net for the month was a sale of Rp2,756.96bn, Rp824.24bn of it on the last day. By our estimate they bought Rp2,782.52bn of BBCA and Rp1,106.03bn of ASII, and sold BRPT, TLKM, BRMS and BBRI."
     },
     {
      "type": "paragraph",
      "sources": [
       "stocksMonth",
-      "daily"
+      "daily",
+      "day30"
      ],
      "text": "Our view is neutral. November was a month for the big banks and Astra inside an index that mostly stood still, and local money paid for much of it. Before we call this a broad recovery we want to see the rest of the index join in and foreign money stay a net buyer for more than one week."
     },
@@ -6794,18 +6894,20 @@
      "label": "Checking last week's call",
      "sources": [
       "prior",
-      "daily"
+      "daily",
+      "day30"
      ],
-     "text": "On 20 November we stayed cautious and named three things that would make us less so: a week with no new JISDOR record, a week of foreign net buying and a close above 5,344.406. Foreign investors were net buyers in the last week, Rp380.22bn. IHSG closed at 5,338.457, 5.949 points short. JISDOR set new records at 18,303 on 25 November and 18,390 on 26 November. One of three came true. That is enough to move us from cautious to neutral, not enough to turn positive."
+     "text": "On 20 November we stayed cautious and named three things that would make us less so: a week with no new JISDOR record, a week of foreign net buying and a close above 5,344.406. Foreign investors were net buyers in the last week, Rp380.22bn. IHSG closed at 5,338.457, 5.949 points short. JISDOR set new records at 18,303 on 25 November and 18,390 on 26 November. One of three came true. That is enough to move us from cautious to neutral, not enough to turn positive. On 30 November IHSG did close above 5,344.406, at 5,394.297. The same day brought Rp824.24bn of foreign selling and another JISDOR record, 18,392."
     },
     {
      "type": "monthCloses",
      "label": "Exhibit 01",
-     "title": "Down to 4,904 on 3 November, back to 5,338 by the end",
+     "title": "Down to 4,904 on 3 November, up to 5,394 on the last day",
      "sources": [
-      "daily"
+      "daily",
+      "day30"
      ],
-     "note": "IHSG daily closes from 30 October to 27 November. Shaded bands are trading weeks. The dashed line is the 30 October close. The scale does not start at zero, and lines join closes, not intraday moves."
+     "note": "IHSG daily closes from 30 October to 30 November. Shaded bands are trading weeks. The dashed line is the 30 October close. The scale does not start at zero, and lines join closes, not intraday moves."
     }
    ]
   },
@@ -6816,27 +6918,39 @@
    "blocks": [
     {
      "type": "bigFigure",
-     "value": "85.66%",
+     "value": "72.65%",
      "sources": [
       "stockSummary",
-      "stocksMonth"
+      "stocksMonth",
+      "day30"
      ],
      "caption": "of IHSG's November gain came from five stocks: BBCA, BBRI, ASII, BMRI and BBNI."
+    },
+    {
+     "type": "pointBridge",
+     "rows": "bridge",
+     "label": "Exhibit 02",
+     "title": "Five stocks did most of the climb from 5,057 to 5,394",
+     "note": "IHSG points from the 30 October close to the 30 November close. The five largest contributors stand alone. The other members are grouped into those that added points and those that took points away. The last step is the stocks that left the index in mid November, plus rounding in our stock file. The scale does not start at zero, so the two totals are cut at the bottom.",
+     "sources": [
+      "stocksMonth"
+     ]
     },
     {
      "type": "unitScrolly",
      "kicker": "Every IHSG stock, November",
      "highlight": [
       "BBCA",
-      "BBRI",
       "ASII",
+      "BBRI",
       "BMRI",
       "BBNI"
      ],
      "alt": "One square for each of the 522 IHSG stocks, coloured by its November price change and sorted by the points it added to the index",
      "sources": [
       "stockSummary",
-      "stocksMonth"
+      "stocksMonth",
+      "day30"
      ],
      "steps": [
       {
@@ -6847,7 +6961,7 @@
       {
        "state": "returns",
        "title": "Up, down or nowhere",
-       "text": "Coloured by price change from 30 October to 27 November. 229 rose, 207 fell and 86 ended where they began."
+       "text": "Coloured by price change from 30 October to 30 November. 245 rose, 190 fell and 87 ended where they began."
       },
       {
        "state": "byReturn",
@@ -6861,13 +6975,13 @@
       },
       {
        "state": "leaders",
-       "title": "Five stocks, 85.66% of the gain",
-       "text": "BBCA added 98.521 points, BBRI 50.876, ASII 48.632, BMRI 30.731 and BBNI 12.291. Everything else, including stocks that left the index in mid November, added 40.356 points."
+       "title": "Five stocks, 72.65% of the gain",
+       "text": "BBCA added 93.540 points, ASII 48.632, BBRI 45.542, BMRI 42.390 and BBNI 14.919. Everything else, including stocks that left the index in mid November, added 92.224 points."
       },
       {
        "state": "foreign",
        "title": "Where foreign money went",
-       "text": "Outlined are the twelve largest foreign flows by our estimate. Buying went into BBCA and ASII. The largest selling was in TLKM, GOTO, BRPT and BBRI."
+       "text": "Outlined are the twelve largest foreign flows by our estimate. Buying went into BBCA and ASII. The largest selling was in BRPT, TLKM, BRMS and BBRI."
       }
      ]
     },
@@ -6877,16 +6991,16 @@
      "value": "points",
      "rowLabel": "Stock",
      "valueLabel": "IHSG points",
-     "label": "Exhibit 02",
+     "label": "Exhibit 03",
      "title": "The six largest lifts and the six largest drags",
      "sources": [
       "stocksMonth"
      ],
-     "note": "IHSG points from 30 October to 27 November, rebuilt day by day from IDX index shares. They add to the index change within 0.002 point a day."
+     "note": "IHSG points from 30 October to 30 November, rebuilt day by day from IDX index shares. They add to the index change within 0.002 point a day."
     },
     {
      "type": "table",
-     "caption": "Exhibit 03. The five stocks that carried November",
+     "caption": "Exhibit 04. The five stocks that carried November",
      "headers": [
       "Stock",
       "Price change",
@@ -6896,33 +7010,33 @@
      "rows": [
       [
        "BBCA",
-       "+20.48%",
-       "+98.52",
-       "+Rp2,716.51bn"
-      ],
-      [
-       "BBRI",
-       "+10.71%",
-       "+50.88",
-       "−Rp485.76bn"
+       "+19.48%",
+       "+93.54",
+       "+Rp2,782.52bn"
       ],
       [
        "ASII",
        "+19.79%",
        "+48.63",
-       "+Rp1,005.87bn"
+       "+Rp1,106.03bn"
+      ],
+      [
+       "BBRI",
+       "+9.64%",
+       "+45.54",
+       "−Rp622.49bn"
       ],
       [
        "BMRI",
-       "+8.06%",
-       "+30.73",
-       "−Rp249.80bn"
+       "+11.02%",
+       "+42.39",
+       "+Rp126.02bn"
       ],
       [
        "BBNI",
-       "+8.73%",
-       "+12.29",
-       "−Rp92.88bn"
+       "+10.54%",
+       "+14.92",
+       "+Rp3.71bn"
       ]
      ],
      "sources": [
@@ -6934,7 +7048,7 @@
      "sources": [
       "stocksMonth"
      ],
-     "text": "Only two of the five had foreign buyers behind them. BBRI rose 10.71% while foreigners sold it, by our estimate Rp485.76bn, and BMRI and BBNI rose with foreign selling too. In those three names the buying came from local investors."
+     "text": "Only BBRI rose against foreign selling. Foreigners sold Rp622.49bn of it by our estimate while it gained 9.64%, so local investors did the buying. BMRI turned on the last day, when foreigners bought Rp375.82bn of it, which left it Rp126.02bn bought over the month. BBNI's foreign net was close to nil, Rp3.71bn of buying on a gain of 10.54%."
     },
     {
      "type": "paragraph",
@@ -6942,7 +7056,7 @@
       "stocksMonth",
       "idxProfiles"
      ],
-     "text": "The four largest drags were all basic materials stocks in IDX's classification. BRPT fell 26.17% and took 20.166 points off the index. AMMN took 14.349, EMAS 8.049 and TINS 5.166."
+     "text": "The four largest drags were all basic materials stocks in IDX's classification. BRPT fell 28.04% and took 21.720 points off the index. EMAS took 8.049, AMMN 5.215 and TINS 4.379."
     },
     {
      "type": "paragraph",
@@ -6950,7 +7064,7 @@
       "kontanMsciReview",
       "stocksMonth"
      ],
-     "text": "BRPT has a dated reason for some of the selling. MSCI said on 12 November that BRPT and BRMS would leave its main global index at the 30 November close, Kontan reported. We cannot say how much of BRPT's fall that explains."
+     "text": "BRPT has a dated reason for some of the selling. MSCI said on 12 November that BRPT and BRMS would leave its main global index at the 30 November close, Kontan reported. On that last day foreigners sold Rp400.59bn of BRPT and Rp500.67bn of BRMS by our estimate, and BRPT fell 2.53%. We cannot say how much of BRPT's month that explains."
     }
    ]
   },
@@ -6965,7 +7079,7 @@
       "weekly",
       "priorWeeks"
      ],
-     "text": "Large stocks did the work. LQ45 rose 8.12% and IDX30 9.04% over the month, while the IDX SMC Composite of smaller companies fell 0.53%."
+     "text": "Large stocks did the work. LQ45 rose 9.18% and IDX30 9.86% over the month, while the IDX SMC Composite of smaller companies rose only 0.39%."
     },
     {
      "type": "monthBars",
@@ -6974,13 +7088,13 @@
      "unit": "%",
      "rowLabel": "Sector",
      "valueLabel": "Change over the month",
-     "label": "Exhibit 04",
-     "title": "Industrials and financials led. Technology fell 9.37%",
+     "label": "Exhibit 05",
+     "title": "Financials and industrials led. Technology fell 10.81%",
      "sources": [
       "weekly",
       "priorWeeks"
      ],
-     "note": "IDX sector indices from 30 October to 27 November, four weekly changes chained. Each weekly change is printed to two decimals, so a sector's month can be off by a few hundredths of a point."
+     "note": "IDX sector indices from 30 October to 30 November: four weekly changes and the 30 November session chained. Each weekly change is printed to two decimals, so a sector's month can be off by a few hundredths of a point."
     },
     {
      "type": "paragraph",
@@ -6988,7 +7102,7 @@
       "weekly",
       "priorWeeks"
      ],
-     "text": "Industrials rose 6.08% with Astra, which IDX counts in that sector, and financials 5.79% with the banks. Technology fell 9.37%, infrastructure 3.23% and basic materials 3.21%."
+     "text": "Financials rose 6.54% with the banks, and industrials 5.31% with Astra, which IDX counts in that sector. Technology fell 10.81%, property 1.39% and basic materials 1.33%."
     }
    ]
   },
@@ -7007,16 +7121,17 @@
     },
     {
      "type": "monthFlows",
-     "label": "Exhibit 05",
-     "title": "Net selling of Rp1,932.72bn over the month, even after Rp1,007.10bn of buying on the last day",
+     "label": "Exhibit 06",
+     "title": "Net selling of Rp2,756.96bn over the month. Friday's Rp1,007.10bn of buying did not carry into the last day",
      "sources": [
-      "daily"
+      "daily",
+      "day30"
      ],
-     "note": "Official foreign net across all IDX stock markets, each November trading day. Dotted lines separate the weeks. Values of Rp400bn or more either way are labelled."
+     "note": "Official foreign net across all IDX stock markets, each November trading day to 30 November. Dotted lines separate the weeks. Values of Rp400bn or more either way are labelled."
     },
     {
      "type": "table",
-     "caption": "Exhibit 06. Foreign net by week",
+     "caption": "Exhibit 07. Foreign net by week",
      "headers": [
       "Week to",
       "Foreign net",
@@ -7042,29 +7157,37 @@
        "27 November",
        "+Rp380.22bn",
        "+3.73%"
+      ],
+      [
+       "30 November, one day",
+       "−Rp824.24bn",
+       "+1.05%"
       ]
      ],
      "sources": [
       "daily",
       "priorWeeks",
       "weekly",
-      "observations"
+      "observations",
+      "day30"
      ]
     },
     {
      "type": "paragraph",
      "sources": [
-      "daily"
+      "daily",
+      "day30"
      ],
-     "text": "The heavy selling came in the week to 20 November, Rp2,608.57bn, when Taiwan had its worst week of the month. The month ended with Rp1,007.10bn of buying on 27 November, the largest single day of the month. One day does not make a trend. It is the first test of the signposts below."
+     "text": "The heavy selling came in the week to 20 November, Rp2,608.57bn, when Taiwan had its worst week of the month. The Rp1,007.10bn of buying on 27 November was the largest day of buying of the month, and it did not last. On 30 November, the day MSCI's changes took effect, foreign investors sold a net Rp824.24bn, the second largest daily sale of the month after Rp947.41bn on 20 November."
     },
     {
      "type": "paragraph",
      "sources": [
       "stocksMonth",
-      "daily"
+      "daily",
+      "day30"
      ],
-     "text": "Our stock estimates use foreign shares bought and sold times each day's close, which is not the measure IDX uses for its official totals. Summed over the 522 IHSG members they show Rp1,790.12bn of net selling, against IDX's official Rp1,932.72bn for the whole market."
+     "text": "Our stock estimates use foreign shares bought and sold times each day's close, which is not the measure IDX uses for its official totals. Summed over the 522 IHSG members they show Rp1,956.69bn of net selling, against IDX's official Rp2,756.96bn for the whole market. On 30 November the gap was wide. Our estimate across every listed stock was a sale of Rp130.41bn, IDX's official figure a sale of Rp824.24bn."
     }
    ]
   },
@@ -7079,61 +7202,62 @@
       "markets",
       "weekly"
      ],
-     "text": "Jakarta rose while the markets most tied to chips and AI fell. Taiwan and South Korea, where the largest chip makers trade, lost 13.06% and 14.22%. Japan lost 7.23%. China, the euro area and the United States moved less.",
+     "text": "Jakarta rose while the markets most tied to chips and AI fell. Taiwan and South Korea, where the largest chip makers trade, lost 9.05% and 8.89%, even after rising 4.61% and 6.21% on the last day. Japan lost 5.09%. China, the euro area and the United States moved less.",
      "lede": true
     },
     {
      "type": "marketScrolly",
      "kicker": "Seven markets, November",
-     "alt": "Seven stock indices rebased to 100 on 30 October, weekly readings to 27 November",
+     "alt": "Seven stock indices rebased to 100 on 30 October, each Friday close and the 30 November close",
      "sources": [
       "markets",
       "weekly",
       "stoxx",
       "fred",
-      "spxOffice"
+      "spxOffice",
+      "nasdaq"
      ],
-     "note": "Weekly readings rebased to 100 on 30 October. Asian readings are the Friday closes in IDX weekly statistics. The Euro Stoxx 50 is from STOXX and the S&P 500 from FRED, with its 27 November close from Longhand Office, both on the same Fridays.",
+     "note": "Rebased to 100 on 30 October, with each Friday close and the 30 November close. Asian readings are from IDX weekly and daily statistics. The Euro Stoxx 50 is from STOXX and the S&P 500 from FRED, with its 30 November close from Longhand Office.",
      "steps": [
       {
        "show": "id",
        "title": "Indonesia",
-       "text": "IHSG rose 5.56% over the month. It fell 0.13% in the first week, rose 5.82% in the second, fell 3.71% in the third and rose 3.73% in the last."
+       "text": "IHSG rose 6.67% over the month. It fell 0.13% in the first week, rose 5.82% in the second, fell 3.71% in the third, rose 3.73% in the fourth and 1.05% on the last day."
       },
       {
        "show": "tw",
        "title": "Taiwan",
-       "text": "TAIEX fell 13.06%. It lost 12.19% in the week to 6 November and 17.50% in the week to 20 November, then won back 9.09% in the last week."
+       "text": "TAIEX fell 9.05%, the most of the seven. It lost 12.19% in the week to 6 November and 17.50% in the week to 20 November, then won back 9.09% in the last full week and 4.61% on 30 November."
       },
       {
        "show": "kr",
        "title": "South Korea",
-       "text": "KOSPI fell 14.22%, the most of the seven. It lost 11.71% in the first week and 7.95% in the third, and rose only 0.94% in the last."
+       "text": "KOSPI fell 8.89%. It lost 11.71% in the first week and 7.95% in the third, rose only 0.94% in the last full week, then 6.21% on 30 November."
       },
       {
        "show": "jp",
        "title": "Japan",
-       "text": "The Nikkei 225 fell 7.23%. It swung with Taiwan and Korea, down 9.25% and 7.70% in the two bad weeks."
+       "text": "The Nikkei 225 fell 5.09%. It swung with Taiwan and Korea, down 9.25% and 7.70% in the two bad weeks."
       },
       {
        "show": "cn",
        "title": "China",
-       "text": "The Shanghai Composite ended 0.21% higher. Its largest weekly move was a fall of 2.77%."
+       "text": "The Shanghai Composite ended 2.10% higher, the only other market of the seven to rise. Its largest weekly move was a fall of 2.77%."
       },
       {
        "show": "eu",
        "title": "Euro area",
-       "text": "The Euro Stoxx 50 fell 0.69%. It lost 6.97% in the week to 20 November and won back 2.48% in the last week."
+       "text": "The Euro Stoxx 50 fell 0.64%. It lost 6.97% in the week to 20 November and won back 2.48% in the last full week."
       },
       {
        "show": "us",
        "title": "United States",
-       "text": "The S&P 500 fell 3.73%, after losing 8.61% in the week to 20 November. The Dow Jones fell 1.92%, the Nasdaq Composite 5.14% and the Nasdaq 100, heavier in chip and AI stocks, 5.84%."
+       "text": "The S&P 500 fell 3.10%, after losing 8.61% in the week to 20 November. The Dow Jones fell 1.83%, the Nasdaq Composite 3.77% and the Nasdaq 100, heavier in chip and AI stocks, 4.65%."
       },
       {
        "show": "all",
        "title": "All seven together",
-       "text": "From the same start, Jakarta finished first and Seoul last. In dollars Jakarta is still first, about 4.20% higher, and Seoul still last, 14.20% lower, on a Taiwan dollar rate from 20 November."
+       "text": "From the same start, Jakarta finished first and Taipei last. In dollars Jakarta is still first, about 5.20% higher, and Taiwan still last, 9.83% lower, on a Taiwan dollar rate from 23 November."
       }
      ]
     },
@@ -7145,9 +7269,10 @@
       "nvdaReturn",
       "markets",
       "weekly",
-      "fred"
+      "fred",
+      "nasdaq"
      ],
-     "text": "The chip and AI story had dated turns. Nvidia said on 12 November that Jensen Huang had resigned as chief executive. It reported quarterly revenue of $115.8bn on 17 November, up 103% from a year earlier, and chip and AI shares kept falling. The Nasdaq 100 lost 10.43% in the week to 20 November, and Taiwan had its worst week of the month, down 17.50%. On 23 November Nvidia's board reinstated Huang. Asia rebounded in the last week. We cannot say how much of the rebound that explains."
+     "text": "The chip and AI story had dated turns. Nvidia said on 12 November that Jensen Huang had resigned as chief executive. It reported quarterly revenue of $115.8bn on 17 November, up 103% from a year earlier, and chip and AI shares kept falling. The Nasdaq 100 lost 10.43% in the week to 20 November, and Taiwan had its worst week of the month, down 17.50%. On 23 November Nvidia's board reinstated Huang. Asia rebounded in the last week and again on 30 November. We cannot say how much of the rebound that explains."
     },
     {
      "type": "paragraph",
@@ -7161,7 +7286,7 @@
     },
     {
      "type": "marketBoard",
-     "label": "Exhibit 07",
+     "label": "Exhibit 08",
      "title": "November, market by market",
      "sources": [
       "markets",
@@ -7170,18 +7295,19 @@
       "jisdor",
       "spxOffice"
      ],
-     "note": "Index change in local currency from 30 October to 27 November. The currency line is the local currency against the dollar, weaker meaning more per dollar. Dollar returns divide by that move and leave out dividends and costs. The Taiwan dollar is to 20 November, the latest published when read."
+     "note": "Index change in local currency from 30 October to 30 November. The currency line is the local currency against the dollar, weaker meaning more per dollar. Dollar returns divide by that move and leave out dividends and costs. The Taiwan dollar is to 23 November, the latest published when read."
     },
     {
      "type": "table",
-     "caption": "Exhibit 08. Seven markets in local currency and in dollars",
+     "caption": "Exhibit 09. Seven markets in local currency and in dollars",
      "sources": [
       "markets",
       "ecb",
       "fredTwd",
       "jisdor",
       "spxOffice",
-      "fred"
+      "fred",
+      "nasdaq"
      ],
      "headers": [
       "Market",
@@ -7194,72 +7320,72 @@
       [
        "Indonesia",
        "IHSG",
-       "+5.56%",
-       "Rupiah 1.31% weaker",
-       "+4.20%"
+       "+6.67%",
+       "Rupiah 1.40% weaker",
+       "+5.20%"
       ],
       [
        "China",
        "Shanghai Composite",
-       "+0.21%",
-       "Yuan 0.02% weaker",
-       "+0.18%"
+       "+2.10%",
+       "Yuan 0.01% stronger",
+       "+2.10%"
       ],
       [
        "Euro area",
        "Euro Stoxx 50",
-       "−0.69%",
-       "Euro 1.97% weaker",
-       "−2.60%"
+       "−0.64%",
+       "Euro 2.55% weaker",
+       "−3.11%"
       ],
       [
        "United States",
        "S&P 500",
-       "−3.73%",
+       "−3.10%",
        "Dollar",
-       "−3.73%"
+       "−3.10%"
       ],
       [
        "United States",
        "Dow Jones",
-       "−1.92%",
+       "−1.83%",
        "Dollar",
-       "−1.92%"
+       "−1.83%"
       ],
       [
        "United States",
        "Nasdaq Composite",
-       "−5.14%",
+       "−3.77%",
        "Dollar",
-       "−5.14%"
+       "−3.77%"
       ],
       [
        "United States",
        "Nasdaq 100",
-       "−5.84%",
+       "−4.65%",
        "Dollar",
-       "−5.84%"
+       "−4.65%"
       ],
       [
        "Japan",
        "Nikkei 225",
-       "−7.23%",
-       "Yen 1.46% weaker",
-       "−8.57%"
-      ],
-      [
-       "Taiwan",
-       "TAIEX",
-       "−13.06%",
-       "Taiwan dollar 1.17% weaker, to 20 November",
-       "−14.06%"
+       "−5.09%",
+       "Yen 1.52% weaker",
+       "−6.51%"
       ],
       [
        "South Korea",
        "KOSPI",
-       "−14.22%",
-       "Won 0.03% stronger",
-       "−14.20%"
+       "−8.89%",
+       "Won 0.33% stronger",
+       "−8.59%"
+      ],
+      [
+       "Taiwan",
+       "TAIEX",
+       "−9.05%",
+       "Taiwan dollar 0.86% weaker, to 23 November",
+       "−9.83%"
       ]
      ]
     }
@@ -7276,21 +7402,23 @@
      "sources": [
       "fred",
       "spxOffice",
-      "usFile"
+      "usFile",
+      "nasdaq"
      ],
-     "text": "The S&P 500 fell 3.73% in November, from 7,580.07 to 7,297.49. At its low on 20 November it was down 8.83%. The last week won back 5.60%. The Nasdaq 100 fell 5.84% and the Dow Jones 1.92%."
+     "text": "The S&P 500 fell 3.10% in November, from 7,580.07 to 7,344.73. At its low on 20 November it was down 8.83%. From there it won back 6.29%. The Nasdaq 100 fell 4.65% and the Dow Jones 1.83%."
     },
     {
      "type": "monthCloses",
      "rows": "usCloses",
      "series": "S&P 500",
-     "label": "Exhibit 09",
-     "title": "Down to 6,910 on 20 November, back to 7,297 by the end",
+     "label": "Exhibit 10",
+     "title": "Down to 6,910 on 20 November, back to 7,345 by the end",
      "sources": [
       "fred",
-      "spxOffice"
+      "spxOffice",
+      "nasdaq"
      ],
-     "note": "S&P 500 daily closes from 30 October to 27 November, from FRED, with the 27 November close from Longhand Office. Shaded bands are trading weeks. The dashed line is the 30 October close. The scale does not start at zero.",
+     "note": "S&P 500 daily closes from 30 October to 30 November, from FRED, with the 30 November close from Longhand Office. Shaded bands are trading weeks. The dashed line is the 30 October close. The scale does not start at zero.",
      "decimals": 2
     },
     {
@@ -7300,19 +7428,20 @@
       "usFile",
       "fredVix",
       "nvdaExit",
-      "nvdaResults"
+      "nvdaResults",
+      "nasdaq"
      ],
      "text": "More than the whole month's fall came in one week. In the week to 20 November the S&P 500 lost 8.61%, the Nasdaq 100 10.43% and the Dow 8.02%. Nvidia reported its results on 17 November, five days after it said Jensen Huang had resigned as chief executive. The CBOE volatility index closed at 35.89 on 20 November, up from 19.42 on 30 October."
     },
     {
      "type": "bigFigure",
-     "value": "53%",
+     "value": "63%",
      "sources": [
       "usFile",
       "officeUs",
       "spdr"
      ],
-     "caption": "of our S&P 500 basket's 3.78% fall came from one stock, Nvidia. The figure is rounded."
+     "caption": "of our S&P 500 basket's 3.09% fall came from one stock, Nvidia. The figure is rounded."
     },
     {
      "type": "unitScrolly",
@@ -7321,43 +7450,43 @@
      "kicker": "Every S&P 500 stock in our data, November",
      "highlight": [
       "NVDA",
-      "MU",
       "MSFT",
+      "MU",
       "AMD",
-      "AAPL",
-      "AMZN"
+      "AMZN",
+      "AAPL"
      ],
      "sources": [
       "usFile",
       "officeUs",
       "spdr"
      ],
-     "alt": "One square for each of 346 S&P 500 stocks, coloured by its November price change and sorted by what it did to a value-weighted basket",
+     "alt": "One square for each of 343 S&P 500 stocks, coloured by its November price change and sorted by what it did to a value-weighted basket",
      "steps": [
       {
        "state": "grid",
        "title": "One square, one stock",
-       "text": "Each square is one of the 346 S&P 500 stocks with prices in our data, about 96% of the combined market value of the index's stocks by our measure. Alphabet's two share classes have a square each."
+       "text": "Each square is one of the 343 S&P 500 stocks with prices in our data, about 96% of the combined market value of the index's stocks by our measure. Alphabet's two share classes have a square each."
       },
       {
        "state": "returns",
        "title": "Up or down",
-       "text": "Coloured by price change from 30 October to 27 November. 187 rose and 159 fell."
+       "text": "Coloured by price change from 30 October to 30 November. 181 rose and 162 fell."
       },
       {
        "state": "byReturn",
        "title": "Lined up by price change",
-       "text": "Sorted from the largest rise to the largest fall. The median stock rose 0.91%. Weighted equally, the 346 stocks fell 0.92%."
+       "text": "Sorted from the largest rise to the largest fall. The median stock rose 0.49%. Weighted equally, the 343 stocks fell 0.98%."
       },
       {
        "state": "sorted",
        "title": "Lined up by what they did to the index",
-       "text": "Now sorted by points of the basket, each stock's weight times its price change. The basket fell 3.78%, against 3.73% for the S&P 500. The last few squares did most of it."
+       "text": "Now sorted by points of the basket, each stock's weight times its price change. The basket fell 3.09%, against 3.10% for the S&P 500. The last few squares did most of it."
       },
       {
        "state": "leaders",
        "title": "A handful of chip and software names",
-       "text": "Nvidia alone took 2.01 points off the basket, about 53% of its 3.78% fall. Micron took 0.42, Microsoft 0.33 and AMD 0.20. Apple and Amazon added the most, 0.31 and 0.23."
+       "text": "Nvidia alone took 1.94 points off the basket, about 63% of its 3.09% fall. Microsoft took 0.40, Micron 0.34 and AMD 0.20. Amazon and Apple added the most, 0.31 and 0.21."
       }
      ]
     },
@@ -7367,9 +7496,10 @@
       "usFile",
       "officeUs",
       "spdr",
-      "fred"
+      "fred",
+      "nasdaq"
      ],
-     "text": "How we counted. The S&P 500's own weights are licensed, so we rebuilt it. The eleven SPDR sector funds hold the index split by sector. For the 346 of their 503 stocks with prices in our data, about 96% of their combined market value by our measure, we weighted each by its market value on 30 October, from the shares outstanding in our data, and multiplied by its price change. That basket fell 3.78%, close to the index's 3.73%."
+     "text": "How we counted. The S&P 500's own weights are licensed, so we rebuilt it. The eleven SPDR sector funds hold the index split by sector. For the 343 of their 503 stocks with prices in our data, about 96% of their combined market value by our measure, we weighted each by its market value on 30 October, from the shares outstanding in our data, and multiplied by its price change. That basket fell 3.09%, close to the index's 3.10%."
     },
     {
      "type": "monthBars",
@@ -7379,14 +7509,14 @@
      "unit": "%",
      "rowLabel": "Sector",
      "valueLabel": "Change over the month",
-     "label": "Exhibit 10",
+     "label": "Exhibit 11",
      "title": "All eleven sectors: technology and energy fell hard, most of the rest rose",
      "sources": [
       "usFile",
       "officeUs",
       "spdr"
      ],
-     "note": "Value-weighted price change of the basket's stocks in each sector, 30 October to 27 November. Sectors follow the SPDR sector funds. Our data miss some smaller members, most in materials, real estate and utilities. In materials and utilities our figure and the SPDR fund move in opposite directions."
+     "note": "Value-weighted price change of the basket's stocks in each sector, 30 October to 30 November. Sectors follow the SPDR sector funds. Our data miss some smaller members, most in materials, real estate and utilities. In utilities our figure and the SPDR fund move in opposite directions."
     },
     {
      "type": "monthBars",
@@ -7396,8 +7526,8 @@
      "decimals": 2,
      "rowLabel": "Sector",
      "valueLabel": "Points of the basket",
-     "label": "Exhibit 11",
-     "title": "Technology took 3.99 points off a basket that fell 3.78%",
+     "label": "Exhibit 12",
+     "title": "Technology took 3.68 points off a basket that fell 3.09%",
      "sources": [
       "usFile",
       "officeUs",
@@ -7413,19 +7543,19 @@
       "spdr",
       "fredWti"
      ],
-     "text": "Technology is 37.54% of the basket by value and fell 10.62%. The other ten sectors together rose 0.33%. Energy fell 12.66% while WTI crude fell 23.54% from 30 October to 24 November, the last day FRED had published. Consumer discretionary rose 4.03% and consumer staples 3.96%, with Amazon up 5.73%, Walmart 7.79% and Costco 8.45%."
+     "text": "Technology is 37.62% of the basket by value and fell 9.79%. The other ten sectors together rose 0.95%. Energy fell 11.82% while WTI crude fell 23.54% from 30 October to 24 November, the last day FRED had published. Consumer discretionary rose 5.27% and consumer staples 2.17%, with Amazon up 7.65%, Walmart 5.28% and Costco 6.66%."
     },
     {
      "type": "sectorCards",
      "rows": "usSectorNames",
-     "label": "Exhibit 12",
+     "label": "Exhibit 13",
      "title": "The largest names in each sector",
      "sources": [
       "usFile",
       "officeUs",
       "spdr"
      ],
-     "note": "Price change from 30 October to 27 November. In each sector we show its largest stocks by market value until they make at least half of the sector's value in our data, never fewer than five or more than ten. Alphabet's two share classes count as one name."
+     "note": "Price change from 30 October to 30 November. In each sector we show its largest stocks by market value until they make at least half of the sector's value in our data, never fewer than five or more than ten. Alphabet's two share classes count as one name."
     },
     {
      "type": "paragraph",
@@ -7433,7 +7563,7 @@
       "officeUs",
       "usFile"
      ],
-     "text": "The fund of smaller companies fell 1.98%, less than the Nasdaq 100 fund's 5.72%. Among the largest technology stocks Nvidia lost 26.46% while Amazon gained 5.73% and Apple 4.04%."
+     "text": "The fund of smaller companies fell 2.05%, less than the Nasdaq 100 fund's 4.68%. Among the largest technology stocks Nvidia lost 25.45% while Amazon gained 7.65% and Apple 2.72%."
     },
     {
      "type": "paragraph",
@@ -7441,9 +7571,10 @@
       "officeUs",
       "fred",
       "usFile",
-      "spdjiDow"
+      "spdjiDow",
+      "nasdaq"
      ],
-     "text": "The Dow fell 1.92%, or 995.37 points, and adds up share prices rather than company values. So Goldman Sachs, its most expensive share at $894.55 on 30 October, took 485.47 points with a fall of 9.13%, more than Nvidia's 321.85 with a fall of 26.46%."
+     "text": "The Dow fell 1.83%, or 946.58 points, and adds up share prices rather than company values. So Goldman Sachs, its most expensive share at $894.55 on 30 October, took 380.51 points with a fall of 7.16%, more than Nvidia's 309.60 with a fall of 25.45%."
     },
     {
      "type": "paragraph",
@@ -7451,7 +7582,7 @@
       "treasury",
       "fomc"
      ],
-     "text": "Bonds did not panic. The 10-year Treasury yield ended where it began, at 4.94%, after reaching 5.15% on 13 November. The 2-year yield rose 13 basis points to 4.69% and the 3-month yield 19 basis points to 4.35%. The Federal Reserve did not meet in November, and the minutes of its October meeting showed two members voting for a rise. That 3-month yield sits above the top of the Fed's target range of 3.75% to 4.00%. With the 10-year flat, we read it as a market pricing a rise rather than a cut."
+     "text": "Bonds did not panic. The 10-year Treasury yield ended almost where it began, at 4.93% against 4.94%, after reaching 5.15% on 13 November. The 2-year yield rose 18 basis points to 4.74% and the 3-month yield 16 basis points to 4.32%. The Federal Reserve did not meet in November, and the minutes of its October meeting showed two members voting for a rise. That 3-month yield sits above the top of the Fed's target range of 3.75% to 4.00%. With the 10-year flat, we read it as a market pricing a rise rather than a cut."
     },
     {
      "type": "callout",
@@ -7474,9 +7605,10 @@
      "type": "paragraph",
      "sources": [
       "jisdor",
-      "daily"
+      "daily",
+      "day30"
      ],
-     "text": "JISDOR moved from 18,138 rupiah per dollar on 30 October to 18,375 on 27 November, 1.31% weaker. It set new records at 18,303 on 25 November and 18,390 on 26 November.",
+     "text": "JISDOR moved from 18,138 rupiah per dollar on 30 October to 18,392 on 30 November, 1.40% weaker. It set new records at 18,303 on 25 November, 18,390 on 26 November and 18,392 on the last day.",
      "lede": true
     },
     {
@@ -7494,7 +7626,7 @@
       "markets",
       "jisdor"
      ],
-     "text": "For a dollar investor the month was still good. IHSG's 5.56% gain becomes about 4.20% in dollars, before dividends and costs. Every other market we read did worse in dollars."
+     "text": "For a dollar investor the month was still good. IHSG's 6.67% gain becomes about 5.20% in dollars, before dividends and costs. Every other market we read did worse in dollars."
     }
    ]
   },
@@ -7507,56 +7639,61 @@
      "type": "paragraph",
      "sources": [
       "markets",
-      "daily"
+      "daily",
+      "day30"
      ],
      "text": "We do not forecast a level for IHSG. We set out three paths, what each needs, and the first readings that would show which one is under way. None has a probability attached. The evidence below decides.",
      "lede": true
     },
     {
      "type": "callout",
-     "label": "Monday 30 November, written in the morning before the close",
+     "label": "Monday 30 November, checked after the close",
      "sources": [
       "fred",
       "daily",
       "stocksMonth",
-      "kontanMsciReview"
+      "kontanMsciReview",
+      "nasdaq",
+      "day30"
      ],
-     "text": "Wall Street rose after Jakarta closed on Friday. Since Wednesday's New York close, the last one Jakarta had seen, the Nasdaq 100 gained 2.61% and the Dow 1.18%. In November the four Jakarta sessions that followed a Nasdaq 100 gain of more than 1% all closed higher. Across all 19 sessions with a New York session before them, though, IHSG moved the same way as the Nasdaq 100 only 13 times, and the link was weak, a correlation of 0.19. So our lean for today is a firmer session, not a forecast of a level. Two things can override it. MSCI's changes take effect at today's close, when BRPT and BRMS leave its main global index, so funds that track it trade at the end of the session. And Friday's foreign buying of Rp1,007.10bn either carries on or it does not. We will replace this note with the actual close once IDX publishes it."
+     "text": "We wrote on Monday morning that our lean was a firmer session, not a forecast of a level. IHSG rose 1.05% to 5,394.297, so the lean held. Asia's chip markets did better than we hoped, KOSPI up 6.21% and TAIEX 4.61%. The other signposts went the other way. Foreign investors sold a net Rp824.24bn as MSCI's changes took effect, after buying Rp1,007.10bn on Friday, and JISDOR set another record at 18,392. One firm day with heavy foreign selling does not change our view."
     },
     {
      "type": "table",
-     "caption": "Exhibit 13. What we watch on Monday 30 November",
+     "caption": "Exhibit 14. What we watched on Monday 30 November, and what happened",
      "sources": [
       "fred",
       "daily",
       "jisdor",
-      "kontanMsciReview"
+      "kontanMsciReview",
+      "nasdaq",
+      "day30"
      ],
      "headers": [
       "Signpost",
-      "Friday or the latest reading",
-      "What would confirm a firmer session"
+      "What would have confirmed a firmer session",
+      "What happened"
      ],
      "rows": [
       [
        "Wall Street since Jakarta last closed",
-       "Nasdaq 100 +2.61%, Dow +1.18%",
-       "Asian chip markets open higher and hold it"
+       "Asian chip markets open higher and hold it",
+       "KOSPI closed 6.21% higher and TAIEX 4.61%"
       ],
       [
        "Foreign flow",
-       "Net buying of Rp1,007.10bn on Friday",
-       "A second day of net buying"
+       "A second day of net buying",
+       "Net selling of Rp824.24bn"
       ],
       [
        "The rupiah",
-       "JISDOR 18,375 on Friday, below the record of 18,390",
-       "No new JISDOR record"
+       "No new JISDOR record",
+       "A new record, 18,392"
       ],
       [
        "MSCI changes at the close",
-       "BRPT and BRMS leave the main global index",
-       "The index holds its gains through the closing auction"
+       "The index holds its gains through the closing auction",
+       "IHSG closed 1.05% higher, 14.582 points below the day's high"
       ]
      ]
     },
@@ -7574,7 +7711,8 @@
      "sources": [
       "markets",
       "daily",
-      "stocksMonth"
+      "stocksMonth",
+      "day30"
      ],
      "controls": [
       {
@@ -7643,7 +7781,7 @@
         "chips": "Flat"
        },
        "happen": "Foreign money buys a few large names and sells the rest, the rupiah holds near its records and Asia goes sideways",
-       "jakarta": "IHSG holds near 5,338 on the big banks and Astra while most stocks drift, as in November",
+       "jakarta": "IHSG holds near 5,394 on the big banks and Astra while most stocks drift, as in November",
        "first": "Five or fewer stocks making most of a week's change again, with the median stock flat"
       },
       {
@@ -7655,18 +7793,19 @@
        },
        "happen": "The chip sell-off resumes in Taiwan and Korea, foreign funds cut emerging markets again and the rupiah sets new records",
        "jakarta": "Foreign selling reaches the banks that carried November, and IHSG gives back the last week's gain",
-       "first": "A week of foreign net selling above Rp2tn, as in the week to 20 November, a new JISDOR record above 18,390 and a close below 5,146.326"
+       "first": "A week of foreign net selling above Rp2tn, as in the week to 20 November, a new JISDOR record above 18,392 and a close below 5,146.326"
       }
      ]
     },
     {
      "type": "table",
-     "caption": "Exhibit 14. Three paths for December. Scenarios we can test, not forecasts",
+     "caption": "Exhibit 15. Three paths for December. Scenarios we can test, not forecasts",
      "sources": [
       "markets",
       "daily",
       "stocksMonth",
-      "jisdor"
+      "jisdor",
+      "day30"
      ],
      "headers": [
       "Path",
@@ -7684,20 +7823,20 @@
       [
        "Five stocks again",
        "Foreign money buys a few large names and sells the rest, the rupiah holds near its records and Asia goes sideways",
-       "IHSG holds near 5,338 on the big banks and Astra while most stocks drift, as in November",
+       "IHSG holds near 5,394 on the big banks and Astra while most stocks drift, as in November",
        "Five or fewer stocks making most of a week's change again, with the median stock flat"
       ],
       [
        "The selling returns",
        "The chip sell-off resumes in Taiwan and Korea, foreign funds cut emerging markets again and the rupiah sets new records",
        "Foreign selling reaches the banks that carried November, and IHSG gives back the last week's gain",
-       "A week of foreign net selling above Rp2tn, as in the week to 20 November, a new JISDOR record above 18,390 and a close below 5,146.326"
+       "A week of foreign net selling above Rp2tn, as in the week to 20 November, a new JISDOR record above 18,392 and a close below 5,146.326"
       ]
      ]
     },
     {
      "type": "table",
-     "caption": "Exhibit 15. Dates that can move the paths in December",
+     "caption": "Exhibit 16. Dates that can move the paths in December",
      "sources": [
       "fedCalendar",
       "biCalendar",
@@ -7734,12 +7873,13 @@
     },
     {
      "type": "table",
-     "caption": "Exhibit 16. Where the signposts stand at the end of November",
+     "caption": "Exhibit 17. Where the signposts stand at the end of November",
      "sources": [
       "daily",
       "jisdor",
       "stocksMonth",
-      "markets"
+      "markets",
+      "day30"
      ],
      "headers": [
       "Signpost",
@@ -7749,28 +7889,28 @@
      "rows": [
       [
        "Foreign flow",
-       "Net buying of Rp380.22bn in the last week, after net selling of Rp1,932.72bn over the month",
+       "Net selling of Rp824.24bn on the last day, after Rp380.22bn of buying in the week to 27 November. Net selling of Rp2,756.96bn over the month",
        "Two weeks running of net buying would make us more positive"
       ],
       [
        "The rupiah",
-       "JISDOR 18,375 on 27 November, after records of 18,303 and 18,390",
+       "JISDOR 18,392 on 30 November, a record, after 18,303 and 18,390 the week before",
        "A week with no new record, and a move back below 18,138"
       ],
       [
        "Breadth",
-       "229 stocks rose and 207 fell in November, and the median stock was flat",
+       "245 stocks rose and 190 fell in November, and the median stock was flat",
        "A month in which the median stock rises"
       ],
       [
        "IHSG level",
-       "5,338.457, just below the November high close of 5,344.406",
-       "A close above 5,344.406 on the upside, below 5,146.326 on the downside"
+       "5,394.297, the highest close of November",
+       "Holding above 5,344.406, the 13 November close, on the upside. A close below 5,146.326 on the downside"
       ],
       [
        "Chip markets",
-       "TAIEX up 9.09% in the last week after falling 17.50% the week before",
-       "A second week of gains in Taiwan and Korea"
+       "TAIEX up 9.09% in the week to 27 November and 4.61% on 30 November, after falling 17.50% the week before",
+       "A second full week of gains in Taiwan and Korea"
       ]
      ]
     },
@@ -7779,7 +7919,8 @@
      "sources": [
       "daily",
       "jisdor",
-      "stocksMonth"
+      "stocksMonth",
+      "day30"
      ],
      "text": "What would change our view. We turn positive when foreign investors are net buyers for two weeks running and the smaller stocks rise with the large ones. We turn negative on a close below 5,146.326 together with a new JISDOR record. Until one of those happens we stay neutral."
     }
@@ -7826,6 +7967,10 @@
      "label": "every IHSG stock in November"
     },
     {
+     "source": "day30",
+     "label": "the last trading day"
+    },
+    {
      "source": "markets",
      "label": "seven markets"
     },
@@ -7846,6 +7991,10 @@
     {
      "source": "fred",
      "label": "FRED"
+    },
+    {
+     "source": "nasdaq",
+     "label": "Nasdaq"
     },
     {
      "source": "ecb",
@@ -7891,10 +8040,10 @@
     },
     {
      "source": "spxOffice",
-     "label": "Longhand Office S&P 500 close for 27 November"
+     "label": "Longhand Office S&P 500 close for 30 November"
     }
    ],
-   "note": "S&P 500 members and sectors from State Street, yields from the Treasury, volatility and oil from FRED. Stock and fund prices and the 27 November S&P 500 close come from the owner's Longhand Office, which stores Yahoo Finance data. The 30 Dow closes add, through one divisor, to FRED's Dow every day, and the S&P 500 closes match FRED on every day both have."
+   "note": "S&P 500 members and sectors from State Street, yields from the Treasury, volatility and oil from FRED. Stock and fund prices and the 30 November S&P 500 close come from the owner's Longhand Office, which stores Yahoo Finance data. The 30 Dow closes add, through one divisor, to FRED's Dow every day, and the S&P 500 closes match FRED on every day both have."
   },
   {
    "label": "Central banks and companies",
@@ -7983,6 +8132,6 @@
    "note": "The call checked at the top of this edition."
   }
  ],
- "method": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Each day adds to IDX's own index change within 0.002 point. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close. Dollar returns divide the local return by the currency move and leave out dividends and costs. November here runs to the 27 November close. The last trading day, 30 November, is not included. US stock contributions come from a basket of the S&P 500 members with prices in our data, about 96% of the index by value by our measure, each weighted by market value on 30 October. It fell 3.78% against 3.73% for the index.",
- "displayMethod": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Each day adds to IDX's own index change within 0.002 point. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close. Dollar returns divide the local return by the currency move and leave out dividends and costs. November here runs to the 27 November close. The last trading day, 30 November, is not included."
+ "method": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Each day adds to IDX's own index change within 0.002 point. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close. Dollar returns divide the local return by the currency move and leave out dividends and costs. November here runs from the 30 October close to the 30 November close. US stock contributions come from a basket of the S&P 500 members with prices in our data, about 96% of the index by value by our measure, each weighted by market value on 30 October. It fell 3.09% against 3.10% for the index. Where FRED had not yet published 30 November, the S&P 500 close is from Longhand Office and the two Nasdaq closes from Nasdaq.",
+ "displayMethod": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Each day adds to IDX's own index change within 0.002 point. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close. Dollar returns divide the local return by the currency move and leave out dividends and costs. November here runs from the 30 October close to the 30 November close."
 }

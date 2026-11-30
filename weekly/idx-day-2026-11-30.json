@@ -1,0 +1,343 @@
+{
+ "date": "2026-11-30",
+ "sources": {
+  "dailyStatistics": {
+   "file": "ds_261130.pdf",
+   "sha256": "a81b17cca529e9da6709b908e46c89cf61b8ac014d27355342fe47f945744dfc",
+   "note": "Owner's IDX Daily Statistics, read with the extractor's daily reader. World table page 7 read from the rendered image."
+  },
+  "stockSummary": {
+   "url": "https://www.idx.co.id/primary/TradingSummary/GetStockSummary?length=9999&start=0&date=20261130",
+   "fetchedAt": "2026-12-01T06:05+07:00",
+   "fetchedWith": "fetch inside an idx.co.id page in the built-in browser, 945 rows",
+   "dataSha256": "cb1b5416da132e400090d1ff219a138beef844b8ed067a2f0ecc59c3baf49e3e",
+   "membersFile": "weekly/idx-stocks-2026-11-30.csv",
+   "membersSha256": "f594b061af7972a799a871fea3e8886fcd83d1efac2936819df99c02b26559d9",
+   "membersHashNote": "SHA-256 of the 522 member rows joined by ';' with fields joined by ',', computed in the page and again on the frozen file. The full-data hash is of JSON.stringify of the data array.",
+   "check27Nov": "The 27 November stock summary re-read the same morning hashed to dec7f752969c42d1, the value recorded on 30 November."
+  },
+  "indexSummary": {
+   "url": "https://www.idx.co.id/primary/TradingSummary/GetIndexSummary?length=9999&start=0&date=20261130",
+   "dataSha256": "efe6aac164a432d5b3ab5d2311234b759e2ee932d670db48f8ec992f4a75514c"
+  }
+ },
+ "daily": {
+  "date": "2026-11-30",
+  "close": 5394.297,
+  "previous": 5338.457,
+  "change": 55.84,
+  "changePct": 1.05,
+  "high": 5408.879,
+  "low": 5349.256,
+  "biUsdIdr": 18392,
+  "officialNetBn": -824.24,
+  "ytdNetBn": -100678.59,
+  "marketPer": 10.84,
+  "marketPbv": 1.33,
+  "idxMarketCapTn": 9092.0,
+  "ihsgFreeFloatCapTn": 1754.0,
+  "ihsgMarketCapTn": 5570.0,
+  "markets": {
+   "RG": {
+    "volume": 35696454900,
+    "valueIdr": 18288141480500,
+    "frequency": 1550942
+   },
+   "TN": {
+    "volume": 600,
+    "valueIdr": 1060500,
+    "frequency": 5
+   },
+   "NG": {
+    "volume": 599528779,
+    "valueIdr": 1204807917695,
+    "frequency": 608
+   }
+  },
+  "breadthTextOrder": [
+   [
+    "98",
+    "10"
+   ],
+   [
+    "166",
+    "18"
+   ],
+   [
+    "293",
+    "31"
+   ],
+   [
+    "196",
+    "21"
+   ],
+   [
+    "192",
+    "20"
+   ]
+  ]
+ },
+ "allStocks": {
+  "rows": 945,
+  "regularValueIdr": 18288141480500,
+  "nonRegularValueIdr": 1204808978195,
+  "foreignEstimateIdr": -130414081400,
+  "foreignEstimateNote": "Foreign shares bought less sold times the close, every listed stock. Equal to Flowless for the day."
+ },
+ "index": {
+  "COMPOSITE": {
+   "previous": 5338.457,
+   "close": 5394.297,
+   "stocks": 522
+  },
+  "LQ45": {
+   "previous": 557.034,
+   "close": 562.463,
+   "stocks": 45
+  },
+  "IDXLQ45LCL": {
+   "previous": 77.493,
+   "close": 77.708,
+   "stocks": 30
+  },
+  "IDX30": {
+   "previous": 315.983,
+   "close": 318.369,
+   "stocks": 30
+  },
+  "IDX80": {
+   "previous": 79.742,
+   "close": 80.825,
+   "stocks": 80
+  },
+  "IDXESGL": {
+   "previous": 93.652,
+   "close": 94.633,
+   "stocks": 30
+  },
+  "IDXQ30": {
+   "previous": 106.738,
+   "close": 107.427,
+   "stocks": 30
+  },
+  "IDXV30": {
+   "previous": 115.027,
+   "close": 115.368,
+   "stocks": 30
+  },
+  "IDXG30": {
+   "previous": 107.532,
+   "close": 108.541,
+   "stocks": 30
+  },
+  "IDXHIDIV20": {
+   "previous": 426.979,
+   "close": 429.129,
+   "stocks": 20
+  },
+  "IDXBUMN20": {
+   "previous": 293.306,
+   "close": 295.468,
+   "stocks": 20
+  },
+  "JII70": {
+   "previous": 116.915,
+   "close": 118.808,
+   "stocks": 70
+  },
+  "ISSI": {
+   "previous": 166.597,
+   "close": 168.016,
+   "stocks": 579
+  },
+  "JII": {
+   "previous": 299.33,
+   "close": 306.072,
+   "stocks": 30
+  },
+  "IDXMESBUMN": {
+   "previous": 67.185,
+   "close": 67.466,
+   "stocks": 17
+  },
+  "IDXSHAGROW": {
+   "previous": 75.985,
+   "close": 77.656,
+   "stocks": 30
+  },
+  "IDXSMC-LIQ": {
+   "previous": 253.756,
+   "close": 257.673,
+   "stocks": 64
+  },
+  "IDXSMC-COM": {
+   "previous": 321.913,
+   "close": 324.898,
+   "stocks": 417
+  },
+  "MBX": {
+   "previous": 1324.908,
+   "close": 1341.488,
+   "stocks": 168
+  },
+  "DBX": {
+   "previous": 2279.614,
+   "close": 2312.513,
+   "stocks": 316
+  },
+  "ABX": {
+   "previous": 2046.113,
+   "close": 2065.148,
+   "stocks": 37
+  },
+  "KOMPAS100": {
+   "previous": 688.301,
+   "close": 697.467,
+   "stocks": 100
+  },
+  "INFOBANK15": {
+   "previous": 799.553,
+   "close": 804.827,
+   "stocks": 15
+  },
+  "BISNIS-27": {
+   "previous": 396.25,
+   "close": 399.833,
+   "stocks": 27
+  },
+  "Investor33": {
+   "previous": 321.237,
+   "close": 323.061,
+   "stocks": 33
+  },
+  "SRI-KEHATI": {
+   "previous": 303.48,
+   "close": 304.411,
+   "stocks": 25
+  },
+  "ESGSKEHATI": {
+   "previous": 101.937,
+   "close": 102.237,
+   "stocks": 49
+  },
+  "ESGQKEHATI": {
+   "previous": 101.774,
+   "close": 102.074,
+   "stocks": 45
+  },
+  "SMinfra18": {
+   "previous": 207.66,
+   "close": 208.609,
+   "stocks": 18
+  },
+  "MNC36": {
+   "previous": 246.258,
+   "close": 249.075,
+   "stocks": 36
+  },
+  "I-GRADE": {
+   "previous": 134.961,
+   "close": 136.581,
+   "stocks": 30
+  },
+  "PRIMBANK10": {
+   "previous": 149.228,
+   "close": 149.48,
+   "stocks": 10
+  },
+  "IDXCMDTY20": {
+   "previous": 87.089,
+   "close": 90.15,
+   "stocks": 20
+  },
+  "ECONOMIC30": {
+   "previous": 75.709,
+   "close": 76.355,
+   "stocks": 30
+  },
+  "IDXVESTA28": {
+   "previous": 126.079,
+   "close": 126.251,
+   "stocks": 28
+  },
+  "IDXENERGY": {
+   "previous": 2416.86,
+   "close": 2481.397,
+   "stocks": 89
+  },
+  "IDXBASIC": {
+   "previous": 1228.697,
+   "close": 1252.474,
+   "stocks": 112
+  },
+  "IDXINDUST": {
+   "previous": 1334.657,
+   "close": 1324.982,
+   "stocks": 63
+  },
+  "IDXNONCYC": {
+   "previous": 619.04,
+   "close": 625.165,
+   "stocks": 123
+  },
+  "IDXCYCLIC": {
+   "previous": 728.412,
+   "close": 735.708,
+   "stocks": 140
+  },
+  "IDXHEALTH": {
+   "previous": 1281.002,
+   "close": 1284.834,
+   "stocks": 41
+  },
+  "IDXFINANCE": {
+   "previous": 1267.476,
+   "close": 1276.457,
+   "stocks": 105
+  },
+  "IDXPROPERT": {
+   "previous": 656.129,
+   "close": 661.087,
+   "stocks": 87
+  },
+  "IDXTECHNO": {
+   "previous": 4309.192,
+   "close": 4240.966,
+   "stocks": 37
+  },
+  "IDXINFRA": {
+   "previous": 1224.052,
+   "close": 1256.983,
+   "stocks": 66
+  },
+  "IDXTRANS": {
+   "previous": 1514.792,
+   "close": 1515.017,
+   "stocks": 37
+  }
+ },
+ "worldTable": {
+  "page": 7,
+  "note": "IDX world index comparison, collected at 16.00 Jakarta time, read from the rendered page image",
+  "Indonesia": 5394.297,
+  "China": 3674.492,
+  "Japan": 60070.75,
+  "Korea": 5221.17,
+  "Taiwan": 41119.551,
+  "USDowPrevious": 50774.941
+ },
+ "topLeaders": {
+  "page": 4,
+  "note": "IDX Top Leaders Today, IHSG points",
+  "BMRI": 11.66,
+  "AMMN": 9.13,
+  "MDKA": 6.71,
+  "ENRG": 5.97,
+  "TLKM": 4.88,
+  "BUMI": 3.94,
+  "TPIA": 3.72,
+  "BBNI": 2.63,
+  "AMRT": 2.35,
+  "PTRO": 2.14
+ }
+}

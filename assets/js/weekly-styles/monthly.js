@@ -257,6 +257,7 @@
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthBars')) requireField(o[b.rows].every((r) => Number.isFinite(r[b.value])), `Bar values ${b.value} are missing.`);
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'bigFigure')) requireField(typeof b.value === 'string' && /\d/.test(b.value) && typeof b.caption === 'string' && b.caption.length > 10, 'A big figure needs a value and a caption.');
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'sectorCards')) requireField(/^[a-zA-Z]+$/.test(b.rows) && Array.isArray(o[b.rows]) && o[b.rows].every((s) => s.name && Number.isFinite(s.pct) && Array.isArray(s.top) && s.top.length && s.top.every((n) => n.ticker && Number.isFinite(n.pct))), 'Sector cards are incomplete.');
+    for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'pointBridge')) { const g = o[b.rows || 'bridge']; requireField(/^[a-zA-Z]+$/.test(b.rows || 'bridge') && g && Number.isFinite(g.start?.value) && Number.isFinite(g.end?.value) && Array.isArray(g.steps) && g.steps.length >= 2 && g.steps.every((s) => s.name && Number.isFinite(s.v)) && Math.abs(g.start.value + g.steps.reduce((a, s) => a + s.v, 0) - g.end.value) < 0.01, 'The point bridge is incomplete or does not add up.'); }
     if (types.has('monthFlows')) requireField(Array.isArray(o.foreignFlow) && o.foreignFlow.length >= 5 && o.foreignFlow.every((r) => r.date && r.label && Number.isFinite(r.netBn)), 'Month foreign flows are incomplete.');
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'unitScrolly')) { const u = o[b.units || 'units']; requireField(/^[a-zA-Z]+$/.test(b.units || 'units') && u && Array.isArray(u.rows) && u.rows.length > 10 && u.rows.every((r) => typeof r[0] === 'string' && Number.isFinite(r[1])), 'Stock observations for the squares are incomplete.'); }
     if (types.has('marketScrolly') || types.has('marketBoard')) requireField(Array.isArray(o.markets) && o.markets.length >= 2 && o.markets.every((k) => k.id && k.name && Number.isFinite(k.monthPct) && Array.isArray(k.rebased) && k.rebased.length === o.markets[0].rebased.length && k.rebased.every((p) => p.label && Number.isFinite(p.value))), 'Market observations are incomplete.');
@@ -436,10 +437,61 @@
     return fig(block, svg + detail([block.rowLabel || 'Item', block.valueLabel || 'Value'], rows.map((r) => [r.name, `${r.v > 0 ? '+' : ''}${fmt(r.v, dp)}${unit}`])));
   }
 
+  // A bridge from one close to the next: the opening total, each step floating from the level before it, and the
+  // closing total. Totals start at the bottom of the plot, which is not zero, so they carry a break mark.
+  // On a phone the bridge runs down the page, one row per step, along a horizontal level axis.
+  function pointBridge(block, data) {
+    const b = data.observations[block.rows || 'bridge'], dp = block.decimals ?? 2, narrow = isNarrow();
+    let level = b.start.value;
+    const steps = b.steps.map((s) => { const from = level; level += s.v; return { ...s, from, to: level }; });
+    const levels = [b.start.value, b.end.value, ...steps.map((s) => s.to)];
+    const lo = Math.floor((Math.min(...levels) - 60) / 100) * 100, hi = Math.ceil((Math.max(...levels) + 30) / 100) * 100;
+    const ticks = []; for (let v = lo; v <= hi; v += 100) ticks.push(v);
+    const sign = (v) => `${v > 0 ? '+' : ''}${fmt(v, dp)}`;
+    const aria = `${esc(block.title)}. IHSG from ${fmt(b.start.value, 3)} on ${esc(b.start.label)} to ${fmt(b.end.value, 3)} on ${esc(b.end.label)}, step by step in index points. The scale does not start at zero. Exact values follow in the table.`;
+    const table = detail(['Step', 'IHSG points', 'Level after'], [[`${b.start.label} close`, '', fmt(b.start.value, 3)], ...steps.map((s) => [`${s.name}${s.sub ? ` ${s.sub}` : ''}`, sign(s.v), fmt(s.to, 3)]), [`${b.end.label} close`, '', fmt(b.end.value, 3)]]);
+    const cls = (s) => (s.v >= 0 ? 'up' : 'down');
+    if (narrow) {
+      const W = narrowW(), rowH = 42, t = 18, left = 8, right = 8, H = t + (steps.length + 2) * rowH + 22;
+      const X = (v) => left + ((v - lo) / (hi - lo)) * (W - left - right);
+      const row = (i, name, x1, x2, kind, num, numSide) => {
+        const y = t + i * rowH, w = Math.max(3, Math.abs(x2 - x1)), x = Math.min(x1, x2);
+        const tx = numSide === 'end' ? x - 6 : x + w + 6;
+        return `<text class="mo-bar-name" x="8" y="${y + 12}">${esc(name)}</text><rect class="mo-bar h ${kind}" style="--i:${i}" x="${x}" y="${y + 18}" width="${w}" height="14" rx="3"/><text class="mo-bar-num" x="${tx}" y="${y + 30}" text-anchor="${numSide}">${num}</text>`;
+      };
+      const body = [
+        row(0, `${b.start.label} close`, X(lo), X(b.start.value), 'up total', fmt(b.start.value, 0), 'start'),
+        ...steps.map((s, k) => row(k + 1, `${s.name}${s.sub ? ` ${s.sub}` : ''}`, X(s.from), X(s.to), cls(s), sign(s.v), s.v >= 0 ? 'start' : 'end')),
+        row(steps.length + 1, `${b.end.label} close`, X(lo), X(b.end.value), 'up total', fmt(b.end.value, 0), 'start'),
+      ].join('');
+      const axis = ticks.filter((v, i) => i % 2 === 0 || ticks.length < 5).map((v) => `<line class="mo-rule" x1="${X(v)}" x2="${X(v)}" y1="${t}" y2="${H - 22}"/><text class="mo-axis" x="${X(v)}" y="${H - 6}" text-anchor="middle">${fmt(v, 0)}</text>`).join('');
+      return fig(block, `<div class="mo-chart-plot mo-bridge"><svg class="is-narrow" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">${axis}${body}</svg></div>` + table);
+    }
+    const W = 900, H = 400, m = { l: 64, r: 16, t: 34, b: 76 }, n = steps.length + 2;
+    const slot = (W - m.l - m.r) / n, bw = slot * 0.6, X = (i) => m.l + slot * i + (slot - bw) / 2;
+    const Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b), base = Y(lo);
+    const brk = (x) => `<path class="mo-break" d="M${x - 3},${base - 7}l${bw / 4},-5l${bw / 4},5l${bw / 4},-5l${bw / 4 + 6},5"/>`;
+    const total = (i, v, lab) => `<rect class="mo-bar v up total" style="--i:${i}" x="${X(i)}" y="${Y(v)}" width="${bw}" height="${base - Y(v)}" rx="3"/>${brk(X(i))}<text class="mo-bar-value total" x="${X(i) + bw / 2}" y="${Y(v) - 10}" text-anchor="middle">${fmt(v, 3)}</text><text class="mo-axis mo-bridge-name" x="${X(i) + bw / 2}" y="${H - m.b + 22}" text-anchor="middle">${esc(lab)}</text><text class="mo-axis" x="${X(i) + bw / 2}" y="${H - m.b + 40}" text-anchor="middle">close</text>`;
+    const body = steps.map((s, k) => {
+      const i = k + 1, top = Y(Math.max(s.from, s.to)), h = Math.max(2, Math.abs(Y(s.from) - Y(s.to)));
+      const link = `<line class="mo-bridge-link" x1="${X(i - 1) + bw}" x2="${X(i)}" y1="${Y(s.from)}" y2="${Y(s.from)}"/>`;
+      const val = `<text class="mo-bar-value ${cls(s)}" x="${X(i) + bw / 2}" y="${s.v >= 0 ? top - 9 : top + h + 18}" text-anchor="middle">${sign(s.v)}</text>`;
+      const lab = `<text class="mo-axis mo-bridge-name" x="${X(i) + bw / 2}" y="${H - m.b + 22}" text-anchor="middle">${esc(s.name)}</text>${s.sub ? `<text class="mo-axis" x="${X(i) + bw / 2}" y="${H - m.b + 40}" text-anchor="middle">${esc(s.sub)}</text>` : ''}`;
+      return `${link}<rect class="mo-bar v ${cls(s)} step" style="--i:${i}" x="${X(i)}" y="${top}" width="${bw}" height="${h}" rx="3"/>${val}${lab}`;
+    }).join('');
+    const lastLink = `<line class="mo-bridge-link" x1="${X(n - 2) + bw}" x2="${X(n - 1)}" y1="${Y(b.end.value)}" y2="${Y(b.end.value)}"/>`;
+    const svg = `<div class="mo-chart-plot mo-bridge"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">
+      ${ticks.map((v) => `<line class="mo-rule" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="mo-axis" x="${m.l - 10}" y="${Y(v) + 4}" text-anchor="end">${fmt(v, 0)}</text>`).join('')}
+      ${total(0, b.start.value, b.start.label)}${body}${lastLink}${total(n - 1, b.end.value, b.end.label)}
+      <text class="mo-axis" x="${m.l}" y="${H - 8}">${esc(b.unit)}. The scale starts at ${fmt(lo, 0)}, not zero.</text>
+    </svg></div>`;
+    return fig(block, svg + table);
+  }
+
   window.IHSGWeeklyStyles.monthly = {
     crayon: true,
     labels: { series: 'Longhand Monthly', category: 'Macro', period: 'Period' },
-    blocks: { unitScrolly, marketScrolly, marketBoard, explorer, monthCloses, monthFlows, monthBars, sectorCards, bigFigure },
+    blocks: { unitScrolly, marketScrolly, marketBoard, explorer, monthCloses, monthFlows, monthBars, sectorCards, bigFigure, pointBridge },
     validate,
     enhance,
   };

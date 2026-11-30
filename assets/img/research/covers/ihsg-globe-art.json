@@ -17,7 +17,7 @@
     "ihsg-globe-art-320.webp"
   ],
   "typography": "The website supplies the exact catalogue title, date, issue number and Longhand signature. The artwork contains no lettering.",
-  "concept": "Jakarta held while Asia's chip markets fell. The single dot on the grid is Jakarta, the best of the seven markets in November, and the storm over Taiwan, South Korea and Japan is the chip sell-off, where those indices fell 13.06%, 14.22% and 7.23%.",
+  "concept": "Jakarta held while Asia's chip markets fell. The single dot on the grid is Jakarta, the best of the seven markets in November, and the storm over Taiwan, South Korea and Japan is the chip sell-off, where those indices fell 9.05%, 8.89% and 5.09% over the month to 30 November.",
   "ownerRevision": "On 30 November the owner rejected a generated first cover, then a Blender city view, then the balloons on a globe, and asked for a collage in the manner of the Anthropic Institute's article covers: squared paper, colour blocks, an earth image cut by the blocks, a grid with one dot. Longhand's palette and Blender globe are used, no artwork from those covers.",
   "review": "Checked at full size. No lettering, numbers, logos or people. Jakarta's dot sits on the city's position in the globe render (pixel 1020, 1547, found from its gold rings). A first map tinted a box around Indonesia, which also coloured Malaysia, so the tint was removed.",
   "prompt": "No prompt. The scene is defined by the scripts listed in method.",
