@@ -1,0 +1,26 @@
+{
+  "title": "A collage of squared paper, colour blocks and an inked globe, with one dot on Jakarta",
+  "created": "2026-11-30",
+  "reportId": "ihsg-monthly-2026-11",
+  "method": "Three steps, all by Claude, no generative image model and no photograph. 1. scripts/covers/globe-texture-2026-11-27.py draws a flat inked map from the site's own NASA images. 2. Blender 5.3 renders the globe alone on a transparent ground from scripts/covers/ihsg-globe-2026-11-27.py with LONGHAND_GLOBE_ONLY=1 (2400 by 2400, toon shading, Freestyle ink, toon clouds over Taiwan, South Korea and Japan). 3. scripts/covers/collage-2026-11-27.py lays it on squared paper with a teal and a deep blue block, prints the globe in one colour where it crosses a block, adds a heavy ink grid with one intersection on Jakarta, a rust dot there, a halftone block and print grain, at 2048 by 3072. Downscaled to 1024 by 1536 and encoded as WebP with 640 and 320 pixel variants.",
+  "width": 1024,
+  "height": 1536,
+  "renderSha256": "d63088f662f5e1cdd5546e3e497eb263f040a884248fca5541860e9075242796",
+  "mapSha256": "4a793b80cedf070512dc4667a3d0ec79394389760198882b38cfb0b03f3897c3",
+  "sceneScriptSha256": "092a995b14615aa1f00930202800ac34c0648b656152f5bf6b2cef24edd69426",
+  "mapScriptSha256": "99f8a4a9a790a44485a9ac3288d26065e929405aed81dda17a04fc9cce4c63d1",
+  "conceptual": true,
+  "caption": "A collage on squared paper. An inked globe turned to Southeast and East Asia sits across a teal block and a deep blue block, printed in one colour where it crosses them. A heavy ink grid lies over it with a rust dot on Jakarta, and a storm of clouds sits over Taiwan, South Korea and Japan. A halftone block fills the top right. Conceptual editorial artwork. Coastlines follow NASA land and water data. No country is tinted.",
+  "files": [
+    "ihsg-globe-art.webp",
+    "ihsg-globe-art-640.webp",
+    "ihsg-globe-art-320.webp"
+  ],
+  "typography": "The website supplies the exact catalogue title, date, issue number and Longhand signature. The artwork contains no lettering.",
+  "concept": "Jakarta held while Asia's chip markets fell. The single dot on the grid is Jakarta, the best of the seven markets in November, and the storm over Taiwan, South Korea and Japan is the chip sell-off, where those indices fell 13.06%, 14.22% and 7.23%.",
+  "ownerRevision": "On 30 November the owner rejected a generated first cover, then a Blender city view, then the balloons on a globe, and asked for a collage in the manner of the Anthropic Institute's article covers: squared paper, colour blocks, an earth image cut by the blocks, a grid with one dot. Longhand's palette and Blender globe are used, no artwork from those covers.",
+  "review": "Checked at full size. No lettering, numbers, logos or people. Jakarta's dot sits on the city's position in the globe render (pixel 1020, 1547, found from its gold rings). A first map tinted a box around Indonesia, which also coloured Malaysia, so the tint was removed.",
+  "prompt": "No prompt. The scene is defined by the scripts listed in method.",
+  "globeRenderSha256": "70fe4af804d2e6c6b4c084868904976b5f4de8b8065cf866444313134e44f428",
+  "collageScriptSha256": "82508e9262ecf521e2d9f9bdf8f7865cc85eb765c06719c75d18a0a69b7a8b8a"
+}

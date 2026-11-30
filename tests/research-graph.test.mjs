@@ -31,8 +31,8 @@ test('every graph relationship points to a published report, real entity and exi
 test('all published reports stay discoverable and market indices are not company identities', () => {
   assert.equal(G.reportsFor().length, reports.length);
   assert.equal(G.companies.some((c) => c.ticker === 'IHSG'), false);
-  assert.equal(G.reportsFor({ country: 'ID' }).length, 17);
-  assert.equal(G.reportsFor({ country: 'US' }).length, 3);
+  assert.equal(G.reportsFor({ country: 'ID' }).length, 18);
+  assert.equal(G.reportsFor({ country: 'US' }).length, 4, 'Three US reports plus the November monthly as market context');
   assert.equal(G.contextFor('sector-2026-09-24').countries.length, 0, 'No geography guessed from chip subject');
 });
 test('country report filters distinguish primary coverage from documented trade context', () => {
@@ -40,9 +40,10 @@ test('country report filters distinguish primary coverage from documented trade 
   for (const id of ['CN', 'IN', 'VN']) {
     assert.equal(G.reportsFor({ country: id, primaryCountriesOnly: true }).length, 0);
     assert.equal(G.countryCoverage(id).primary.length, 0);
-    assert.deepEqual(Array.from(G.countryCoverage(id).context, r => r.id), id==='VN'?['coal-in-transition-2026-10-08']:['more-nickel-2026-10-15','coal-in-transition-2026-10-08']);
+    const expected = { VN: ['coal-in-transition-2026-10-08'], IN: ['more-nickel-2026-10-15', 'coal-in-transition-2026-10-08'], CN: ['ihsg-monthly-2026-11', 'more-nickel-2026-10-15', 'coal-in-transition-2026-10-08'] };
+    assert.deepEqual(Array.from(G.countryCoverage(id).context, r => r.id), expected[id]);
   }
-  assert.equal(G.countryCoverage('ID').primary.length, 17);
+  assert.equal(G.countryCoverage('ID').primary.length, 18);
   assert.equal(G.countryCoverage('US').primary.length, 3);
   assert.equal(G.countryCoverage('unknown').context.length, 0);
   const weekly = G.countryCoverage('ID').primary.find(r => r.id === 'ihsg-weekly-2026-10-09');
