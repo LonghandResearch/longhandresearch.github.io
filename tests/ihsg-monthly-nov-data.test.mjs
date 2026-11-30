@@ -144,6 +144,18 @@ test('Monday outlook: Wall Street since Jakarta last closed, and the November le
   has(`a correlation of ${corr.toFixed(2)}`);
 });
 
+test('big figures equal the figures they stand for', () => {
+  const big = Object.fromEntries(edition.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'bigFigure').map((b) => [b.value, b]));
+  assert.equal(Object.keys(big).length, 3);
+  const five = ['BBCA', 'BBRI', 'ASII', 'BMRI', 'BBNI'].reduce((a, t) => a + rows.find((r) => r.t === t).p, 0);
+  assert.ok(big[`${(five / (end - start) * 100).toFixed(2)}%`], 'five stocks share');
+  const week3 = weeks[2].daily.reduce((a, d) => a + d.officialNetBn, 0);
+  assert.ok(big[`Rp${fmt(week3)}bn`], 'week to 20 November');
+  const us = read('us-2026-11'), nv = us.basket.stocks.find((s) => s.ticker === 'NVDA');
+  assert.ok(big[`${Math.round(nv.contrib / us.basket.pct * 100)}%`], 'Nvidia share');
+  assert.ok(big['53%'].caption.includes(`${Math.abs(us.basket.pct).toFixed(2)}% fall`));
+});
+
 test('frozen source files are the ones recorded', () => {
   for (const [name, hash] of Object.entries(markets.files)) assert.equal(createHash('sha256').update(file(`weekly/sources-2026-11/${name}`).toString('latin1').replace(/\r\n/g, '\n'), 'latin1').digest('hex'), hash, name);
 });

@@ -6815,6 +6815,15 @@
    "title": "The market is made of stocks",
    "blocks": [
     {
+     "type": "bigFigure",
+     "value": "85.66%",
+     "sources": [
+      "stockSummary",
+      "stocksMonth"
+     ],
+     "caption": "of IHSG's November gain came from five stocks: BBCA, BBRI, ASII, BMRI and BBNI."
+    },
+    {
      "type": "unitScrolly",
      "kicker": "Every IHSG stock, November",
      "highlight": [
@@ -6988,6 +6997,14 @@
    "nav": "Foreign flow",
    "title": "Foreign money sold the month and bought two names",
    "blocks": [
+    {
+     "type": "bigFigure",
+     "value": "Rp2,608.57bn",
+     "sources": [
+      "priorWeeks"
+     ],
+     "caption": "of net foreign selling in the week to 20 November, the week Taiwan had its worst week of the month."
+    },
     {
      "type": "monthFlows",
      "label": "Exhibit 05",
@@ -7286,6 +7303,16 @@
       "nvdaResults"
      ],
      "text": "More than the whole month's fall came in one week. In the week to 20 November the S&P 500 lost 8.61%, the Nasdaq 100 10.43% and the Dow 8.02%. Nvidia reported its results on 17 November, five days after it said Jensen Huang had resigned as chief executive. The CBOE volatility index closed at 35.89 on 20 November, up from 19.42 on 30 October."
+    },
+    {
+     "type": "bigFigure",
+     "value": "53%",
+     "sources": [
+      "usFile",
+      "officeUs",
+      "spdr"
+     ],
+     "caption": "of our S&P 500 basket's 3.78% fall came from one stock, Nvidia. The figure is rounded."
     },
     {
      "type": "unitScrolly",

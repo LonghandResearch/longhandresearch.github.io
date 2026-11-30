@@ -255,6 +255,7 @@
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthBars')) requireField(/^[a-zA-Z]+$/.test(b.rows) && Array.isArray(o[b.rows]) && o[b.rows].length > 0, `Bar observations ${b.rows} are missing.`);
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthCloses')) { const c = o[b.rows || 'closes']; requireField(/^[a-zA-Z]+$/.test(b.rows || 'closes') && Array.isArray(c) && c.length >= 5 && c.every((r) => r.date && r.label && Number.isFinite(r.close)), 'Month closes are incomplete.'); }
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthBars')) requireField(o[b.rows].every((r) => Number.isFinite(r[b.value])), `Bar values ${b.value} are missing.`);
+    for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'bigFigure')) requireField(typeof b.value === 'string' && /\d/.test(b.value) && typeof b.caption === 'string' && b.caption.length > 10, 'A big figure needs a value and a caption.');
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'sectorCards')) requireField(/^[a-zA-Z]+$/.test(b.rows) && Array.isArray(o[b.rows]) && o[b.rows].every((s) => s.name && Number.isFinite(s.pct) && Array.isArray(s.top) && s.top.length && s.top.every((n) => n.ticker && Number.isFinite(n.pct))), 'Sector cards are incomplete.');
     if (types.has('monthFlows')) requireField(Array.isArray(o.foreignFlow) && o.foreignFlow.length >= 5 && o.foreignFlow.every((r) => r.date && r.label && Number.isFinite(r.netBn)), 'Month foreign flows are incomplete.');
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'unitScrolly')) { const u = o[b.units || 'units']; requireField(/^[a-zA-Z]+$/.test(b.units || 'units') && u && Array.isArray(u.rows) && u.rows.length > 10 && u.rows.every((r) => typeof r[0] === 'string' && Number.isFinite(r[1])), 'Stock observations for the squares are incomplete.'); }
@@ -267,8 +268,44 @@
     defs.insertAdjacentHTML('beforeend', '<filter id="weekly-crayon-line" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="7" result="tooth"/><feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.0" result="grain"/><feComposite in="SourceGraphic" in2="grain" operator="in" result="speckle"/><feComponentTransfer in="SourceGraphic" result="base"><feFuncA type="linear" slope="0.55"/></feComponentTransfer><feMerge result="crayon"><feMergeNode in="base"/><feMergeNode in="speckle"/></feMerge><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="5" result="wobble"/><feDisplacementMap in="crayon" in2="wobble" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>');
   }
 
+  // Counts a number up to its printed text. Only the digits move. The text it ends on is the original text.
+  function countText(el, ms = 1100) {
+    const final = el.textContent, m = final.match(/^(\D*?)([\d,]+(?:\.\d+)?)(.*)$/s);
+    if (!m) return;
+    const target = Number(m[2].replace(/,/g, '')), dp = (m[2].split('.')[1] || '').length, t0 = performance.now();
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / ms), v = target * ease(k);
+      el.textContent = k < 1 ? `${m[1]}${v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp })}${m[3]}` : final;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function motion(main) {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    main.classList.add('mo-anim');
+    main.querySelectorAll('.mo-chart .mo-line').forEach((p) => { const len = p.getTotalLength(); p.style.strokeDasharray = `${len}`; p.style.strokeDashoffset = `${len}`; });
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target); e.target.classList.add('is-in');
+      e.target.querySelectorAll('.mo-line').forEach((p) => { p.style.strokeDashoffset = '0'; });
+      e.target.querySelectorAll('[data-mo-count-text]').forEach((n) => countText(n));
+    }), { threshold: 0.2 });
+    main.querySelectorAll('.mo-chart, .mo-sc-card, .mo-big').forEach((f) => io.observe(f));
+    // The opener's key figures count up once, when the page opens.
+    const ledger = () => main.querySelectorAll('.ledger-row dd:not(.ledger-note)').forEach((n) => countText(n, 1300));
+    if (main.querySelector('.ledger-row')) ledger(); else setTimeout(ledger, 400);
+    // Reading bar under the masthead.
+    const bar = document.createElement('div'); bar.className = 'mo-progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+    let queued = false;
+    const draw = () => { queued = false; const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+    draw();
+  }
+
   function enhance(main, data) {
     lineCrayon();
+    motion(main);
     main.querySelectorAll('[data-mo-units]').forEach((r) => units(r, data));
     main.querySelectorAll('[data-mo-lines]').forEach((r) => lines(r, data));
     main.querySelectorAll('.mo-board').forEach(board);
@@ -330,7 +367,7 @@
       const body = rows.map((r, i) => {
         const y = t + i * rowH, w = Math.max(2, Math.abs(r.v) * scale), x = r.v >= 0 ? x0 : x0 - w, tx = r.v >= 0 ? x0 + w + 6 : x0 - w - 6;
         const rule = breaks.includes(i) ? `<line class="mo-weekline" x1="4" x2="${W - 4}" y1="${y - 1}" y2="${y - 1}"/>` : '';
-        return `${rule}<text class="mo-bar-name" x="8" y="${y + 12}">${esc(r.name)}</text><rect class="mo-bar ${r.v >= 0 ? 'up' : 'down'}" x="${x}" y="${y + 17}" width="${w}" height="13" rx="3"/><text class="mo-bar-num" x="${tx}" y="${y + 28}" text-anchor="${r.v >= 0 ? 'start' : 'end'}">${r.v > 0 ? '+' : ''}${fmt(r.v, dp)}${unit}</text>`;
+        return `${rule}<text class="mo-bar-name" x="8" y="${y + 12}">${esc(r.name)}</text><rect class="mo-bar h ${r.v >= 0 ? 'up' : 'down'}" style="--i:${i}" x="${x}" y="${y + 17}" width="${w}" height="13" rx="3"/><text class="mo-bar-num" x="${tx}" y="${y + 28}" text-anchor="${r.v >= 0 ? 'start' : 'end'}">${r.v > 0 ? '+' : ''}${fmt(r.v, dp)}${unit}</text>`;
       }).join('');
       return { W, H, body: `<line class="mo-zero" x1="${x0}" x2="${x0}" y1="${t + 14}" y2="${H - 4}"/>${body}` };
     }
@@ -343,7 +380,7 @@
       const y = m.t + i * rowH, w = Math.max(2, Math.abs(r.v) * scale), x = r.v >= 0 ? x0 : x0 - w;
       const tx = r.v >= 0 ? x0 + w + 6 : x0 - w - 6;
       const rule = breaks.includes(i) ? `<line class="mo-weekline" x1="8" x2="${W - 4}" y1="${y}" y2="${y}"/>` : '';
-      return `${rule}<text class="mo-bar-name" x="${nameX}" y="${y + rowH / 2 + 4}" text-anchor="end">${esc(r.name)}</text><rect class="mo-bar ${r.v >= 0 ? 'up' : 'down'}" x="${x}" y="${y + 5}" width="${w}" height="${rowH - 10}" rx="3"/><text class="mo-bar-num" x="${tx}" y="${y + rowH / 2 + 4}" text-anchor="${r.v >= 0 ? 'start' : 'end'}">${r.v > 0 ? '+' : ''}${fmt(r.v, dp)}${unit}</text>`;
+      return `${rule}<text class="mo-bar-name" x="${nameX}" y="${y + rowH / 2 + 4}" text-anchor="end">${esc(r.name)}</text><rect class="mo-bar h ${r.v >= 0 ? 'up' : 'down'}" style="--i:${i}" x="${x}" y="${y + 5}" width="${w}" height="${rowH - 10}" rx="3"/><text class="mo-bar-num" x="${tx}" y="${y + rowH / 2 + 4}" text-anchor="${r.v >= 0 ? 'start' : 'end'}">${r.v > 0 ? '+' : ''}${fmt(r.v, dp)}${unit}</text>`;
     }).join('');
     return { W, H, body: `<line class="mo-zero" x1="${x0}" x2="${x0}" y1="${m.t - 4}" y2="${H - m.b + 4}"/>${bars}` };
   }
@@ -367,11 +404,15 @@
       ${ticks.map((v) => `<line class="mo-rule" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="mo-axis" x="${m.l - 10}" y="${Y(v) + 4}" text-anchor="end">${v > 0 ? '+' : ''}${fmt(v, 0)}</text>`).join('')}
       ${weeks.slice(1).map((i) => `<line class="mo-weekline" x1="${m.l + slot * i}" x2="${m.l + slot * i}" y1="${m.t - 8}" y2="${H - m.b + 6}"/>`).join('')}
       <line class="mo-zero" x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>
-      ${vals.map((v, i) => `<rect class="mo-bar ${v >= 0 ? 'up' : 'down'}" x="${X(i)}" y="${Math.min(Y(v), Y(0))}" width="${bw}" height="${Math.max(1.5, Math.abs(Y(v) - Y(0)))}" rx="2"/>${label(v, i) ? `<text class="mo-bar-value ${v >= 0 ? 'up' : 'down'}" x="${X(i) + bw / 2}" y="${v >= 0 ? Y(v) - 8 : Y(v) + 18}" text-anchor="middle">${v > 0 ? '+' : ''}${fmt(v, 0)}</text>` : ''}`).join('')}
+      ${vals.map((v, i) => `<rect class="mo-bar v ${v >= 0 ? 'up' : 'down'}" style="--i:${i}" x="${X(i)}" y="${Math.min(Y(v), Y(0))}" width="${bw}" height="${Math.max(1.5, Math.abs(Y(v) - Y(0)))}" rx="2"/>${label(v, i) ? `<text class="mo-bar-value ${v >= 0 ? 'up' : 'down'}" x="${X(i) + bw / 2}" y="${v >= 0 ? Y(v) - 8 : Y(v) + 18}" text-anchor="middle">${v > 0 ? '+' : ''}${fmt(v, 0)}</text>` : ''}`).join('')}
       ${weeks.map((i) => `<text class="mo-axis" x="${m.l + slot * i + 4}" y="${H - 30}">${esc(rows[i].label)}</text>`).join('')}
       <text class="mo-axis" x="${m.l}" y="${H - 10}">Rp bn. Bars above zero are net buying, below zero net selling.</text>
     </svg></div>`;
     return fig(block, svg + table);
+  }
+
+  function bigFigure(block) {
+    return `<figure class="mo-big"><p class="mo-big-value" data-mo-count-text>${esc(block.value)}</p><figcaption class="mo-big-caption">${esc(block.caption)}</figcaption></figure>`;
   }
 
   // One card per sector: the sector's weight and change, then a crayon bar for each of its largest names.
@@ -398,7 +439,7 @@
   window.IHSGWeeklyStyles.monthly = {
     crayon: true,
     labels: { series: 'Longhand Monthly', category: 'Macro', period: 'Period' },
-    blocks: { unitScrolly, marketScrolly, marketBoard, explorer, monthCloses, monthFlows, monthBars, sectorCards },
+    blocks: { unitScrolly, marketScrolly, marketBoard, explorer, monthCloses, monthFlows, monthBars, sectorCards, bigFigure },
     validate,
     enhance,
   };
