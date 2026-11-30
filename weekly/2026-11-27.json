@@ -860,6 +860,26 @@
       "label": "27 Nov",
       "value": 98.077
      }
+    ],
+    "also": [
+     {
+      "index": "S&P 500",
+      "pct": -5.24,
+      "toDate": "2026-11-25",
+      "toLabel": "25 Nov"
+     },
+     {
+      "index": "Nasdaq Composite",
+      "pct": -5.14,
+      "toDate": "2026-11-27",
+      "toLabel": "27 Nov"
+     },
+     {
+      "index": "Nasdaq 100",
+      "pct": -5.84,
+      "toDate": "2026-11-27",
+      "toLabel": "27 Nov"
+     }
     ]
    }
   ],
@@ -4362,7 +4382,7 @@
       {
        "show": "us",
        "title": "United States",
-       "text": "The Dow Jones fell 1.92%, after losing 8.02% in the week to 20 November. The Nasdaq 100, heavier in chip and AI stocks, fell 5.84%."
+       "text": "The Dow Jones fell 1.92%, after losing 8.02% in the week to 20 November. The S&P 500 fell 5.24% to 25 November, the last close FRED had published. The Nasdaq Composite fell 5.14% and the Nasdaq 100, heavier in chip and AI stocks, 5.84%."
       },
       {
        "show": "all",
@@ -4449,6 +4469,27 @@
        "−1.92%",
        "Dollar",
        "−1.92%"
+      ],
+      [
+       "United States",
+       "S&P 500, to 25 November",
+       "−5.24%",
+       "Dollar",
+       "−5.24%"
+      ],
+      [
+       "United States",
+       "Nasdaq Composite",
+       "−5.14%",
+       "Dollar",
+       "−5.14%"
+      ],
+      [
+       "United States",
+       "Nasdaq 100",
+       "−5.84%",
+       "Dollar",
+       "−5.84%"
       ],
       [
        "Japan",

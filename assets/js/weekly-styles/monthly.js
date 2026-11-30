@@ -77,7 +77,8 @@
       const pts = vals.map((v, i) => `${(i / (vals.length - 1)) * 100},${34 - ((v - lo) / (hi - lo || 1)) * 30}`).join(' ');
       const fx = k.fx ? `${k.fx.pair.split(' ')[0]} ${k.fx.movePct > 0 ? 'weaker' : k.fx.movePct < 0 ? 'stronger' : 'flat'} ${fmt(Math.abs(k.fx.movePct))}%${k.fx.toDate ? ` to ${esc(k.fx.toLabel)}` : ''}` : 'Dollar market';
       const usd = k.usdPct !== undefined && k.usdPct !== null ? `In dollars ${pct(k.usdPct)}` : '';
-      return `<article class="mo-card ${k.monthPct >= 0 ? 'is-up' : 'is-down'}"><p class="mo-card-name">${esc(k.name)}</p><p class="mo-card-index">${esc(k.index)}</p><p class="mo-card-value" data-mo-count="${k.monthPct}">${pct(k.monthPct)}</p><p class="mo-card-sub">${fx}<br>${usd}</p><svg viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" vector-effect="non-scaling-stroke"/></svg></article>`;
+      const also = (k.also || []).map((a) => `${esc(a.index)} ${pct(a.pct)}${a.toDate < k.rebased.at(-1).date ? ` to ${esc(a.toLabel)}` : ''}`).join('<br>');
+      return `<article class="mo-card ${k.monthPct >= 0 ? 'is-up' : 'is-down'}"><p class="mo-card-name">${esc(k.name)}</p><p class="mo-card-index">${esc(k.index)}</p><p class="mo-card-value" data-mo-count="${k.monthPct}">${pct(k.monthPct)}</p><p class="mo-card-sub">${fx}<br>${usd}</p>${also ? `<p class="mo-card-also">${also}</p>` : ''}<svg viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" vector-effect="non-scaling-stroke"/></svg></article>`;
     }).join('')}</div>${block.note ? `<p class="figure-note">${esc(block.note)}</p>` : ''}</figure>`;
   }
   function explorer(block) {

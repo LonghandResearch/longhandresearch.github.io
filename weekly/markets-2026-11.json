@@ -428,6 +428,7 @@
  "usExtra": [
   {
    "series": "NASDAQ100",
+   "index": "Nasdaq 100",
    "from": 28384.85,
    "to": 26726.39,
    "toDate": "2026-11-27",
@@ -435,6 +436,7 @@
   },
   {
    "series": "NASDAQCOM",
+   "index": "Nasdaq Composite",
    "from": 25437,
    "to": 24129.5,
    "toDate": "2026-11-27",
@@ -442,10 +444,11 @@
   },
   {
    "series": "SP500",
+   "index": "S&P 500",
    "from": 7580.07,
-   "to": 6910.39,
-   "toDate": "2026-11-20",
-   "pct": -8.83
+   "to": 7182.78,
+   "toDate": "2026-11-25",
+   "pct": -5.24
   }
  ]
 }
