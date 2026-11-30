@@ -172,6 +172,8 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
   .mo-svg.is-narrow .mo-axis text, .mo-svg.is-narrow .mo-end { font-size: 12px; }
   .mo-legend { bottom: 8px; right: 8px; font-size: 11px; gap: 10px; }
   .mo-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Two cards a row on a phone: keep the month change on one line, sized to the card. */
+  .mo-card-value { white-space: nowrap; font-size: clamp(22px, 6.8vw, 30px); }
   .mo-explorer { grid-template-columns: 1fr; }
 }
 @media (max-width: 699px) {
