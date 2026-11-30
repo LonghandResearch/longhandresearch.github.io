@@ -125,7 +125,8 @@ for (const r of reports) {
           // and may add its own block types.
           const styleBlocks = { monthly: ['unitScrolly', 'marketScrolly', 'marketBoard', 'explorer', 'monthCloses', 'monthFlows', 'monthBars'] };
           blocks.filter(b => b.type === 'monthBars').forEach(b => { if (!/^[a-zA-Z]+$/.test(String(b.rows)) || !Array.isArray(arrays[b.rows]) || !arrays[b.rows].length) weeklyBad(`month bars need observations ${b.rows}`); });
-          if (types.has('monthCloses') && !numeric(arrays.closes, 'close', 5)) weeklyBad('the month closes chart needs at least five numeric closes');
+          blocks.filter(b => b.type === 'monthCloses').forEach(b => { if (!numeric(arrays[b.rows || 'closes'], 'close', 5)) weeklyBad('the month closes chart needs at least five numeric closes'); });
+          blocks.filter(b => b.type === 'monthBars').forEach(b => { if (Array.isArray(arrays[b.rows]) && !arrays[b.rows].every(r => Number.isFinite(r[b.value]))) weeklyBad(`month bars need numeric ${b.value} in ${b.rows}`); });
           if (types.has('monthFlows') && !numeric(arrays.foreignFlow, 'netBn', 5)) weeklyBad('the month flows chart needs at least five numeric daily nets');
           if (data.style != null && data.style !== 'crayon') {
             if (!/^[a-z][a-z0-9-]*$/.test(String(data.style))) weeklyBad(`style "${data.style}" is not a valid style name`);

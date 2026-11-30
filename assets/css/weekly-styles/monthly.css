@@ -188,8 +188,8 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
   .weekly-monthly .mo-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .weekly-monthly .mo-stack tr { border-top: 1px solid var(--rule); padding: 12px 0 10px; }
   .weekly-monthly .mo-stack th[scope="row"] { display: block; width: auto; border: 0; padding: 0 0 6px; font-size: 13.5px; font-weight: 600; color: var(--ink); letter-spacing: 0; }
-  .weekly-monthly .mo-stack td { display: grid; grid-template-columns: 36% 1fr; gap: 12px; width: auto !important; min-width: 0; border: 0; padding: 3px 0; text-align: left !important; font-size: 13px; }
-  .weekly-monthly .mo-stack td::before { content: attr(data-label); font-size: 10px; line-height: 1.6; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .weekly-monthly .mo-stack td { display: grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr); gap: 12px; white-space: normal; width: auto !important; min-width: 0; border: 0; padding: 3px 0; text-align: left !important; font-size: 13px; }
+  .weekly-monthly .mo-stack td::before { white-space: normal; min-width: 0; overflow-wrap: break-word; content: attr(data-label); font-size: 10px; line-height: 1.6; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
 }
 }
 @media (prefers-reduced-motion: reduce) {

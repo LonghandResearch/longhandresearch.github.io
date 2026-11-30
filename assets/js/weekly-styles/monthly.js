@@ -244,7 +244,8 @@
     const o = data.observations || {};
     const types = new Set(data.sections.flatMap((s) => s.blocks.map((b) => b.type)));
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthBars')) requireField(/^[a-zA-Z]+$/.test(b.rows) && Array.isArray(o[b.rows]) && o[b.rows].length > 0, `Bar observations ${b.rows} are missing.`);
-    if (types.has('monthCloses')) requireField(Array.isArray(o.closes) && o.closes.length >= 5 && o.closes.every((r) => r.date && r.label && Number.isFinite(r.close)), 'Month closes are incomplete.');
+    for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthCloses')) { const c = o[b.rows || 'closes']; requireField(/^[a-zA-Z]+$/.test(b.rows || 'closes') && Array.isArray(c) && c.length >= 5 && c.every((r) => r.date && r.label && Number.isFinite(r.close)), 'Month closes are incomplete.'); }
+    for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthBars')) requireField(o[b.rows].every((r) => Number.isFinite(r[b.value])), `Bar values ${b.value} are missing.`);
     if (types.has('monthFlows')) requireField(Array.isArray(o.foreignFlow) && o.foreignFlow.length >= 5 && o.foreignFlow.every((r) => r.date && r.label && Number.isFinite(r.netBn)), 'Month foreign flows are incomplete.');
     if (types.has('unitScrolly')) requireField(o.units && Array.isArray(o.units.rows) && o.units.rows.length > 10 && o.units.rows.every((r) => typeof r[0] === 'string' && Number.isFinite(r[1])), 'Stock observations for the squares are incomplete.');
     if (types.has('marketScrolly') || types.has('marketBoard')) requireField(Array.isArray(o.markets) && o.markets.length >= 2 && o.markets.every((k) => k.id && k.name && Number.isFinite(k.monthPct) && Array.isArray(k.rebased) && k.rebased.length === o.markets[0].rebased.length && k.rebased.every((p) => p.label && Number.isFinite(p.value))), 'Market observations are incomplete.');
@@ -275,7 +276,7 @@
   const isNarrow = () => typeof innerWidth === 'number' && innerWidth < 700;
 
   function monthCloses(block, data) {
-    const narrow = isNarrow(), rows = data.observations.closes;
+    const narrow = isNarrow(), rows = data.observations[block.rows || 'closes'], series = block.series || 'IHSG';
     const W = narrow ? 420 : 900, H = narrow ? 300 : 340, m = narrow ? { l: 46, r: 92, t: 30, b: 40 } : { l: 64, r: 120, t: 26, b: 44 };
     const vals = rows.map((r) => r.close), lo = Math.floor(Math.min(...vals) / 100) * 100 - 50, hi = Math.ceil(Math.max(...vals) / 100) * 100 + 50;
     const X = (i) => m.l + (i / (rows.length - 1)) * (W - m.l - m.r), Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
@@ -285,7 +286,7 @@
     const ticks = []; for (let v = Math.ceil(lo / 200) * 200; v <= hi; v += 200) ticks.push(v);
     const weeks = mondays(rows), dpv = narrow ? 0 : 3;
     const mark = (i, text, dy, anchor = 'middle') => `<circle class="mo-dot" cx="${X(i)}" cy="${Y(vals[i])}" r="${narrow ? 5 : 6}"/><text class="mo-callout" x="${X(i)}" y="${Y(vals[i]) + dy}" text-anchor="${anchor}">${esc(text)}</text>`;
-    const svg = `<div class="mo-chart-plot"><svg class="${narrow ? 'is-narrow' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(block.title)}. IHSG daily closes from ${esc(rows[0].label)} to ${esc(rows[last].label)}. The scale does not start at zero. Exact values follow in the table.">
+    const svg = `<div class="mo-chart-plot"><svg class="${narrow ? 'is-narrow' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(block.title)}. ${esc(series)} daily closes from ${esc(rows[0].label)} to ${esc(rows[last].label)}. The scale does not start at zero. Exact values follow in the table.">
       ${weeks.map((i, k) => `<rect class="mo-weekband${k % 2 ? ' alt' : ''}" x="${X(i) - 4}" y="${m.t}" width="${(weeks[k + 1] ? X(weeks[k + 1]) : X(last) + 8) - X(i)}" height="${H - m.t - m.b}"/>`).join('')}
       ${ticks.map((v) => `<line class="mo-rule" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="mo-axis" x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v, 0)}</text>`).join('')}
       <line class="mo-base" x1="${m.l}" x2="${W - m.r}" y1="${Y(vals[0])}" y2="${Y(vals[0])}"/>
@@ -296,7 +297,7 @@
       <text class="mo-end-note" x="${X(last) + 10}" y="${Y(vals[last]) + 22}">${pct((vals[last] / vals[0] - 1) * 100)}${narrow ? '' : ' on the month'}</text>
       <text class="mo-axis" x="${W - m.r - 6}" y="${Y(vals[0]) + 18}" text-anchor="end">${esc(rows[0].label)} close ${fmt(vals[0], narrow ? 0 : 2)}</text>
     </svg></div>`;
-    return fig(block, svg + detail(['Date', 'IHSG close', 'Change on the day'], rows.map((r, i) => [r.label, fmt(r.close, 3), i ? pct((r.close / rows[i - 1].close - 1) * 100) : 'Start'])));
+    return fig(block, svg + detail(['Date', `${series} close`, 'Change on the day'], rows.map((r, i) => [r.label, fmt(r.close, 3), i ? pct((r.close / rows[i - 1].close - 1) * 100) : 'Start'])));
   }
 
   // Horizontal crayon bars. Names sit in their own column. When some values are negative, a gutter between
@@ -305,7 +306,7 @@
   function hbars(rows, { dp, unit = '', narrow, breaks = [] }) {
     const neg = Math.max(0, ...rows.map((r) => -r.v)), pos = Math.max(0, ...rows.map((r) => r.v));
     const longest = Math.max(...rows.map((r) => String(r.name).length));
-    const W = narrow ? 420 : 900, rowH = narrow ? 24 : 30, gutter = neg > 0 ? (narrow ? 56 : 70) : 0, right = narrow ? 58 : 90;
+    const W = narrow ? 420 : 900, rowH = narrow ? (rows.length > 16 ? 21 : 24) : (rows.length > 16 ? 23 : 30), gutter = neg > 0 ? (narrow ? 56 : 70) : 0, right = narrow ? 58 : 90;
     const nameX = narrow ? Math.ceil(8 + longest * 7.4) : (neg > 0 ? 214 : 194);
     const m = { l: nameX + (narrow ? 10 : 16) + gutter, r: right, t: 10, b: 10 }, H = m.t + m.b + rows.length * rowH;
     const scale = (W - m.l - m.r) / (neg + pos), x0 = m.l + neg * scale;
@@ -346,7 +347,7 @@
 
   // Ranked list: stocks by IHSG points, or sectors by their month change.
   function monthBars(block, data) {
-    const rows = data.observations[block.rows].map((r) => ({ name: r.ticker || r.name, v: block.value === 'points' ? r.points : r.weekly }));
+    const rows = data.observations[block.rows].map((r) => ({ name: r[block.nameField || (r.ticker ? 'ticker' : 'name')], v: r[block.value] }));
     const unit = block.unit || '', dp = block.decimals ?? 2, narrow = isNarrow();
     const g = hbars(rows, { dp, unit, narrow });
     const svg = `<div class="mo-chart-plot"><svg class="${narrow ? 'is-narrow' : ''}" viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="${esc(block.title)}. Exact values follow in the table.">${g.body}</svg></div>`;

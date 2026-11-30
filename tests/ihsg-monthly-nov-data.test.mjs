@@ -144,3 +144,58 @@ test('Monday outlook: Wall Street since Jakarta last closed, and the November le
 test('frozen source files are the ones recorded', () => {
   for (const [name, hash] of Object.entries(markets.files)) assert.equal(createHash('sha256').update(file(`weekly/sources-2026-11/${name}`).toString('latin1').replace(/\r\n/g, '\n'), 'latin1').digest('hex'), hash, name);
 });
+
+test('United States close-up: Dow points, S&P 500, sectors, size, yields', () => {
+  const us = read('us-2026-11');
+  const src = (f) => file(`weekly/sources-2026-11/${f}`).toString().trim().split(/\r?\n/).slice(1).map((l) => l.split(','));
+  const csvOf = (f, col = 1) => Object.fromEntries(src(f).filter((r) => r[col] && r[col] !== 'N/A').map((r) => [r[0], +r[col]]));
+  const P = {}; for (const [d, t, c] of src('longhand-office-us.csv')) (P[t] ||= {})[d] = +c;
+  const A = '2026-10-30', B = '2026-11-27';
+  const ret = (t) => (P[t][B] / P[t][A] - 1) * 100;
+  // Dow: one divisor fits FRED every day, and the 30 point changes add to the index change.
+  const djia = csvOf('DJIA.csv'), days = Object.keys(djia).filter((d) => d >= A && d <= B);
+  const members = us.dow.stocks.map((s) => s.ticker);
+  assert.equal(members.length, 30); assert.ok(members.includes('GOOGL') && !members.includes('VZ'));
+  const divs = days.map((d) => members.reduce((a, t) => a + P[t][d], 0) / djia[d]);
+  const D = divs.reduce((a, b) => a + b) / divs.length;
+  assert.ok((Math.max(...divs) - Math.min(...divs)) / D < 1e-6);
+  const pts = Object.fromEntries(members.map((t) => [t, (P[t][B] - P[t][A]) / D]));
+  const sum = (ts) => ts.reduce((a, t) => a + pts[t], 0);
+  assert.ok(Math.abs(sum(members) - (djia[B] - djia[A])) < 0.01);
+  has(`lost ${fmt(djia[A] - djia[B])}`); has(`Dow Jones ${fmt((1 - djia[B] / djia[A]) * 100)}%`);
+  has(`took ${fmt(-sum(['GS', 'CAT', 'UNH', 'NVDA']))} points off it`);
+  has('Fifteen members rose and fifteen fell');
+  assert.equal(members.filter((t) => ret(t) > 0).length, 15); assert.equal(members.filter((t) => ret(t) < 0).length, 15);
+  const byPrice = [...members].sort((a, b) => P[b][A] - P[a][A]); assert.equal(byPrice[0], 'GS'); has(`$${fmt(P.GS[A])} on 30 October`);
+  has(`fell ${fmt(-ret('GS'))}% and took ${fmt(-pts.GS)} points`); has(`Nvidia fell ${fmt(-ret('NVDA'))}%`); has(`took ${fmt(-pts.NVDA)}`);
+  const sorted = [...members].sort((a, b) => pts[b] - pts[a]);
+  assert.deepEqual(sorted.slice(0, 3), ['HD', 'SHW', 'MCD']); assert.deepEqual(sorted.slice(-4).reverse(), ['GS', 'CAT', 'UNH', 'NVDA']);
+  us.dow.stocks.forEach((s) => assert.equal(s.points, +pts[s.ticker].toFixed(2)));
+  // S&P 500: FRED with the Longhand Office close for 27 November.
+  const sp = { ...csvOf('SP500-longhand-office.csv'), ...csvOf('SP500.csv') };
+  has(`from ${fmt(sp[A])} to ${fmt(sp[B])}`); has(`fell ${fmt((1 - sp[B] / sp[A]) * 100)}% in November`);
+  has(`down ${fmt((1 - sp['2026-11-20'] / sp[A]) * 100)}%`); has(`won back ${fmt((sp[B] / sp['2026-11-20'] - 1) * 100)}%`);
+  const low = Object.entries(sp).filter(([d]) => d > A && d <= B).reduce((a, b) => (b[1] < a[1] ? b : a)); assert.equal(low[0], '2026-11-20');
+  has(`20 November low of ${fmt(low[1])}`);
+  const ndx = csvOf('NASDAQ100.csv');
+  has(`the S&P 500 lost ${fmt((1 - sp['2026-11-20'] / sp['2026-11-13']) * 100)}%, the Nasdaq 100 ${fmt((1 - ndx['2026-11-20'] / ndx['2026-11-13']) * 100)}% and the Dow ${fmt((1 - djia['2026-11-20'] / djia['2026-11-13']) * 100)}%`);
+  edition.observations.usCloses.forEach((r) => assert.equal(r.close, sp[r.date]));
+  // Sector and size funds, large stocks.
+  for (const [t, words] of [['XLK', 'technology fund lost'], ['XLE', 'energy fund'], ['XLY', 'consumer discretionary fund rose'], ['XLP', 'consumer staples']]) has(`${words} ${fmt(Math.abs(ret(t)))}%`);
+  ['XLV', 'XLU', 'XLF'].forEach((t) => assert.ok(Math.abs(ret(t)) < 1.2, t));
+  edition.observations.usSectors.forEach((s) => assert.equal(s.pct, +ret(s.ticker).toFixed(2)));
+  const tbl = edition.sections.flatMap((s) => s.blocks).find((b) => /^Exhibit 12\./.test(b.caption || ''));
+  tbl.rows.forEach(([t, , v]) => assert.equal(v, `${ret(t) > 0 ? '+' : '−'}${fmt(Math.abs(ret(t)))}%`, t));
+  has(`smaller companies fell ${fmt(-ret('IWM'))}%, less than the Nasdaq 100 fund's ${fmt(-ret('QQQ'))}%`);
+  has(`Amazon gained ${fmt(ret('AMZN'))}% and Apple ${fmt(ret('AAPL'))}%`);
+  // Yields, volatility, oil.
+  const y2 = csvOf('treasury-yields.csv', 2), y10 = csvOf('treasury-yields.csv', 3), y3m = csvOf('treasury-yields.csv', 1);
+  assert.equal(y10[A], y10[B]); has(`at ${y10[B].toFixed(2)}%`);
+  const hi = Object.entries(y10).filter(([d]) => d > A && d <= B).reduce((a, b) => (b[1] > a[1] ? b : a)); assert.equal(hi[0], '2026-11-13'); has(`reaching ${hi[1].toFixed(2)}% on 13 November`);
+  has(`rose ${Math.round((y2[B] - y2[A]) * 100)} basis points to ${y2[B].toFixed(2)}%`); has(`${Math.round((y3m[B] - y3m[A]) * 100)} basis points to ${y3m[B].toFixed(2)}%`);
+  has(`30 October level of ${y2[A].toFixed(2)}%`);
+  const vix = csvOf('VIXCLS.csv'); const vp = Object.entries(vix).filter(([d]) => d > A && d <= B).reduce((a, b) => (b[1] > a[1] ? b : a));
+  assert.equal(vp[0], '2026-11-20'); has(`closed at ${vp[1].toFixed(2)} on 20 November, up from ${vix[A].toFixed(2)}`);
+  const wti = csvOf('DCOILWTICO.csv'); has(`WTI crude fell ${fmt((1 - wti['2026-11-24'] / wti[A]) * 100)}% from 30 October to 24 November`);
+  for (const [name, hash] of Object.entries(us.files)) assert.equal(createHash('sha256').update(file(`weekly/sources-2026-11/${name}`).toString('latin1').replace(/\r\n/g, '\n'), 'latin1').digest('hex'), hash, name);
+});

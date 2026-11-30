@@ -7,7 +7,7 @@
  "title": "Asia's Chip Markets Fell Hard. Five Jakarta Stocks Carried the Month.",
  "titleLead": "Asia's chip markets fell hard.",
  "titleEmphasis": "Five Jakarta stocks carried the month.",
- "deck": "November monthly. IHSG rose 5.56% to 5,338.457 while Taiwan fell 13.06% and South Korea 14.22%. Five stocks made 85.66% of the gain and the typical IHSG stock did not move. Foreign investors sold a net Rp1,932.72bn over the month but, by our estimate, bought BBCA and ASII. We read seven markets, then set out three paths for December.",
+ "deck": "November monthly. IHSG rose 5.56% to 5,338.457 while Taiwan fell 13.06% and South Korea 14.22%. Five stocks made 85.66% of the gain and the typical IHSG stock did not move. Foreign investors sold a net Rp1,932.72bn over the month but, by our estimate, bought BBCA and ASII. We read seven markets, take the United States apart stock by stock, then set out three paths for December.",
  "description": "Longhand monthly research for November 2026. IHSG against Taiwan, South Korea, Japan, China, the euro area and the United States, every IHSG stock's contribution, foreign flow, the rupiah, a check of last week's call and three testable paths for December.",
  "presentation": "refined",
  "style": "monthly",
@@ -187,6 +187,31 @@
   "spxOffice": {
    "label": "Yahoo Finance S&P 500 history, as stored in the owner's Longhand Office on 29 November 2026. Used only for the 27 November close, 7,297.49, which FRED had not published. It matches FRED on all 21 days both have from 1 October to 25 November",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/history/"
+  },
+  "usFile": {
+   "label": "Frozen US close-up file",
+   "url": "https://longhandresearch.github.io/weekly/us-2026-11.json",
+   "note": "Dow members, divisor and points, S&P 500 closes, sector and size funds, yields, volatility and oil, with the hash of every source file."
+  },
+  "officeUs": {
+   "label": "Yahoo Finance closes for the 30 Dow members, large technology stocks and SPDR, SPY, QQQ, DIA and IWM funds, as stored in the owner's Longhand Office on 29 November 2026",
+   "url": "https://finance.yahoo.com/",
+   "note": "Unadjusted closes. The 30 Dow closes add, through one divisor, to FRED's Dow Jones every day of the month."
+  },
+  "treasury": {
+   "label": "US Treasury, daily par yield curve rates, October and November 2026",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611",
+   "note": "Read 30 November."
+  },
+  "fredVix": {
+   "label": "FRED, CBOE Volatility Index (VIXCLS)",
+   "url": "https://fred.stlouisfed.org/series/VIXCLS",
+   "note": "Read 30 November."
+  },
+  "fredWti": {
+   "label": "FRED, crude oil prices, West Texas Intermediate (DCOILWTICO)",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+   "note": "Read 30 November. The series stopped at 24 November when read."
   }
  },
  "observations": {
@@ -885,6 +910,307 @@
       "toLabel": "27 Nov"
      }
     ]
+   }
+  ],
+  "usCloses": [
+   {
+    "date": "2026-10-30",
+    "label": "30 Oct",
+    "close": 7580.07
+   },
+   {
+    "date": "2026-11-02",
+    "label": "2 Nov",
+    "close": 7541.4
+   },
+   {
+    "date": "2026-11-03",
+    "label": "3 Nov",
+    "close": 7568.92
+   },
+   {
+    "date": "2026-11-04",
+    "label": "4 Nov",
+    "close": 7688.62
+   },
+   {
+    "date": "2026-11-05",
+    "label": "5 Nov",
+    "close": 7353.73
+   },
+   {
+    "date": "2026-11-06",
+    "label": "6 Nov",
+    "close": 7376.86
+   },
+   {
+    "date": "2026-11-09",
+    "label": "9 Nov",
+    "close": 7549.94
+   },
+   {
+    "date": "2026-11-10",
+    "label": "10 Nov",
+    "close": 7520.93
+   },
+   {
+    "date": "2026-11-11",
+    "label": "11 Nov",
+    "close": 7619.38
+   },
+   {
+    "date": "2026-11-12",
+    "label": "12 Nov",
+    "close": 7592.4
+   },
+   {
+    "date": "2026-11-13",
+    "label": "13 Nov",
+    "close": 7561.67
+   },
+   {
+    "date": "2026-11-16",
+    "label": "16 Nov",
+    "close": 7416.59
+   },
+   {
+    "date": "2026-11-17",
+    "label": "17 Nov",
+    "close": 7340.53
+   },
+   {
+    "date": "2026-11-18",
+    "label": "18 Nov",
+    "close": 7323.63
+   },
+   {
+    "date": "2026-11-19",
+    "label": "19 Nov",
+    "close": 7175.83
+   },
+   {
+    "date": "2026-11-20",
+    "label": "20 Nov",
+    "close": 6910.39
+   },
+   {
+    "date": "2026-11-23",
+    "label": "23 Nov",
+    "close": 7237.17
+   },
+   {
+    "date": "2026-11-24",
+    "label": "24 Nov",
+    "close": 7201.09
+   },
+   {
+    "date": "2026-11-25",
+    "label": "25 Nov",
+    "close": 7182.78
+   },
+   {
+    "date": "2026-11-27",
+    "label": "27 Nov",
+    "close": 7297.49
+   }
+  ],
+  "dowStocks": [
+   {
+    "ticker": "HD",
+    "points": 195.84,
+    "pct": 10.01
+   },
+   {
+    "ticker": "SHW",
+    "points": 182.05,
+    "pct": 9.21
+   },
+   {
+    "ticker": "MCD",
+    "points": 145.62,
+    "pct": 9.49
+   },
+   {
+    "ticker": "MMM",
+    "points": 100.39,
+    "pct": 9.69
+   },
+   {
+    "ticker": "DIS",
+    "points": 96.88,
+    "pct": 14.69
+   },
+   {
+    "ticker": "V",
+    "points": 94.92,
+    "pct": 3.86
+   },
+   {
+    "ticker": "AAPL",
+    "points": 82.68,
+    "pct": 4.04
+   },
+   {
+    "ticker": "AMZN",
+    "points": 81.84,
+    "pct": 5.73
+   },
+   {
+    "ticker": "PG",
+    "points": 67.1,
+    "pct": 6.99
+   },
+   {
+    "ticker": "TRV",
+    "points": 65.8,
+    "pct": 2.79
+   },
+   {
+    "ticker": "HON",
+    "points": 60.33,
+    "pct": 4.65
+   },
+   {
+    "ticker": "WMT",
+    "points": 57.18,
+    "pct": 7.79
+   },
+   {
+    "ticker": "AMGN",
+    "points": 47.96,
+    "pct": 1.73
+   },
+   {
+    "ticker": "KO",
+    "points": 19.73,
+    "pct": 3.53
+   },
+   {
+    "ticker": "JNJ",
+    "points": 13.73,
+    "pct": 0.85
+   },
+   {
+    "ticker": "NKE",
+    "points": -8.02,
+    "pct": -3.49
+   },
+   {
+    "ticker": "AXP",
+    "points": -16.11,
+    "pct": -0.85
+   },
+   {
+    "ticker": "BA",
+    "points": -25.62,
+    "pct": -2.51
+   },
+   {
+    "ticker": "GOOGL",
+    "points": -29,
+    "pct": -1.74
+   },
+   {
+    "ticker": "CSCO",
+    "points": -44.4,
+    "pct": -7.15
+   },
+   {
+    "ticker": "MRK",
+    "points": -48.74,
+    "pct": -5.48
+   },
+   {
+    "ticker": "IBM",
+    "points": -57.83,
+    "pct": -3.77
+   },
+   {
+    "ticker": "JPM",
+    "points": -83.69,
+    "pct": -4.18
+   },
+   {
+    "ticker": "CVX",
+    "points": -137.12,
+    "pct": -9.8
+   },
+   {
+    "ticker": "MSFT",
+    "points": -172.72,
+    "pct": -5.57
+   },
+   {
+    "ticker": "CRM",
+    "points": -184.01,
+    "pct": -13.51
+   },
+   {
+    "ticker": "NVDA",
+    "points": -321.85,
+    "pct": -26.46
+   },
+   {
+    "ticker": "UNH",
+    "points": -330.23,
+    "pct": -13.65
+   },
+   {
+    "ticker": "CAT",
+    "points": -362.62,
+    "pct": -9.8
+   },
+   {
+    "ticker": "GS",
+    "points": -485.47,
+    "pct": -9.13
+   }
+  ],
+  "usSectors": [
+   {
+    "name": "Consumer discretionary",
+    "ticker": "XLY",
+    "pct": 3.98
+   },
+   {
+    "name": "Consumer staples",
+    "ticker": "XLP",
+    "pct": 3.65
+   },
+   {
+    "name": "Real estate",
+    "ticker": "XLRE",
+    "pct": 2.25
+   },
+   {
+    "name": "Financials",
+    "ticker": "XLF",
+    "pct": 1.15
+   },
+   {
+    "name": "Utilities",
+    "ticker": "XLU",
+    "pct": 0.69
+   },
+   {
+    "name": "Health care",
+    "ticker": "XLV",
+    "pct": -0.36
+   },
+   {
+    "name": "Materials",
+    "ticker": "XLB",
+    "pct": -1.12
+   },
+   {
+    "name": "Technology",
+    "ticker": "XLK",
+    "pct": -10.78
+   },
+   {
+    "name": "Energy",
+    "ticker": "XLE",
+    "pct": -11.93
    }
   ],
   "units": {
@@ -4525,6 +4851,205 @@
    ]
   },
   {
+   "id": "us",
+   "nav": "America",
+   "title": "America sold technology and oil, not everything",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "lede": true,
+     "sources": [
+      "fred",
+      "spxOffice",
+      "usFile"
+     ],
+     "text": "The S&P 500 fell 3.73% in November, from 7,580.07 to 7,297.49. At its low on 20 November it was down 8.83%. The last week won back 5.60%. The Nasdaq 100 fell 5.84% and the Dow Jones 1.92%."
+    },
+    {
+     "type": "monthCloses",
+     "rows": "usCloses",
+     "series": "S&P 500",
+     "label": "Exhibit 09",
+     "title": "Down to 6,910 on 20 November, back to 7,297 by the end",
+     "sources": [
+      "fred",
+      "spxOffice"
+     ],
+     "note": "S&P 500 daily closes from 30 October to 27 November, from FRED, with the 27 November close from Longhand Office. Shaded bands are trading weeks. The dashed line is the 30 October close. The scale does not start at zero."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "fred",
+      "usFile",
+      "fredVix",
+      "nvdaExit",
+      "nvdaResults"
+     ],
+     "text": "Almost all of the fall came in one week. In the week to 20 November the S&P 500 lost 8.61%, the Nasdaq 100 10.43% and the Dow 8.02%. Nvidia reported its results on 17 November, five days after it said Jensen Huang had resigned as chief executive. The CBOE volatility index closed at 35.89 on 20 November, up from 19.42 on 30 October."
+    },
+    {
+     "type": "monthBars",
+     "rows": "dowStocks",
+     "value": "points",
+     "rowLabel": "Stock",
+     "valueLabel": "Dow points",
+     "decimals": 2,
+     "label": "Exhibit 10",
+     "title": "Four stocks took 1,500 points off a Dow that lost 995",
+     "sources": [
+      "officeUs",
+      "fred",
+      "usFile"
+     ],
+     "note": "Dow points from 30 October to 27 November for all 30 members: each change in price divided by the index divisor. The 30 changes add to the index change within 0.01 point."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "officeUs",
+      "fred",
+      "usFile"
+     ],
+     "text": "The Dow is the one US index where each stock's part can be counted exactly, because it adds up share prices and divides by one number. Goldman Sachs, Caterpillar, UnitedHealth and Nvidia took 1,500.16 points off it, while the whole index lost 995.37. Fifteen members rose and fifteen fell."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "officeUs",
+      "usFile"
+     ],
+     "text": "Because the Dow weighs a stock by its share price, not its size, the order can mislead. Goldman Sachs, the most expensive share in the index at $894.55 on 30 October, fell 9.13% and took 485.47 points. Nvidia fell 26.46%, nearly three times as much, and took 321.85. Home Depot, Sherwin-Williams and McDonald's added the most points."
+    },
+    {
+     "type": "monthBars",
+     "rows": "usSectors",
+     "value": "pct",
+     "nameField": "name",
+     "unit": "%",
+     "rowLabel": "Sector fund",
+     "valueLabel": "Change over the month",
+     "label": "Exhibit 11",
+     "title": "Technology and energy fell more than 10%. Shops and staples rose",
+     "sources": [
+      "officeUs",
+      "usFile"
+     ],
+     "note": "Price change of the SPDR sector funds from 30 October to 27 November. Nine of the eleven sector funds are in our data. Industrials and communication services are not."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "officeUs",
+      "fredWti",
+      "usFile"
+     ],
+     "text": "The technology fund lost 10.78% and the energy fund 11.93%. WTI crude fell 23.54% from 30 October to 24 November, the last day FRED had published. The consumer discretionary fund rose 3.98% and consumer staples 3.65%. Health care, utilities and financials moved less than 1.2% either way."
+    },
+    {
+     "type": "table",
+     "caption": "Exhibit 12. Size funds and the largest technology stocks",
+     "sources": [
+      "officeUs",
+      "usFile"
+     ],
+     "headers": [
+      "Fund or stock",
+      "What it holds",
+      "Change over the month"
+     ],
+     "rows": [
+      [
+       "SPY",
+       "S&P 500",
+       "−3.63%"
+      ],
+      [
+       "QQQ",
+       "Nasdaq 100",
+       "−5.72%"
+      ],
+      [
+       "DIA",
+       "Dow Jones",
+       "−1.84%"
+      ],
+      [
+       "IWM",
+       "Russell 2000, smaller companies",
+       "−1.98%"
+      ],
+      [
+       "NVDA",
+       "Nvidia",
+       "−26.46%"
+      ],
+      [
+       "MSFT",
+       "Microsoft",
+       "−5.57%"
+      ],
+      [
+       "AVGO",
+       "Broadcom",
+       "−4.21%"
+      ],
+      [
+       "GOOGL",
+       "Alphabet",
+       "−1.74%"
+      ],
+      [
+       "TSLA",
+       "Tesla",
+       "+0.05%"
+      ],
+      [
+       "META",
+       "Meta Platforms",
+       "+2.27%"
+      ],
+      [
+       "AAPL",
+       "Apple",
+       "+4.04%"
+      ],
+      [
+       "AMZN",
+       "Amazon",
+       "+5.73%"
+      ]
+     ]
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "officeUs",
+      "usFile"
+     ],
+     "text": "This was not a flight from all risk. The fund of smaller companies fell 1.98%, less than the Nasdaq 100 fund's 5.72%. Among the eight largest technology stocks Nvidia lost 26.46% while Amazon gained 5.73% and Apple 4.04%. The selling had a target."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "treasury",
+      "fomc"
+     ],
+     "text": "Bonds did not panic either. The 10-year Treasury yield ended where it began, at 4.94%, after reaching 5.15% on 13 November. The 2-year yield rose 13 basis points to 4.69% and the 3-month yield 19 basis points to 4.35%. The Federal Reserve did not meet in November, and the minutes of its October meeting showed two members voting for a rise. We read short yields rising under a flat 10-year as a market that has stopped expecting cuts soon."
+    },
+    {
+     "type": "callout",
+     "label": "Our view on America",
+     "sources": [
+      "usFile",
+      "treasury",
+      "priorWeeks"
+     ],
+     "text": "Neutral on the index, cautious on the AI leaders. November repriced one theme. It was not a recession trade: consumer funds rose, smaller companies fell less than the Nasdaq 100 and the 10-year yield did not fall. For Jakarta the link runs through foreign money. The week the Nasdaq 100 lost 10.43% was the week foreign investors sold Rp2,608.57bn of Indonesian stocks. We turn more cautious if the S&P 500 closes below its 20 November low of 6,910.39 while the consumer funds fall too, which would mean the selling has spread. We turn positive if the technology fund wins back its November loss with the 2-year yield below its 30 October level of 4.56%."
+    }
+   ]
+  },
+  {
    "id": "rupiah",
    "nav": "Rupiah and rates",
    "title": "The rupiah slipped while the index rose",
@@ -4584,7 +5109,7 @@
     },
     {
      "type": "table",
-     "caption": "Exhibit 09. What we watch on Monday 30 November",
+     "caption": "Exhibit 13. What we watch on Monday 30 November",
      "sources": [
       "fred",
       "daily",
@@ -4720,7 +5245,7 @@
     },
     {
      "type": "table",
-     "caption": "Exhibit 10. Three paths for December. Scenarios we can test, not forecasts",
+     "caption": "Exhibit 14. Three paths for December. Scenarios we can test, not forecasts",
      "sources": [
       "markets",
       "daily",
@@ -4756,7 +5281,7 @@
     },
     {
      "type": "table",
-     "caption": "Exhibit 11. Dates that can move the paths in December",
+     "caption": "Exhibit 15. Dates that can move the paths in December",
      "sources": [
       "fedCalendar",
       "biCalendar",
@@ -4793,7 +5318,7 @@
     },
     {
      "type": "table",
-     "caption": "Exhibit 12. Where the signposts stand at the end of November",
+     "caption": "Exhibit 16. Where the signposts stand at the end of November",
      "sources": [
       "daily",
       "jisdor",

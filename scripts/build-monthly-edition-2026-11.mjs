@@ -40,8 +40,14 @@ const markets = mk.markets.map((k) => ({
   ...(k.id === 'us' ? { also: ['SP500', 'NASDAQCOM', 'NASDAQ100'].map((s) => mk.usExtra.find((u) => u.series === s)).map((u) => ({ index: u.index, pct: u.pct, toDate: u.toDate, toLabel: label(u.toDate) })) } : {}),
 }));
 
+// The US close-up, from weekly/us-2026-11.json (scripts/build-us-2026-11.mjs).
+const us = json('weekly/us-2026-11.json');
+const usCloses = us.sp500.closes;
+const dowStocks = us.dow.stocks.map((s) => ({ ticker: s.ticker, points: s.points, pct: s.pct }));
+const usSectors = us.sectors.map((s) => ({ name: s.name, ticker: s.ticker, pct: s.pct }));
+
 const p = new URL('weekly/2026-11-27.json', root);
 const edition = JSON.parse(readFileSync(p, 'utf8'));
-edition.observations = { closes, foreignFlow, jisdor, stocks, monthSectors, markets, units: { note: 'IHSG members on 27 November: ticker, IHSG points over the month, price change from 30 October, estimated foreign net in Rp bn', rows } };
+edition.observations = { closes, foreignFlow, jisdor, stocks, monthSectors, markets, usCloses, dowStocks, usSectors, units: { note: 'IHSG members on 27 November: ticker, IHSG points over the month, price change from 30 October, estimated foreign net in Rp bn', rows } };
 writeFileSync(p, JSON.stringify(edition, null, 1) + '\n');
 console.log(`closes ${closes.length}, flows ${foreignFlow.length}, units ${rows.length}, markets ${markets.length}, sectors ${monthSectors.map((s) => `${s.name} ${s.weekly}`).join(', ')}`);
