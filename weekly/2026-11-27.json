@@ -4516,6 +4516,54 @@
      "lede": true
     },
     {
+     "type": "callout",
+     "label": "Monday 30 November, written in the morning before the close",
+     "sources": [
+      "fred",
+      "daily",
+      "stocksMonth",
+      "kontanMsciReview"
+     ],
+     "text": "Wall Street rose after Jakarta closed on Friday. Since Wednesday's New York close, the last one Jakarta had seen, the Nasdaq 100 gained 2.61% and the Dow 1.18%. In November the four Jakarta sessions that followed a Nasdaq 100 gain of more than 1% all closed higher. Across all 19 sessions with a New York session before them, though, IHSG moved the same way as the Nasdaq 100 only 13 times, and the link was weak, a correlation of 0.19. So our lean for today is a firmer session, not a forecast of a level. Two things can override it. MSCI's changes take effect at today's close, when BRPT and BRMS leave its main global index, so funds that track it trade at the end of the session. And Friday's foreign buying of Rp1,007.10bn either carries on or it does not. We will replace this note with the actual close once IDX publishes it."
+    },
+    {
+     "type": "table",
+     "caption": "Exhibit 09. What we watch on Monday 30 November",
+     "sources": [
+      "fred",
+      "daily",
+      "jisdor",
+      "kontanMsciReview"
+     ],
+     "headers": [
+      "Signpost",
+      "Friday or the latest reading",
+      "What would confirm a firmer session"
+     ],
+     "rows": [
+      [
+       "Wall Street since Jakarta last closed",
+       "Nasdaq 100 +2.61%, Dow +1.18%",
+       "Asian chip markets open higher and hold it"
+      ],
+      [
+       "Foreign flow",
+       "Net buying of Rp1,007.10bn on Friday",
+       "A second day of net buying"
+      ],
+      [
+       "The rupiah",
+       "JISDOR 18,375 on Friday, below the record of 18,390",
+       "No new JISDOR record"
+      ],
+      [
+       "MSCI changes at the close",
+       "BRPT and BRMS leave the main global index",
+       "The index holds its gains through the closing auction"
+      ]
+     ]
+    },
+    {
      "type": "paragraph",
      "sources": [
       "kontanMsciDenial",
@@ -4616,7 +4664,7 @@
     },
     {
      "type": "table",
-     "caption": "Exhibit 09. Three paths for December. Scenarios we can test, not forecasts",
+     "caption": "Exhibit 10. Three paths for December. Scenarios we can test, not forecasts",
      "sources": [
       "markets",
       "daily",
@@ -4652,7 +4700,7 @@
     },
     {
      "type": "table",
-     "caption": "Exhibit 10. Dates that can move the paths in December",
+     "caption": "Exhibit 11. Dates that can move the paths in December",
      "sources": [
       "fedCalendar",
       "biCalendar",
@@ -4689,7 +4737,7 @@
     },
     {
      "type": "table",
-     "caption": "Exhibit 11. Where the signposts stand at the end of November",
+     "caption": "Exhibit 12. Where the signposts stand at the end of November",
      "sources": [
       "daily",
       "jisdor",

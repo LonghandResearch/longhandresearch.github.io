@@ -105,6 +105,28 @@ test('seven markets, currencies and dollar returns', () => {
   has(`Nasdaq 100 lost ${fmt((ndx['2026-11-20'] / ndx['2026-11-13'] - 1) * 100)}%`);
 });
 
+test('Monday outlook: Wall Street since Jakarta last closed, and the November lean', () => {
+  const csv = (f) => Object.fromEntries(file(`weekly/sources-2026-11/${f}`).toString().trim().split(/\r?\n/).slice(1).map((l) => l.split(',')).filter((r) => r[1]).map((r) => [r[0], +r[1]]));
+  const ndx = csv('NASDAQ100.csv'), dji = csv('DJIA.csv');
+  has(`Nasdaq 100 gained ${fmt((ndx['2026-11-27'] / ndx['2026-11-25'] - 1) * 100)}%`);
+  has(`Dow ${fmt((dji['2026-11-27'] / dji['2026-11-25'] - 1) * 100)}%`);
+  // For each Jakarta session, the Nasdaq 100 move between the last New York closes before it and before the previous session.
+  const us = Object.keys(ndx).sort(), before = (d) => us.filter((x) => x < d).pop();
+  const pairs = daily.map((d, i) => {
+    const a = before(i ? daily[i - 1].date : '2026-10-30'), b = before(d.date);
+    return a === b ? null : [(ndx[b] / ndx[a] - 1) * 100, d.changePct];
+  }).filter(Boolean);
+  assert.equal(pairs.length, 19);
+  const same = pairs.filter(([u, j]) => Math.sign(u) === Math.sign(j)).length;
+  assert.equal(same, 13); has('only 13 times');
+  const big = pairs.filter(([u]) => u > 1);
+  assert.equal(big.length, 4); assert.ok(big.every(([, j]) => j > 0)); has('the four Jakarta sessions');
+  const n = pairs.length, mx = pairs.reduce((s, p) => s + p[0], 0) / n, my = pairs.reduce((s, p) => s + p[1], 0) / n;
+  const cov = pairs.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0);
+  const corr = cov / Math.sqrt(pairs.reduce((s, p) => s + (p[0] - mx) ** 2, 0) * pairs.reduce((s, p) => s + (p[1] - my) ** 2, 0));
+  has(`a correlation of ${corr.toFixed(2)}`);
+});
+
 test('frozen source files are the ones recorded', () => {
   for (const [name, hash] of Object.entries(markets.files)) assert.equal(createHash('sha256').update(file(`weekly/sources-2026-11/${name}`).toString('latin1').replace(/\r\n/g, '\n'), 'latin1').digest('hex'), hash, name);
 });
