@@ -106,12 +106,17 @@ test('seven markets, currencies and dollar returns', () => {
   // The other US indices: each to its last FRED close on or before 27 November (the S&P 500 stops on 25 November).
   const fred = (f) => Object.fromEntries(file(`weekly/sources-2026-11/${f}.csv`).toString().trim().split(/\r?\n/).slice(1).map((l) => l.split(',')).filter((r) => r[1]).map((r) => [r[0], +r[1]]));
   for (const [series, name] of [['SP500', 'S&P 500'], ['NASDAQCOM', 'Nasdaq Composite'], ['NASDAQ100', 'Nasdaq 100']]) {
-    const c = fred(series), last = Object.keys(c).filter((d) => d <= '2026-11-27').sort().at(-1), v = (c[last] / c['2026-10-30'] - 1) * 100;
+    const c = series === 'SP500' ? { ...fred('SP500-longhand-office'), ...fred(series) } : fred(series), last = Object.keys(c).filter((d) => d <= '2026-11-27').sort().at(-1), v = (c[last] / c['2026-10-30'] - 1) * 100;
     const a = edition.observations.markets.find((m) => m.id === 'us').also.find((x) => x.index === name);
     assert.equal(a.pct, +v.toFixed(2), name); assert.equal(a.toDate, last, name); has(`${fmt(v)}%`);
   }
-  assert.equal(edition.observations.markets.find((m) => m.id === 'us').also[0].toDate, '2026-11-25');
-  has('The S&P 500 fell 5.24% to 25 November');
+  // The Longhand Office closes (Yahoo data) match FRED on every day both have, and fill only 27 November.
+  const fr = fred('SP500'), lo = fred('SP500-longhand-office');
+  const shared = Object.keys(fr).filter((dd) => lo[dd] !== undefined);
+  assert.ok(shared.length >= 21); shared.forEach((dd) => assert.equal(lo[dd], fr[dd], dd));
+  assert.equal(fr['2026-11-27'], undefined); assert.equal(lo['2026-11-27'], 7297.49);
+  assert.equal(edition.observations.markets.find((m) => m.id === 'us').also[0].toDate, '2026-11-27');
+  has('The S&P 500 fell 3.73%');
 });
 
 test('Monday outlook: Wall Street since Jakarta last closed, and the November lean', () => {

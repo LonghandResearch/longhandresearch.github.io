@@ -183,6 +183,10 @@
    "label": "Kontan, MSCI review drops BRPT and BRMS from the MSCI Global Standard Index, 12 November 2026",
    "url": "https://investasi.kontan.co.id/news/hasil-review-msci-saham-brpt-brms-dicoret-dari-msci-global-standard-index",
    "note": "Single outlet read for the Indonesian names. Changes take effect at the 30 November close."
+  },
+  "spxOffice": {
+   "label": "Yahoo Finance S&P 500 history, as stored in the owner's Longhand Office on 29 November 2026. Used only for the 27 November close, 7,297.49, which FRED had not published. It matches FRED on all 21 days both have from 1 October to 25 November",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/history/"
   }
  },
  "observations": {
@@ -864,9 +868,9 @@
     "also": [
      {
       "index": "S&P 500",
-      "pct": -5.24,
-      "toDate": "2026-11-25",
-      "toLabel": "25 Nov"
+      "pct": -3.73,
+      "toDate": "2026-11-27",
+      "toLabel": "27 Nov"
      },
      {
       "index": "Nasdaq Composite",
@@ -4345,7 +4349,8 @@
       "markets",
       "weekly",
       "stoxx",
-      "fred"
+      "fred",
+      "spxOffice"
      ],
      "note": "Weekly readings rebased to 100 on 30 October. Asian readings are the Friday closes in IDX weekly statistics. The Euro Stoxx 50 is from STOXX and the Dow Jones from FRED, both on the same Fridays.",
      "steps": [
@@ -4382,7 +4387,7 @@
       {
        "show": "us",
        "title": "United States",
-       "text": "The Dow Jones fell 1.92%, after losing 8.02% in the week to 20 November. The S&P 500 fell 5.24% to 25 November, the last close FRED had published. The Nasdaq Composite fell 5.14% and the Nasdaq 100, heavier in chip and AI stocks, 5.84%."
+       "text": "The Dow Jones fell 1.92%, after losing 8.02% in the week to 20 November. The S&P 500 fell 3.73%. The Nasdaq Composite fell 5.14% and the Nasdaq 100, heavier in chip and AI stocks, 5.84%."
       },
       {
        "show": "all",
@@ -4421,7 +4426,8 @@
       "markets",
       "ecb",
       "fredTwd",
-      "jisdor"
+      "jisdor",
+      "spxOffice"
      ],
      "note": "Index change in local currency from 30 October to 27 November. The currency line is the local currency against the dollar, weaker meaning more per dollar. Dollar returns divide by that move and leave out dividends and costs. The Taiwan dollar is to 20 November, the latest published when read."
     },
@@ -4432,7 +4438,9 @@
       "markets",
       "ecb",
       "fredTwd",
-      "jisdor"
+      "jisdor",
+      "spxOffice",
+      "fred"
      ],
      "headers": [
       "Market",
@@ -4472,10 +4480,10 @@
       ],
       [
        "United States",
-       "S&P 500, to 25 November",
-       "−5.24%",
+       "S&P 500",
+       "−3.73%",
        "Dollar",
-       "−5.24%"
+       "−3.73%"
       ],
       [
        "United States",
