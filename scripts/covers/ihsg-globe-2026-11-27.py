@@ -1,7 +1,7 @@
 """Longhand monthly cover, November 2026: 'Asia's Chip Markets Fell Hard. Five Jakarta Stocks Carried the Month.'
 
-A globe in the night sky, turned to Southeast and East Asia. Five striped hot-air balloons rise from
-Jakarta on ropes that meet at the city, while a storm with rain sits over Taiwan, South Korea and Japan.
+A globe in the night sky, turned to Southeast and East Asia. Jakarta is marked with three gold rings
+spreading across the surface, while a storm with rain sits over Taiwan, South Korea and Japan.
 No people, no lettering. The map is the site's own NASA land and water data, drawn flat with an ink
 coast by globe-texture-2026-11-27.py. Toon shading with Freestyle ink lines, like the other covers.
 Run inside Blender 5.x with the map path in LONGHAND_GLOBE_MAP. Builds a scene called LonghandCover.
@@ -12,6 +12,7 @@ from mathutils import Vector, Matrix
 random.seed(1130)
 SCENE_NAME = "LonghandCover"
 MAP = os.environ.get("LONGHAND_GLOBE_MAP", "earth-toon.png")
+GLOBE_ONLY = os.environ.get("LONGHAND_GLOBE_ONLY") == "1"   # the globe alone on a transparent ground, for the collage
 
 if SCENE_NAME in bpy.data.scenes:
     old = bpy.data.scenes[SCENE_NAME]
@@ -187,11 +188,11 @@ nt.links.new(em.outputs[0], out.inputs[0])
 globe.data.materials.append(m)
 
 # A soft halo behind the globe, two rings, flat and without ink
-for k, (rr, col) in enumerate(((R * 1.075, "#24474f"), (R * 1.035, "#356670"))):
+for k, (rr, col) in enumerate(() if GLOBE_ONLY else ((R * 1.075, "#24474f"), (R * 1.035, "#356670"))):
     bpy.ops.mesh.primitive_circle_add(vertices=180, radius=rr, fill_type='NGON', location=(0, 300 + k * 10, 0), rotation=(math.pi / 2, 0, 0))
     put(bpy.context.active_object, C_SOFT, toon(f"Halo{k}", col, emit_only=True))
 
-# ---------- Jakarta and the five balloons ----------
+# ---------- Jakarta ----------
 JKT = surface(-6.2, 106.8, 2.0)
 normal = JKT.normalized()
 bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=24, depth=4, location=JKT)
@@ -206,57 +207,32 @@ dot.rotation_mode = 'QUATERNION'
 dot.rotation_quaternion = normal.to_track_quat('Z', 'Y')
 put(dot, C_STORY, toon("JakartaDot", "#c96736", shade=0.9))
 
-def balloon(name, centre, rb, col_a, col_b, gores=12, per_gore=3):
-    prof = []
-    for j in range(15):
-        phi = math.pi * 0.86 * j / 14
-        prof.append((rb * math.sin(phi), rb * 1.12 * math.cos(phi)))
-    r0, z0 = prof[-1]
-    for t in (0.35, 0.7, 1.0):
-        prof.append((r0 + (rb * 0.22 - r0) * t, z0 - rb * 0.62 * t))
-    nseg = gores * per_gore
-    verts = [(centre.x, centre.y, centre.z + rb * 1.12)]
-    for (rr, zz) in prof[1:]:
-        for i in range(nseg):
-            a = 2 * math.pi * i / nseg
-            verts.append((centre.x + rr * math.cos(a), centre.y + rr * math.sin(a), centre.z + zz))
-    faces, mats = [], []
-    for i in range(nseg):
-        faces.append((0, 1 + i, 1 + (i + 1) % nseg)); mats.append((i // per_gore) % 2)
-    for j in range(len(prof) - 2):
-        a0, a1 = 1 + j * nseg, 1 + (j + 1) * nseg
-        for i in range(nseg):
-            faces.append((a0 + i, a1 + i, a1 + (i + 1) % nseg, a0 + (i + 1) % nseg)); mats.append((i // per_gore) % 2)
+# Three thin gold rings spread from Jakarta across the surface, like a signal: the market that held.
+def surface_ring(name, lat0, lon0, radius_deg, width, col, n=96):
+    """A thin band on the globe, all points radius_deg of arc from the centre point."""
+    c = surface(lat0, lon0).normalized()
+    t = c.cross(Vector((0, 0, 1))).normalized()
+    b = c.cross(t).normalized()
+    verts, faces = [], []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        for k, rd in enumerate((radius_deg - width / 2, radius_deg + width / 2)):
+            ang = math.radians(rd)
+            d = (c * math.cos(ang) + (t * math.cos(a) + b * math.sin(a)) * math.sin(ang)).normalized()
+            verts.append(d * (R + 3.0))
+    for i in range(n):
+        j = (i + 1) % n
+        faces.append((2 * i, 2 * j, 2 * j + 1, 2 * i + 1))
     me = bpy.data.meshes.new(name)
-    me.from_pydata(verts, [], [tuple(reversed(f)) for f in faces])
+    me.from_pydata(verts, [], faces)
     me.update()
     o = bpy.data.objects.new(name, me)
-    C_STORY.objects.link(o)
-    o.data.materials.append(toon(name + "A", col_a, shade=0.72))
-    o.data.materials.append(toon(name + "B", col_b, shade=0.72))
-    for p, mi in zip(me.polygons, mats):
-        p.material_index = mi
-        p.use_smooth = True
+    C_SOFT.objects.link(o)
+    o.data.materials.append(toon(name, col, emit_only=True))
     return o
 
-# Five balloons rise up and out from Jakarta, in front of the globe, fanned to the left of the storm.
-BALLOONS = [  # offset from Jakarta in world x and z, distance toward the camera, size, colours
-    (-430, 760, 980, 88, "#2f9a86", "#f4ead4"),
-    (-190, 1010, 1120, 96, "#c96736", "#f4ead4"),
-    (60, 860, 1060, 90, "#d8a63a", "#f4ead4"),
-    (-470, 1150, 1180, 82, "#2266a4", "#f4ead4"),
-    (230, 1120, 1000, 80, "#2f9a86", "#d8a63a"),
-]
-for k, (dx, dz, toward, rb, ca, cb) in enumerate(BALLOONS):
-    c = Vector((JKT.x + dx, JKT.y - toward, JKT.z + dz))
-    balloon(f"Balloon{k}", c, rb, ca, cb)
-    basket = c + Vector((0, 0, -rb * 2.0))
-    box(f"Basket_{k}", C_STORY, basket, (rb * 0.27, rb * 0.27, rb * 0.2), "#a8763e")
-    box(f"BasketRim_{k}", C_STORY, basket + Vector((0, 0, rb * 0.12)), (rb * 0.31, rb * 0.31, rb * 0.04), "#7d5530")
-    for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-        q = rb * 0.11
-        cyl(f"Cord_{k}", C_STORY, basket + Vector((sx * q, sy * q, rb * 0.12)), c + Vector((sx * q * 1.9, sy * q * 1.9, -rb * 1.54)), rb * 0.009, "#3b3f47", verts=5)
-    cyl(f"Rope_{k}", C_STORY, basket + Vector((0, 0, -rb * 0.1)), JKT + normal * 4, 1.6, "#5b4a3a", verts=6)
+for k, (rd, w, col) in enumerate(((2.6, 0.32, "#f2b134"), (4.6, 0.26, "#e9a42c"), (6.8, 0.2, "#d9962a"))):
+    surface_ring(f"JakartaRing{k}", -6.2, 106.8, rd, w, col)
 
 # ---------- the storm over Taiwan, South Korea and Japan ----------
 STORM = [(23.7, 121.0, 1.0), (36.4, 127.9, 1.0), (35.8, 138.5, 1.1), (29.5, 125.5, 0.8), (33.0, 132.5, 0.8), (26.0, 124.0, 0.6)]
@@ -276,7 +252,7 @@ for la, lo, wgt in STORM:
         cyl(f"Rain_{nc}_{i}", C_SOFT, surface(la2 - 1.0, lo2, 48), surface(la2 - 4.2, lo2 - 1.2, 3), random.uniform(2.4, 3.2), random.choice(["#a9b6c8", "#bcc6d4"]), verts=5, emit_only=True)
 
 # ---------- stars ----------
-for i in range(260):
+for i in range(0 if GLOBE_ONLY else 260):
     x = random.uniform(-1400, 1400); z = random.uniform(-900, 2600)
     if x * x + z * z < (R * 1.12) ** 2:
         continue
@@ -285,6 +261,8 @@ for i in range(260):
 
 # ---------- a crescent moon in the upper right, balancing the title on the left ----------
 MOON = Vector((880.0, 1200.0, 2050.0))
+if GLOBE_ONLY:
+    MOON = Vector((0.0, 99999.0, 0.0))   # out of view
 ball("Moon_disc", C_STORY, MOON, 120, "#f4ead4", sub=4, shade=0.95)
 ball("Moon_shade", C_SOFT, MOON + Vector((-55, -40, 25)), 118, "#14262b", sub=4, shade=1.0)
 for k, (dx, dz, rr) in enumerate(((50, -30, 16), (78, 32, 11), (30, 58, 8))):
@@ -320,6 +298,12 @@ scene.camera = cam
 r = scene.render
 r.engine = 'BLENDER_EEVEE'
 r.resolution_x, r.resolution_y, r.resolution_percentage = 2048, 3072, 100
+if GLOBE_ONLY:
+    r.resolution_x = r.resolution_y = 2400
+    r.film_transparent = True
+    cam.location = (0.0, -6200.0, 0.0)
+    cam.data.lens = 100
+
 scene.view_settings.view_transform = 'Standard'
 scene.view_settings.look = 'None'
 ee = scene.eevee
