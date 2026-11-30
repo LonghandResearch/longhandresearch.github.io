@@ -7801,6 +7801,10 @@
     {
      "source": "markets",
      "label": "seven markets"
+    },
+    {
+     "source": "usFile",
+     "label": "United States close-up"
     }
    ],
    "note": "Each file records how it was built and the hash of its inputs."
@@ -7830,6 +7834,40 @@
     }
    ],
    "note": "Index levels and exchange rates from the index owners, the ECB, the Federal Reserve and Bank Indonesia."
+  },
+  {
+   "label": "United States",
+   "links": [
+    {
+     "source": "spdr",
+     "label": "State Street SPDR sector fund holdings"
+    },
+    {
+     "source": "treasury",
+     "label": "US Treasury yield curve"
+    },
+    {
+     "source": "fredVix",
+     "label": "FRED VIX"
+    },
+    {
+     "source": "fredWti",
+     "label": "FRED WTI crude"
+    },
+    {
+     "source": "spdjiDow",
+     "label": "S&P Dow Jones Indices on the Dow"
+    },
+    {
+     "source": "officeUs",
+     "label": "Longhand Office stock and fund closes"
+    },
+    {
+     "source": "spxOffice",
+     "label": "Longhand Office S&P 500 close for 27 November"
+    }
+   ],
+   "note": "S&P 500 members and sectors from State Street, yields from the Treasury, volatility and oil from FRED. Stock and fund prices and the 27 November S&P 500 close come from the owner's Longhand Office, which stores Yahoo Finance data. The 30 Dow closes add, through one divisor, to FRED's Dow every day, and the S&P 500 closes match FRED on every day both have."
   },
   {
    "label": "Central banks and companies",
@@ -7918,6 +7956,6 @@
    "note": "The call checked at the top of this edition."
   }
  ],
- "method": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Each day adds to IDX's own index change within 0.002 point. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close. Dollar returns divide the local return by the currency move and leave out dividends and costs. November here runs to the 27 November close. The last trading day, 30 November, is not included.",
+ "method": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Each day adds to IDX's own index change within 0.002 point. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close. Dollar returns divide the local return by the currency move and leave out dividends and costs. November here runs to the 27 November close. The last trading day, 30 November, is not included. US stock contributions come from a basket of the S&P 500 members with prices in our data, about 96% of the index by value by our measure, each weighted by market value on 30 October. It fell 3.78% against 3.73% for the index.",
  "displayMethod": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Each day adds to IDX's own index change within 0.002 point. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close. Dollar returns divide the local return by the currency move and leave out dividends and costs. November here runs to the 27 November close. The last trading day, 30 November, is not included."
 }
