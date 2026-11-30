@@ -171,6 +171,7 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
   .mo-explorer { grid-template-columns: 1fr; }
 }
 @media (max-width: 699px) {
+  .weekly-monthly .market-section > p:not([class]), .weekly-monthly .market-lede, .weekly-monthly .market-section > .market-callout > p:not([class]) { text-align: start !important; -webkit-hyphens: manual; hyphens: manual; }
   /* Tables fit the phone instead of scrolling sideways. Exhibit tables become one card per row, each value
      with its column name; the small observation tables keep their columns with tighter cells. */
   .weekly-monthly .market-table { min-width: 0; }

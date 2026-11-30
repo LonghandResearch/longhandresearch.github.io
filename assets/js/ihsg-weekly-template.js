@@ -20,21 +20,28 @@
 
   // An edition may name a style ("style": "<name>"). Every style except the built-in crayon look lives in
   // assets/css/weekly-styles/<name>.css and assets/js/weekly-styles/<name>.js, loaded only for that edition.
-  const STYLE_VERSION = '2026-11-30x';
+  const STYLE_VERSION = '2026-11-30zb';
   const styleModule = data => (data.style && window.IHSGWeeklyStyles?.[data.style]) || null;
   function loadStyle(name) {
     if (!/^[a-z][a-z0-9-]*$/.test(name) || name === 'crayon') return Promise.resolve();
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = `assets/css/weekly-styles/${name}.css?v=${STYLE_VERSION}`;
-    document.head.append(link);
-    return new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = `assets/js/weekly-styles/${name}.js?v=${STYLE_VERSION}`;
-      script.onload = resolve;
-      script.onerror = () => reject(new Error(`The ${name} style did not load.`));
-      document.head.append(script);
+    // Wait for the style sheet too: a style's script reads colours from its sheet when it draws. A sheet that
+    // fails still lets the page render, in the shared look.
+    const sheet = new Promise((resolve) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = `assets/css/weekly-styles/${name}.css?v=${STYLE_VERSION}`;
+      link.onload = resolve;
+      link.onerror = resolve;
+      document.head.append(link);
     });
+    const script = new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      el.src = `assets/js/weekly-styles/${name}.js?v=${STYLE_VERSION}`;
+      el.onload = resolve;
+      el.onerror = () => reject(new Error(`The ${name} style did not load.`));
+      document.head.append(el);
+    });
+    return Promise.all([sheet, script]);
   }
 
   function dataTable(headers, rows, caption = '') {
