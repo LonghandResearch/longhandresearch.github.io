@@ -240,6 +240,9 @@
   function validate(data, requireField) {
     const o = data.observations || {};
     const types = new Set(data.sections.flatMap((s) => s.blocks.map((b) => b.type)));
+    for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthBars')) requireField(/^[a-zA-Z]+$/.test(b.rows) && Array.isArray(o[b.rows]) && o[b.rows].length > 0, `Bar observations ${b.rows} are missing.`);
+    if (types.has('monthCloses')) requireField(Array.isArray(o.closes) && o.closes.length >= 5 && o.closes.every((r) => r.date && r.label && Number.isFinite(r.close)), 'Month closes are incomplete.');
+    if (types.has('monthFlows')) requireField(Array.isArray(o.foreignFlow) && o.foreignFlow.length >= 5 && o.foreignFlow.every((r) => r.date && r.label && Number.isFinite(r.netBn)), 'Month foreign flows are incomplete.');
     if (types.has('unitScrolly')) requireField(o.units && Array.isArray(o.units.rows) && o.units.rows.length > 10 && o.units.rows.every((r) => typeof r[0] === 'string' && Number.isFinite(r[1])), 'Stock observations for the squares are incomplete.');
     if (types.has('marketScrolly') || types.has('marketBoard')) requireField(Array.isArray(o.markets) && o.markets.length >= 2 && o.markets.every((k) => k.id && k.name && Number.isFinite(k.monthPct) && Array.isArray(k.rebased) && k.rebased.length === o.markets[0].rebased.length && k.rebased.every((p) => p.label && Number.isFinite(p.value))), 'Market observations are incomplete.');
   }
@@ -249,12 +252,108 @@
     main.querySelectorAll('[data-mo-lines]').forEach((r) => lines(r, data));
     main.querySelectorAll('.mo-board').forEach(board);
     main.querySelectorAll('[data-mo-explorer]').forEach(explore);
+    // Exhibit tables (not the observation tables inside details) carry their column names on each cell,
+    // so a phone can show one card per row.
+    main.querySelectorAll('.market-table').forEach((t) => {
+      if (t.closest('details') || !t.tHead) return;
+      const heads = [...t.tHead.rows[0].cells].map((c) => c.textContent.trim());
+      [...t.tBodies[0].rows].forEach((r) => [...r.cells].forEach((c, i) => { c.dataset.label = heads[i] || ''; }));
+      t.classList.add('mo-stack');
+    });
   }
 
   window.IHSGWeeklyStyles = window.IHSGWeeklyStyles || {};
+  // ---------- Month charts: one figure for a whole month, drawn with the crayon filter ----------
+  const fig = (block, body) => `<figure class="research-figure mo-chart"><figcaption><span class="figure-label">${esc(block.label || 'DATA')}</span><h3>${esc(block.title || '')}</h3></figcaption>${body}${block.note ? `<p class="figure-note">${esc(block.note)}</p>` : ''}</figure>`;
+  const detail = (heads, rows) => `<details class="weekly-data-detail"><summary>View exact observations</summary><div class="market-table-wrap" role="region" aria-label="Exact observations" tabindex="0"><table class="market-table"><thead><tr>${heads.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+  const mondays = (rows) => rows.map((r, i) => (new Date(`${r.date}T00:00:00Z`).getUTCDay() === 1 ? i : -1)).filter((i) => i >= 0);
+
+  // Phones get their own geometry, so text stays near its CSS size instead of shrinking with a 900 wide drawing.
+  const isNarrow = () => typeof innerWidth === 'number' && innerWidth < 700;
+
+  function monthCloses(block, data) {
+    const narrow = isNarrow(), rows = data.observations.closes;
+    const W = narrow ? 420 : 900, H = narrow ? 300 : 340, m = narrow ? { l: 46, r: 92, t: 30, b: 40 } : { l: 64, r: 120, t: 26, b: 44 };
+    const vals = rows.map((r) => r.close), lo = Math.floor(Math.min(...vals) / 100) * 100 - 50, hi = Math.ceil(Math.max(...vals) / 100) * 100 + 50;
+    const X = (i) => m.l + (i / (rows.length - 1)) * (W - m.l - m.r), Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+    const iLow = vals.indexOf(Math.min(...vals.slice(1))), iHigh = vals.indexOf(Math.max(...vals)), last = rows.length - 1;
+    const path = rows.map((r, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(r.close).toFixed(1)}`).join('');
+    const area = `${path}L${X(last).toFixed(1)},${(H - m.b).toFixed(1)}L${X(0).toFixed(1)},${(H - m.b).toFixed(1)}Z`;
+    const ticks = []; for (let v = Math.ceil(lo / 200) * 200; v <= hi; v += 200) ticks.push(v);
+    const weeks = mondays(rows), dpv = narrow ? 0 : 3;
+    const mark = (i, text, dy, anchor = 'middle') => `<circle class="mo-dot" cx="${X(i)}" cy="${Y(vals[i])}" r="${narrow ? 5 : 6}"/><text class="mo-callout" x="${X(i)}" y="${Y(vals[i]) + dy}" text-anchor="${anchor}">${esc(text)}</text>`;
+    const svg = `<div class="mo-chart-plot"><svg class="${narrow ? 'is-narrow' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(block.title)}. IHSG daily closes from ${esc(rows[0].label)} to ${esc(rows[last].label)}. The scale does not start at zero. Exact values follow in the table.">
+      ${weeks.map((i, k) => `<rect class="mo-weekband${k % 2 ? ' alt' : ''}" x="${X(i) - 4}" y="${m.t}" width="${(weeks[k + 1] ? X(weeks[k + 1]) : X(last) + 8) - X(i)}" height="${H - m.t - m.b}"/>`).join('')}
+      ${ticks.map((v) => `<line class="mo-rule" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="mo-axis" x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v, 0)}</text>`).join('')}
+      <line class="mo-base" x1="${m.l}" x2="${W - m.r}" y1="${Y(vals[0])}" y2="${Y(vals[0])}"/>
+      <path class="mo-area" d="${area}"/><path class="mo-line" d="${path}"/>
+      ${weeks.map((i) => `<text class="mo-axis" x="${X(i)}" y="${H - 16}" text-anchor="middle">${esc(rows[i].label)}</text>`).join('')}
+      ${mark(iLow, `Low ${fmt(vals[iLow], dpv)}`, narrow ? 22 : 26, narrow ? 'start' : 'middle')}${mark(iHigh, `High ${fmt(vals[iHigh], dpv)}`, -14)}
+      <circle class="mo-dot end" cx="${X(last)}" cy="${Y(vals[last])}" r="${narrow ? 6 : 7}"/><text class="mo-end-value" x="${X(last) + 10}" y="${Y(vals[last]) + 5}">${fmt(vals[last], dpv)}</text>
+      <text class="mo-end-note" x="${X(last) + 10}" y="${Y(vals[last]) + 22}">${pct((vals[last] / vals[0] - 1) * 100)}${narrow ? '' : ' on the month'}</text>
+      <text class="mo-axis" x="${W - m.r - 6}" y="${Y(vals[0]) + 18}" text-anchor="end">${esc(rows[0].label)} close ${fmt(vals[0], narrow ? 0 : 2)}</text>
+    </svg></div>`;
+    return fig(block, svg + detail(['Date', 'IHSG close', 'Change on the day'], rows.map((r, i) => [r.label, fmt(r.close, 3), i ? pct((r.close / rows[i - 1].close - 1) * 100) : 'Start'])));
+  }
+
+  // Horizontal crayon bars. Names sit in their own column. When some values are negative, a gutter between
+  // the names and the plot holds those values' labels, and each side of zero scales to its own largest value.
+  // breaks: row indexes before which a dotted rule is drawn (week starts).
+  function hbars(rows, { dp, unit = '', narrow, breaks = [] }) {
+    const neg = Math.max(0, ...rows.map((r) => -r.v)), pos = Math.max(0, ...rows.map((r) => r.v));
+    const longest = Math.max(...rows.map((r) => String(r.name).length));
+    const W = narrow ? 420 : 900, rowH = narrow ? 24 : 30, gutter = neg > 0 ? (narrow ? 56 : 70) : 0, right = narrow ? 58 : 90;
+    const nameX = narrow ? Math.ceil(8 + longest * 7.4) : (neg > 0 ? 214 : 194);
+    const m = { l: nameX + (narrow ? 10 : 16) + gutter, r: right, t: 10, b: 10 }, H = m.t + m.b + rows.length * rowH;
+    const scale = (W - m.l - m.r) / (neg + pos), x0 = m.l + neg * scale;
+    const bars = rows.map((r, i) => {
+      const y = m.t + i * rowH, w = Math.max(2, Math.abs(r.v) * scale), x = r.v >= 0 ? x0 : x0 - w;
+      const tx = r.v >= 0 ? x0 + w + 6 : x0 - w - 6;
+      const rule = breaks.includes(i) ? `<line class="mo-weekline" x1="8" x2="${W - 4}" y1="${y}" y2="${y}"/>` : '';
+      return `${rule}<text class="mo-bar-name" x="${nameX}" y="${y + rowH / 2 + 4}" text-anchor="end">${esc(r.name)}</text><rect class="mo-bar ${r.v >= 0 ? 'up' : 'down'}" x="${x}" y="${y + 5}" width="${w}" height="${rowH - 10}" rx="3"/><text class="mo-bar-num" x="${tx}" y="${y + rowH / 2 + 4}" text-anchor="${r.v >= 0 ? 'start' : 'end'}">${r.v > 0 ? '+' : ''}${fmt(r.v, dp)}${unit}</text>`;
+    }).join('');
+    return { W, H, body: `<line class="mo-zero" x1="${x0}" x2="${x0}" y1="${m.t - 4}" y2="${H - m.b + 4}"/>${bars}` };
+  }
+
+  function monthFlows(block, data) {
+    const rows = data.observations.foreignFlow, weeks = mondays(rows);
+    const table = detail(['Date', 'Foreign net, Rp bn'], rows.map((r) => [r.label, `${r.netBn > 0 ? '+' : ''}${fmt(r.netBn, 2)}`]));
+    const aria = `${esc(block.title)}. Official foreign net by trading day, in Rp bn. Exact values follow in the table.`;
+    if (isNarrow()) {
+      // On a phone the days run down the page, one bar each, so every value has room for its label.
+      const g = hbars(rows.map((r) => ({ name: r.label, v: r.netBn })), { dp: 0, narrow: true, breaks: weeks.slice(1) });
+      return fig(block, `<div class="mo-chart-plot"><svg class="is-narrow" viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="${aria}">${g.body}</svg></div>` + table);
+    }
+    const W = 900, H = 340, m = { l: 64, r: 24, t: 30, b: 56 };
+    const vals = rows.map((r) => r.netBn), max = Math.ceil(Math.max(...vals.map(Math.abs)) / 250) * 250;
+    const Y = (v) => m.t + (1 - (v + max) / (2 * max)) * (H - m.t - m.b), slot = (W - m.l - m.r) / rows.length, bw = slot * 0.62;
+    const X = (i) => m.l + slot * i + (slot - bw) / 2;
+    const ticks = []; for (let v = Math.ceil(-max / 500) * 500; v <= max; v += 500) ticks.push(v);
+    const label = (v, i) => Math.abs(v) >= 400 || i === rows.length - 1;
+    const svg = `<div class="mo-chart-plot"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">
+      ${ticks.map((v) => `<line class="mo-rule" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="mo-axis" x="${m.l - 10}" y="${Y(v) + 4}" text-anchor="end">${v > 0 ? '+' : ''}${fmt(v, 0)}</text>`).join('')}
+      ${weeks.slice(1).map((i) => `<line class="mo-weekline" x1="${m.l + slot * i}" x2="${m.l + slot * i}" y1="${m.t - 8}" y2="${H - m.b + 6}"/>`).join('')}
+      <line class="mo-zero" x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>
+      ${vals.map((v, i) => `<rect class="mo-bar ${v >= 0 ? 'up' : 'down'}" x="${X(i)}" y="${Math.min(Y(v), Y(0))}" width="${bw}" height="${Math.max(1.5, Math.abs(Y(v) - Y(0)))}" rx="2"/>${label(v, i) ? `<text class="mo-bar-value ${v >= 0 ? 'up' : 'down'}" x="${X(i) + bw / 2}" y="${v >= 0 ? Y(v) - 8 : Y(v) + 18}" text-anchor="middle">${v > 0 ? '+' : ''}${fmt(v, 0)}</text>` : ''}`).join('')}
+      ${weeks.map((i) => `<text class="mo-axis" x="${m.l + slot * i + 4}" y="${H - 30}">${esc(rows[i].label)}</text>`).join('')}
+      <text class="mo-axis" x="${m.l}" y="${H - 10}">Rp bn. Bars above zero are net buying, below zero net selling.</text>
+    </svg></div>`;
+    return fig(block, svg + table);
+  }
+
+  // Ranked list: stocks by IHSG points, or sectors by their month change.
+  function monthBars(block, data) {
+    const rows = data.observations[block.rows].map((r) => ({ name: r.ticker || r.name, v: block.value === 'points' ? r.points : r.weekly }));
+    const unit = block.unit || '', dp = block.decimals ?? 2, narrow = isNarrow();
+    const g = hbars(rows, { dp, unit, narrow });
+    const svg = `<div class="mo-chart-plot"><svg class="${narrow ? 'is-narrow' : ''}" viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="${esc(block.title)}. Exact values follow in the table.">${g.body}</svg></div>`;
+    return fig(block, svg + detail([block.rowLabel || 'Item', block.valueLabel || 'Value'], rows.map((r) => [r.name, `${r.v > 0 ? '+' : ''}${fmt(r.v, dp)}${unit}`])));
+  }
+
   window.IHSGWeeklyStyles.monthly = {
     crayon: true,
-    blocks: { unitScrolly, marketScrolly, marketBoard, explorer },
+    labels: { series: 'Longhand Monthly', category: 'Macro', period: 'Period' },
+    blocks: { unitScrolly, marketScrolly, marketBoard, explorer, monthCloses, monthFlows, monthBars },
     validate,
     enhance,
   };

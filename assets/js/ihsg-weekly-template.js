@@ -20,7 +20,7 @@
 
   // An edition may name a style ("style": "<name>"). Every style except the built-in crayon look lives in
   // assets/css/weekly-styles/<name>.css and assets/js/weekly-styles/<name>.js, loaded only for that edition.
-  const STYLE_VERSION = '2026-11-30o';
+  const STYLE_VERSION = '2026-11-30x';
   const styleModule = data => (data.style && window.IHSGWeeklyStyles?.[data.style]) || null;
   function loadStyle(name) {
     if (!/^[a-z][a-z0-9-]*$/.test(name) || name === 'crayon') return Promise.resolve();
@@ -293,10 +293,12 @@
     const sourceMethod = data.displayMethod || data.method;
     const sources = refined && data.sourceGroups ? data.sourceGroups.map(group => `<li><strong>${esc(group.label)}</strong>: ${group.links.map(link => `<a href="${esc(data.sources[link.source].url)}" target="_blank" rel="noopener">${esc(link.label)}</a>`).join(', ')}. ${esc(group.note || '')}</li>`).join('') : Object.values(data.sources).filter(s => s.display !== false).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>${s.note ? `. ${esc(s.note)}` : ''}</li>`).join('');
     const heading = data.titleLead && data.titleEmphasis ? `${esc(data.titleLead)}<br><em>${esc(data.titleEmphasis)}</em>` : esc(data.title);
-    main.innerHTML = `<header class="market-hero"><p class="market-kicker"><span class="cat">Update</span> IHSG Weekly Market Update</p><h1>${heading}</h1><p class="market-deck">${esc(data.deck)}</p><p class="market-meta"><time datetime="${esc(data.published)}">${esc(data.published)}</time><span>Trading week</span>${esc(data.period)}</p><div role="group" class="market-stats" aria-label="Weekly market summary">${data.stats.map(s => `<div><span class="market-stat-label">${esc(s.label)}</span><strong>${esc(s.value)}</strong><small>${esc(s.note)}</small></div>`).join('')}</div></header><div class="market-grid"><aside class="market-rail"><p class="market-rail-title">In this report</p>${sectionLinks}<a href="#sources">${String(data.sections.length + 1).padStart(2, '0')} <span>${esc(sourceNav)}</span></a></aside><article class="market-content">${sections}<section id="sources" class="market-section market-sources"><p class="market-number">${String(data.sections.length + 1).padStart(2, '0')} ${esc(sourceNav)}</p><h2>${esc(sourceTitle)}</h2><p>${esc(sourceIntro)}</p><ul class="source-list">${sources}</ul>${sourceMethod ? `<p class="market-method">${esc(sourceMethod)}</p>` : ''}</section></article></div>`;
-    document.title = `${data.title} · IHSG Weekly Market Update · Longhand Research`;
+    // A style may name its own series, category and period label (the monthly is not a weekly).
+    const labels = { series: 'IHSG Weekly Market Update', category: 'Update', period: 'Trading week', ...(styleModule(data)?.labels || {}) };
+    main.innerHTML = `<header class="market-hero"><p class="market-kicker"><span class="cat">${esc(labels.category)}</span> ${esc(labels.series)}</p><h1>${heading}</h1><p class="market-deck">${esc(data.deck)}</p><p class="market-meta"><time datetime="${esc(data.published)}">${esc(data.published)}</time><span>${esc(labels.period)}</span>${esc(data.period)}</p><div role="group" class="market-stats" aria-label="Weekly market summary">${data.stats.map(s => `<div><span class="market-stat-label">${esc(s.label)}</span><strong>${esc(s.value)}</strong><small>${esc(s.note)}</small></div>`).join('')}</div></header><div class="market-grid"><aside class="market-rail"><p class="market-rail-title">In this report</p>${sectionLinks}<a href="#sources">${String(data.sections.length + 1).padStart(2, '0')} <span>${esc(sourceNav)}</span></a></aside><article class="market-content">${sections}<section id="sources" class="market-section market-sources"><p class="market-number">${String(data.sections.length + 1).padStart(2, '0')} ${esc(sourceNav)}</p><h2>${esc(sourceTitle)}</h2><p>${esc(sourceIntro)}</p><ul class="source-list">${sources}</ul>${sourceMethod ? `<p class="market-method">${esc(sourceMethod)}</p>` : ''}</section></article></div>`;
+    document.title = `${data.title} · ${labels.series} · Longhand Research`;
     document.querySelector('meta[name="description"]').content = data.description || data.deck;
-    document.querySelector('meta[property="og:title"]').content = `${data.title} · IHSG Weekly Market Update`;
+    document.querySelector('meta[property="og:title"]').content = `${data.title} · ${labels.series}`;
     document.querySelectorAll('[data-line-exhibit]').forEach(exhibit => {
       const series = JSON.parse(exhibit.dataset.lineValues);
       const baseline = Number(exhibit.dataset.lineBaseline);

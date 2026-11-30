@@ -4051,13 +4051,13 @@
      "text": "On 20 November we stayed cautious and named three things that would make us less so: a week with no new JISDOR record, a week of foreign net buying and a close above 5,344.406. Foreign investors were net buyers in the last week, Rp380.22bn. IHSG closed at 5,338.457, 5.949 points short. JISDOR set new records at 18,303 on 25 November and 18,390 on 26 November. One of three came true. That is enough to move us from cautious to neutral, not enough to turn positive."
     },
     {
-     "type": "closes",
+     "type": "monthCloses",
      "label": "Exhibit 01",
      "title": "Down to 4,904 on 3 November, back to 5,338 by the end",
      "sources": [
       "daily"
      ],
-     "note": "Daily closes from 30 October. Select a date to read the close. Lines join closes and show no intraday highs or lows."
+     "note": "IHSG daily closes from 30 October to 27 November. Shaded bands are trading weeks. The dashed line is the 30 October close. The scale does not start at zero, and lines join closes, not intraday moves."
     }
    ]
   },
@@ -4115,7 +4115,11 @@
      ]
     },
     {
-     "type": "stocks",
+     "type": "monthBars",
+     "rows": "stocks",
+     "value": "points",
+     "rowLabel": "Stock",
+     "valueLabel": "IHSG points",
      "label": "Exhibit 02",
      "title": "The six largest lifts and the six largest drags",
      "sources": [
@@ -4207,9 +4211,12 @@
      "text": "Large stocks did the work. LQ45 rose 8.12% and IDX30 9.04% over the month, while the IDX SMC Composite of smaller companies fell 0.53%."
     },
     {
-     "type": "sectors",
+     "type": "monthBars",
      "rows": "monthSectors",
+     "value": "weekly",
+     "unit": "%",
      "rowLabel": "Sector",
+     "valueLabel": "Change over the month",
      "label": "Exhibit 04",
      "title": "Industrials and financials led. Technology fell 9.37%",
      "sources": [
@@ -4234,13 +4241,13 @@
    "title": "Foreign money sold the month and bought two names",
    "blocks": [
     {
-     "type": "flows",
+     "type": "monthFlows",
      "label": "Exhibit 05",
      "title": "Net selling of Rp1,932.72bn over the month, even after Rp1,007.10bn of buying on the last day",
      "sources": [
       "daily"
      ],
-     "note": "Official foreign net across all IDX stock markets, each November trading day."
+     "note": "Official foreign net across all IDX stock markets, each November trading day. Dotted lines separate the weeks. Values of Rp400bn or more either way are labelled."
     },
     {
      "type": "table",

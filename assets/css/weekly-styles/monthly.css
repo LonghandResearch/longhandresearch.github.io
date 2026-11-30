@@ -75,6 +75,45 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
 .mo-end { font: 600 12px var(--font-sans); fill: var(--ink); }
 .mo-detail { max-width: 760px; margin: 14px auto 0; }
 
+/* Tables: as wide as the charts, columns that share the width, text that wraps cleanly */
+.weekly-monthly .market-section > .market-table-wrap { max-width: 980px !important; width: 100%; }
+.weekly-monthly .market-table-wrap.weekly-table-short { max-width: 980px !important; }
+.weekly-monthly .market-table { width: 100%; table-layout: fixed; }
+.weekly-monthly .market-table thead th:first-child { width: 18%; }
+.weekly-monthly .market-table th:last-child, .weekly-monthly .market-table td:last-child { width: auto; }
+.weekly-monthly .market-table .weekly-table-text:last-child { text-align: left; }
+.weekly-monthly .market-table th, .weekly-monthly .market-table td { white-space: normal; vertical-align: top; line-height: 1.45; padding-top: 10px; padding-bottom: 10px; }
+.weekly-monthly .market-table th[scope="row"] { min-width: 9em; }
+
+/* Month charts: squared paper, crayon marks, values in text ink */
+.mo-chart { max-width: 980px !important; margin-left: auto !important; margin-right: auto !important; }
+.mo-chart-plot svg { width: 100%; height: auto; display: block; overflow: visible; }
+.mo-rule { stroke: var(--viz-grid, rgba(0, 0, 0, 0.1)); }
+.mo-axis { font: 500 12px var(--font-sans); fill: var(--ink-3); }
+.mo-base { stroke: var(--ink); stroke-dasharray: 3 5; opacity: 0.45; }
+.mo-zero { stroke: var(--ink); stroke-width: 1.4; }
+.mo-weekband { fill: color-mix(in srgb, var(--ink) 3%, transparent); }
+.mo-weekband.alt { fill: transparent; }
+.mo-weekline { stroke: var(--ink); stroke-dasharray: 2 6; opacity: 0.35; }
+.mo-area { fill: var(--viz-3); opacity: 0.16; filter: url(#weekly-crayon); }
+.mo-line { fill: none; stroke: var(--viz-3); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; filter: url(#weekly-crayon); }
+.mo-dot { fill: var(--bg); stroke: var(--viz-3); stroke-width: 3; }
+.mo-dot.end { fill: var(--viz-3); }
+.mo-callout { font: 600 12.5px var(--font-sans); fill: var(--ink); }
+.mo-end-value { font: 400 22px var(--font-serif, Georgia, serif); fill: var(--ink); }
+.mo-end-note { font: 500 12px var(--font-sans); fill: var(--viz-up-ink); }
+.mo-bar.up { fill: var(--viz-up); filter: url(#weekly-crayon); }
+.mo-bar.down { fill: var(--viz-down); filter: url(#weekly-crayon); }
+.mo-bar-value { font: 600 12px var(--font-sans); }
+.mo-bar-name { font: 600 13px var(--font-sans); fill: var(--ink-2); }
+.mo-bar-num { font: 600 13px var(--font-sans); fill: var(--ink); font-variant-numeric: tabular-nums; }
+.mo-bar-value.up { fill: var(--viz-up-ink); }
+.mo-bar-value.down { fill: var(--viz-down-ink); }
+/* Phone geometry: the drawing is about 420 wide, so these sizes land close to their CSS size. */
+.mo-chart-plot svg.is-narrow .mo-axis, .mo-chart-plot svg.is-narrow .mo-end-note { font-size: 12.5px; }
+.mo-chart-plot svg.is-narrow .mo-callout, .mo-chart-plot svg.is-narrow .mo-bar-name, .mo-chart-plot svg.is-narrow .mo-bar-num { font-size: 13px; }
+.mo-chart-plot svg.is-narrow .mo-end-value { font-size: 19px; }
+
 /* World board */
 .mo-board-fig { max-width: 1180px !important; margin-left: auto; margin-right: auto; }
 .mo-board { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
@@ -130,6 +169,21 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
   .mo-legend { bottom: 8px; right: 8px; font-size: 11px; gap: 10px; }
   .mo-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mo-explorer { grid-template-columns: 1fr; }
+}
+@media (max-width: 699px) {
+  /* Tables fit the phone instead of scrolling sideways. Exhibit tables become one card per row, each value
+     with its column name; the small observation tables keep their columns with tighter cells. */
+  .weekly-monthly .market-table { min-width: 0; }
+  .weekly-monthly .market-table th, .weekly-monthly .market-table td { padding-left: 6px; padding-right: 6px; }
+  .weekly-monthly .market-table th[scope="row"] { min-width: 0; }
+  .weekly-monthly .mo-stack, .weekly-monthly .mo-stack tbody, .weekly-monthly .mo-stack tr { display: block; width: 100%; }
+  .weekly-monthly .mo-stack caption { display: block; }
+  .weekly-monthly .mo-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .weekly-monthly .mo-stack tr { border-top: 1px solid var(--rule); padding: 12px 0 10px; }
+  .weekly-monthly .mo-stack th[scope="row"] { display: block; width: auto; border: 0; padding: 0 0 6px; font-size: 13.5px; font-weight: 600; color: var(--ink); letter-spacing: 0; }
+  .weekly-monthly .mo-stack td { display: grid; grid-template-columns: 36% 1fr; gap: 12px; width: auto !important; min-width: 0; border: 0; padding: 3px 0; text-align: left !important; font-size: 13px; }
+  .weekly-monthly .mo-stack td::before { content: attr(data-label); font-size: 10px; line-height: 1.6; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+}
 }
 @media (prefers-reduced-motion: reduce) {
   .mo-step, .mo-card { opacity: 1; transform: none; transition: none; }

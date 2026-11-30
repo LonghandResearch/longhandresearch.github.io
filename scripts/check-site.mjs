@@ -123,7 +123,10 @@ for (const r of reports) {
           else if (sections.some(s => !s.id || !s.title || !Array.isArray(s.blocks))) weeklyBad('a section is missing its id, title or blocks list');
           // An edition style other than the built-in crayon look must ship its own stylesheet and script,
           // and may add its own block types.
-          const styleBlocks = { monthly: ['unitScrolly', 'marketScrolly', 'marketBoard', 'explorer'] };
+          const styleBlocks = { monthly: ['unitScrolly', 'marketScrolly', 'marketBoard', 'explorer', 'monthCloses', 'monthFlows', 'monthBars'] };
+          blocks.filter(b => b.type === 'monthBars').forEach(b => { if (!/^[a-zA-Z]+$/.test(String(b.rows)) || !Array.isArray(arrays[b.rows]) || !arrays[b.rows].length) weeklyBad(`month bars need observations ${b.rows}`); });
+          if (types.has('monthCloses') && !numeric(arrays.closes, 'close', 5)) weeklyBad('the month closes chart needs at least five numeric closes');
+          if (types.has('monthFlows') && !numeric(arrays.foreignFlow, 'netBn', 5)) weeklyBad('the month flows chart needs at least five numeric daily nets');
           if (data.style != null && data.style !== 'crayon') {
             if (!/^[a-z][a-z0-9-]*$/.test(String(data.style))) weeklyBad(`style "${data.style}" is not a valid style name`);
             else for (const asset of [`assets/css/weekly-styles/${data.style}.css`, `assets/js/weekly-styles/${data.style}.js`]) if (!existsExactly(asset)) weeklyBad(`style "${data.style}" needs ${asset}`);
