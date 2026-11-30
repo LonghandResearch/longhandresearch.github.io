@@ -37,6 +37,7 @@ const markets = mk.markets.map((k) => ({
   id: k.id, name: k.name, index: k.index, short: shortName[k.index], monthPct: k.monthPct, usdPct: k.usdPct ?? null,
   fx: k.fx ? { pair: k.fx.pair, from: k.fx.from, to: k.fx.to, movePct: k.fx.movePct, ...(k.fx.toDate ? { toDate: k.fx.toDate, toLabel: label(k.fx.toDate) } : {}) } : null,
   rebased: k.rebased.map((p) => ({ date: p.date, label: label(p.date), value: p.value })),
+  ...(k.id === 'us' ? { also: ['SP500', 'NASDAQCOM', 'NASDAQ100'].map((s) => mk.usExtra.find((u) => u.series === s)).map((u) => ({ index: u.index, pct: u.pct, toDate: u.toDate, toLabel: label(u.toDate) })) } : {}),
 }));
 
 const p = new URL('weekly/2026-11-27.json', root);

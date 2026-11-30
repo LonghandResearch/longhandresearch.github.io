@@ -77,7 +77,8 @@
       const pts = vals.map((v, i) => `${(i / (vals.length - 1)) * 100},${34 - ((v - lo) / (hi - lo || 1)) * 30}`).join(' ');
       const fx = k.fx ? `${k.fx.pair.split(' ')[0]} ${k.fx.movePct > 0 ? 'weaker' : k.fx.movePct < 0 ? 'stronger' : 'flat'} ${fmt(Math.abs(k.fx.movePct))}%${k.fx.toDate ? ` to ${esc(k.fx.toLabel)}` : ''}` : 'Dollar market';
       const usd = k.usdPct !== undefined && k.usdPct !== null ? `In dollars ${pct(k.usdPct)}` : '';
-      return `<article class="mo-card ${k.monthPct >= 0 ? 'is-up' : 'is-down'}"><p class="mo-card-name">${esc(k.name)}</p><p class="mo-card-index">${esc(k.index)}</p><p class="mo-card-value" data-mo-count="${k.monthPct}">${pct(k.monthPct)}</p><p class="mo-card-sub">${fx}<br>${usd}</p><svg viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" vector-effect="non-scaling-stroke"/></svg></article>`;
+      const also = (k.also || []).map((a) => `${esc(a.index)} ${pct(a.pct)}${a.toDate < k.rebased.at(-1).date ? ` to ${esc(a.toLabel)}` : ''}`).join('<br>');
+      return `<article class="mo-card ${k.monthPct >= 0 ? 'is-up' : 'is-down'}"><p class="mo-card-name">${esc(k.name)}</p><p class="mo-card-index">${esc(k.index)}</p><p class="mo-card-value" data-mo-count="${k.monthPct}">${pct(k.monthPct)}</p><p class="mo-card-sub">${fx}<br>${usd}</p>${also ? `<p class="mo-card-also">${also}</p>` : ''}<svg viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" vector-effect="non-scaling-stroke"/></svg></article>`;
     }).join('')}</div>${block.note ? `<p class="figure-note">${esc(block.note)}</p>` : ''}</figure>`;
   }
   function explorer(block) {
@@ -105,7 +106,7 @@
   function units(root, data) {
     const cv = root.querySelector('canvas'), legend = root.querySelector('[data-mo-legend]');
     const cfg = JSON.parse(root.dataset.moBlock);
-    const P = palette(root);
+    let P = palette(root);
     let g = fit(cv);
     const st = data.observations.units.rows.map((r) => ({ t: r[0], p: r[1], r: r[2], f: r[3] }));
     const maxRet = 25; // colour saturates at a 25% move so a few outliers do not wash out the rest
@@ -169,16 +170,18 @@
       }
     }
     watch(root, set);
-    addEventListener('resize', () => { g = fit(cv); const n = state; state = null; set(Math.max(0, cfg.steps.indexOf(n))); });
+    const redo = () => { const n = state; state = null; set(Math.max(0, cfg.steps.indexOf(n))); };
+    addEventListener('resize', () => { g = fit(cv); redo(); });
+    // The theme switch changes the colour variables. Read them again and recolour the current step.
+    document.addEventListener('longhand:theme', () => requestAnimationFrame(() => { P = palette(root); redo(); }));
   }
 
   function lines(root, data) {
     const svg = root.querySelector('svg'), ns = 'http://www.w3.org/2000/svg', cfg = JSON.parse(root.dataset.moBlock);
-    const P = palette(root);
     const narrow = innerWidth < 700, W = narrow ? 440 : 900, H = narrow ? 470 : 560, m = narrow ? { l: 34, r: 118, t: 16, b: 30 } : { l: 52, r: 150, t: 20, b: 40 };
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.toggle('is-narrow', narrow);
     const markets = data.observations.markets;
-    const colors = markets.map((k, i) => resolve(root, `--mo-line-${i + 1}`) || P.ink);
+    const colors = markets.map((k, i) => `var(--mo-line-${i + 1}, var(--mo-ink))`);
     const all = markets.flatMap((k) => k.rebased.map((p) => p.value));
     const lo = Math.floor(Math.min(...all) / 5) * 5, hi = Math.ceil(Math.max(...all) / 5) * 5, n = markets[0].rebased.length;
     const X = (i) => m.l + (i / (n - 1)) * (W - m.l - m.r), Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
@@ -189,8 +192,8 @@
     el('line', { x1: m.l, x2: W - m.r, y1: Y(100), y2: Y(100), class: 'mo-base' });
     const series = markets.map((k, i) => {
       const g = el('g', { class: 'mo-series is-off' });
-      const path = el('path', { d: k.rebased.map((p, j) => `${j ? 'L' : 'M'}${X(j).toFixed(1)},${Y(p.value).toFixed(1)}`).join(''), stroke: colors[i] }, g);
-      el('circle', { cx: X(n - 1), cy: Y(k.rebased[n - 1].value), r: 4.5, fill: colors[i] }, g);
+      const path = el('path', { d: k.rebased.map((p, j) => `${j ? 'L' : 'M'}${X(j).toFixed(1)},${Y(p.value).toFixed(1)}`).join(''), style: `stroke:${colors[i]}` }, g);
+      el('circle', { cx: X(n - 1), cy: Y(k.rebased[n - 1].value), r: 4.5, style: `fill:${colors[i]}` }, g);
       const lab = el('text', { x: X(n - 1) + 10, y: Y(k.rebased[n - 1].value) + 4, class: 'mo-end' }, g);
       lab.textContent = `${narrow ? (k.short || k.index) : k.index} ${pct(k.monthPct, 1)}`;
       const len = path.getTotalLength(); path.style.strokeDasharray = len; path.style.strokeDashoffset = len;

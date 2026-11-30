@@ -122,6 +122,9 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
   opacity: 0; transform: translateY(16px); transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s;
 }
 .mo-card.is-in { opacity: 1; transform: none; }
+/* Cards in a row share a height. The sparkline sits at the foot, so it lines up when a card lists more indices. */
+.mo-card { display: flex; flex-direction: column; }
+.mo-card svg { margin-top: auto !important; padding-top: 8px; }
 .mo-card:hover { box-shadow: 0 18px 32px -24px rgb(0 0 0 / 0.5); }
 .mo-card-name { margin: 0; font: 600 11.5px/1.2 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
 .mo-card-index { margin: 2px 0 0; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -129,6 +132,7 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
 .mo-card.is-up .mo-card-value { color: var(--viz-up-ink); }
 .mo-card.is-down .mo-card-value { color: var(--viz-down-ink); }
 .mo-card-sub { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-3); min-height: 36px; }
+.mo-card-also { margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .mo-card svg { width: 100%; height: 36px; margin-top: 8px; }
 .mo-card polyline { fill: none; stroke-width: 2; filter: url(#weekly-crayon); }
 .mo-card.is-up polyline { stroke: var(--viz-up); }
@@ -171,6 +175,7 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
   .mo-explorer { grid-template-columns: 1fr; }
 }
 @media (max-width: 699px) {
+  .weekly-monthly .market-section > p:not([class]), .weekly-monthly .market-lede, .weekly-monthly .market-section > .market-callout > p:not([class]) { text-align: start !important; -webkit-hyphens: manual; hyphens: manual; }
   /* Tables fit the phone instead of scrolling sideways. Exhibit tables become one card per row, each value
      with its column name; the small observation tables keep their columns with tighter cells. */
   .weekly-monthly .market-table { min-width: 0; }
