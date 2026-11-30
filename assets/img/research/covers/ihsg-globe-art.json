@@ -1,0 +1,24 @@
+{
+  "title": "A globe turned to Asia, five balloons rising from Jakarta, a storm over Taiwan, South Korea and Japan",
+  "created": "2026-11-30",
+  "reportId": "ihsg-monthly-2026-11",
+  "method": "Built and rendered by Claude in Blender 5.3, headless, from scripts/covers/ihsg-globe-2026-11-27.py run through scripts/covers/render_cli.py, with LONGHAND_GLOBE_MAP set to the map made by scripts/covers/globe-texture-2026-11-27.py from the site's own NASA images (assets/img/earth/earth-water-2048.png and earth-day-2048.jpg). No generative image model, no photograph. A sphere carrying the flat inked map, balloon meshes of twelve two-colour gores, toon spheres for clouds, Freestyle ink lines, EEVEE engine, 2048 by 3072 pixels, fixed random seed 1130. Downscaled to 1024 by 1536 and encoded as WebP with 640 and 320 pixel variants. No cropping or pixel edits.",
+  "width": 1024,
+  "height": 1536,
+  "renderSha256": "d80c4a54f93ef66bac78734b3ee3fadeeb6de1c7f786cfbc36b71891d863e431",
+  "mapSha256": "4a793b80cedf070512dc4667a3d0ec79394389760198882b38cfb0b03f3897c3",
+  "sceneScriptSha256": "80afe5cc16ed6e2e3034d5abaf1e7732de4cb600303f382eb762d8f74c6fefef",
+  "mapScriptSha256": "99f8a4a9a790a44485a9ac3288d26065e929405aed81dda17a04fc9cce4c63d1",
+  "conceptual": true,
+  "caption": "A globe in the night sky, turned to Southeast and East Asia, with a crescent moon. Five striped hot-air balloons rise from Jakarta on ropes that meet at the city, and a storm with rain sits over Taiwan, South Korea and Japan. Conceptual editorial artwork. Coastlines follow NASA land and water data. No country is tinted.",
+  "files": [
+    "ihsg-globe-art.webp",
+    "ihsg-globe-art-640.webp",
+    "ihsg-globe-art-320.webp"
+  ],
+  "typography": "The website supplies the exact catalogue title, date, issue number and Longhand signature. The artwork contains no lettering.",
+  "concept": "Five stocks carried the month. The five balloons are BBCA, BBRI, ASII, BMRI and BBNI, which made 85.66% of IHSG's November gain, all tied to Jakarta. The storm over Taiwan, South Korea and Japan is the chip sell-off, where those indices fell 13.06%, 14.22% and 7.23%.",
+  "ownerRevision": "On 30 November the owner rejected a generated first cover as too close to AI slop, then asked for a globe instead of the Blender city view, 'but a cool one'.",
+  "review": "Checked at full size in crops. No lettering, numbers, logos or people. Jakarta's marker sits on the north-west coast of Java. A first map tinted a box around Indonesia, which also coloured Malaysia, so the tint was removed. Test renders showed the globe cropped, a balloon outside the frame, grey balloon shadows on the map and too much ice in Siberia, all fixed before the final render.",
+  "prompt": "No prompt. The scene is defined by the scripts listed in method."
+}
