@@ -75,8 +75,16 @@ const basketPct = stocks.reduce((a, s) => a + s.contrib, 0);
 if (Math.abs(basketPct - pct(sp[START], sp[END])) > 0.25) throw new Error(`The basket moved ${basketPct}%, too far from the S&P 500`);
 const bySector = Object.keys(sectorName).map((f) => {
   const g = stocks.filter((s) => s.fund === f), w = g.reduce((a, s) => a + s.weight, 0), c = g.reduce((a, s) => a + s.contrib, 0);
-  const top = [...g].sort((a, b) => b.weight - a.weight).slice(0, 4).map((s) => ({ ticker: s.ticker, weight: +s.weight.toFixed(2), pct: +s.pct.toFixed(2) }));
-  return { fund: f, name: sectorName[f], stocks: g.length, held: members.filter((m) => m.fund === f).length, weight: +w.toFixed(2), pct: +(c / w * 100).toFixed(2), contrib: +c.toFixed(2), top };
+  // The names shown for a sector: its largest stocks by market value, added until they make at least half of
+  // the sector's value in the basket, never fewer than five or more than ten.
+  // Share classes of one company count as one name (Alphabet's GOOGL and GOOG).
+  const company = { GOOG: 'GOOGL' }, merged = {};
+  for (const s of g) { const k = company[s.ticker] || s.ticker; const m = (merged[k] ||= { ticker: k, weight: 0, contrib: 0 }); m.weight += s.weight; m.contrib += s.contrib; }
+  Object.values(merged).forEach((m) => { m.pct = m.contrib / m.weight * 100; });
+  const bySize = Object.values(merged).sort((a, b) => b.weight - a.weight), top = [];
+  for (const s of bySize) { if (top.length >= 10 || (top.length >= 5 && top.reduce((a, x) => a + x.weight, 0) >= w / 2)) break; top.push(s); }
+  const topOut = top.map((s) => ({ ticker: s.ticker, weight: +s.weight.toFixed(2), pct: +s.pct.toFixed(2), contrib: +s.contrib.toFixed(3) }));
+  return { fund: f, name: sectorName[f], stocks: g.length, held: members.filter((m) => m.fund === f).length, weight: +w.toFixed(2), pct: +(c / w * 100).toFixed(2), contrib: +c.toFixed(2), top: topOut, topShare: +(top.reduce((a, x) => a + x.weight, 0) / w * 100).toFixed(1) };
 }).sort((a, b) => b.pct - a.pct);
 const rets = stocks.map((s) => s.pct).sort((a, b) => a - b);
 const basket = {
@@ -108,5 +116,5 @@ console.log('sectors', sectors.map((s) => `${s.name} ${s.pct}`).join(', '));
 console.log('size', size.map((s) => `${s.ticker} ${s.pct}`).join(', '), '| large', large.map((s) => `${s.ticker} ${s.pct}`).join(', '));
 console.log('yields', JSON.stringify(yields), '10y high', tenHigh, '| vix', JSON.stringify(out.vix), '| wti', JSON.stringify(out.wti));
 console.log(`basket ${basket.priced} of ${basket.members}, coverage ${basket.coverage}%, ${basket.pct}% vs S&P ${out.sp500.pct}%, rose ${basket.rose} fell ${basket.fell} flat ${basket.flat}, median ${basket.median}, equal ${basket.equalWeight}`);
-for (const s of basket.sectors) console.log(`  ${s.name.padEnd(24)} ${s.stocks}/${s.held} w ${s.weight} pct ${s.pct} contrib ${s.contrib} | ${s.top.map((t) => `${t.ticker} ${t.pct}`).join(', ')}`);
+for (const s of basket.sectors) console.log(`  ${s.name.padEnd(24)} ${s.stocks}/${s.held} w ${s.weight} pct ${s.pct} contrib ${s.contrib} | ${s.top.length} names, ${s.topShare}% | ${s.top.map((t) => `${t.ticker} ${t.pct}`).join(', ')}`);
 console.log('top', basket.stocks.slice(0, 8).map((s) => `${s.ticker} ${s.contrib}`).join(', '), '| bottom', basket.stocks.slice(-8).map((s) => `${s.ticker} ${s.contrib}`).join(', '));

@@ -3167,6 +3167,433 @@
     "contrib": -0.48
    }
   ],
+  "usSectorNames": [
+   {
+    "name": "Technology",
+    "fund": "XLK",
+    "weight": 37.57,
+    "pct": -10.62,
+    "topShare": 67.2,
+    "top": [
+     {
+      "ticker": "AAPL",
+      "weight": 7.72,
+      "pct": 4.04
+     },
+     {
+      "ticker": "NVDA",
+      "weight": 7.61,
+      "pct": -26.46
+     },
+     {
+      "ticker": "MSFT",
+      "weight": 5.97,
+      "pct": -5.57
+     },
+     {
+      "ticker": "AVGO",
+      "weight": 2.4,
+      "pct": -4.21
+     },
+     {
+      "ticker": "MU",
+      "weight": 1.55,
+      "pct": -26.88
+     }
+    ]
+   },
+   {
+    "name": "Financials",
+    "fund": "XLF",
+    "weight": 11.79,
+    "pct": 0.79,
+    "topShare": 53.1,
+    "top": [
+     {
+      "ticker": "JPM",
+      "weight": 1.38,
+      "pct": -4.18
+     },
+     {
+      "ticker": "BRK.B",
+      "weight": 1.17,
+      "pct": 7.06
+     },
+     {
+      "ticker": "V",
+      "weight": 1.1,
+      "pct": 3.86
+     },
+     {
+      "ticker": "MA",
+      "weight": 0.85,
+      "pct": 4.54
+     },
+     {
+      "ticker": "BAC",
+      "weight": 0.53,
+      "pct": -1.88
+     },
+     {
+      "ticker": "MS",
+      "weight": 0.44,
+      "pct": -7.28
+     },
+     {
+      "ticker": "GS",
+      "weight": 0.4,
+      "pct": -9.13
+     },
+     {
+      "ticker": "WFC",
+      "weight": 0.39,
+      "pct": -1.34
+     }
+    ]
+   },
+   {
+    "name": "Health care",
+    "fund": "XLV",
+    "weight": 10.25,
+    "pct": -0.73,
+    "topShare": 51.6,
+    "top": [
+     {
+      "ticker": "LLY",
+      "weight": 1.95,
+      "pct": -1.77
+     },
+     {
+      "ticker": "JNJ",
+      "weight": 1.01,
+      "pct": 0.85
+     },
+     {
+      "ticker": "ABBV",
+      "weight": 0.8,
+      "pct": -1.02
+     },
+     {
+      "ticker": "MRK",
+      "weight": 0.57,
+      "pct": -5.48
+     },
+     {
+      "ticker": "UNH",
+      "weight": 0.56,
+      "pct": -13.65
+     },
+     {
+      "ticker": "TMO",
+      "weight": 0.4,
+      "pct": -2
+     }
+    ]
+   },
+   {
+    "name": "Consumer discretionary",
+    "fund": "XLY",
+    "weight": 9.76,
+    "pct": 4.03,
+    "topShare": 76.5,
+    "top": [
+     {
+      "ticker": "AMZN",
+      "weight": 4,
+      "pct": 5.73
+     },
+     {
+      "ticker": "TSLA",
+      "weight": 2.43,
+      "pct": 0.05
+     },
+     {
+      "ticker": "HD",
+      "weight": 0.51,
+      "pct": 10.01
+     },
+     {
+      "ticker": "MCD",
+      "weight": 0.28,
+      "pct": 9.49
+     },
+     {
+      "ticker": "TJX",
+      "weight": 0.24,
+      "pct": 2.47
+     }
+    ]
+   },
+   {
+    "name": "Communication services",
+    "fund": "XLC",
+    "weight": 8.96,
+    "pct": 1.74,
+    "topShare": 89.2,
+    "top": [
+     {
+      "ticker": "GOOGL",
+      "label": "Alphabet",
+      "weight": 4.93,
+      "pct": -1.91
+     },
+     {
+      "ticker": "META",
+      "weight": 2.1,
+      "pct": 2.27
+     },
+     {
+      "ticker": "NFLX",
+      "weight": 0.39,
+      "pct": -1.85
+     },
+     {
+      "ticker": "DIS",
+      "weight": 0.29,
+      "pct": 14.69
+     },
+     {
+      "ticker": "VZ",
+      "weight": 0.29,
+      "pct": 6.28
+     }
+    ]
+   },
+   {
+    "name": "Industrials",
+    "fund": "XLI",
+    "weight": 7.66,
+    "pct": -1.61,
+    "topShare": 40.6,
+    "top": [
+     {
+      "ticker": "GE",
+      "weight": 0.48,
+      "pct": 7.34
+     },
+     {
+      "ticker": "CAT",
+      "weight": 0.44,
+      "pct": -9.8
+     },
+     {
+      "ticker": "RTX",
+      "weight": 0.42,
+      "pct": -0.66
+     },
+     {
+      "ticker": "GEV",
+      "weight": 0.35,
+      "pct": -14.29
+     },
+     {
+      "ticker": "DE",
+      "weight": 0.28,
+      "pct": -3.14
+     },
+     {
+      "ticker": "UNP",
+      "weight": 0.28,
+      "pct": -2.01
+     },
+     {
+      "ticker": "LMT",
+      "weight": 0.23,
+      "pct": -4.88
+     },
+     {
+      "ticker": "ETN",
+      "weight": 0.22,
+      "pct": -11.91
+     },
+     {
+      "ticker": "BA",
+      "weight": 0.21,
+      "pct": -2.51
+     },
+     {
+      "ticker": "UBER",
+      "weight": 0.21,
+      "pct": 2.11
+     }
+    ]
+   },
+   {
+    "name": "Consumer staples",
+    "fund": "XLP",
+    "weight": 5.44,
+    "pct": 3.9,
+    "topShare": 71.7,
+    "top": [
+     {
+      "ticker": "WMT",
+      "weight": 1.51,
+      "pct": 7.79
+     },
+     {
+      "ticker": "COST",
+      "weight": 0.69,
+      "pct": 8.45
+     },
+     {
+      "ticker": "KO",
+      "weight": 0.62,
+      "pct": 3.53
+     },
+     {
+      "ticker": "PG",
+      "weight": 0.58,
+      "pct": 6.99
+     },
+     {
+      "ticker": "PM",
+      "weight": 0.5,
+      "pct": -10.05
+     }
+    ]
+   },
+   {
+    "name": "Energy",
+    "fund": "XLE",
+    "weight": 3.82,
+    "pct": -12.66,
+    "topShare": 66,
+    "top": [
+     {
+      "ticker": "XOM",
+      "weight": 1.18,
+      "pct": -14.46
+     },
+     {
+      "ticker": "CVX",
+      "weight": 0.71,
+      "pct": -9.8
+     },
+     {
+      "ticker": "COP",
+      "weight": 0.28,
+      "pct": -11.19
+     },
+     {
+      "ticker": "MPC",
+      "weight": 0.19,
+      "pct": -19.1
+     },
+     {
+      "ticker": "VLO",
+      "weight": 0.17,
+      "pct": -17.58
+     }
+    ]
+   },
+   {
+    "name": "Utilities",
+    "fund": "XLU",
+    "weight": 1.78,
+    "pct": -0.08,
+    "topShare": 52.6,
+    "top": [
+     {
+      "ticker": "NEE",
+      "weight": 0.27,
+      "pct": 1.48
+     },
+     {
+      "ticker": "SO",
+      "weight": 0.17,
+      "pct": 1.42
+     },
+     {
+      "ticker": "DUK",
+      "weight": 0.15,
+      "pct": 3.55
+     },
+     {
+      "ticker": "CEG",
+      "weight": 0.14,
+      "pct": -9.25
+     },
+     {
+      "ticker": "AEP",
+      "weight": 0.11,
+      "pct": -1.95
+     },
+     {
+      "ticker": "D",
+      "weight": 0.09,
+      "pct": 1.98
+     }
+    ]
+   },
+   {
+    "name": "Real estate",
+    "fund": "XLRE",
+    "weight": 1.53,
+    "pct": 1.78,
+    "topShare": 55.4,
+    "top": [
+     {
+      "ticker": "WELL",
+      "weight": 0.27,
+      "pct": 6.43
+     },
+     {
+      "ticker": "PLD",
+      "weight": 0.19,
+      "pct": -0.8
+     },
+     {
+      "ticker": "EQIX",
+      "weight": 0.15,
+      "pct": -2.84
+     },
+     {
+      "ticker": "AMT",
+      "weight": 0.13,
+      "pct": -1.52
+     },
+     {
+      "ticker": "SPG",
+      "weight": 0.11,
+      "pct": 8.05
+     }
+    ]
+   },
+   {
+    "name": "Materials",
+    "fund": "XLB",
+    "weight": 1.43,
+    "pct": 0.25,
+    "topShare": 64.6,
+    "top": [
+     {
+      "ticker": "LIN",
+      "weight": 0.36,
+      "pct": 3.57
+     },
+     {
+      "ticker": "NEM",
+      "weight": 0.17,
+      "pct": 0.24
+     },
+     {
+      "ticker": "FCX",
+      "weight": 0.14,
+      "pct": -18.73
+     },
+     {
+      "ticker": "ECL",
+      "weight": 0.13,
+      "pct": 2.87
+     },
+     {
+      "ticker": "SHW",
+      "weight": 0.12,
+      "pct": 9.21
+     }
+    ]
+   }
+  ],
   "units": {
    "note": "IHSG members on 27 November: ticker, IHSG points over the month, price change from 30 October, estimated foreign net in Rp bn",
    "rows": [
@@ -6944,99 +7371,16 @@
      "text": "Technology is 37.57% of the basket by value and fell 10.62%. The other ten sectors together rose 0.32%. Energy fell 12.66% while WTI crude fell 23.54% from 30 October to 24 November, the last day FRED had published. Consumer discretionary rose 4.03% and consumer staples 3.90%, with Amazon up 5.73%, Walmart 7.79% and Costco 8.45%."
     },
     {
-     "type": "table",
-     "caption": "Exhibit 12. Eleven sectors, a few names each",
+     "type": "sectorCards",
+     "rows": "usSectorNames",
+     "label": "Exhibit 12",
+     "title": "The largest names in each sector",
      "sources": [
       "usFile",
       "officeUs",
       "spdr"
      ],
-     "headers": [
-      "Sector",
-      "Weight",
-      "Change",
-      "Points of the basket",
-      "Largest names"
-     ],
-     "rows": [
-      [
-       "Technology",
-       "37.57%",
-       "−10.62%",
-       "−3.99",
-       "Apple +4.04%, Nvidia −26.46%, Microsoft −5.57%, Broadcom −4.21%"
-      ],
-      [
-       "Financials",
-       "11.79%",
-       "+0.79%",
-       "+0.09",
-       "JPMorgan Chase −4.18%, Berkshire Hathaway +7.06%"
-      ],
-      [
-       "Health care",
-       "10.25%",
-       "−0.73%",
-       "−0.08",
-       "Eli Lilly −1.77%, Johnson & Johnson +0.85%"
-      ],
-      [
-       "Consumer discretionary",
-       "9.76%",
-       "+4.03%",
-       "+0.39",
-       "Amazon +5.73%, Tesla +0.05%"
-      ],
-      [
-       "Communication services",
-       "8.96%",
-       "+1.74%",
-       "+0.16",
-       "Alphabet −1.74%, Meta Platforms +2.27%"
-      ],
-      [
-       "Industrials",
-       "7.66%",
-       "−1.61%",
-       "−0.12",
-       "GE Aerospace +7.34%, Caterpillar −9.80%"
-      ],
-      [
-       "Consumer staples",
-       "5.44%",
-       "+3.90%",
-       "+0.21",
-       "Walmart +7.79%, Costco +8.45%"
-      ],
-      [
-       "Energy",
-       "3.82%",
-       "−12.66%",
-       "−0.48",
-       "ExxonMobil −14.46%, Chevron −9.80%"
-      ],
-      [
-       "Utilities",
-       "1.78%",
-       "−0.08%",
-       "0.00",
-       "NextEra Energy +1.48%, Southern Company +1.42%"
-      ],
-      [
-       "Real estate",
-       "1.53%",
-       "+1.78%",
-       "+0.03",
-       "Welltower +6.43%, Prologis −0.80%"
-      ],
-      [
-       "Materials",
-       "1.43%",
-       "+0.25%",
-       "0.00",
-       "Linde +3.57%, Newmont +0.24%"
-      ]
-     ]
+     "note": "Price change from 30 October to 27 November. In each sector we show its largest stocks by market value until they make at least half of the sector's value in our data, never fewer than five or more than ten. Alphabet's two share classes count as one name."
     },
     {
      "type": "paragraph",

@@ -247,6 +247,7 @@
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthBars')) requireField(/^[a-zA-Z]+$/.test(b.rows) && Array.isArray(o[b.rows]) && o[b.rows].length > 0, `Bar observations ${b.rows} are missing.`);
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthCloses')) { const c = o[b.rows || 'closes']; requireField(/^[a-zA-Z]+$/.test(b.rows || 'closes') && Array.isArray(c) && c.length >= 5 && c.every((r) => r.date && r.label && Number.isFinite(r.close)), 'Month closes are incomplete.'); }
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'monthBars')) requireField(o[b.rows].every((r) => Number.isFinite(r[b.value])), `Bar values ${b.value} are missing.`);
+    for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'sectorCards')) requireField(/^[a-zA-Z]+$/.test(b.rows) && Array.isArray(o[b.rows]) && o[b.rows].every((s) => s.name && Number.isFinite(s.pct) && Array.isArray(s.top) && s.top.length && s.top.every((n) => n.ticker && Number.isFinite(n.pct))), 'Sector cards are incomplete.');
     if (types.has('monthFlows')) requireField(Array.isArray(o.foreignFlow) && o.foreignFlow.length >= 5 && o.foreignFlow.every((r) => r.date && r.label && Number.isFinite(r.netBn)), 'Month foreign flows are incomplete.');
     for (const b of data.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'unitScrolly')) { const u = o[b.units || 'units']; requireField(/^[a-zA-Z]+$/.test(b.units || 'units') && u && Array.isArray(u.rows) && u.rows.length > 10 && u.rows.every((r) => typeof r[0] === 'string' && Number.isFinite(r[1])), 'Stock observations for the squares are incomplete.'); }
     if (types.has('marketScrolly') || types.has('marketBoard')) requireField(Array.isArray(o.markets) && o.markets.length >= 2 && o.markets.every((k) => k.id && k.name && Number.isFinite(k.monthPct) && Array.isArray(k.rebased) && k.rebased.length === o.markets[0].rebased.length && k.rebased.every((p) => p.label && Number.isFinite(p.value))), 'Market observations are incomplete.');
@@ -346,6 +347,18 @@
     return fig(block, svg + table);
   }
 
+  // One card per sector: the sector's weight and change, then a crayon bar for each of its largest names.
+  // Every card uses the same scale, so a bar in one card can be compared with a bar in another.
+  function sectorCards(block, data) {
+    const secs = data.observations[block.rows], unit = '%';
+    const max = Math.max(...secs.flatMap((s) => s.top.map((n) => Math.abs(n.pct))));
+    const scale = Math.ceil(max / 5) * 5;
+    const bar = (v) => { const w = (Math.abs(v) / scale) * 50; return `<span class="mo-sc-track"><span class="mo-sc-zero"></span><span class="mo-sc-bar ${v >= 0 ? 'up' : 'down'}" style="${v >= 0 ? 'left:50%' : `left:${50 - w}%`};width:${Math.max(0.6, w)}%"></span></span>`; };
+    const cards = secs.map((s) => `<article class="mo-sc-card"><header><h4>${esc(s.name)}</h4><p><span class="${s.pct >= 0 ? 'up' : 'down'}">${pct(s.pct)}</span> ${fmt(s.weight)}% of the basket</p></header><ol>${s.top.map((n) => `<li><span class="mo-sc-name">${esc(n.label || n.ticker)}</span>${bar(n.pct)}<span class="mo-sc-num ${n.pct >= 0 ? 'up' : 'down'}">${pct(n.pct)}</span></li>`).join('')}</ol><p class="mo-sc-foot">${s.top.length} largest names, ${fmt(s.topShare, 1)}% of the sector</p></article>`).join('');
+    const rows = secs.flatMap((s) => s.top.map((n) => [s.name, n.label || n.ticker, `${fmt(n.weight)}%`, pct(n.pct)]));
+    return fig(block, `<div class="mo-sc-grid">${cards}</div><p class="mo-sc-scale">Bars share one scale, ${MINUS}${scale}% to +${scale}%.</p>` + detail(['Sector', 'Stock', 'Weight in the basket', 'Change over the month'], rows));
+  }
+
   // Ranked list: stocks by IHSG points, or sectors by their month change.
   function monthBars(block, data) {
     const rows = data.observations[block.rows].map((r) => ({ name: r[block.nameField || (r.ticker ? 'ticker' : 'name')], v: r[block.value] }));
@@ -358,7 +371,7 @@
   window.IHSGWeeklyStyles.monthly = {
     crayon: true,
     labels: { series: 'Longhand Monthly', category: 'Macro', period: 'Period' },
-    blocks: { unitScrolly, marketScrolly, marketBoard, explorer, monthCloses, monthFlows, monthBars },
+    blocks: { unitScrolly, marketScrolly, marketBoard, explorer, monthCloses, monthFlows, monthBars, sectorCards },
     validate,
     enhance,
   };

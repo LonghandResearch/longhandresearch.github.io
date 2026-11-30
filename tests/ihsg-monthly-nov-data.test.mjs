@@ -192,14 +192,20 @@ test('United States close-up: S&P 500 basket, sectors, Dow, yields', () => {
   has(`other ten sectors together rose ${fmt((total - sec.XLK.c) / (1 - sec.XLK.w / 100))}%`);
   has(`Energy fell ${pp(sec.XLE.ret)}%`); has(`Consumer discretionary rose ${fmt(sec.XLY.ret)}% and consumer staples ${fmt(sec.XLP.ret)}%`);
   has(`Amazon up ${fmt(by.AMZN.ret)}%, Walmart ${fmt(by.WMT.ret)}% and Costco ${fmt(by.COST.ret)}%`);
-  const sgn = (v) => { const s = fmt(Math.abs(v)); return (s === '0.00' ? '' : v > 0 ? '+' : '−') + s; };
-  const tbl = edition.sections.flatMap((s) => s.blocks).find((b) => /^Exhibit 12\./.test(b.caption || ''));
-  assert.equal(tbl.rows.length, 11);
-  const nameOf = Object.fromEntries(edition.observations.usSectors.map((s) => [s.name, s.fund]));
-  tbl.rows.forEach(([name, w, ret, c, names]) => {
-    const f = nameOf[name]; assert.equal(w, `${fmt(sec[f].w)}%`, name); assert.equal(ret, `${sgn(sec[f].ret)}%`, name); assert.equal(c, sgn(sec[f].c), name);
-    for (const m of names.matchAll(/([^,]+?) ([+−][\d.]+)%/g)) assert.ok(st.some((s) => s.f === f && `${sgn(s.ret)}` === m[2]), `${name}: ${m[0]}`);
-  });
+  // Exhibit 12: in each sector, the largest names by market value until they make half the sector, five to ten,
+  // with Alphabet's two classes as one name. Recomputed here from the frozen files.
+  const cards = edition.observations.usSectorNames; assert.equal(cards.length, 11);
+  for (const card of cards) {
+    const merged = {};
+    for (const s of st.filter((x) => x.f === card.fund)) { const k = s.t === 'GOOG' ? 'GOOGL' : s.t; const m = (merged[k] ||= { t: k, w: 0, c: 0 }); m.w += s.w; m.c += s.c; }
+    const bySize = Object.values(merged).sort((a, b) => b.w - a.w), want = [], secW = sec[card.fund].w / 100;
+    for (const m of bySize) { if (want.length >= 10 || (want.length >= 5 && want.reduce((a, x) => a + x.w, 0) >= secW / 2)) break; want.push(m); }
+    assert.deepEqual(card.top.map((n) => n.ticker), want.map((m) => m.t), card.name);
+    assert.ok(card.top.length >= 5 && card.top.length <= 10, card.name);
+    card.top.forEach((n, k) => { assert.equal(n.pct, +(want[k].c / want[k].w).toFixed(2) + 0, n.ticker); assert.equal(n.weight, +(want[k].w * 100).toFixed(2), n.ticker); });
+    assert.equal(card.topShare, +((want.reduce((a, x) => a + x.w, 0) / secW) * 100).toFixed(1), card.name);
+    assert.equal(card.pct, +sec[card.fund].ret.toFixed(2) + 0, card.name);
+  }
   // Size funds, large stocks, Dow.
   const P = {}; for (const [d, t, c] of src('longhand-office-us.csv')) (P[t] ||= {})[d] = +c;
   const ret = (t) => (P[t][B] / P[t][A] - 1) * 100;

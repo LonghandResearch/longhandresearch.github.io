@@ -116,6 +116,26 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
 .mo-chart-plot svg.is-narrow .mo-callout, .mo-chart-plot svg.is-narrow .mo-bar-name, .mo-chart-plot svg.is-narrow .mo-bar-num { font-size: 13px; }
 .mo-chart-plot svg.is-narrow .mo-end-value { font-size: 19px; }
 
+/* Sector cards: the largest names in each sector, crayon bars on one scale */
+.mo-sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 18px; }
+.mo-sc-card { background: var(--mo-card); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 14px 10px; }
+.mo-sc-card header h4 { margin: 0; font: 600 12px/1.2 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.mo-sc-card header p { margin: 6px 0 10px; font-size: 12px; color: var(--ink-3); }
+.mo-sc-card header p span { font: 400 22px/1 var(--font-serif, Georgia, serif); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.mo-sc-card .up { color: var(--viz-up-ink); }
+.mo-sc-card .down { color: var(--viz-down-ink); }
+.mo-sc-card ol { list-style: none; margin: 0; padding: 0; }
+.mo-sc-card li { display: grid; grid-template-columns: 74px 1fr 62px; align-items: center; gap: 8px; padding: 3px 0; font: 600 12px var(--font-sans); }
+.mo-sc-name { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mo-sc-num { text-align: right; font-variant-numeric: tabular-nums; }
+.mo-sc-track { position: relative; height: 12px; }
+.mo-sc-zero { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--ink); opacity: 0.5; }
+.mo-sc-bar { position: absolute; top: 1px; bottom: 1px; border-radius: 2px; filter: url(#weekly-crayon); }
+.mo-sc-bar.up { background: var(--viz-up); }
+.mo-sc-bar.down { background: var(--viz-down); }
+.mo-sc-foot { margin: 8px 0 0; font-size: 11px; color: var(--ink-3); }
+.mo-sc-scale { margin: 10px 0 0; font-size: 12px; color: var(--ink-3); }
+
 /* World board */
 .mo-board-fig { max-width: 1180px !important; margin-left: auto; margin-right: auto; }
 .mo-board { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }

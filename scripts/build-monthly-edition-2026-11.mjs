@@ -45,9 +45,12 @@ const us = json('weekly/us-2026-11.json');
 const usCloses = us.sp500.closes;
 const usUnits = { note: 'S&P 500 basket on 30 October: ticker, points of the basket (weight times price change), price change, no foreign column', rows: us.basket.stocks.map((s) => [s.ticker, s.contrib, s.pct, null]) };
 const usSectors = us.basket.sectors.map((s) => ({ name: s.name, fund: s.fund, weight: s.weight, pct: s.pct, contrib: s.contrib }));
+// The largest names per sector, by the rule in build-us-2026-11.mjs. Alphabet's two share classes are one name.
+const usSectorNames = [...us.basket.sectors].sort((a, b) => b.weight - a.weight).map((s) => ({ name: s.name, fund: s.fund, weight: s.weight, pct: s.pct, topShare: s.topShare,
+  top: s.top.map((n) => ({ ticker: n.ticker, ...(n.ticker === 'GOOGL' ? { label: 'Alphabet' } : {}), weight: n.weight, pct: n.pct })) }));
 
 const p = new URL('weekly/2026-11-27.json', root);
 const edition = JSON.parse(readFileSync(p, 'utf8'));
-edition.observations = { closes, foreignFlow, jisdor, stocks, monthSectors, markets, usCloses, usUnits, usSectors, units: { note: 'IHSG members on 27 November: ticker, IHSG points over the month, price change from 30 October, estimated foreign net in Rp bn', rows } };
+edition.observations = { closes, foreignFlow, jisdor, stocks, monthSectors, markets, usCloses, usUnits, usSectors, usSectorNames, units: { note: 'IHSG members on 27 November: ticker, IHSG points over the month, price change from 30 October, estimated foreign net in Rp bn', rows } };
 writeFileSync(p, JSON.stringify(edition, null, 1) + '\n');
 console.log(`closes ${closes.length}, flows ${foreignFlow.length}, units ${rows.length}, markets ${markets.length}, sectors ${monthSectors.map((s) => `${s.name} ${s.weekly}`).join(', ')}`);
