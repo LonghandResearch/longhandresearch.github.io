@@ -123,7 +123,7 @@
     let state = null, animStart = 0;
     st.forEach((s) => Object.assign(s, { x: g.w / 2, y: g.h / 2, a: 0, col: P.flat, ring: 0, s: 8 }));
     // Leave room above the grid for the ticker labels of the leaders and foreign steps.
-    const area = () => g.w > 900 ? { x: g.w * 0.42, y: g.h * 0.1 + 24, w: g.w * 0.54, h: g.h * 0.8 - 70 } : { x: g.w * 0.04, y: g.h * 0.04 + 46, w: g.w * 0.92, h: g.h * 0.84 - 96 };
+    const area = () => g.w > 900 ? (() => { const x = Math.max(g.w * 0.42, Math.min(96, Math.max(18, innerWidth * 0.06)) + 420 + 28); return { x, y: g.h * 0.1 + 24, w: g.w * 0.96 - x, h: g.h * 0.8 - 70 }; })() : { x: g.w * 0.04, y: g.h * 0.04 + 46, w: g.w * 0.92, h: g.h * 0.84 - 96 };
     function layout(order) {
       const a = area(), n = order.length, cols = Math.ceil(Math.sqrt(n * a.w / a.h)), size = Math.min(a.w / cols, a.h / Math.ceil(n / cols));
       const s = size - Math.max(1.5, size * 0.16), rows = Math.ceil(n / cols), ox = a.x + (a.w - cols * size) / 2, oy = a.y + (a.h - rows * size) / 2;
@@ -190,7 +190,7 @@
   function lines(root, data) {
     const svg = root.querySelector('svg'), ns = 'http://www.w3.org/2000/svg', cfg = JSON.parse(root.dataset.moBlock);
     // The drawing takes the size of its box, so its text shows at the CSS size instead of being scaled down.
-    const box = svg.getBoundingClientRect(), narrow = innerWidth < 700;
+    const box = svg.getBoundingClientRect(), narrow = innerWidth < 900;
     const W = Math.round(box.width) || (narrow ? Math.round(innerWidth * 0.96) : 900), H = Math.round(box.height) || (narrow ? 470 : 560);
     const m = narrow ? { l: 34, r: 118, t: 16, b: 30 } : { l: 52, r: 160, t: 20, b: 40 };
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.toggle('is-narrow', narrow);
@@ -205,11 +205,13 @@
     const axis = el('g', { class: 'mo-axis' });
     for (let v = lo; v <= hi; v += 5) { el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, axis); el('text', { x: m.l - 10, y: Y(v) + 4, 'text-anchor': 'end' }, axis).textContent = v; }
     // Date labels: each one is kept only if it clears the last one drawn, and the last date always shows.
-    let lastX = -Infinity;
-    markets[0].rebased.forEach((p, i) => {
-      const x = X(i), end = i === n - 1;
-      if (!end && (x - lastX < (narrow ? 54 : 46) || X(n - 1) - x < (narrow ? 54 : 46))) return;
-      lastX = x; el('text', { x, y: H - 10, 'text-anchor': end ? 'end' : 'middle' }, axis).textContent = p.label;
+    const endLab = el('text', { x: X(n - 1), y: H - 10, 'text-anchor': 'end' }, axis); endLab.textContent = markets[0].rebased[n - 1].label;
+    const endLeft = X(n - 1) - endLab.getComputedTextLength();
+    let lastRight = -Infinity;
+    markets[0].rebased.slice(0, -1).forEach((p, i) => {
+      const lab = el('text', { x: X(i), y: H - 10, 'text-anchor': 'middle' }, axis); lab.textContent = p.label;
+      const w = lab.getComputedTextLength(), l = X(i) - w / 2, r = X(i) + w / 2;
+      if (l < lastRight + 8 || r + 8 > endLeft) lab.remove(); else lastRight = r;
     });
     el('line', { x1: m.l, x2: W - m.r, y1: Y(100), y2: Y(100), class: 'mo-base' });
     const series = markets.map((k, i) => {
@@ -329,7 +331,8 @@
     main.querySelectorAll('.market-table').forEach((t) => {
       if (t.closest('details') || !t.tHead) return;
       // Number tables keep their columns so a reader can run down them. Tables of sentences stack.
-      if (![...t.querySelectorAll('tbody td')].some((c) => c.textContent.trim().length > 40)) return;
+      const cells = [...t.querySelectorAll('tbody td')], wordy = cells.filter((c) => !/^[+\u2212-]?(Rp)?[\d.,]+(bn|tn)?%?$/.test(c.textContent.trim()) && c.textContent.trim().length > 12);
+      if (wordy.length < cells.length / 2) return;
       const heads = [...t.tHead.rows[0].cells].map((c) => c.textContent.trim());
       [...t.tBodies[0].rows].forEach((r) => [...r.cells].forEach((c, i) => { c.dataset.label = heads[i] || ''; }));
       t.classList.add('mo-stack');
@@ -343,9 +346,9 @@
   const mondays = (rows) => rows.map((r, i) => (new Date(`${r.date}T00:00:00Z`).getUTCDay() === 1 ? i : -1)).filter((i) => i >= 0);
 
   // Phones get their own geometry, so text stays near its CSS size instead of shrinking with a 900 wide drawing.
-  const isNarrow = () => typeof innerWidth === 'number' && innerWidth < 700;
+  const isNarrow = () => typeof innerWidth === 'number' && innerWidth < 900;
   // A figure's plot is the viewport less about 74 px of page and card padding on a phone.
-  const narrowW = () => Math.max(260, Math.min(640, Math.round(innerWidth - 74)));
+  const narrowW = () => Math.max(260, Math.min(760, Math.round(innerWidth - 74)));
 
   function monthCloses(block, data) {
     const narrow = isNarrow(), rows = data.observations[block.rows || 'closes'], series = block.series || 'IHSG', dp = block.decimals ?? 3;
@@ -358,7 +361,8 @@
     const ticks = []; for (let v = Math.ceil(lo / 200) * 200; v <= hi; v += 200) ticks.push(v);
     const weeks = mondays(rows), dpv = narrow ? 0 : dp;
     // A week label is drawn only if it clears the one before by the width of a label.
-    const weekLabels = weeks.filter((i, k, a) => k === 0 || X(i) - X(a[k - 1]) >= (narrow ? 48 : 40));
+    const gap = narrow ? 48 : 40, weekLabels = [];
+    weeks.forEach((i, k) => { const end = k === weeks.length - 1; if (!weekLabels.length || X(i) - X(weekLabels.at(-1)) >= gap) weekLabels.push(i); else if (end) weekLabels[weekLabels.length - 1] = i; });
     const mark = (i, text, dy, anchor = 'middle') => `<circle class="mo-dot" cx="${X(i)}" cy="${Y(vals[i])}" r="${narrow ? 5 : 6}"/><text class="mo-callout" x="${X(i)}" y="${Y(vals[i]) + dy}" text-anchor="${anchor}">${esc(text)}</text>`;
     const svg = `<div class="mo-chart-plot"><svg class="${narrow ? 'is-narrow' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(block.title)}. ${esc(series)} daily closes from ${esc(rows[0].label)} to ${esc(rows[last].label)}. The scale does not start at zero. Exact values follow in the table.">
       ${weeks.map((i, k) => `<rect class="mo-weekband${k % 2 ? ' alt' : ''}" x="${X(i) - 4}" y="${m.t}" width="${(weeks[k + 1] ? X(weeks[k + 1]) : X(last) + 8) - X(i)}" height="${H - m.t - m.b}"/>`).join('')}
@@ -368,7 +372,7 @@
       ${weekLabels.map((i) => `<text class="mo-axis" x="${X(i)}" y="${H - 16}" text-anchor="middle">${esc(rows[i].label)}</text>`).join('')}
       ${mark(iLow, `Low ${fmt(vals[iLow], dpv)}`, narrow ? 22 : 26, narrow ? 'start' : 'middle')}${iHigh === last ? '' : mark(iHigh, `High ${fmt(vals[iHigh], dpv)}`, -14)}
       <circle class="mo-dot end" cx="${X(last)}" cy="${Y(vals[last])}" r="${narrow ? 6 : 7}"/><text class="mo-end-value" x="${X(last) + 10}" y="${Y(vals[last]) + 5}">${fmt(vals[last], dpv)}</text>
-      <text class="mo-end-note ${vals[last] >= vals[0] ? 'up' : 'down'}" x="${X(last) + 10}" y="${Y(vals[last]) + 22}">${pct((vals[last] / vals[0] - 1) * 100)}${narrow ? '' : ' on the month'}${iHigh === last ? (narrow ? ', high' : ', the month high') : ''}</text>
+      <text class="mo-end-note ${vals[last] >= vals[0] ? 'up' : 'down'}" x="${X(last) + 10}" y="${Y(vals[last]) + 22}">${pct((vals[last] / vals[0] - 1) * 100)}${narrow ? '' : ' on the month'}</text>${iHigh === last ? `<text class="mo-end-note" x="${X(last) + 10}" y="${Y(vals[last]) + 38}">${narrow ? 'High' : 'Month high'}</text>` : ''}
       ${narrow ? '' : `<text class="mo-axis" x="${W - m.r - 6}" y="${Y(vals[0]) + 18}" text-anchor="end">${esc(rows[0].label)} close ${fmt(vals[0], dp)}</text>`}
     </svg></div>`;
     return fig(block, svg + detail(['Date', `${series} close`, 'Change on the day'], rows.map((r, i) => [r.label, fmt(r.close, dp), i ? pct((r.close / rows[i - 1].close - 1) * 100) : 'Start'])));
@@ -482,8 +486,10 @@
         ...steps.map((s, k) => row(k + 1, `${s.name}${s.sub ? ` ${s.sub}` : ''}`, X(s.from), X(s.to), cls(s), sign(s.v), s.v >= 0 ? 'start' : 'end')),
         row(steps.length + 1, `${b.end.label} close`, X(lo), X(b.end.value), 'up total', fmt(b.end.value, 0), 'start'),
       ].join('');
+      const k5 = block.bracket || 0, s5 = steps.slice(0, k5).reduce((a, s) => a + s.v, 0);
+      const brace = k5 ? `<g class="mo-bracket" style="--i:${k5}"><path d="M${W - 10},${t + rowH + 14}h6V${t + (k5 + 1) * rowH - 4}h-6"/><text x="${W - 14}" y="${t + rowH + 8}" text-anchor="end">Five stocks ${sign(s5)}, ${fmt((s5 / (b.end.value - b.start.value)) * 100)}%</text></g>` : '';
       const axis = ticks.filter((v, i) => i % 2 === 0 || ticks.length < 5).map((v) => `<line class="mo-rule" x1="${X(v)}" x2="${X(v)}" y1="${t}" y2="${H - 22}"/><text class="mo-axis" x="${X(v)}" y="${H - 6}" text-anchor="middle">${fmt(v, 0)}</text>`).join('');
-      return fig(block, `<div class="mo-chart-plot mo-bridge"><svg class="is-narrow" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">${axis}${body}</svg></div>` + table);
+      return fig(block, `<div class="mo-chart-plot mo-bridge"><svg class="is-narrow" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">${axis}${body}${brace}</svg></div>` + table);
     }
     const W = 900, H = 400, m = { l: 64, r: 16, t: 34, b: 76 }, n = steps.length + 2;
     const slot = (W - m.l - m.r) / n, bw = slot * 0.6, X = (i) => m.l + slot * i + (slot - bw) / 2;

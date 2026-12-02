@@ -7,7 +7,7 @@
   --mo-blue: var(--viz-3);
   --mo-ink: var(--ink);
   --mo-paper: var(--bg);
-  --mo-flat: color-mix(in srgb, var(--ink) 24%, var(--bg));
+  --mo-flat: color-mix(in srgb, var(--ink) 38%, var(--bg));
   --mo-grid: color-mix(in srgb, var(--ink) 6%, transparent);
   --mo-card: color-mix(in srgb, var(--bg) 92%, var(--ink) 3%);
   --mo-line-1: var(--viz-4);
@@ -46,9 +46,11 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
   width: min(420px, calc(100% - 36px)); margin: 0 0 72svh clamp(18px, 6vw, 96px);
   background: color-mix(in srgb, var(--bg) 99%, transparent); border: 1px solid var(--rule); border-radius: 12px;
   padding: 22px 24px; box-shadow: 0 22px 44px -28px rgb(0 0 0 / 0.45);
-  opacity: 0.4; transform: translateY(12px) scale(0.985);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(12px) scale(0.985);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+.mo-step > * { opacity: 0.45; transition: opacity 0.6s ease; }
+.mo-step.is-active > * { opacity: 1; }
 .mo-step:last-child { margin-bottom: 0; }
 .mo-step.is-active { opacity: 1; transform: none; }
 .mo-step h3 { font: 400 23px/1.2 var(--font-serif, Georgia, serif); margin: 0 0 10px; }
@@ -223,6 +225,10 @@ html[data-theme="dark"] .weekly-monthly { --mo-line-3: #b48ac4; --mo-line-6: #9d
 @media (max-width: 1100px) { .mo-board { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 /* Warm paper: deepen the bar colours so crayon bars keep at least 3:1 against the paper. */
 html:not([data-theme="dark"]) .weekly-monthly :is(.mo-bar:not(.total), .mo-sc-bar).up { fill: color-mix(in srgb, var(--viz-up) 78%, var(--ink)); background: color-mix(in srgb, var(--viz-up) 78%, var(--ink)); }
+/* Warm paper: sparklines and the paler market lines deepened to at least 3:1 against the paper. */
+html:not([data-theme="dark"]) .weekly-monthly .mo-card.is-up polyline { stroke: color-mix(in srgb, var(--viz-up) 72%, var(--ink)); }
+html:not([data-theme="dark"]) .weekly-monthly .mo-card.is-down polyline { stroke: color-mix(in srgb, var(--viz-down) 76%, var(--ink)); }
+html:not([data-theme="dark"]) .weekly-monthly { --mo-line-1: color-mix(in srgb, var(--viz-4) 72%, var(--ink)); --mo-line-2: color-mix(in srgb, var(--viz-2) 70%, var(--ink)); --mo-line-5: color-mix(in srgb, var(--viz-1) 70%, var(--ink)); }
 html:not([data-theme="dark"]) .weekly-monthly :is(.mo-bar, .mo-sc-bar).down { fill: color-mix(in srgb, var(--viz-down) 80%, var(--ink)); background: color-mix(in srgb, var(--viz-down) 80%, var(--ink)); }
 @media (max-width: 900px) {
   .mo-stage { height: 54svh; }
@@ -255,6 +261,7 @@ html:not([data-theme="dark"]) .weekly-monthly :is(.mo-bar, .mo-sc-bar).down { fi
 }
 @media (prefers-reduced-motion: reduce) {
   .mo-step, .mo-card { opacity: 1; transform: none; transition: none; }
+  .mo-step > * { opacity: 1; transition: none; }
   .mo-thumb, .mo-series, .mo-series path { transition: none; }
   .mo-swap { animation: none; }
 }
@@ -267,6 +274,10 @@ html:not([data-theme="dark"]) .weekly-monthly :is(.mo-bar, .mo-sc-bar).down { fi
   .mo-steps { margin: 0; padding: 0; }
   .mo-step { opacity: 1; transform: none; margin: 12px 0; box-shadow: none; }
   .mo-card { opacity: 1 !important; transform: none !important; }
+  .mo-series { opacity: 1 !important; }
+  .mo-series path { stroke-dashoffset: 0 !important; opacity: 1 !important; }
+  .mo-anim .mo-chart .mo-area { opacity: 0.07 !important; }
+  .mo-step > * { opacity: 1 !important; }
   .mo-anim .mo-chart :is(.mo-dot, .mo-callout, .mo-end-value, .mo-end-note, .mo-bar-num, .mo-bar-value, .mo-bridge-link, .mo-break, .mo-bracket) { opacity: 1 !important; }
 }
 
@@ -291,5 +302,5 @@ html:not([data-theme="dark"]) .weekly-monthly :is(.mo-bar, .mo-sc-bar).down { fi
 /* Phones: no text below 12 px. */
 @media (max-width: 699px) {
   .weekly-monthly :is(.figure-label, .ledger-label, .ledger-note, .market-number, .mo-sc-foot, .mo-step-kicker, .mo-result-kicker, .mo-result dt, .mo-card-name, .mo-legend) { font-size: 12px !important; }
-  .weekly-monthly .weekly-data-detail :is(th, td), .weekly-monthly .mo-stack td::before { font-size: 12px !important; }
+  .weekly-monthly .weekly-data-detail :is(th, td), .weekly-monthly .mo-stack td::before, .weekly-monthly .market-table thead th, .weekly-monthly :is(.market-callout-label, .market-kicker, .market-meta, .report-related-meta) { font-size: 12px !important; }
 }

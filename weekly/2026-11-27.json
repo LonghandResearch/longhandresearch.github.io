@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "weekEnding": "2026-11-27",
  "published": "2026-11-30",
- "reviewed": "2026-11-30",
+ "reviewed": "2026-12-02",
  "period": "November 2026, 2 to 30 November",
  "title": "Asia's Chip Markets Fell Hard. Five Jakarta Stocks Carried the Month.",
  "titleLead": "Asia's chip markets fell hard.",
@@ -147,7 +147,7 @@
   "boe": {
    "label": "Bank of England, Monetary Policy Summary, November 2026",
    "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
-   "note": "Bank Rate raised to 4% by 8 votes to 1. Read 30 November."
+   "note": "Bank Rate raised to 4% by 8 votes to 1. The ninth member voted for 4.25%. Read 2 December."
   },
   "fedCalendar": {
    "label": "Federal Reserve, FOMC meeting calendar",
@@ -6892,7 +6892,7 @@
       "daily",
       "day30"
      ],
-     "text": "Our view is neutral. November was a month for the big banks and Astra inside an index that mostly stood still, and local money paid for much of it. Before we call this a broad recovery we want to see the rest of the index join in and foreign money stay a net buyer for more than one week."
+     "text": "Our view is neutral. November was a month for the big banks and Astra inside an index where the typical stock did not move, and local money paid for much of it. Before we call this a broad recovery we want to see the rest of the index join in and foreign money stay a net buyer for more than one week."
     },
     {
      "type": "callout",
@@ -6977,7 +6977,7 @@
       {
        "state": "sorted",
        "title": "Lined up by what they did to the index",
-       "text": "Now sorted by the points each stock added to IHSG. The first few squares did almost all the work."
+       "text": "Now sorted by the points each stock added to IHSG. The first few squares did most of the work."
       },
       {
        "state": "leaders",
@@ -7078,7 +7078,7 @@
   {
    "id": "breadth",
    "nav": "Breadth and sectors",
-   "title": "Most of the index stood still",
+   "title": "The typical stock went nowhere",
    "blocks": [
     {
      "type": "paragraph",
@@ -7119,7 +7119,7 @@
   {
    "id": "flow",
    "nav": "Foreign flow",
-   "title": "Foreign money sold the month and bought two names",
+   "title": "Foreign money sold the month and put most of its buying into two names",
    "blocks": [
     {
      "type": "bigFigure",
@@ -7937,7 +7937,7 @@
    ]
   }
  ],
- "sourceIntro": "Primary sources first. Press reports only where two outlets agree, or named where only one carried the fact.",
+ "sourceIntro": "Primary sources first. Press reports only where two outlets agree, or named where only one carried the fact. Figures run to the 30 November close and were checked on 2 December.",
  "sourceGroups": [
   {
    "label": "IDX",
