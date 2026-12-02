@@ -1,534 +1,534 @@
 {
- "note": "US close-up for the November 2026 monthly, 30 October to 27 November. See scripts/build-us-2026-11.mjs for the method.",
+ "note": "US close-up for the November 2026 monthly, 30 October to 30 November. See scripts/build-us-2026-11.mjs for the method.",
  "basket": {
   "members": 503,
-  "priced": 346,
-  "coverage": 96,
-  "pct": -3.78,
-  "rose": 187,
-  "fell": 159,
+  "priced": 343,
+  "coverage": 95.9,
+  "pct": -3.09,
+  "rose": 181,
+  "fell": 162,
   "flat": 0,
-  "median": 0.91,
-  "equalWeight": -0.92,
+  "median": 0.49,
+  "equalWeight": -0.98,
   "sectors": [
+   {
+    "fund": "XLC",
+    "name": "Communication services",
+    "stocks": 15,
+    "held": 22,
+    "weight": 8.94,
+    "pct": 5.83,
+    "contrib": 0.52,
+    "top": [
+     {
+      "ticker": "GOOGL",
+      "weight": 4.93,
+      "pct": 5.18,
+      "contrib": 0.256
+     },
+     {
+      "ticker": "META",
+      "weight": 2.1,
+      "pct": 3,
+      "contrib": 0.063
+     },
+     {
+      "ticker": "NFLX",
+      "weight": 0.39,
+      "pct": -0.81,
+      "contrib": -0.003
+     },
+     {
+      "ticker": "DIS",
+      "weight": 0.29,
+      "pct": 15.91,
+      "contrib": 0.046
+     },
+     {
+      "ticker": "VZ",
+      "weight": 0.29,
+      "pct": 5.63,
+      "contrib": 0.016
+     }
+    ],
+    "topShare": 89.4
+   },
    {
     "fund": "XLY",
     "name": "Consumer discretionary",
-    "stocks": 28,
+    "stocks": 29,
     "held": 47,
-    "weight": 9.75,
-    "pct": 4.03,
-    "contrib": 0.39,
+    "weight": 9.8,
+    "pct": 5.27,
+    "contrib": 0.52,
     "top": [
      {
       "ticker": "AMZN",
       "weight": 4,
-      "pct": 5.73,
-      "contrib": 0.229
+      "pct": 7.65,
+      "contrib": 0.306
      },
      {
       "ticker": "TSLA",
       "weight": 2.43,
-      "pct": 0.05,
-      "contrib": 0.001
+      "pct": 3.48,
+      "contrib": 0.085
      },
      {
       "ticker": "HD",
       "weight": 0.51,
-      "pct": 10.01,
-      "contrib": 0.051
+      "pct": 7.93,
+      "contrib": 0.04
      },
      {
       "ticker": "MCD",
       "weight": 0.28,
-      "pct": 9.49,
-      "contrib": 0.027
+      "pct": 7.86,
+      "contrib": 0.022
      },
      {
       "ticker": "TJX",
       "weight": 0.24,
-      "pct": 2.47,
-      "contrib": 0.006
+      "pct": -1.11,
+      "contrib": -0.003
      }
     ],
-    "topShare": 76.5
+    "topShare": 76.2
    },
    {
     "fund": "XLP",
     "name": "Consumer staples",
-    "stocks": 22,
+    "stocks": 21,
     "held": 33,
-    "weight": 5.52,
-    "pct": 3.96,
-    "contrib": 0.22,
+    "weight": 5.49,
+    "pct": 2.17,
+    "contrib": 0.12,
     "top": [
      {
       "ticker": "WMT",
       "weight": 1.51,
-      "pct": 7.79,
-      "contrib": 0.117
+      "pct": 5.28,
+      "contrib": 0.08
      },
      {
       "ticker": "COST",
       "weight": 0.69,
-      "pct": 8.45,
-      "contrib": 0.058
+      "pct": 6.66,
+      "contrib": 0.046
      },
      {
       "ticker": "KO",
       "weight": 0.62,
-      "pct": 3.53,
-      "contrib": 0.022
+      "pct": 1.98,
+      "contrib": 0.012
      },
      {
       "ticker": "PG",
       "weight": 0.58,
-      "pct": 6.99,
-      "contrib": 0.04
+      "pct": 7.05,
+      "contrib": 0.041
      },
      {
       "ticker": "PM",
       "weight": 0.5,
-      "pct": -10.05,
-      "contrib": -0.05
+      "pct": -12.37,
+      "contrib": -0.062
      }
     ],
-    "topShare": 70.6
+    "topShare": 71.1
    },
    {
     "fund": "XLRE",
     "name": "Real estate",
-    "stocks": 15,
+    "stocks": 14,
     "held": 30,
-    "weight": 1.53,
-    "pct": 1.78,
-    "contrib": 0.03,
+    "weight": 1.49,
+    "pct": 0.86,
+    "contrib": 0.01,
     "top": [
      {
       "ticker": "WELL",
-      "weight": 0.26,
-      "pct": 6.43,
-      "contrib": 0.017
+      "weight": 0.27,
+      "pct": 4.58,
+      "contrib": 0.012
      },
      {
       "ticker": "PLD",
       "weight": 0.19,
-      "pct": -0.8,
+      "pct": -1.02,
       "contrib": -0.002
      },
      {
       "ticker": "EQIX",
       "weight": 0.15,
-      "pct": -2.84,
-      "contrib": -0.004
+      "pct": -3,
+      "contrib": -0.005
      },
      {
       "ticker": "AMT",
       "weight": 0.13,
-      "pct": -1.52,
+      "pct": -1.71,
       "contrib": -0.002
      },
      {
       "ticker": "SPG",
       "weight": 0.11,
-      "pct": 8.05,
-      "contrib": 0.009
+      "pct": 7.11,
+      "contrib": 0.008
      }
     ],
-    "topShare": 55.4
-   },
-   {
-    "fund": "XLC",
-    "name": "Communication services",
-    "stocks": 16,
-    "held": 22,
-    "weight": 8.95,
-    "pct": 1.74,
-    "contrib": 0.16,
-    "top": [
-     {
-      "ticker": "GOOGL",
-      "weight": 4.93,
-      "pct": -1.91,
-      "contrib": -0.094
-     },
-     {
-      "ticker": "META",
-      "weight": 2.1,
-      "pct": 2.27,
-      "contrib": 0.048
-     },
-     {
-      "ticker": "NFLX",
-      "weight": 0.39,
-      "pct": -1.85,
-      "contrib": -0.007
-     },
-     {
-      "ticker": "DIS",
-      "weight": 0.29,
-      "pct": 14.69,
-      "contrib": 0.043
-     },
-     {
-      "ticker": "VZ",
-      "weight": 0.29,
-      "pct": 6.28,
-      "contrib": 0.018
-     }
-    ],
-    "topShare": 89.2
+    "topShare": 56.9
    },
    {
     "fund": "XLF",
     "name": "Financials",
     "stocks": 58,
     "held": 76,
-    "weight": 11.78,
-    "pct": 0.79,
-    "contrib": 0.09,
+    "weight": 11.8,
+    "pct": 0.36,
+    "contrib": 0.04,
     "top": [
      {
       "ticker": "JPM",
       "weight": 1.38,
-      "pct": -4.18,
-      "contrib": -0.058
+      "pct": -4.37,
+      "contrib": -0.06
      },
      {
       "ticker": "BRK.B",
       "weight": 1.17,
-      "pct": 7.06,
-      "contrib": 0.083
+      "pct": 5.83,
+      "contrib": 0.068
      },
      {
       "ticker": "V",
       "weight": 1.1,
-      "pct": 3.86,
-      "contrib": 0.042
+      "pct": 3.67,
+      "contrib": 0.04
      },
      {
       "ticker": "MA",
       "weight": 0.85,
-      "pct": 4.54,
-      "contrib": 0.039
+      "pct": 4.04,
+      "contrib": 0.034
      },
      {
       "ticker": "BAC",
       "weight": 0.53,
-      "pct": -1.88,
-      "contrib": -0.01
+      "pct": -2.74,
+      "contrib": -0.015
      },
      {
       "ticker": "MS",
       "weight": 0.44,
-      "pct": -7.28,
-      "contrib": -0.032
+      "pct": -6.6,
+      "contrib": -0.029
      },
      {
       "ticker": "GS",
       "weight": 0.4,
-      "pct": -9.13,
-      "contrib": -0.036
+      "pct": -7.16,
+      "contrib": -0.028
      },
      {
       "ticker": "WFC",
       "weight": 0.39,
-      "pct": -1.34,
-      "contrib": -0.005
+      "pct": -2.41,
+      "contrib": -0.009
      }
     ],
     "topShare": 53.1
-   },
-   {
-    "fund": "XLB",
-    "name": "Materials",
-    "stocks": 12,
-    "held": 24,
-    "weight": 1.43,
-    "pct": 0.25,
-    "contrib": 0,
-    "top": [
-     {
-      "ticker": "LIN",
-      "weight": 0.36,
-      "pct": 3.57,
-      "contrib": 0.013
-     },
-     {
-      "ticker": "NEM",
-      "weight": 0.17,
-      "pct": 0.24,
-      "contrib": 0
-     },
-     {
-      "ticker": "FCX",
-      "weight": 0.14,
-      "pct": -18.73,
-      "contrib": -0.026
-     },
-     {
-      "ticker": "ECL",
-      "weight": 0.13,
-      "pct": 2.87,
-      "contrib": 0.004
-     },
-     {
-      "ticker": "SHW",
-      "weight": 0.12,
-      "pct": 9.21,
-      "contrib": 0.011
-     }
-    ],
-    "topShare": 64.6
    },
    {
     "fund": "XLU",
     "name": "Utilities",
     "stocks": 20,
     "held": 31,
-    "weight": 1.77,
-    "pct": -0.08,
-    "contrib": 0,
+    "weight": 1.78,
+    "pct": -0.38,
+    "contrib": -0.01,
     "top": [
      {
       "ticker": "NEE",
       "weight": 0.27,
-      "pct": 1.48,
+      "pct": 1.54,
       "contrib": 0.004
      },
      {
       "ticker": "SO",
       "weight": 0.17,
-      "pct": 1.42,
-      "contrib": 0.002
+      "pct": 0.74,
+      "contrib": 0.001
      },
      {
       "ticker": "DUK",
       "weight": 0.15,
-      "pct": 3.55,
-      "contrib": 0.005
+      "pct": 2.74,
+      "contrib": 0.004
      },
      {
       "ticker": "CEG",
       "weight": 0.14,
-      "pct": -9.25,
-      "contrib": -0.013
+      "pct": -8.64,
+      "contrib": -0.012
      },
      {
       "ticker": "AEP",
       "weight": 0.11,
-      "pct": -1.95,
-      "contrib": -0.002
+      "pct": -2.45,
+      "contrib": -0.003
      },
      {
       "ticker": "D",
       "weight": 0.09,
-      "pct": 1.98,
+      "pct": 2.28,
       "contrib": 0.002
      }
     ],
     "topShare": 52.6
    },
    {
+    "fund": "XLB",
+    "name": "Materials",
+    "stocks": 11,
+    "held": 24,
+    "weight": 1.39,
+    "pct": -0.48,
+    "contrib": -0.01,
+    "top": [
+     {
+      "ticker": "LIN",
+      "weight": 0.36,
+      "pct": 3.13,
+      "contrib": 0.011
+     },
+     {
+      "ticker": "NEM",
+      "weight": 0.17,
+      "pct": -0.98,
+      "contrib": -0.002
+     },
+     {
+      "ticker": "FCX",
+      "weight": 0.14,
+      "pct": -18.83,
+      "contrib": -0.026
+     },
+     {
+      "ticker": "ECL",
+      "weight": 0.13,
+      "pct": 2.22,
+      "contrib": 0.003
+     },
+     {
+      "ticker": "SHW",
+      "weight": 0.12,
+      "pct": 8.1,
+      "contrib": 0.01
+     }
+    ],
+    "topShare": 66.5
+   },
+   {
+    "fund": "XLI",
+    "name": "Industrials",
+    "stocks": 55,
+    "held": 83,
+    "weight": 7.62,
+    "pct": -0.65,
+    "contrib": -0.05,
+    "top": [
+     {
+      "ticker": "GE",
+      "weight": 0.48,
+      "pct": 9.91,
+      "contrib": 0.048
+     },
+     {
+      "ticker": "CAT",
+      "weight": 0.44,
+      "pct": -8.1,
+      "contrib": -0.036
+     },
+     {
+      "ticker": "RTX",
+      "weight": 0.42,
+      "pct": -0.39,
+      "contrib": -0.002
+     },
+     {
+      "ticker": "GEV",
+      "weight": 0.35,
+      "pct": -9.51,
+      "contrib": -0.033
+     },
+     {
+      "ticker": "DE",
+      "weight": 0.28,
+      "pct": -2.45,
+      "contrib": -0.007
+     },
+     {
+      "ticker": "UNP",
+      "weight": 0.28,
+      "pct": -1.62,
+      "contrib": -0.005
+     },
+     {
+      "ticker": "LMT",
+      "weight": 0.23,
+      "pct": -4.13,
+      "contrib": -0.009
+     },
+     {
+      "ticker": "ETN",
+      "weight": 0.22,
+      "pct": -10.68,
+      "contrib": -0.024
+     },
+     {
+      "ticker": "BA",
+      "weight": 0.21,
+      "pct": -0.31,
+      "contrib": -0.001
+     },
+     {
+      "ticker": "UBER",
+      "weight": 0.21,
+      "pct": 0.9,
+      "contrib": 0.002
+     }
+    ],
+    "topShare": 40.8
+   },
+   {
     "fund": "XLV",
     "name": "Health care",
     "stocks": 44,
     "held": 60,
-    "weight": 10.24,
-    "pct": -0.73,
-    "contrib": -0.08,
+    "weight": 10.25,
+    "pct": -1.06,
+    "contrib": -0.11,
     "top": [
      {
       "ticker": "LLY",
-      "weight": 1.94,
-      "pct": -1.77,
-      "contrib": -0.034
+      "weight": 1.95,
+      "pct": -1.64,
+      "contrib": -0.032
      },
      {
       "ticker": "JNJ",
       "weight": 1.01,
-      "pct": 0.85,
-      "contrib": 0.009
+      "pct": -0.82,
+      "contrib": -0.008
      },
      {
       "ticker": "ABBV",
       "weight": 0.8,
-      "pct": -1.02,
-      "contrib": -0.008
+      "pct": -1.29,
+      "contrib": -0.01
      },
      {
       "ticker": "MRK",
       "weight": 0.57,
-      "pct": -5.48,
-      "contrib": -0.031
+      "pct": -4.92,
+      "contrib": -0.028
      },
      {
       "ticker": "UNH",
       "weight": 0.56,
-      "pct": -13.65,
-      "contrib": -0.077
+      "pct": -12.74,
+      "contrib": -0.072
      },
      {
       "ticker": "TMO",
       "weight": 0.4,
-      "pct": -2,
-      "contrib": -0.008
+      "pct": -1.31,
+      "contrib": -0.005
      }
     ],
     "topShare": 51.6
    },
    {
-    "fund": "XLI",
-    "name": "Industrials",
-    "stocks": 56,
-    "held": 83,
-    "weight": 7.65,
-    "pct": -1.61,
-    "contrib": -0.12,
-    "top": [
-     {
-      "ticker": "GE",
-      "weight": 0.48,
-      "pct": 7.34,
-      "contrib": 0.035
-     },
-     {
-      "ticker": "CAT",
-      "weight": 0.44,
-      "pct": -9.8,
-      "contrib": -0.043
-     },
-     {
-      "ticker": "RTX",
-      "weight": 0.41,
-      "pct": -0.66,
-      "contrib": -0.003
-     },
-     {
-      "ticker": "GEV",
-      "weight": 0.35,
-      "pct": -14.29,
-      "contrib": -0.05
-     },
-     {
-      "ticker": "DE",
-      "weight": 0.28,
-      "pct": -3.14,
-      "contrib": -0.009
-     },
-     {
-      "ticker": "UNP",
-      "weight": 0.28,
-      "pct": -2.01,
-      "contrib": -0.006
-     },
-     {
-      "ticker": "LMT",
-      "weight": 0.23,
-      "pct": -4.88,
-      "contrib": -0.011
-     },
-     {
-      "ticker": "ETN",
-      "weight": 0.22,
-      "pct": -11.91,
-      "contrib": -0.026
-     },
-     {
-      "ticker": "BA",
-      "weight": 0.21,
-      "pct": -2.51,
-      "contrib": -0.005
-     },
-     {
-      "ticker": "UBER",
-      "weight": 0.21,
-      "pct": 2.11,
-      "contrib": 0.004
-     }
-    ],
-    "topShare": 40.6
-   },
-   {
     "fund": "XLK",
     "name": "Technology",
-    "stocks": 58,
+    "stocks": 59,
     "held": 76,
-    "weight": 37.54,
-    "pct": -10.62,
-    "contrib": -3.99,
+    "weight": 37.62,
+    "pct": -9.79,
+    "contrib": -3.68,
     "top": [
      {
       "ticker": "AAPL",
-      "weight": 7.71,
-      "pct": 4.04,
-      "contrib": 0.311
+      "weight": 7.72,
+      "pct": 2.72,
+      "contrib": 0.21
      },
      {
       "ticker": "NVDA",
       "weight": 7.61,
-      "pct": -26.46,
-      "contrib": -2.013
+      "pct": -25.45,
+      "contrib": -1.938
      },
      {
       "ticker": "MSFT",
       "weight": 5.97,
-      "pct": -5.57,
-      "contrib": -0.332
+      "pct": -6.65,
+      "contrib": -0.397
      },
      {
       "ticker": "AVGO",
       "weight": 2.4,
-      "pct": -4.21,
-      "contrib": -0.101
+      "pct": -0.55,
+      "contrib": -0.013
      },
      {
       "ticker": "MU",
       "weight": 1.55,
-      "pct": -26.88,
-      "contrib": -0.415
+      "pct": -21.96,
+      "contrib": -0.34
      }
     ],
-    "topShare": 67.2
+    "topShare": 67.1
    },
    {
     "fund": "XLE",
     "name": "Energy",
     "stocks": 17,
     "held": 21,
-    "weight": 3.82,
-    "pct": -12.66,
-    "contrib": -0.48,
+    "weight": 3.83,
+    "pct": -11.82,
+    "contrib": -0.45,
     "top": [
      {
       "ticker": "XOM",
       "weight": 1.18,
-      "pct": -14.46,
-      "contrib": -0.17
+      "pct": -13.75,
+      "contrib": -0.162
      },
      {
       "ticker": "CVX",
       "weight": 0.71,
-      "pct": -9.8,
-      "contrib": -0.069
+      "pct": -9.99,
+      "contrib": -0.071
      },
      {
       "ticker": "COP",
       "weight": 0.28,
-      "pct": -11.19,
-      "contrib": -0.031
+      "pct": -10.1,
+      "contrib": -0.028
      },
      {
       "ticker": "MPC",
       "weight": 0.19,
-      "pct": -19.1,
-      "contrib": -0.036
+      "pct": -16.43,
+      "contrib": -0.031
      },
      {
       "ticker": "VLO",
       "weight": 0.17,
-      "pct": -17.58,
-      "contrib": -0.03
+      "pct": -15.02,
+      "contrib": -0.026
      }
     ],
     "topShare": 66
@@ -536,1242 +536,1179 @@
   ],
   "stocks": [
    {
-    "ticker": "AAPL",
-    "fund": "XLK",
-    "weight": 7.709,
-    "pct": 4.04,
-    "contrib": 0.311
-   },
-   {
     "ticker": "AMZN",
     "fund": "XLY",
-    "weight": 4,
-    "pct": 5.73,
-    "contrib": 0.229
+    "weight": 4.004,
+    "pct": 7.65,
+    "contrib": 0.306
    },
    {
-    "ticker": "WMT",
-    "fund": "XLP",
-    "weight": 1.508,
-    "pct": 7.79,
+    "ticker": "AAPL",
+    "fund": "XLK",
+    "weight": 7.716,
+    "pct": 2.72,
+    "contrib": 0.21
+   },
+   {
+    "ticker": "GOOGL",
+    "fund": "XLC",
+    "weight": 2.538,
+    "pct": 5.47,
+    "contrib": 0.139
+   },
+   {
+    "ticker": "GOOG",
+    "fund": "XLC",
+    "weight": 2.391,
+    "pct": 4.87,
     "contrib": 0.117
    },
    {
-    "ticker": "BRK.B",
-    "fund": "XLF",
-    "weight": 1.172,
-    "pct": 7.06,
-    "contrib": 0.083
+    "ticker": "TSLA",
+    "fund": "XLY",
+    "weight": 2.435,
+    "pct": 3.48,
+    "contrib": 0.085
    },
    {
     "ticker": "APP",
     "fund": "XLC",
     "weight": 0.106,
-    "pct": 74.71,
-    "contrib": 0.079
+    "pct": 78.95,
+    "contrib": 0.084
    },
    {
-    "ticker": "COST",
+    "ticker": "WMT",
     "fund": "XLP",
-    "weight": 0.69,
-    "pct": 8.45,
-    "contrib": 0.058
+    "weight": 1.51,
+    "pct": 5.28,
+    "contrib": 0.08
    },
    {
-    "ticker": "HD",
-    "fund": "XLY",
-    "weight": 0.506,
-    "pct": 10.01,
-    "contrib": 0.051
+    "ticker": "BRK.B",
+    "fund": "XLF",
+    "weight": 1.173,
+    "pct": 5.83,
+    "contrib": 0.068
    },
    {
     "ticker": "META",
     "fund": "XLC",
-    "weight": 2.096,
-    "pct": 2.27,
+    "weight": 2.098,
+    "pct": 3,
+    "contrib": 0.063
+   },
+   {
+    "ticker": "GE",
+    "fund": "XLI",
+    "weight": 0.48,
+    "pct": 9.91,
+    "contrib": 0.048
+   },
+   {
+    "ticker": "PANW",
+    "fund": "XLK",
+    "weight": 0.463,
+    "pct": 10.41,
     "contrib": 0.048
    },
    {
     "ticker": "DIS",
     "fund": "XLC",
     "weight": 0.292,
-    "pct": 14.69,
-    "contrib": 0.043
+    "pct": 15.91,
+    "contrib": 0.046
    },
    {
-    "ticker": "V",
-    "fund": "XLF",
-    "weight": 1.098,
-    "pct": 3.86,
-    "contrib": 0.042
+    "ticker": "COST",
+    "fund": "XLP",
+    "weight": 0.691,
+    "pct": 6.66,
+    "contrib": 0.046
    },
    {
     "ticker": "PG",
     "fund": "XLP",
-    "weight": 0.576,
-    "pct": 6.99,
+    "weight": 0.577,
+    "pct": 7.05,
+    "contrib": 0.041
+   },
+   {
+    "ticker": "V",
+    "fund": "XLF",
+    "weight": 1.099,
+    "pct": 3.67,
+    "contrib": 0.04
+   },
+   {
+    "ticker": "HD",
+    "fund": "XLY",
+    "weight": 0.506,
+    "pct": 7.93,
     "contrib": 0.04
    },
    {
     "ticker": "MA",
     "fund": "XLF",
-    "weight": 0.849,
-    "pct": 4.54,
-    "contrib": 0.039
+    "weight": 0.85,
+    "pct": 4.04,
+    "contrib": 0.034
    },
    {
-    "ticker": "GE",
-    "fund": "XLI",
-    "weight": 0.48,
-    "pct": 7.34,
-    "contrib": 0.035
-   },
-   {
-    "ticker": "MCD",
-    "fund": "XLY",
-    "weight": 0.28,
-    "pct": 9.49,
-    "contrib": 0.027
-   },
-   {
-    "ticker": "SYK",
-    "fund": "XLV",
-    "weight": 0.171,
-    "pct": 14.53,
-    "contrib": 0.025
-   },
-   {
-    "ticker": "QCOM",
+    "ticker": "ANET",
     "fund": "XLK",
-    "weight": 0.271,
-    "pct": 8.79,
-    "contrib": 0.024
+    "weight": 0.329,
+    "pct": 7.86,
+    "contrib": 0.026
    },
    {
     "ticker": "LOW",
     "fund": "XLY",
     "weight": 0.181,
-    "pct": 13.1,
+    "pct": 13.2,
     "contrib": 0.024
+   },
+   {
+    "ticker": "MCD",
+    "fund": "XLY",
+    "weight": 0.281,
+    "pct": 7.86,
+    "contrib": 0.022
    },
    {
     "ticker": "TMUS",
     "fund": "XLC",
     "weight": 0.255,
-    "pct": 8.79,
-    "contrib": 0.022
+    "pct": 8.09,
+    "contrib": 0.021
    },
    {
-    "ticker": "KO",
-    "fund": "XLP",
-    "weight": 0.623,
-    "pct": 3.53,
-    "contrib": 0.022
+    "ticker": "SYK",
+    "fund": "XLV",
+    "weight": 0.171,
+    "pct": 11.97,
+    "contrib": 0.02
    },
    {
     "ticker": "IDXX",
     "fund": "XLV",
     "weight": 0.067,
-    "pct": 30.48,
-    "contrib": 0.02
+    "pct": 28.67,
+    "contrib": 0.019
    },
    {
     "ticker": "T",
     "fund": "XLC",
     "weight": 0.222,
-    "pct": 8.41,
-    "contrib": 0.019
+    "pct": 7.89,
+    "contrib": 0.018
    },
    {
     "ticker": "VZ",
     "fund": "XLC",
-    "weight": 0.285,
-    "pct": 6.28,
-    "contrib": 0.018
-   },
-   {
-    "ticker": "WELL",
-    "fund": "XLRE",
-    "weight": 0.265,
-    "pct": 6.43,
-    "contrib": 0.017
-   },
-   {
-    "ticker": "CMCSA",
-    "fund": "XLC",
-    "weight": 0.127,
-    "pct": 12.32,
+    "weight": 0.286,
+    "pct": 5.63,
     "contrib": 0.016
    },
    {
     "ticker": "SCHW",
     "fund": "XLF",
     "weight": 0.234,
-    "pct": 6.83,
-    "contrib": 0.016
-   },
-   {
-    "ticker": "ADP",
-    "fund": "XLI",
-    "weight": 0.179,
-    "pct": 8.71,
-    "contrib": 0.016
-   },
-   {
-    "ticker": "PEP",
-    "fund": "XLP",
-    "weight": 0.288,
-    "pct": 5.29,
+    "pct": 6.55,
     "contrib": 0.015
-   },
-   {
-    "ticker": "MSI",
-    "fund": "XLK",
-    "weight": 0.125,
-    "pct": 10.84,
-    "contrib": 0.014
    },
    {
     "ticker": "MCK",
     "fund": "XLV",
     "weight": 0.177,
-    "pct": 8.15,
+    "pct": 8.25,
+    "contrib": 0.015
+   },
+   {
+    "ticker": "TTWO",
+    "fund": "XLC",
+    "weight": 0.055,
+    "pct": 24.95,
     "contrib": 0.014
    },
    {
-    "ticker": "LIN",
-    "fund": "XLB",
-    "weight": 0.363,
-    "pct": 3.57,
+    "ticker": "HWM",
+    "fund": "XLI",
+    "weight": 0.122,
+    "pct": 11.08,
+    "contrib": 0.014
+   },
+   {
+    "ticker": "MSI",
+    "fund": "XLK",
+    "weight": 0.125,
+    "pct": 11.23,
+    "contrib": 0.014
+   },
+   {
+    "ticker": "MRNA",
+    "fund": "XLV",
+    "weight": 0.138,
+    "pct": 9.96,
+    "contrib": 0.014
+   },
+   {
+    "ticker": "CMCSA",
+    "fund": "XLC",
+    "weight": 0.127,
+    "pct": 10.25,
     "contrib": 0.013
    },
    {
-    "ticker": "MRSH",
-    "fund": "XLF",
-    "weight": 0.147,
-    "pct": 8.68,
+    "ticker": "ADP",
+    "fund": "XLI",
+    "weight": 0.179,
+    "pct": 7.26,
     "contrib": 0.013
    },
    {
     "ticker": "MMM",
     "fund": "XLI",
     "weight": 0.139,
-    "pct": 9.69,
-    "contrib": 0.013
+    "pct": 9.01,
+    "contrib": 0.012
    },
    {
-    "ticker": "TTWO",
-    "fund": "XLC",
-    "weight": 0.055,
-    "pct": 21.06,
+    "ticker": "KO",
+    "fund": "XLP",
+    "weight": 0.624,
+    "pct": 1.98,
     "contrib": 0.012
    },
    {
     "ticker": "TGT",
     "fund": "XLP",
     "weight": 0.108,
-    "pct": 11.39,
+    "pct": 10.76,
     "contrib": 0.012
    },
    {
-    "ticker": "GILD",
-    "fund": "XLV",
-    "weight": 0.326,
-    "pct": 3.7,
+    "ticker": "WELL",
+    "fund": "XLRE",
+    "weight": 0.265,
+    "pct": 4.58,
     "contrib": 0.012
+   },
+   {
+    "ticker": "LIN",
+    "fund": "XLB",
+    "weight": 0.364,
+    "pct": 3.13,
+    "contrib": 0.011
    },
    {
     "ticker": "CAH",
     "fund": "XLV",
     "weight": 0.089,
-    "pct": 12.93,
-    "contrib": 0.012
+    "pct": 12.11,
+    "contrib": 0.011
    },
    {
     "ticker": "EW",
     "fund": "XLV",
-    "weight": 0.081,
-    "pct": 15.2,
-    "contrib": 0.012
+    "weight": 0.082,
+    "pct": 14.05,
+    "contrib": 0.011
    },
    {
     "ticker": "SHW",
     "fund": "XLB",
     "weight": 0.124,
-    "pct": 9.21,
-    "contrib": 0.011
+    "pct": 8.1,
+    "contrib": 0.01
    },
    {
-    "ticker": "HWM",
-    "fund": "XLI",
-    "weight": 0.122,
-    "pct": 9.13,
-    "contrib": 0.011
+    "ticker": "MRSH",
+    "fund": "XLF",
+    "weight": 0.147,
+    "pct": 7.04,
+    "contrib": 0.01
    },
    {
-    "ticker": "ANET",
+    "ticker": "QCOM",
     "fund": "XLK",
-    "weight": 0.328,
-    "pct": 3.48,
-    "contrib": 0.011
-   },
-   {
-    "ticker": "CMG",
-    "fund": "XLY",
-    "weight": 0.062,
-    "pct": 17.03,
-    "contrib": 0.011
-   },
-   {
-    "ticker": "CB",
-    "fund": "XLF",
-    "weight": 0.214,
-    "pct": 4.64,
+    "weight": 0.272,
+    "pct": 3.6,
     "contrib": 0.01
    },
    {
-    "ticker": "REGN",
-    "fund": "XLV",
-    "weight": 0.145,
-    "pct": 6.92,
+    "ticker": "COHR",
+    "fund": "XLK",
+    "weight": 0.064,
+    "pct": 15.37,
     "contrib": 0.01
    },
    {
-    "ticker": "ORLY",
-    "fund": "XLY",
-    "weight": 0.109,
-    "pct": 9.26,
+    "ticker": "PEP",
+    "fund": "XLP",
+    "weight": 0.288,
+    "pct": 3.53,
     "contrib": 0.01
-   },
-   {
-    "ticker": "ABNB",
-    "fund": "XLY",
-    "weight": 0.107,
-    "pct": 8.98,
-    "contrib": 0.01
-   },
-   {
-    "ticker": "AON",
-    "fund": "XLF",
-    "weight": 0.105,
-    "pct": 8.32,
-    "contrib": 0.009
-   },
-   {
-    "ticker": "FISV",
-    "fund": "XLF",
-    "weight": 0.041,
-    "pct": 22.93,
-    "contrib": 0.009
-   },
-   {
-    "ticker": "SPG",
-    "fund": "XLRE",
-    "weight": 0.108,
-    "pct": 8.05,
-    "contrib": 0.009
-   },
-   {
-    "ticker": "JNJ",
-    "fund": "XLV",
-    "weight": 1.012,
-    "pct": 0.85,
-    "contrib": 0.009
-   },
-   {
-    "ticker": "HCA",
-    "fund": "XLV",
-    "weight": 0.152,
-    "pct": 5.87,
-    "contrib": 0.009
-   },
-   {
-    "ticker": "BDX",
-    "fund": "XLV",
-    "weight": 0.083,
-    "pct": 10.86,
-    "contrib": 0.009
    },
    {
     "ticker": "SBUX",
     "fund": "XLY",
     "weight": 0.182,
-    "pct": 4.95,
+    "pct": 5.39,
+    "contrib": 0.01
+   },
+   {
+    "ticker": "CMG",
+    "fund": "XLY",
+    "weight": 0.062,
+    "pct": 16.71,
+    "contrib": 0.01
+   },
+   {
+    "ticker": "FTNT",
+    "fund": "XLK",
+    "weight": 0.154,
+    "pct": 6.13,
     "contrib": 0.009
    },
    {
     "ticker": "MAR",
     "fund": "XLY",
     "weight": 0.158,
-    "pct": 5.44,
+    "pct": 5.42,
     "contrib": 0.009
    },
    {
-    "ticker": "ICE",
-    "fund": "XLF",
-    "weight": 0.145,
-    "pct": 5.71,
-    "contrib": 0.008
-   },
-   {
-    "ticker": "WM",
-    "fund": "XLI",
-    "weight": 0.143,
-    "pct": 5.59,
-    "contrib": 0.008
-   },
-   {
-    "ticker": "CRH",
-    "fund": "XLB",
-    "weight": 0.093,
-    "pct": 8.04,
-    "contrib": 0.007
-   },
-   {
-    "ticker": "CHTR",
-    "fund": "XLC",
-    "weight": 0.02,
-    "pct": 38.01,
-    "contrib": 0.007
-   },
-   {
-    "ticker": "PGR",
-    "fund": "XLF",
-    "weight": 0.206,
-    "pct": 3.4,
-    "contrib": 0.007
-   },
-   {
-    "ticker": "PCAR",
-    "fund": "XLI",
-    "weight": 0.083,
-    "pct": 7.91,
-    "contrib": 0.007
-   },
-   {
-    "ticker": "HONA",
-    "fund": "XLI",
-    "weight": 0.075,
-    "pct": 8.73,
-    "contrib": 0.007
-   },
-   {
-    "ticker": "FERG",
-    "fund": "XLI",
-    "weight": 0.071,
-    "pct": 9.73,
-    "contrib": 0.007
-   },
-   {
-    "ticker": "AMGN",
-    "fund": "XLV",
-    "weight": 0.388,
-    "pct": 1.73,
-    "contrib": 0.007
-   },
-   {
-    "ticker": "COR",
-    "fund": "XLV",
-    "weight": 0.097,
-    "pct": 7.1,
-    "contrib": 0.007
-   },
-   {
-    "ticker": "BSX",
-    "fund": "XLV",
-    "weight": 0.094,
-    "pct": 7.79,
-    "contrib": 0.007
-   },
-   {
-    "ticker": "AJG",
-    "fund": "XLF",
-    "weight": 0.109,
-    "pct": 5.95,
-    "contrib": 0.006
-   },
-   {
-    "ticker": "APO",
-    "fund": "XLF",
-    "weight": 0.105,
-    "pct": 6.16,
-    "contrib": 0.006
-   },
-   {
-    "ticker": "CPAY",
-    "fund": "XLF",
-    "weight": 0.039,
-    "pct": 14.31,
-    "contrib": 0.006
-   },
-   {
-    "ticker": "MDLZ",
-    "fund": "XLP",
-    "weight": 0.127,
-    "pct": 4.36,
-    "contrib": 0.006
-   },
-   {
-    "ticker": "GEHC",
-    "fund": "XLV",
-    "weight": 0.053,
-    "pct": 10.51,
-    "contrib": 0.006
-   },
-   {
-    "ticker": "TJX",
+    "ticker": "ABNB",
     "fund": "XLY",
-    "weight": 0.239,
-    "pct": 2.47,
-    "contrib": 0.006
+    "weight": 0.108,
+    "pct": 8.35,
+    "contrib": 0.009
    },
    {
-    "ticker": "AZO",
-    "fund": "XLY",
-    "weight": 0.079,
-    "pct": 7.24,
-    "contrib": 0.006
-   },
-   {
-    "ticker": "BLK",
+    "ticker": "CB",
     "fund": "XLF",
-    "weight": 0.273,
-    "pct": 1.69,
-    "contrib": 0.005
+    "weight": 0.214,
+    "pct": 3.6,
+    "contrib": 0.008
    },
    {
     "ticker": "CME",
     "fund": "XLF",
     "weight": 0.167,
-    "pct": 3.29,
-    "contrib": 0.005
+    "pct": 4.63,
+    "contrib": 0.008
    },
    {
-    "ticker": "ALL",
+    "ticker": "ICE",
     "fund": "XLF",
-    "weight": 0.099,
-    "pct": 4.86,
-    "contrib": 0.005
+    "weight": 0.145,
+    "pct": 5.51,
+    "contrib": 0.008
    },
    {
-    "ticker": "WTW",
+    "ticker": "MPWR",
+    "fund": "XLK",
+    "weight": 0.091,
+    "pct": 8.6,
+    "contrib": 0.008
+   },
+   {
+    "ticker": "SPG",
+    "fund": "XLRE",
+    "weight": 0.108,
+    "pct": 7.11,
+    "contrib": 0.008
+   },
+   {
+    "ticker": "GILD",
+    "fund": "XLV",
+    "weight": 0.326,
+    "pct": 2.57,
+    "contrib": 0.008
+   },
+   {
+    "ticker": "BDX",
+    "fund": "XLV",
+    "weight": 0.083,
+    "pct": 9.56,
+    "contrib": 0.008
+   },
+   {
+    "ticker": "ORLY",
+    "fund": "XLY",
+    "weight": 0.109,
+    "pct": 7.35,
+    "contrib": 0.008
+   },
+   {
+    "ticker": "AON",
     "fund": "XLF",
-    "weight": 0.046,
-    "pct": 10.92,
-    "contrib": 0.005
+    "weight": 0.105,
+    "pct": 6.43,
+    "contrib": 0.007
+   },
+   {
+    "ticker": "APO",
+    "fund": "XLF",
+    "weight": 0.105,
+    "pct": 6.68,
+    "contrib": 0.007
+   },
+   {
+    "ticker": "FISV",
+    "fund": "XLF",
+    "weight": 0.041,
+    "pct": 17.13,
+    "contrib": 0.007
+   },
+   {
+    "ticker": "WM",
+    "fund": "XLI",
+    "weight": 0.143,
+    "pct": 4.99,
+    "contrib": 0.007
+   },
+   {
+    "ticker": "REGN",
+    "fund": "XLV",
+    "weight": 0.145,
+    "pct": 4.5,
+    "contrib": 0.007
+   },
+   {
+    "ticker": "CRH",
+    "fund": "XLB",
+    "weight": 0.093,
+    "pct": 6.24,
+    "contrib": 0.006
+   },
+   {
+    "ticker": "AJG",
+    "fund": "XLF",
+    "weight": 0.109,
+    "pct": 5.13,
+    "contrib": 0.006
+   },
+   {
+    "ticker": "PH",
+    "fund": "XLI",
+    "weight": 0.175,
+    "pct": 3.45,
+    "contrib": 0.006
    },
    {
     "ticker": "UPS",
     "fund": "XLI",
     "weight": 0.125,
-    "pct": 4.05,
+    "pct": 4.91,
+    "contrib": 0.006
+   },
+   {
+    "ticker": "HCA",
+    "fund": "XLV",
+    "weight": 0.152,
+    "pct": 3.69,
+    "contrib": 0.006
+   },
+   {
+    "ticker": "BSX",
+    "fund": "XLV",
+    "weight": 0.094,
+    "pct": 6.72,
+    "contrib": 0.006
+   },
+   {
+    "ticker": "RCL",
+    "fund": "XLY",
+    "weight": 0.127,
+    "pct": 4.48,
+    "contrib": 0.006
+   },
+   {
+    "ticker": "WTW",
+    "fund": "XLF",
+    "weight": 0.046,
+    "pct": 9.78,
     "contrib": 0.005
    },
    {
-    "ticker": "CTAS",
-    "fund": "XLI",
-    "weight": 0.134,
-    "pct": 3.99,
+    "ticker": "CPAY",
+    "fund": "XLF",
+    "weight": 0.04,
+    "pct": 13.01,
     "contrib": 0.005
    },
    {
     "ticker": "HON",
     "fund": "XLI",
     "weight": 0.107,
-    "pct": 4.65,
+    "pct": 4.51,
     "contrib": 0.005
    },
    {
     "ticker": "GWW",
     "fund": "XLI",
     "weight": 0.098,
-    "pct": 5.35,
+    "pct": 5.39,
     "contrib": 0.005
    },
    {
-    "ticker": "DAL",
+    "ticker": "PCAR",
     "fund": "XLI",
-    "weight": 0.081,
-    "pct": 5.83,
-    "contrib": 0.005
-   },
-   {
-    "ticker": "HPQ",
-    "fund": "XLK",
-    "weight": 0.04,
-    "pct": 11.71,
-    "contrib": 0.005
-   },
-   {
-    "ticker": "CL",
-    "fund": "XLP",
-    "weight": 0.117,
-    "pct": 4.69,
-    "contrib": 0.005
-   },
-   {
-    "ticker": "O",
-    "fund": "XLRE",
     "weight": 0.083,
-    "pct": 6.29,
+    "pct": 5.53,
     "contrib": 0.005
    },
    {
-    "ticker": "CBRE",
-    "fund": "XLRE",
-    "weight": 0.057,
-    "pct": 8.5,
+    "ticker": "HONA",
+    "fund": "XLI",
+    "weight": 0.075,
+    "pct": 6.87,
     "contrib": 0.005
    },
    {
-    "ticker": "DUK",
-    "fund": "XLU",
-    "weight": 0.153,
-    "pct": 3.55,
+    "ticker": "FERG",
+    "fund": "XLI",
+    "weight": 0.071,
+    "pct": 7.23,
     "contrib": 0.005
    },
    {
-    "ticker": "ABT",
+    "ticker": "COR",
     "fund": "XLV",
-    "weight": 0.283,
-    "pct": 1.76,
+    "weight": 0.097,
+    "pct": 5.44,
     "contrib": 0.005
    },
    {
-    "ticker": "YUM",
-    "fund": "XLY",
-    "weight": 0.064,
-    "pct": 7.45,
+    "ticker": "GEHC",
+    "fund": "XLV",
+    "weight": 0.053,
+    "pct": 8.66,
     "contrib": 0.005
    },
    {
-    "ticker": "ECL",
-    "fund": "XLB",
-    "weight": 0.131,
-    "pct": 2.87,
+    "ticker": "BLK",
+    "fund": "XLF",
+    "weight": 0.273,
+    "pct": 1.42,
     "contrib": 0.004
    },
    {
     "ticker": "BX",
     "fund": "XLF",
     "weight": 0.137,
-    "pct": 2.91,
+    "pct": 2.7,
     "contrib": 0.004
    },
    {
-    "ticker": "UBER",
+    "ticker": "CBOE",
+    "fund": "XLF",
+    "weight": 0.054,
+    "pct": 6.89,
+    "contrib": 0.004
+   },
+   {
+    "ticker": "CTAS",
     "fund": "XLI",
-    "weight": 0.205,
-    "pct": 2.11,
+    "weight": 0.134,
+    "pct": 2.72,
     "contrib": 0.004
    },
    {
     "ticker": "RSG",
     "fund": "XLI",
-    "weight": 0.114,
-    "pct": 3.78,
+    "weight": 0.115,
+    "pct": 3.15,
     "contrib": 0.004
    },
    {
-    "ticker": "WAB",
+    "ticker": "DAL",
     "fund": "XLI",
-    "weight": 0.072,
-    "pct": 5.92,
+    "weight": 0.081,
+    "pct": 4.59,
     "contrib": 0.004
    },
    {
-    "ticker": "CPRT",
-    "fund": "XLI",
-    "weight": 0.043,
-    "pct": 10.19,
-    "contrib": 0.004
-   },
-   {
-    "ticker": "FTNT",
-    "fund": "XLK",
-    "weight": 0.154,
-    "pct": 2.5,
-    "contrib": 0.004
-   },
-   {
-    "ticker": "MPWR",
-    "fund": "XLK",
-    "weight": 0.091,
-    "pct": 4.41,
-    "contrib": 0.004
-   },
-   {
-    "ticker": "COHR",
-    "fund": "XLK",
-    "weight": 0.064,
-    "pct": 6.4,
-    "contrib": 0.004
-   },
-   {
-    "ticker": "DLTR",
+    "ticker": "CL",
     "fund": "XLP",
-    "weight": 0.038,
-    "pct": 10.95,
+    "weight": 0.117,
+    "pct": 3.58,
     "contrib": 0.004
    },
    {
-    "ticker": "HSY",
+    "ticker": "MDLZ",
     "fund": "XLP",
-    "weight": 0.037,
-    "pct": 10.36,
-    "contrib": 0.004
-   },
-   {
-    "ticker": "KHC",
-    "fund": "XLP",
-    "weight": 0.044,
-    "pct": 8.83,
-    "contrib": 0.004
-   },
-   {
-    "ticker": "PSA",
-    "fund": "XLRE",
-    "weight": 0.093,
-    "pct": 4.14,
+    "weight": 0.127,
+    "pct": 3.11,
     "contrib": 0.004
    },
    {
     "ticker": "VMRK",
     "fund": "XLRE",
     "weight": 0.074,
-    "pct": 5.91,
+    "pct": 5.22,
+    "contrib": 0.004
+   },
+   {
+    "ticker": "O",
+    "fund": "XLRE",
+    "weight": 0.083,
+    "pct": 4.73,
+    "contrib": 0.004
+   },
+   {
+    "ticker": "CBRE",
+    "fund": "XLRE",
+    "weight": 0.057,
+    "pct": 7.02,
     "contrib": 0.004
    },
    {
     "ticker": "NEE",
     "fund": "XLU",
     "weight": 0.27,
-    "pct": 1.48,
+    "pct": 1.54,
+    "contrib": 0.004
+   },
+   {
+    "ticker": "DUK",
+    "fund": "XLU",
+    "weight": 0.153,
+    "pct": 2.74,
     "contrib": 0.004
    },
    {
     "ticker": "PCG",
     "fund": "XLU",
     "weight": 0.045,
-    "pct": 9.48,
-    "contrib": 0.004
-   },
-   {
-    "ticker": "MRNA",
-    "fund": "XLV",
-    "weight": 0.138,
-    "pct": 3.12,
+    "pct": 8.65,
     "contrib": 0.004
    },
    {
     "ticker": "HLT",
     "fund": "XLY",
     "weight": 0.122,
-    "pct": 3.65,
+    "pct": 3.34,
     "contrib": 0.004
    },
    {
     "ticker": "GRMN",
     "fund": "XLY",
     "weight": 0.081,
-    "pct": 5.42,
+    "pct": 5.26,
     "contrib": 0.004
    },
    {
-    "ticker": "DHI",
+    "ticker": "YUM",
     "fund": "XLY",
-    "weight": 0.06,
-    "pct": 7.4,
+    "weight": 0.064,
+    "pct": 5.93,
     "contrib": 0.004
    },
    {
     "ticker": "DRI",
     "fund": "XLY",
     "weight": 0.038,
-    "pct": 10.49,
+    "pct": 10.94,
     "contrib": 0.004
    },
    {
-    "ticker": "VMC",
+    "ticker": "ECL",
     "fund": "XLB",
-    "weight": 0.056,
-    "pct": 4.91,
+    "weight": 0.131,
+    "pct": 2.22,
     "contrib": 0.003
    },
    {
-    "ticker": "BNY",
+    "ticker": "KKR",
     "fund": "XLF",
-    "weight": 0.152,
-    "pct": 1.73,
-    "contrib": 0.003
-   },
-   {
-    "ticker": "TRV",
-    "fund": "XLF",
-    "weight": 0.125,
-    "pct": 2.79,
-    "contrib": 0.003
-   },
-   {
-    "ticker": "AFL",
-    "fund": "XLF",
-    "weight": 0.094,
-    "pct": 2.87,
+    "weight": 0.13,
+    "pct": 2.16,
     "contrib": 0.003
    },
    {
     "ticker": "PYPL",
     "fund": "XLF",
     "weight": 0.073,
-    "pct": 3.74,
+    "pct": 3.77,
+    "contrib": 0.003
+   },
+   {
+    "ticker": "NDAQ",
+    "fund": "XLF",
+    "weight": 0.091,
+    "pct": 2.97,
     "contrib": 0.003
    },
    {
     "ticker": "PRU",
     "fund": "XLF",
-    "weight": 0.061,
-    "pct": 4.83,
-    "contrib": 0.003
-   },
-   {
-    "ticker": "HIG",
-    "fund": "XLF",
-    "weight": 0.055,
-    "pct": 5.27,
-    "contrib": 0.003
-   },
-   {
-    "ticker": "CBOE",
-    "fund": "XLF",
-    "weight": 0.054,
-    "pct": 4.65,
+    "weight": 0.062,
+    "pct": 4.22,
     "contrib": 0.003
    },
    {
     "ticker": "ARES",
     "fund": "XLF",
     "weight": 0.044,
-    "pct": 6.48,
+    "pct": 7.59,
     "contrib": 0.003
    },
    {
-    "ticker": "CINF",
-    "fund": "XLF",
-    "weight": 0.043,
-    "pct": 6.58,
-    "contrib": 0.003
-   },
-   {
-    "ticker": "WRB",
-    "fund": "XLF",
-    "weight": 0.042,
-    "pct": 7.38,
-    "contrib": 0.003
-   },
-   {
-    "ticker": "FAST",
+    "ticker": "ITW",
     "fund": "XLI",
-    "weight": 0.092,
-    "pct": 2.89,
+    "weight": 0.122,
+    "pct": 2.3,
     "contrib": 0.003
    },
    {
-    "ticker": "PAYX",
+    "ticker": "TDG",
     "fund": "XLI",
-    "weight": 0.061,
-    "pct": 5.36,
+    "weight": 0.096,
+    "pct": 3.29,
+    "contrib": 0.003
+   },
+   {
+    "ticker": "WAB",
+    "fund": "XLI",
+    "weight": 0.072,
+    "pct": 4.84,
     "contrib": 0.003
    },
    {
     "ticker": "VLTO",
     "fund": "XLI",
     "weight": 0.042,
-    "pct": 8.06,
+    "pct": 7.19,
     "contrib": 0.003
    },
    {
     "ticker": "IR",
     "fund": "XLI",
     "weight": 0.047,
-    "pct": 6.32,
+    "pct": 7.01,
     "contrib": 0.003
    },
    {
-    "ticker": "ROP",
+    "ticker": "CPRT",
+    "fund": "XLI",
+    "weight": 0.043,
+    "pct": 6.04,
+    "contrib": 0.003
+   },
+   {
+    "ticker": "HPQ",
     "fund": "XLK",
-    "weight": 0.071,
-    "pct": 3.83,
+    "weight": 0.04,
+    "pct": 6.53,
     "contrib": 0.003
    },
    {
-    "ticker": "VTR",
-    "fund": "XLRE",
-    "weight": 0.069,
-    "pct": 4.47,
+    "ticker": "HSY",
+    "fund": "XLP",
+    "weight": 0.037,
+    "pct": 7.52,
     "contrib": 0.003
    },
    {
     "ticker": "EXR",
     "fund": "XLRE",
     "weight": 0.049,
-    "pct": 6.91,
+    "pct": 5.57,
     "contrib": 0.003
    },
    {
     "ticker": "AWK",
     "fund": "XLU",
     "weight": 0.044,
-    "pct": 6.5,
+    "pct": 5.65,
     "contrib": 0.003
    },
    {
-    "ticker": "RMD",
+    "ticker": "A",
     "fund": "XLV",
-    "weight": 0.05,
-    "pct": 5.64,
+    "weight": 0.076,
+    "pct": 3.65,
     "contrib": 0.003
    },
    {
-    "ticker": "BKNG",
+    "ticker": "CVNA",
     "fund": "XLY",
-    "weight": 0.17,
-    "pct": 1.53,
+    "weight": 0.076,
+    "pct": 3.95,
     "contrib": 0.003
    },
    {
-    "ticker": "RCL",
-    "fund": "XLY",
-    "weight": 0.126,
-    "pct": 2.66,
-    "contrib": 0.003
-   },
-   {
-    "ticker": "PPG",
+    "ticker": "VMC",
     "fund": "XLB",
-    "weight": 0.041,
-    "pct": 4.48,
+    "weight": 0.056,
+    "pct": 3.44,
     "contrib": 0.002
    },
    {
     "ticker": "LYV",
     "fund": "XLC",
     "weight": 0.065,
-    "pct": 2.53,
+    "pct": 3.32,
     "contrib": 0.002
    },
    {
-    "ticker": "KKR",
-    "fund": "XLF",
-    "weight": 0.13,
-    "pct": 1.47,
+    "ticker": "FOXA",
+    "fund": "XLC",
+    "weight": 0.034,
+    "pct": 5.68,
     "contrib": 0.002
    },
    {
-    "ticker": "NDAQ",
+    "ticker": "TKO",
+    "fund": "XLC",
+    "weight": 0.02,
+    "pct": 9.39,
+    "contrib": 0.002
+   },
+   {
+    "ticker": "TRV",
     "fund": "XLF",
-    "weight": 0.091,
-    "pct": 2.74,
+    "weight": 0.125,
+    "pct": 1.87,
+    "contrib": 0.002
+   },
+   {
+    "ticker": "ALL",
+    "fund": "XLF",
+    "weight": 0.099,
+    "pct": 2.34,
+    "contrib": 0.002
+   },
+   {
+    "ticker": "AFL",
+    "fund": "XLF",
+    "weight": 0.094,
+    "pct": 1.93,
     "contrib": 0.002
    },
    {
     "ticker": "MSCI",
     "fund": "XLF",
     "weight": 0.069,
-    "pct": 2.25,
+    "pct": 2.37,
     "contrib": 0.002
    },
    {
     "ticker": "AMP",
     "fund": "XLF",
     "weight": 0.066,
-    "pct": 3.32,
+    "pct": 2.76,
     "contrib": 0.002
    },
    {
-    "ticker": "ACGL",
+    "ticker": "HIG",
     "fund": "XLF",
-    "weight": 0.053,
-    "pct": 3.73,
+    "weight": 0.055,
+    "pct": 3.45,
+    "contrib": 0.002
+   },
+   {
+    "ticker": "IBKR",
+    "fund": "XLF",
+    "weight": 0.054,
+    "pct": 2.8,
+    "contrib": 0.002
+   },
+   {
+    "ticker": "CINF",
+    "fund": "XLF",
+    "weight": 0.043,
+    "pct": 4.8,
     "contrib": 0.002
    },
    {
     "ticker": "RJF",
     "fund": "XLF",
     "weight": 0.046,
-    "pct": 5.04,
+    "pct": 3.96,
     "contrib": 0.002
    },
    {
-    "ticker": "PH",
-    "fund": "XLI",
-    "weight": 0.175,
-    "pct": 1.39,
+    "ticker": "WRB",
+    "fund": "XLF",
+    "weight": 0.042,
+    "pct": 5.27,
     "contrib": 0.002
    },
    {
-    "ticker": "ITW",
+    "ticker": "UBER",
     "fund": "XLI",
-    "weight": 0.122,
-    "pct": 2.01,
+    "weight": 0.205,
+    "pct": 0.9,
     "contrib": 0.002
    },
    {
-    "ticker": "TDG",
+    "ticker": "FAST",
     "fund": "XLI",
-    "weight": 0.096,
-    "pct": 2.49,
+    "weight": 0.092,
+    "pct": 1.83,
     "contrib": 0.002
    },
    {
-    "ticker": "UAL",
+    "ticker": "PAYX",
     "fund": "XLI",
-    "weight": 0.052,
-    "pct": 3.69,
+    "weight": 0.061,
+    "pct": 2.84,
     "contrib": 0.002
    },
    {
     "ticker": "OTIS",
     "fund": "XLI",
     "weight": 0.044,
-    "pct": 4.95,
+    "pct": 3.85,
     "contrib": 0.002
    },
    {
-    "ticker": "TEL",
+    "ticker": "ROP",
     "fund": "XLK",
-    "weight": 0.094,
-    "pct": 2.25,
+    "weight": 0.071,
+    "pct": 3.33,
     "contrib": 0.002
    },
    {
     "ticker": "VRSN",
     "fund": "XLK",
     "weight": 0.042,
-    "pct": 4.23,
+    "pct": 5.22,
     "contrib": 0.002
    },
    {
-    "ticker": "KR",
-    "fund": "XLP",
-    "weight": 0.061,
-    "pct": 3.89,
+    "ticker": "OKTA",
+    "fund": "XLK",
+    "weight": 0.054,
+    "pct": 3.82,
     "contrib": 0.002
    },
    {
     "ticker": "DG",
     "fund": "XLP",
     "weight": 0.045,
-    "pct": 4.94,
+    "pct": 4.29,
     "contrib": 0.002
    },
    {
-    "ticker": "SO",
-    "fund": "XLU",
-    "weight": 0.168,
-    "pct": 1.42,
+    "ticker": "EL",
+    "fund": "XLP",
+    "weight": 0.042,
+    "pct": 5.23,
+    "contrib": 0.002
+   },
+   {
+    "ticker": "KHC",
+    "fund": "XLP",
+    "weight": 0.044,
+    "pct": 4.15,
+    "contrib": 0.002
+   },
+   {
+    "ticker": "PSA",
+    "fund": "XLRE",
+    "weight": 0.093,
+    "pct": 2.58,
+    "contrib": 0.002
+   },
+   {
+    "ticker": "VTR",
+    "fund": "XLRE",
+    "weight": 0.069,
+    "pct": 3.25,
     "contrib": 0.002
    },
    {
     "ticker": "D",
     "fund": "XLU",
     "weight": 0.09,
-    "pct": 1.98,
-    "contrib": 0.002
-   },
-   {
-    "ticker": "XEL",
-    "fund": "XLU",
-    "weight": 0.079,
-    "pct": 2.07,
-    "contrib": 0.002
-   },
-   {
-    "ticker": "ED",
-    "fund": "XLU",
-    "weight": 0.067,
-    "pct": 3.03,
-    "contrib": 0.002
-   },
-   {
-    "ticker": "WEC",
-    "fund": "XLU",
-    "weight": 0.059,
-    "pct": 2.59,
-    "contrib": 0.002
-   },
-   {
-    "ticker": "AEE",
-    "fund": "XLU",
-    "weight": 0.047,
-    "pct": 3.9,
-    "contrib": 0.002
-   },
-   {
-    "ticker": "A",
-    "fund": "XLV",
-    "weight": 0.076,
-    "pct": 2.96,
+    "pct": 2.28,
     "contrib": 0.002
    },
    {
     "ticker": "BIIB",
     "fund": "XLV",
     "weight": 0.058,
-    "pct": 4.17,
+    "pct": 2.87,
     "contrib": 0.002
    },
    {
-    "ticker": "ZTS",
+    "ticker": "RMD",
     "fund": "XLV",
     "weight": 0.05,
-    "pct": 3.42,
-    "contrib": 0.002
-   },
-   {
-    "ticker": "DXCM",
-    "fund": "XLV",
-    "weight": 0.047,
-    "pct": 3.48,
+    "pct": 4.03,
     "contrib": 0.002
    },
    {
     "ticker": "DGX",
     "fund": "XLV",
     "weight": 0.043,
-    "pct": 4.55,
+    "pct": 4.44,
     "contrib": 0.002
    },
    {
-    "ticker": "CVNA",
+    "ticker": "BKNG",
     "fund": "XLY",
-    "weight": 0.076,
-    "pct": 2.62,
+    "weight": 0.17,
+    "pct": 1.19,
+    "contrib": 0.002
+   },
+   {
+    "ticker": "AZO",
+    "fund": "XLY",
+    "weight": 0.079,
+    "pct": 3.04,
+    "contrib": 0.002
+   },
+   {
+    "ticker": "DHI",
+    "fund": "XLY",
+    "weight": 0.06,
+    "pct": 3.92,
     "contrib": 0.002
    },
    {
     "ticker": "APD",
     "fund": "XLB",
-    "weight": 0.108,
-    "pct": 0.84,
+    "weight": 0.109,
+    "pct": 0.56,
     "contrib": 0.001
    },
    {
-    "ticker": "FOXA",
-    "fund": "XLC",
-    "weight": 0.034,
-    "pct": 3.76,
-    "contrib": 0.001
-   },
-   {
-    "ticker": "TKO",
-    "fund": "XLC",
-    "weight": 0.02,
-    "pct": 7.21,
+    "ticker": "BNY",
+    "fund": "XLF",
+    "weight": 0.153,
+    "pct": 0.8,
     "contrib": 0.001
    },
    {
     "ticker": "MET",
     "fund": "XLF",
     "weight": 0.097,
-    "pct": 1.05,
-    "contrib": 0.001
-   },
-   {
-    "ticker": "AIG",
-    "fund": "XLF",
-    "weight": 0.065,
-    "pct": 0.79,
+    "pct": 0.84,
     "contrib": 0.001
    },
    {
     "ticker": "XYZ",
     "fund": "XLF",
     "weight": 0.064,
-    "pct": 1.92,
+    "pct": 1.08,
     "contrib": 0.001
    },
    {
-    "ticker": "IBKR",
+    "ticker": "ACGL",
     "fund": "XLF",
-    "weight": 0.054,
-    "pct": 1.73,
+    "weight": 0.053,
+    "pct": 2.59,
     "contrib": 0.001
    },
    {
-    "ticker": "NOC",
+    "ticker": "TT",
     "fund": "XLI",
-    "weight": 0.122,
+    "weight": 0.138,
     "pct": 0.7,
+    "contrib": 0.001
+   },
+   {
+    "ticker": "FDX",
+    "fund": "XLI",
+    "weight": 0.113,
+    "pct": 0.88,
     "contrib": 0.001
    },
    {
     "ticker": "CARR",
     "fund": "XLI",
     "weight": 0.068,
-    "pct": 1.72,
+    "pct": 1.62,
+    "contrib": 0.001
+   },
+   {
+    "ticker": "UAL",
+    "fund": "XLI",
+    "weight": 0.052,
+    "pct": 2.45,
     "contrib": 0.001
    },
    {
     "ticker": "ODFL",
     "fund": "XLI",
     "weight": 0.055,
-    "pct": 2,
+    "pct": 1.93,
     "contrib": 0.001
    },
    {
-    "ticker": "PANW",
+    "ticker": "TEL",
     "fund": "XLK",
-    "weight": 0.462,
-    "pct": 0.24,
+    "weight": 0.094,
+    "pct": 0.8,
     "contrib": 0.001
    },
    {
-    "ticker": "ADSK",
-    "fund": "XLK",
-    "weight": 0.08,
-    "pct": 0.91,
-    "contrib": 0.001
-   },
-   {
-    "ticker": "KMB",
-    "fund": "XLP",
-    "weight": 0.102,
-    "pct": 1.08,
-    "contrib": 0.001
-   },
-   {
-    "ticker": "EL",
-    "fund": "XLP",
-    "weight": 0.042,
-    "pct": 2.55,
-    "contrib": 0.001
-   },
-   {
-    "ticker": "VICI",
-    "fund": "XLRE",
-    "weight": 0.041,
-    "pct": 2.7,
-    "contrib": 0.001
-   },
-   {
-    "ticker": "EXC",
+    "ticker": "SO",
     "fund": "XLU",
-    "weight": 0.074,
-    "pct": 1.08,
+    "weight": 0.168,
+    "pct": 0.74,
     "contrib": 0.001
    },
    {
-    "ticker": "PEG",
+    "ticker": "XEL",
     "fund": "XLU",
-    "weight": 0.057,
-    "pct": 1.33,
+    "weight": 0.079,
+    "pct": 1.2,
+    "contrib": 0.001
+   },
+   {
+    "ticker": "ED",
+    "fund": "XLU",
+    "weight": 0.067,
+    "pct": 2.1,
+    "contrib": 0.001
+   },
+   {
+    "ticker": "WEC",
+    "fund": "XLU",
+    "weight": 0.059,
+    "pct": 1.57,
+    "contrib": 0.001
+   },
+   {
+    "ticker": "AEE",
+    "fund": "XLU",
+    "weight": 0.047,
+    "pct": 3.12,
     "contrib": 0.001
    },
    {
     "ticker": "DTE",
     "fund": "XLU",
     "weight": 0.043,
-    "pct": 1.78,
+    "pct": 1.44,
+    "contrib": 0.001
+   },
+   {
+    "ticker": "WAT",
+    "fund": "XLV",
+    "weight": 0.07,
+    "pct": 1.77,
+    "contrib": 0.001
+   },
+   {
+    "ticker": "ZTS",
+    "fund": "XLV",
+    "weight": 0.05,
+    "pct": 2.04,
+    "contrib": 0.001
+   },
+   {
+    "ticker": "MTD",
+    "fund": "XLV",
+    "weight": 0.051,
+    "pct": 1.71,
     "contrib": 0.001
    },
    {
@@ -1782,1413 +1719,1456 @@
     "contrib": 0.001
    },
    {
-    "ticker": "TSLA",
+    "ticker": "ULTA",
     "fund": "XLY",
-    "weight": 2.432,
-    "pct": 0.05,
+    "weight": 0.042,
+    "pct": 1.46,
     "contrib": 0.001
-   },
-   {
-    "ticker": "NEM",
-    "fund": "XLB",
-    "weight": 0.171,
-    "pct": 0.24,
-    "contrib": 0
    },
    {
     "ticker": "MLM",
     "fund": "XLB",
     "weight": 0.059,
-    "pct": 0.4,
+    "pct": 0.68,
     "contrib": 0
    },
    {
-    "ticker": "USB",
+    "ticker": "PGR",
     "fund": "XLF",
-    "weight": 0.143,
-    "pct": -0.27,
+    "weight": 0.206,
+    "pct": 0.16,
+    "contrib": 0
+   },
+   {
+    "ticker": "AIG",
+    "fund": "XLF",
+    "weight": 0.065,
+    "pct": 0.05,
     "contrib": 0
    },
    {
     "ticker": "NTRS",
     "fund": "XLF",
     "weight": 0.047,
-    "pct": 0.11,
+    "pct": -0.07,
     "contrib": 0
    },
    {
-    "ticker": "DOV",
+    "ticker": "NOC",
     "fund": "XLI",
-    "weight": 0.043,
-    "pct": -0.39,
+    "weight": 0.122,
+    "pct": 0.19,
     "contrib": 0
    },
    {
-    "ticker": "OKTA",
+    "ticker": "APH",
     "fund": "XLK",
-    "weight": 0.054,
-    "pct": -0.37,
+    "weight": 0.302,
+    "pct": -0.03,
     "contrib": 0
    },
    {
-    "ticker": "SYY",
+    "ticker": "KMB",
     "fund": "XLP",
-    "weight": 0.063,
-    "pct": 0.49,
+    "weight": 0.102,
+    "pct": -0.13,
+    "contrib": 0
+   },
+   {
+    "ticker": "KR",
+    "fund": "XLP",
+    "weight": 0.061,
+    "pct": 0.45,
+    "contrib": 0
+   },
+   {
+    "ticker": "EXC",
+    "fund": "XLU",
+    "weight": 0.074,
+    "pct": -0.5,
+    "contrib": 0
+   },
+   {
+    "ticker": "PEG",
+    "fund": "XLU",
+    "weight": 0.057,
+    "pct": 0.47,
     "contrib": 0
    },
    {
     "ticker": "ATO",
     "fund": "XLU",
     "weight": 0.045,
-    "pct": 0.44,
+    "pct": -0.64,
     "contrib": 0
    },
    {
     "ticker": "FE",
     "fund": "XLU",
     "weight": 0.042,
-    "pct": 0.92,
+    "pct": 0.13,
     "contrib": 0
    },
    {
-    "ticker": "WAT",
+    "ticker": "AMGN",
     "fund": "XLV",
-    "weight": 0.07,
-    "pct": -0.4,
+    "weight": 0.388,
+    "pct": 0.11,
     "contrib": 0
    },
    {
-    "ticker": "MTD",
+    "ticker": "ABT",
     "fund": "XLV",
-    "weight": 0.051,
-    "pct": 0.34,
+    "weight": 0.283,
+    "pct": 0.03,
+    "contrib": 0
+   },
+   {
+    "ticker": "HUM",
+    "fund": "XLV",
+    "weight": 0.077,
+    "pct": -0.34,
+    "contrib": 0
+   },
+   {
+    "ticker": "DXCM",
+    "fund": "XLV",
+    "weight": 0.047,
+    "pct": 0.27,
     "contrib": 0
    },
    {
     "ticker": "F",
     "fund": "XLY",
     "weight": 0.074,
-    "pct": 0.65,
+    "pct": 0.49,
     "contrib": 0
    },
    {
-    "ticker": "TFC",
-    "fund": "XLF",
-    "weight": 0.09,
-    "pct": -0.59,
-    "contrib": -0.001
+    "ticker": "CCL",
+    "fund": "XLY",
+    "weight": 0.06,
+    "pct": -0.66,
+    "contrib": 0
    },
    {
     "ticker": "MTB",
     "fund": "XLF",
     "weight": 0.049,
-    "pct": -1.74,
+    "pct": -2.99,
     "contrib": -0.001
    },
    {
-    "ticker": "TT",
+    "ticker": "BA",
     "fund": "XLI",
-    "weight": 0.138,
-    "pct": -0.94,
+    "weight": 0.209,
+    "pct": -0.31,
     "contrib": -0.001
    },
    {
-    "ticker": "FDX",
-    "fund": "XLI",
-    "weight": 0.113,
-    "pct": -0.54,
+    "ticker": "NXPI",
+    "fund": "XLK",
+    "weight": 0.101,
+    "pct": -0.72,
     "contrib": -0.001
    },
    {
     "ticker": "TDY",
     "fund": "XLK",
     "weight": 0.047,
-    "pct": -1.93,
+    "pct": -1.44,
     "contrib": -0.001
    },
    {
     "ticker": "CTSH",
     "fund": "XLK",
     "weight": 0.045,
-    "pct": -2.6,
+    "pct": -2.64,
     "contrib": -0.001
    },
    {
-    "ticker": "KDP",
+    "ticker": "SYY",
     "fund": "XLP",
-    "weight": 0.079,
-    "pct": -1.09,
+    "weight": 0.063,
+    "pct": -1.83,
     "contrib": -0.001
    },
    {
-    "ticker": "ISRG",
+    "ticker": "BMY",
     "fund": "XLV",
-    "weight": 0.23,
-    "pct": -0.42,
+    "weight": 0.197,
+    "pct": -0.53,
     "contrib": -0.001
    },
    {
-    "ticker": "CCL",
-    "fund": "XLY",
-    "weight": 0.06,
-    "pct": -2.36,
+    "ticker": "CNC",
+    "fund": "XLV",
+    "weight": 0.052,
+    "pct": -2.78,
     "contrib": -0.001
+   },
+   {
+    "ticker": "NEM",
+    "fund": "XLB",
+    "weight": 0.171,
+    "pct": -0.98,
+    "contrib": -0.002
    },
    {
     "ticker": "SPGI",
     "fund": "XLF",
     "weight": 0.208,
-    "pct": -1.14,
+    "pct": -0.96,
     "contrib": -0.002
    },
    {
-    "ticker": "MCO",
+    "ticker": "USB",
     "fund": "XLF",
-    "weight": 0.131,
-    "pct": -1.21,
+    "weight": 0.143,
+    "pct": -1.3,
+    "contrib": -0.002
+   },
+   {
+    "ticker": "TFC",
+    "fund": "XLF",
+    "weight": 0.09,
+    "pct": -1.93,
     "contrib": -0.002
    },
    {
     "ticker": "STT",
     "fund": "XLF",
     "weight": 0.071,
-    "pct": -2.99,
+    "pct": -3.5,
     "contrib": -0.002
    },
    {
-    "ticker": "HBAN",
-    "fund": "XLF",
-    "weight": 0.049,
-    "pct": -4.69,
+    "ticker": "RTX",
+    "fund": "XLI",
+    "weight": 0.415,
+    "pct": -0.39,
     "contrib": -0.002
    },
    {
     "ticker": "CSX",
     "fund": "XLI",
     "weight": 0.148,
-    "pct": -1.17,
+    "pct": -1.4,
     "contrib": -0.002
    },
    {
     "ticker": "EMR",
     "fund": "XLI",
     "weight": 0.139,
-    "pct": -1.61,
+    "pct": -1.35,
     "contrib": -0.002
    },
    {
-    "ticker": "NXPI",
-    "fund": "XLK",
-    "weight": 0.101,
-    "pct": -2.47,
+    "ticker": "AME",
+    "fund": "XLI",
+    "weight": 0.085,
+    "pct": -2.09,
     "contrib": -0.002
    },
    {
-    "ticker": "VYLR",
-    "fund": "XLP",
-    "weight": 0.074,
-    "pct": -2.51,
+    "ticker": "EME",
+    "fund": "XLI",
+    "weight": 0.046,
+    "pct": -4.18,
     "contrib": -0.002
    },
    {
     "ticker": "PLD",
     "fund": "XLRE",
     "weight": 0.187,
-    "pct": -0.8,
+    "pct": -1.02,
     "contrib": -0.002
    },
    {
     "ticker": "AMT",
     "fund": "XLRE",
     "weight": 0.134,
-    "pct": -1.52,
+    "pct": -1.71,
     "contrib": -0.002
    },
    {
-    "ticker": "AEP",
-    "fund": "XLU",
-    "weight": 0.109,
-    "pct": -1.95,
+    "ticker": "CCI",
+    "fund": "XLRE",
+    "weight": 0.058,
+    "pct": -4.08,
     "contrib": -0.002
    },
    {
     "ticker": "ETR",
     "fund": "XLU",
     "weight": 0.081,
-    "pct": -1.96,
+    "pct": -2.01,
     "contrib": -0.002
    },
    {
-    "ticker": "MDT",
+    "ticker": "ISRG",
     "fund": "XLV",
-    "weight": 0.19,
-    "pct": -1.17,
+    "weight": 0.231,
+    "pct": -0.74,
     "contrib": -0.002
    },
    {
-    "ticker": "HUM",
-    "fund": "XLV",
-    "weight": 0.077,
-    "pct": -2.18,
-    "contrib": -0.002
-   },
-   {
-    "ticker": "CNC",
-    "fund": "XLV",
-    "weight": 0.052,
-    "pct": -3.9,
-    "contrib": -0.002
-   },
-   {
-    "ticker": "ROST",
-    "fund": "XLY",
-    "weight": 0.112,
-    "pct": -1.78,
-    "contrib": -0.002
+    "ticker": "NFLX",
+    "fund": "XLC",
+    "weight": 0.393,
+    "pct": -0.81,
+    "contrib": -0.003
    },
    {
     "ticker": "EQT",
     "fund": "XLE",
     "weight": 0.053,
-    "pct": -6.36,
+    "pct": -6.12,
     "contrib": -0.003
    },
    {
     "ticker": "AXP",
     "fund": "XLF",
-    "weight": 0.329,
-    "pct": -0.85,
+    "weight": 0.33,
+    "pct": -1.02,
     "contrib": -0.003
    },
    {
-    "ticker": "PNC",
+    "ticker": "MCO",
     "fund": "XLF",
-    "weight": 0.139,
-    "pct": -2.26,
+    "weight": 0.131,
+    "pct": -2.27,
     "contrib": -0.003
    },
    {
     "ticker": "FITB",
     "fund": "XLF",
     "weight": 0.075,
-    "pct": -3.34,
+    "pct": -4.66,
     "contrib": -0.003
    },
    {
-    "ticker": "RTX",
-    "fund": "XLI",
-    "weight": 0.415,
-    "pct": -0.66,
+    "ticker": "HBAN",
+    "fund": "XLF",
+    "weight": 0.049,
+    "pct": -5.58,
     "contrib": -0.003
    },
    {
     "ticker": "LHX",
     "fund": "XLI",
     "weight": 0.08,
-    "pct": -4.15,
+    "pct": -3.67,
     "contrib": -0.003
    },
    {
-    "ticker": "EME",
-    "fund": "XLI",
-    "weight": 0.046,
-    "pct": -6.56,
+    "ticker": "ADSK",
+    "fund": "XLK",
+    "weight": 0.08,
+    "pct": -3.23,
     "contrib": -0.003
    },
    {
-    "ticker": "MO",
-    "fund": "XLP",
-    "weight": 0.2,
-    "pct": -1.46,
+    "ticker": "AEP",
+    "fund": "XLU",
+    "weight": 0.109,
+    "pct": -2.45,
     "contrib": -0.003
    },
    {
-    "ticker": "CCI",
-    "fund": "XLRE",
-    "weight": 0.058,
-    "pct": -5.06,
+    "ticker": "IQV",
+    "fund": "XLV",
+    "weight": 0.068,
+    "pct": -4.73,
     "contrib": -0.003
    },
    {
-    "ticker": "GM",
+    "ticker": "TJX",
     "fund": "XLY",
-    "weight": 0.113,
-    "pct": -2.52,
-    "contrib": -0.003
-   },
-   {
-    "ticker": "NKE",
-    "fund": "XLY",
-    "weight": 0.072,
-    "pct": -3.49,
+    "weight": 0.239,
+    "pct": -1.11,
     "contrib": -0.003
    },
    {
     "ticker": "GD",
     "fund": "XLI",
     "weight": 0.155,
-    "pct": -2.48,
+    "pct": -2.55,
     "contrib": -0.004
    },
    {
-    "ticker": "AME",
+    "ticker": "FIX",
     "fund": "XLI",
-    "weight": 0.085,
-    "pct": -4.47,
+    "weight": 0.066,
+    "pct": -6.46,
     "contrib": -0.004
-   },
-   {
-    "ticker": "EQIX",
-    "fund": "XLRE",
-    "weight": 0.154,
-    "pct": -2.84,
-    "contrib": -0.004
-   },
-   {
-    "ticker": "DHR",
-    "fund": "XLV",
-    "weight": 0.251,
-    "pct": -1.44,
-    "contrib": -0.004
-   },
-   {
-    "ticker": "BMY",
-    "fund": "XLV",
-    "weight": 0.197,
-    "pct": -2.18,
-    "contrib": -0.004
-   },
-   {
-    "ticker": "WFC",
-    "fund": "XLF",
-    "weight": 0.385,
-    "pct": -1.34,
-    "contrib": -0.005
-   },
-   {
-    "ticker": "BA",
-    "fund": "XLI",
-    "weight": 0.209,
-    "pct": -2.51,
-    "contrib": -0.005
-   },
-   {
-    "ticker": "NSC",
-    "fund": "XLI",
-    "weight": 0.118,
-    "pct": -4.45,
-    "contrib": -0.005
-   },
-   {
-    "ticker": "WDAY",
-    "fund": "XLK",
-    "weight": 0.059,
-    "pct": -8.03,
-    "contrib": -0.005
    },
    {
     "ticker": "TWLO",
     "fund": "XLK",
     "weight": 0.049,
-    "pct": -9.47,
-    "contrib": -0.005
+    "pct": -8.56,
+    "contrib": -0.004
    },
    {
-    "ticker": "IQV",
+    "ticker": "MO",
+    "fund": "XLP",
+    "weight": 0.2,
+    "pct": -2.05,
+    "contrib": -0.004
+   },
+   {
+    "ticker": "KDP",
+    "fund": "XLP",
+    "weight": 0.079,
+    "pct": -4.83,
+    "contrib": -0.004
+   },
+   {
+    "ticker": "DHR",
     "fund": "XLV",
-    "weight": 0.068,
-    "pct": -6.71,
-    "contrib": -0.005
+    "weight": 0.252,
+    "pct": -1.4,
+    "contrib": -0.004
+   },
+   {
+    "ticker": "MDT",
+    "fund": "XLV",
+    "weight": 0.19,
+    "pct": -1.86,
+    "contrib": -0.004
+   },
+   {
+    "ticker": "GM",
+    "fund": "XLY",
+    "weight": 0.114,
+    "pct": -3.4,
+    "contrib": -0.004
+   },
+   {
+    "ticker": "NKE",
+    "fund": "XLY",
+    "weight": 0.072,
+    "pct": -6.21,
+    "contrib": -0.004
    },
    {
     "ticker": "NUE",
     "fund": "XLB",
     "weight": 0.095,
-    "pct": -6.25,
+    "pct": -5.48,
+    "contrib": -0.005
+   },
+   {
+    "ticker": "PNC",
+    "fund": "XLF",
+    "weight": 0.139,
+    "pct": -3.44,
+    "contrib": -0.005
+   },
+   {
+    "ticker": "UNP",
+    "fund": "XLI",
+    "weight": 0.278,
+    "pct": -1.62,
+    "contrib": -0.005
+   },
+   {
+    "ticker": "NSC",
+    "fund": "XLI",
+    "weight": 0.119,
+    "pct": -4.59,
+    "contrib": -0.005
+   },
+   {
+    "ticker": "BE",
+    "fund": "XLI",
+    "weight": 0.093,
+    "pct": -5.29,
+    "contrib": -0.005
+   },
+   {
+    "ticker": "KEYS",
+    "fund": "XLK",
+    "weight": 0.08,
+    "pct": -6.48,
+    "contrib": -0.005
+   },
+   {
+    "ticker": "VYLR",
+    "fund": "XLP",
+    "weight": 0.074,
+    "pct": -6.66,
+    "contrib": -0.005
+   },
+   {
+    "ticker": "EQIX",
+    "fund": "XLRE",
+    "weight": 0.155,
+    "pct": -3,
+    "contrib": -0.005
+   },
+   {
+    "ticker": "IRM",
+    "fund": "XLRE",
+    "weight": 0.053,
+    "pct": -9.8,
+    "contrib": -0.005
+   },
+   {
+    "ticker": "TMO",
+    "fund": "XLV",
+    "weight": 0.398,
+    "pct": -1.31,
+    "contrib": -0.005
+   },
+   {
+    "ticker": "ILMN",
+    "fund": "XLV",
+    "weight": 0.055,
+    "pct": -9.75,
+    "contrib": -0.005
+   },
+   {
+    "ticker": "KMI",
+    "fund": "XLE",
+    "weight": 0.116,
+    "pct": -5.58,
+    "contrib": -0.006
+   },
+   {
+    "ticker": "PWR",
+    "fund": "XLI",
+    "weight": 0.144,
+    "pct": -3.94,
+    "contrib": -0.006
+   },
+   {
+    "ticker": "WDAY",
+    "fund": "XLK",
+    "weight": 0.059,
+    "pct": -10.22,
+    "contrib": -0.006
+   },
+   {
+    "ticker": "FLEX",
+    "fund": "XLK",
+    "weight": 0.049,
+    "pct": -12.96,
+    "contrib": -0.006
+   },
+   {
+    "ticker": "VST",
+    "fund": "XLU",
+    "weight": 0.072,
+    "pct": -8.31,
+    "contrib": -0.006
+   },
+   {
+    "ticker": "ROST",
+    "fund": "XLY",
+    "weight": 0.112,
+    "pct": -5.16,
+    "contrib": -0.006
+   },
+   {
+    "ticker": "EXPE",
+    "fund": "XLY",
+    "weight": 0.05,
+    "pct": -13.02,
     "contrib": -0.006
    },
    {
     "ticker": "STLD",
     "fund": "XLB",
     "weight": 0.055,
-    "pct": -11.48,
-    "contrib": -0.006
+    "pct": -12.5,
+    "contrib": -0.007
    },
    {
-    "ticker": "KMI",
-    "fund": "XLE",
-    "weight": 0.116,
-    "pct": -5.31,
-    "contrib": -0.006
-   },
-   {
-    "ticker": "UNP",
+    "ticker": "DE",
     "fund": "XLI",
-    "weight": 0.278,
-    "pct": -2.01,
-    "contrib": -0.006
-   },
-   {
-    "ticker": "FIX",
-    "fund": "XLI",
-    "weight": 0.066,
-    "pct": -8.44,
-    "contrib": -0.006
-   },
-   {
-    "ticker": "IRM",
-    "fund": "XLRE",
-    "weight": 0.053,
-    "pct": -10.46,
-    "contrib": -0.006
-   },
-   {
-    "ticker": "EBAY",
-    "fund": "XLY",
-    "weight": 0.082,
-    "pct": -6.83,
-    "contrib": -0.006
-   },
-   {
-    "ticker": "NFLX",
-    "fund": "XLC",
-    "weight": 0.392,
-    "pct": -1.85,
+    "weight": 0.281,
+    "pct": -2.45,
     "contrib": -0.007
    },
    {
     "ticker": "ROK",
     "fund": "XLI",
     "weight": 0.074,
-    "pct": -9.62,
-    "contrib": -0.007
-   },
-   {
-    "ticker": "KEYS",
-    "fund": "XLK",
-    "weight": 0.08,
-    "pct": -9.26,
+    "pct": -9.29,
     "contrib": -0.007
    },
    {
     "ticker": "ADM",
     "fund": "XLP",
     "weight": 0.056,
-    "pct": -11.82,
+    "pct": -12.89,
     "contrib": -0.007
    },
    {
     "ticker": "SRE",
     "fund": "XLU",
     "weight": 0.087,
-    "pct": -8.15,
-    "contrib": -0.007
-   },
-   {
-    "ticker": "ILMN",
-    "fund": "XLV",
-    "weight": 0.055,
-    "pct": -12.82,
+    "pct": -8.37,
     "contrib": -0.007
    },
    {
     "ticker": "DASH",
     "fund": "XLY",
     "weight": 0.114,
-    "pct": -6.2,
+    "pct": -6.07,
     "contrib": -0.007
-   },
-   {
-    "ticker": "EXPE",
-    "fund": "XLY",
-    "weight": 0.05,
-    "pct": -13.75,
-    "contrib": -0.007
-   },
-   {
-    "ticker": "AXON",
-    "fund": "XLI",
-    "weight": 0.054,
-    "pct": -15.03,
-    "contrib": -0.008
-   },
-   {
-    "ticker": "NTAP",
-    "fund": "XLK",
-    "weight": 0.06,
-    "pct": -13.31,
-    "contrib": -0.008
-   },
-   {
-    "ticker": "DLR",
-    "fund": "XLRE",
-    "weight": 0.105,
-    "pct": -7.49,
-    "contrib": -0.008
-   },
-   {
-    "ticker": "VST",
-    "fund": "XLU",
-    "weight": 0.072,
-    "pct": -11.36,
-    "contrib": -0.008
-   },
-   {
-    "ticker": "ABBV",
-    "fund": "XLV",
-    "weight": 0.802,
-    "pct": -1.02,
-    "contrib": -0.008
-   },
-   {
-    "ticker": "TMO",
-    "fund": "XLV",
-    "weight": 0.397,
-    "pct": -2,
-    "contrib": -0.008
-   },
-   {
-    "ticker": "SLB",
-    "fund": "XLE",
-    "weight": 0.122,
-    "pct": -7.67,
-    "contrib": -0.009
-   },
-   {
-    "ticker": "OKE",
-    "fund": "XLE",
-    "weight": 0.094,
-    "pct": -9.61,
-    "contrib": -0.009
-   },
-   {
-    "ticker": "DE",
-    "fund": "XLI",
-    "weight": 0.28,
-    "pct": -3.14,
-    "contrib": -0.009
-   },
-   {
-    "ticker": "PWR",
-    "fund": "XLI",
-    "weight": 0.144,
-    "pct": -6.46,
-    "contrib": -0.009
-   },
-   {
-    "ticker": "ADBE",
-    "fund": "XLK",
-    "weight": 0.15,
-    "pct": -6.17,
-    "contrib": -0.009
-   },
-   {
-    "ticker": "VRTX",
-    "fund": "XLV",
-    "weight": 0.218,
-    "pct": -4.35,
-    "contrib": -0.009
-   },
-   {
-    "ticker": "ELV",
-    "fund": "XLV",
-    "weight": 0.14,
-    "pct": -6.39,
-    "contrib": -0.009
-   },
-   {
-    "ticker": "SKYD",
-    "fund": "XLC",
-    "weight": 0.061,
-    "pct": -16.73,
-    "contrib": -0.01
-   },
-   {
-    "ticker": "BAC",
-    "fund": "XLF",
-    "weight": 0.531,
-    "pct": -1.88,
-    "contrib": -0.01
-   },
-   {
-    "ticker": "CDNS",
-    "fund": "XLK",
-    "weight": 0.138,
-    "pct": -7.31,
-    "contrib": -0.01
-   },
-   {
-    "ticker": "VEEV",
-    "fund": "XLV",
-    "weight": 0.078,
-    "pct": -13.22,
-    "contrib": -0.01
    },
    {
     "ticker": "TRGP",
     "fund": "XLE",
     "weight": 0.104,
-    "pct": -10.93,
-    "contrib": -0.011
+    "pct": -7.99,
+    "contrib": -0.008
+   },
+   {
+    "ticker": "AXON",
+    "fund": "XLI",
+    "weight": 0.054,
+    "pct": -14.33,
+    "contrib": -0.008
+   },
+   {
+    "ticker": "JNJ",
+    "fund": "XLV",
+    "weight": 1.013,
+    "pct": -0.82,
+    "contrib": -0.008
+   },
+   {
+    "ticker": "EBAY",
+    "fund": "XLY",
+    "weight": 0.082,
+    "pct": -10.07,
+    "contrib": -0.008
+   },
+   {
+    "ticker": "OKE",
+    "fund": "XLE",
+    "weight": 0.094,
+    "pct": -9.45,
+    "contrib": -0.009
+   },
+   {
+    "ticker": "WFC",
+    "fund": "XLF",
+    "weight": 0.386,
+    "pct": -2.41,
+    "contrib": -0.009
    },
    {
     "ticker": "LMT",
     "fund": "XLI",
-    "weight": 0.226,
-    "pct": -4.88,
-    "contrib": -0.011
+    "weight": 0.227,
+    "pct": -4.13,
+    "contrib": -0.009
    },
    {
     "ticker": "JCI",
     "fund": "XLI",
     "weight": 0.138,
-    "pct": -7.96,
+    "pct": -6.21,
+    "contrib": -0.009
+   },
+   {
+    "ticker": "URI",
+    "fund": "XLI",
+    "weight": 0.112,
+    "pct": -7.72,
+    "contrib": -0.009
+   },
+   {
+    "ticker": "CDNS",
+    "fund": "XLK",
+    "weight": 0.139,
+    "pct": -6.4,
+    "contrib": -0.009
+   },
+   {
+    "ticker": "TER",
+    "fund": "XLK",
+    "weight": 0.066,
+    "pct": -13.77,
+    "contrib": -0.009
+   },
+   {
+    "ticker": "NTAP",
+    "fund": "XLK",
+    "weight": 0.06,
+    "pct": -15.05,
+    "contrib": -0.009
+   },
+   {
+    "ticker": "SLB",
+    "fund": "XLE",
+    "weight": 0.122,
+    "pct": -8.04,
+    "contrib": -0.01
+   },
+   {
+    "ticker": "CIEN",
+    "fund": "XLK",
+    "weight": 0.07,
+    "pct": -13.82,
+    "contrib": -0.01
+   },
+   {
+    "ticker": "DLR",
+    "fund": "XLRE",
+    "weight": 0.105,
+    "pct": -9.2,
+    "contrib": -0.01
+   },
+   {
+    "ticker": "ABBV",
+    "fund": "XLV",
+    "weight": 0.803,
+    "pct": -1.29,
+    "contrib": -0.01
+   },
+   {
+    "ticker": "ELV",
+    "fund": "XLV",
+    "weight": 0.14,
+    "pct": -7.08,
+    "contrib": -0.01
+   },
+   {
+    "ticker": "SKYD",
+    "fund": "XLC",
+    "weight": 0.061,
+    "pct": -17.74,
     "contrib": -0.011
    },
    {
-    "ticker": "CI",
-    "fund": "XLV",
-    "weight": 0.121,
-    "pct": -8.75,
+    "ticker": "EOG",
+    "fund": "XLE",
+    "weight": 0.132,
+    "pct": -8.47,
     "contrib": -0.011
    },
    {
     "ticker": "BKR",
     "fund": "XLE",
     "weight": 0.084,
-    "pct": -14.05,
-    "contrib": -0.012
+    "pct": -13.29,
+    "contrib": -0.011
    },
    {
-    "ticker": "URI",
-    "fund": "XLI",
-    "weight": 0.112,
-    "pct": -10.91,
-    "contrib": -0.012
-   },
-   {
-    "ticker": "TER",
+    "ticker": "P",
     "fund": "XLK",
-    "weight": 0.066,
-    "pct": -18.74,
+    "weight": 0.065,
+    "pct": -16.4,
+    "contrib": -0.011
+   },
+   {
+    "ticker": "CI",
+    "fund": "XLV",
+    "weight": 0.121,
+    "pct": -9.03,
+    "contrib": -0.011
+   },
+   {
+    "ticker": "SNPS",
+    "fund": "XLK",
+    "weight": 0.138,
+    "pct": -8.6,
     "contrib": -0.012
    },
    {
-    "ticker": "EOG",
+    "ticker": "CEG",
+    "fund": "XLU",
+    "weight": 0.142,
+    "pct": -8.64,
+    "contrib": -0.012
+   },
+   {
+    "ticker": "VEEV",
+    "fund": "XLV",
+    "weight": 0.078,
+    "pct": -15.37,
+    "contrib": -0.012
+   },
+   {
+    "ticker": "WMB",
     "fund": "XLE",
-    "weight": 0.132,
-    "pct": -10.17,
+    "weight": 0.143,
+    "pct": -9,
     "contrib": -0.013
    },
    {
     "ticker": "FANG",
     "fund": "XLE",
     "weight": 0.091,
-    "pct": -14.06,
+    "pct": -13.77,
     "contrib": -0.013
    },
    {
-    "ticker": "COIN",
-    "fund": "XLF",
-    "weight": 0.049,
-    "pct": -25.43,
+    "ticker": "AVGO",
+    "fund": "XLK",
+    "weight": 2.398,
+    "pct": -0.55,
     "contrib": -0.013
-   },
-   {
-    "ticker": "P",
-    "fund": "XLK",
-    "weight": 0.065,
-    "pct": -20.1,
-    "contrib": -0.013
-   },
-   {
-    "ticker": "CEG",
-    "fund": "XLU",
-    "weight": 0.142,
-    "pct": -9.25,
-    "contrib": -0.013
-   },
-   {
-    "ticker": "WMB",
-    "fund": "XLE",
-    "weight": 0.143,
-    "pct": -9.71,
-    "contrib": -0.014
-   },
-   {
-    "ticker": "IBM",
-    "fund": "XLK",
-    "weight": 0.375,
-    "pct": -3.77,
-    "contrib": -0.014
-   },
-   {
-    "ticker": "SNPS",
-    "fund": "XLK",
-    "weight": 0.138,
-    "pct": -10.17,
-    "contrib": -0.014
-   },
-   {
-    "ticker": "CIEN",
-    "fund": "XLK",
-    "weight": 0.07,
-    "pct": -20,
-    "contrib": -0.014
    },
    {
     "ticker": "MCHP",
     "fund": "XLK",
     "weight": 0.065,
-    "pct": -21.94,
-    "contrib": -0.014
+    "pct": -19.91,
+    "contrib": -0.013
    },
    {
-    "ticker": "MNST",
-    "fund": "XLP",
-    "weight": 0.143,
-    "pct": -10.03,
+    "ticker": "DVN",
+    "fund": "XLE",
+    "weight": 0.092,
+    "pct": -15.76,
     "contrib": -0.014
    },
    {
     "ticker": "OXY",
     "fund": "XLE",
-    "weight": 0.098,
-    "pct": -15.36,
-    "contrib": -0.015
+    "weight": 0.099,
+    "pct": -13.86,
+    "contrib": -0.014
+   },
+   {
+    "ticker": "C",
+    "fund": "XLF",
+    "weight": 0.313,
+    "pct": -4.5,
+    "contrib": -0.014
+   },
+   {
+    "ticker": "COIN",
+    "fund": "XLF",
+    "weight": 0.049,
+    "pct": -27.61,
+    "contrib": -0.014
    },
    {
     "ticker": "CMI",
     "fund": "XLI",
-    "weight": 0.105,
-    "pct": -13.78,
+    "weight": 0.106,
+    "pct": -13.02,
+    "contrib": -0.014
+   },
+   {
+    "ticker": "ADBE",
+    "fund": "XLK",
+    "weight": 0.15,
+    "pct": -9.51,
+    "contrib": -0.014
+   },
+   {
+    "ticker": "BAC",
+    "fund": "XLF",
+    "weight": 0.532,
+    "pct": -2.74,
     "contrib": -0.015
    },
    {
-    "ticker": "ACN",
-    "fund": "XLK",
-    "weight": 0.235,
-    "pct": -6.35,
+    "ticker": "MNST",
+    "fund": "XLP",
+    "weight": 0.143,
+    "pct": -10.5,
     "contrib": -0.015
    },
    {
     "ticker": "CVS",
     "fund": "XLV",
     "weight": 0.178,
-    "pct": -8.47,
+    "pct": -8.53,
     "contrib": -0.015
    },
    {
-    "ticker": "DVN",
-    "fund": "XLE",
-    "weight": 0.091,
-    "pct": -17.85,
+    "ticker": "VRTX",
+    "fund": "XLV",
+    "weight": 0.218,
+    "pct": -7.36,
     "contrib": -0.016
    },
    {
-    "ticker": "APH",
+    "ticker": "PFE",
+    "fund": "XLV",
+    "weight": 0.268,
+    "pct": -6.32,
+    "contrib": -0.017
+   },
+   {
+    "ticker": "IBM",
     "fund": "XLK",
-    "weight": 0.301,
-    "pct": -5.25,
-    "contrib": -0.016
+    "weight": 0.375,
+    "pct": -4.88,
+    "contrib": -0.018
    },
    {
-    "ticker": "C",
-    "fund": "XLF",
-    "weight": 0.312,
-    "pct": -5.75,
+    "ticker": "ACN",
+    "fund": "XLK",
+    "weight": 0.235,
+    "pct": -7.7,
     "contrib": -0.018
    },
    {
     "ticker": "COF",
     "fund": "XLF",
     "weight": 0.19,
-    "pct": -9.72,
-    "contrib": -0.018
-   },
-   {
-    "ticker": "BE",
-    "fund": "XLI",
-    "weight": 0.092,
-    "pct": -19.76,
-    "contrib": -0.018
-   },
-   {
-    "ticker": "PFE",
-    "fund": "XLV",
-    "weight": 0.268,
-    "pct": -6.55,
-    "contrib": -0.018
-   },
-   {
-    "ticker": "NOW",
-    "fund": "XLK",
-    "weight": 0.168,
-    "pct": -11.72,
-    "contrib": -0.02
+    "pct": -10.24,
+    "contrib": -0.019
    },
    {
     "ticker": "HOOD",
     "fund": "XLF",
     "weight": 0.104,
-    "pct": -20.08,
+    "pct": -18.45,
+    "contrib": -0.019
+   },
+   {
+    "ticker": "GLW",
+    "fund": "XLK",
+    "weight": 0.164,
+    "pct": -11.93,
+    "contrib": -0.02
+   },
+   {
+    "ticker": "HPE",
+    "fund": "XLK",
+    "weight": 0.112,
+    "pct": -18.95,
     "contrib": -0.021
    },
    {
     "ticker": "PSX",
     "fund": "XLE",
     "weight": 0.17,
-    "pct": -14.39,
-    "contrib": -0.024
+    "pct": -13.05,
+    "contrib": -0.022
    },
    {
-    "ticker": "GLW",
+    "ticker": "TXN",
     "fund": "XLK",
-    "weight": 0.163,
-    "pct": -14.78,
-    "contrib": -0.024
+    "weight": 0.424,
+    "pct": -5.45,
+    "contrib": -0.023
    },
    {
-    "ticker": "HPE",
+    "ticker": "NOW",
     "fund": "XLK",
-    "weight": 0.112,
-    "pct": -22.38,
-    "contrib": -0.025
-   },
-   {
-    "ticker": "FCX",
-    "fund": "XLB",
-    "weight": 0.138,
-    "pct": -18.73,
-    "contrib": -0.026
+    "weight": 0.168,
+    "pct": -13.74,
+    "contrib": -0.023
    },
    {
     "ticker": "ETN",
     "fund": "XLI",
     "weight": 0.221,
-    "pct": -11.91,
-    "contrib": -0.026
+    "pct": -10.68,
+    "contrib": -0.024
    },
    {
-    "ticker": "TXN",
+    "ticker": "CRWD",
     "fund": "XLK",
-    "weight": 0.423,
-    "pct": -6.31,
-    "contrib": -0.027
-   },
-   {
-    "ticker": "INTU",
-    "fund": "XLK",
-    "weight": 0.138,
-    "pct": -20.27,
-    "contrib": -0.028
-   },
-   {
-    "ticker": "VLO",
-    "fund": "XLE",
-    "weight": 0.172,
-    "pct": -17.58,
-    "contrib": -0.03
-   },
-   {
-    "ticker": "COP",
-    "fund": "XLE",
-    "weight": 0.28,
-    "pct": -11.19,
-    "contrib": -0.031
-   },
-   {
-    "ticker": "MRK",
-    "fund": "XLV",
-    "weight": 0.567,
-    "pct": -5.48,
-    "contrib": -0.031
-   },
-   {
-    "ticker": "MS",
-    "fund": "XLF",
-    "weight": 0.443,
-    "pct": -7.28,
-    "contrib": -0.032
-   },
-   {
-    "ticker": "VRT",
-    "fund": "XLI",
-    "weight": 0.138,
-    "pct": -23.14,
-    "contrib": -0.032
+    "weight": 0.398,
+    "pct": -6.07,
+    "contrib": -0.024
    },
    {
     "ticker": "KLAC",
     "fund": "XLK",
     "weight": 0.317,
-    "pct": -10.8,
-    "contrib": -0.034
+    "pct": -7.56,
+    "contrib": -0.024
    },
    {
-    "ticker": "LLY",
-    "fund": "XLV",
-    "weight": 1.943,
-    "pct": -1.77,
-    "contrib": -0.034
+    "ticker": "FCX",
+    "fund": "XLB",
+    "weight": 0.138,
+    "pct": -18.83,
+    "contrib": -0.026
    },
    {
-    "ticker": "MPC",
+    "ticker": "VLO",
     "fund": "XLE",
-    "weight": 0.186,
-    "pct": -19.1,
-    "contrib": -0.036
-   },
-   {
-    "ticker": "GS",
-    "fund": "XLF",
-    "weight": 0.397,
-    "pct": -9.13,
-    "contrib": -0.036
-   },
-   {
-    "ticker": "DDOG",
-    "fund": "XLK",
-    "weight": 0.122,
-    "pct": -29.55,
-    "contrib": -0.036
-   },
-   {
-    "ticker": "CRM",
-    "fund": "XLK",
-    "weight": 0.29,
-    "pct": -13.51,
-    "contrib": -0.039
-   },
-   {
-    "ticker": "PLTR",
-    "fund": "XLK",
-    "weight": 0.654,
-    "pct": -6.49,
-    "contrib": -0.042
-   },
-   {
-    "ticker": "CAT",
-    "fund": "XLI",
-    "weight": 0.439,
-    "pct": -9.8,
-    "contrib": -0.043
+    "weight": 0.172,
+    "pct": -15.02,
+    "contrib": -0.026
    },
    {
     "ticker": "WDC",
     "fund": "XLK",
     "weight": 0.211,
-    "pct": -20.21,
-    "contrib": -0.043
+    "pct": -12.15,
+    "contrib": -0.026
    },
    {
-    "ticker": "GOOGL",
-    "fund": "XLC",
-    "weight": 2.536,
-    "pct": -1.74,
-    "contrib": -0.044
+    "ticker": "VRT",
+    "fund": "XLI",
+    "weight": 0.138,
+    "pct": -19.25,
+    "contrib": -0.027
    },
    {
-    "ticker": "CSCO",
-    "fund": "XLK",
-    "weight": 0.634,
-    "pct": -7.15,
-    "contrib": -0.045
+    "ticker": "COP",
+    "fund": "XLE",
+    "weight": 0.281,
+    "pct": -10.1,
+    "contrib": -0.028
    },
    {
-    "ticker": "LITE",
-    "fund": "XLK",
-    "weight": 0.117,
-    "pct": -38.79,
-    "contrib": -0.046
+    "ticker": "GS",
+    "fund": "XLF",
+    "weight": 0.398,
+    "pct": -7.16,
+    "contrib": -0.028
+   },
+   {
+    "ticker": "MRK",
+    "fund": "XLV",
+    "weight": 0.568,
+    "pct": -4.92,
+    "contrib": -0.028
+   },
+   {
+    "ticker": "MS",
+    "fund": "XLF",
+    "weight": 0.444,
+    "pct": -6.6,
+    "contrib": -0.029
    },
    {
     "ticker": "STX",
     "fund": "XLK",
     "weight": 0.228,
-    "pct": -20.93,
-    "contrib": -0.048
+    "pct": -12.56,
+    "contrib": -0.029
    },
    {
-    "ticker": "GOOG",
-    "fund": "XLC",
-    "weight": 2.389,
-    "pct": -2.08,
-    "contrib": -0.05
+    "ticker": "INTU",
+    "fund": "XLK",
+    "weight": 0.138,
+    "pct": -20.68,
+    "contrib": -0.029
+   },
+   {
+    "ticker": "MPC",
+    "fund": "XLE",
+    "weight": 0.187,
+    "pct": -16.43,
+    "contrib": -0.031
+   },
+   {
+    "ticker": "LLY",
+    "fund": "XLV",
+    "weight": 1.945,
+    "pct": -1.64,
+    "contrib": -0.032
    },
    {
     "ticker": "GEV",
     "fund": "XLI",
-    "weight": 0.349,
-    "pct": -14.29,
-    "contrib": -0.05
+    "weight": 0.35,
+    "pct": -9.51,
+    "contrib": -0.033
    },
    {
-    "ticker": "PM",
-    "fund": "XLP",
-    "weight": 0.501,
-    "pct": -10.05,
-    "contrib": -0.05
+    "ticker": "DDOG",
+    "fund": "XLK",
+    "weight": 0.122,
+    "pct": -27.38,
+    "contrib": -0.033
+   },
+   {
+    "ticker": "CAT",
+    "fund": "XLI",
+    "weight": 0.439,
+    "pct": -8.1,
+    "contrib": -0.036
+   },
+   {
+    "ticker": "CSCO",
+    "fund": "XLK",
+    "weight": 0.635,
+    "pct": -6.1,
+    "contrib": -0.039
+   },
+   {
+    "ticker": "LITE",
+    "fund": "XLK",
+    "weight": 0.117,
+    "pct": -34.49,
+    "contrib": -0.041
+   },
+   {
+    "ticker": "CRM",
+    "fund": "XLK",
+    "weight": 0.291,
+    "pct": -15.54,
+    "contrib": -0.045
    },
    {
     "ticker": "DELL",
     "fund": "XLK",
     "weight": 0.206,
-    "pct": -25.3,
-    "contrib": -0.052
-   },
-   {
-    "ticker": "CRWD",
-    "fund": "XLK",
-    "weight": 0.397,
-    "pct": -13.27,
-    "contrib": -0.053
+    "pct": -22.6,
+    "contrib": -0.047
    },
    {
     "ticker": "ADI",
     "fund": "XLK",
     "weight": 0.31,
-    "pct": -17.05,
-    "contrib": -0.053
-   },
-   {
-    "ticker": "JPM",
-    "fund": "XLF",
-    "weight": 1.378,
-    "pct": -4.18,
-    "contrib": -0.058
+    "pct": -15.88,
+    "contrib": -0.049
    },
    {
     "ticker": "INTC",
     "fund": "XLK",
     "weight": 0.538,
-    "pct": -12.71,
-    "contrib": -0.068
+    "pct": -9.98,
+    "contrib": -0.054
    },
    {
-    "ticker": "CVX",
-    "fund": "XLE",
-    "weight": 0.707,
-    "pct": -9.8,
-    "contrib": -0.069
+    "ticker": "PLTR",
+    "fund": "XLK",
+    "weight": 0.654,
+    "pct": -8.54,
+    "contrib": -0.056
+   },
+   {
+    "ticker": "JPM",
+    "fund": "XLF",
+    "weight": 1.379,
+    "pct": -4.37,
+    "contrib": -0.06
+   },
+   {
+    "ticker": "PM",
+    "fund": "XLP",
+    "weight": 0.501,
+    "pct": -12.37,
+    "contrib": -0.062
    },
    {
     "ticker": "MRVL",
     "fund": "XLK",
-    "weight": 0.265,
-    "pct": -28.44,
-    "contrib": -0.075
+    "weight": 0.266,
+    "pct": -26.21,
+    "contrib": -0.07
    },
    {
-    "ticker": "UNH",
-    "fund": "XLV",
-    "weight": 0.561,
-    "pct": -13.65,
-    "contrib": -0.077
+    "ticker": "CVX",
+    "fund": "XLE",
+    "weight": 0.708,
+    "pct": -9.99,
+    "contrib": -0.071
    },
    {
     "ticker": "AMAT",
     "fund": "XLK",
-    "weight": 0.476,
-    "pct": -17.44,
-    "contrib": -0.083
+    "weight": 0.477,
+    "pct": -14.99,
+    "contrib": -0.071
+   },
+   {
+    "ticker": "UNH",
+    "fund": "XLV",
+    "weight": 0.562,
+    "pct": -12.74,
+    "contrib": -0.072
    },
    {
     "ticker": "LRCX",
     "fund": "XLK",
     "weight": 0.46,
-    "pct": -19.41,
-    "contrib": -0.089
-   },
-   {
-    "ticker": "AVGO",
-    "fund": "XLK",
-    "weight": 2.396,
-    "pct": -4.21,
-    "contrib": -0.101
+    "pct": -17.16,
+    "contrib": -0.079
    },
    {
     "ticker": "SNDK",
     "fund": "XLK",
     "weight": 0.252,
-    "pct": -40.67,
-    "contrib": -0.102
+    "pct": -37.56,
+    "contrib": -0.095
    },
    {
     "ticker": "ORCL",
     "fund": "XLK",
-    "weight": 0.627,
-    "pct": -18.01,
-    "contrib": -0.113
+    "weight": 0.628,
+    "pct": -15.48,
+    "contrib": -0.097
    },
    {
     "ticker": "XOM",
     "fund": "XLE",
-    "weight": 1.176,
-    "pct": -14.46,
-    "contrib": -0.17
+    "weight": 1.177,
+    "pct": -13.75,
+    "contrib": -0.162
    },
    {
     "ticker": "AMD",
     "fund": "XLK",
-    "weight": 1.286,
-    "pct": -15.9,
-    "contrib": -0.204
-   },
-   {
-    "ticker": "MSFT",
-    "fund": "XLK",
-    "weight": 5.966,
-    "pct": -5.57,
-    "contrib": -0.332
+    "weight": 1.287,
+    "pct": -15.26,
+    "contrib": -0.196
    },
    {
     "ticker": "MU",
     "fund": "XLK",
-    "weight": 1.546,
-    "pct": -26.88,
-    "contrib": -0.415
+    "weight": 1.547,
+    "pct": -21.96,
+    "contrib": -0.34
+   },
+   {
+    "ticker": "MSFT",
+    "fund": "XLK",
+    "weight": 5.971,
+    "pct": -6.65,
+    "contrib": -0.397
    },
    {
     "ticker": "NVDA",
     "fund": "XLK",
-    "weight": 7.606,
-    "pct": -26.46,
-    "contrib": -2.013
+    "weight": 7.613,
+    "pct": -25.45,
+    "contrib": -1.938
    }
   ]
  },
  "files": {
   "spdr-holdings.csv": "2b09d95f63a24b6f897a1ef6f1c84ffc25cb042dfd517505d669f948d7cba7b9",
-  "longhand-office-basket.csv": "da9ba59aea8c65a35483e7d441738ecaf73ad059f45e2ef577ea4c96f8bcb770",
-  "longhand-office-us.csv": "91cfbe294e57f1d3ee26937401c66eee8b47cdd52dfd00d77044c7c1bda4fcf2",
-  "treasury-yields.csv": "93b1f3d0e65dcb1251872e21be7aa3bc7a72c44b6ea923dd4b041c2aff8f6df1",
-  "VIXCLS.csv": "7d861d60a31b902be187644df20535ac9dc5fd12d3522b7be1fee57ffa467b14",
+  "longhand-office-basket.csv": "8c7ab669846132f43d55107c0d73b5253af6b1f4247144eebcfa15176a6aec5a",
+  "longhand-office-us.csv": "70efdc94a1937093188a59aa9fb220b6dac69723182b003f271680338cbfac86",
+  "treasury-yields.csv": "f95712d01334677d33b9a3280e9d2e835e5ad2673d5df3121cb6ebdc52a7ded2",
+  "VIXCLS.csv": "9c26831cc0f4f199bdf9245ca83b39333ae2f39275542bcf0f9dba3ee5503a9e",
   "DCOILWTICO.csv": "3113a4338e50339a6f9a46c8a99476dbe4765845da736b80c8db8e73336b95c1",
-  "DJIA.csv": "c214699ed3c4c5b71397c10b23ef4c16494968b9ccabbd4afa27732f5493555d",
-  "SP500.csv": "624b37710f73e532dae9a50be59b8c05576a6283cdcb540a90ed84ff9be0cdd6",
-  "SP500-longhand-office.csv": "fba6d1f6290e5f24ac0054311e94957e0b1bf2a9a1d98ea1562885d49e02442d",
-  "NASDAQ100.csv": "33fed6938555c126f1fa8b6154283fd2fa2f9f4624bdb81dcf0a7b5be7e9e06f"
+  "DJIA.csv": "7bf4b29f00d44c76b0b45619e8866f915bfeab5e0ef9a2cd969bf16ec77694af",
+  "SP500.csv": "013d1dfd32b0d4ffc84b4721270ac417ab49aaee3b42cf9c6d0fd790a1e0f774",
+  "SP500-longhand-office.csv": "8c17e0c7220f47352fbc73b3353f36022b82526c4e5e00a1787d02d6248a91a9",
+  "NASDAQ100.csv": "6d2a73adfc607074abf2ebfa13f1fab97811e139bc8b27d54f6ae5f3682684aa",
+  "nasdaq-2026-11-30.json": "57d4e39ec515a41f73c77412095f659a2b8c8423c5b1492cd7db00c7416d7146"
  },
  "dow": {
   "start": 51770.31,
-  "end": 50774.94,
-  "change": -995.37,
-  "divisor": 0.1682481789,
-  "divisorSpread": 7.24825728797559e-7,
-  "pointsSum": -995.3748,
-  "days": 20,
+  "end": 50823.73,
+  "change": -946.58,
+  "divisor": 0.1682481788,
+  "divisorSpread": 7.248257288596535e-7,
+  "pointsSum": -946.5779,
+  "days": 21,
   "stocks": [
-   {
-    "ticker": "HD",
-    "close0": 329.2,
-    "close1": 362.15,
-    "pct": 10.01,
-    "points": 195.84
-   },
    {
     "ticker": "SHW",
     "close0": 332.61,
-    "close1": 363.24,
-    "pct": 9.21,
-    "points": 182.05
+    "close1": 359.56,
+    "pct": 8.1,
+    "points": 160.18
+   },
+   {
+    "ticker": "HD",
+    "close0": 329.2,
+    "close1": 355.29,
+    "pct": 7.93,
+    "points": 155.07
    },
    {
     "ticker": "MCD",
     "close0": 258.12,
-    "close1": 282.62,
-    "pct": 9.49,
-    "points": 145.62
-   },
-   {
-    "ticker": "MMM",
-    "close0": 174.34,
-    "close1": 191.23,
-    "pct": 9.69,
-    "points": 100.39
-   },
-   {
-    "ticker": "DIS",
-    "close0": 110.94,
-    "close1": 127.24,
-    "pct": 14.69,
-    "points": 96.88
-   },
-   {
-    "ticker": "V",
-    "close0": 413.59,
-    "close1": 429.56,
-    "pct": 3.86,
-    "points": 94.92
-   },
-   {
-    "ticker": "AAPL",
-    "close0": 344.63,
-    "close1": 358.54,
-    "pct": 4.04,
-    "points": 82.68
+    "close1": 278.42,
+    "pct": 7.86,
+    "points": 120.66
    },
    {
     "ticker": "AMZN",
     "close0": 240.35,
-    "close1": 254.12,
-    "pct": 5.73,
-    "points": 81.84
+    "close1": 258.74,
+    "pct": 7.65,
+    "points": 109.3
    },
    {
-    "ticker": "PG",
-    "close0": 161.57,
-    "close1": 172.86,
-    "pct": 6.99,
-    "points": 67.1
+    "ticker": "DIS",
+    "close0": 110.94,
+    "close1": 128.59,
+    "pct": 15.91,
+    "points": 104.9
    },
    {
-    "ticker": "TRV",
-    "close0": 396.22,
-    "close1": 407.29,
-    "pct": 2.79,
-    "points": 65.8
-   },
-   {
-    "ticker": "HON",
-    "close0": 218.33,
-    "close1": 228.48,
-    "pct": 4.65,
-    "points": 60.33
-   },
-   {
-    "ticker": "WMT",
-    "close0": 123.51,
-    "close1": 133.13,
-    "pct": 7.79,
-    "points": 57.18
-   },
-   {
-    "ticker": "AMGN",
-    "close0": 466.01,
-    "close1": 474.08,
-    "pct": 1.73,
-    "points": 47.96
-   },
-   {
-    "ticker": "KO",
-    "close0": 94.08,
-    "close1": 97.4,
-    "pct": 3.53,
-    "points": 19.73
-   },
-   {
-    "ticker": "JNJ",
-    "close0": 273.2,
-    "close1": 275.51,
-    "pct": 0.85,
-    "points": 13.73
-   },
-   {
-    "ticker": "NKE",
-    "close0": 38.67,
-    "close1": 37.32,
-    "pct": -3.49,
-    "points": -8.02
-   },
-   {
-    "ticker": "AXP",
-    "close0": 319.11,
-    "close1": 316.4,
-    "pct": -0.85,
-    "points": -16.11
-   },
-   {
-    "ticker": "BA",
-    "close0": 171.55,
-    "close1": 167.24,
-    "pct": -2.51,
-    "points": -25.62
+    "ticker": "MMM",
+    "close0": 174.34,
+    "close1": 190.04,
+    "pct": 9.01,
+    "points": 93.31
    },
    {
     "ticker": "GOOGL",
     "close0": 279.84,
-    "close1": 274.96,
-    "pct": -1.74,
-    "points": -29
+    "close1": 295.16,
+    "pct": 5.47,
+    "points": 91.06
+   },
+   {
+    "ticker": "V",
+    "close0": 413.59,
+    "close1": 428.75,
+    "pct": 3.67,
+    "points": 90.1
+   },
+   {
+    "ticker": "PG",
+    "close0": 161.57,
+    "close1": 172.96,
+    "pct": 7.05,
+    "points": 67.7
+   },
+   {
+    "ticker": "HON",
+    "close0": 218.33,
+    "close1": 228.18,
+    "pct": 4.51,
+    "points": 58.54
+   },
+   {
+    "ticker": "AAPL",
+    "close0": 344.63,
+    "close1": 354,
+    "pct": 2.72,
+    "points": 55.69
+   },
+   {
+    "ticker": "TRV",
+    "close0": 396.22,
+    "close1": 403.64,
+    "pct": 1.87,
+    "points": 44.1
+   },
+   {
+    "ticker": "WMT",
+    "close0": 123.51,
+    "close1": 130.03,
+    "pct": 5.28,
+    "points": 38.75
+   },
+   {
+    "ticker": "KO",
+    "close0": 94.08,
+    "close1": 95.94,
+    "pct": 1.98,
+    "points": 11.06
+   },
+   {
+    "ticker": "AMGN",
+    "close0": 466.01,
+    "close1": 466.52,
+    "pct": 0.11,
+    "points": 3.03
+   },
+   {
+    "ticker": "BA",
+    "close0": 171.55,
+    "close1": 171.02,
+    "pct": -0.31,
+    "points": -3.15
+   },
+   {
+    "ticker": "JNJ",
+    "close0": 273.2,
+    "close1": 270.96,
+    "pct": -0.82,
+    "points": -13.31
+   },
+   {
+    "ticker": "NKE",
+    "close0": 38.67,
+    "close1": 36.27,
+    "pct": -6.21,
+    "points": -14.26
+   },
+   {
+    "ticker": "AXP",
+    "close0": 319.11,
+    "close1": 315.85,
+    "pct": -1.02,
+    "points": -19.38
    },
    {
     "ticker": "CSCO",
     "close0": 104.51,
-    "close1": 97.04,
-    "pct": -7.15,
-    "points": -44.4
+    "close1": 98.13,
+    "pct": -6.1,
+    "points": -37.92
    },
    {
     "ticker": "MRK",
     "close0": 149.52,
-    "close1": 141.32,
-    "pct": -5.48,
-    "points": -48.74
+    "close1": 142.16,
+    "pct": -4.92,
+    "points": -43.74
    },
    {
     "ticker": "IBM",
     "close0": 257.81,
-    "close1": 248.08,
-    "pct": -3.77,
-    "points": -57.83
+    "close1": 245.24,
+    "pct": -4.88,
+    "points": -74.71
    },
    {
     "ticker": "JPM",
     "close0": 337.04,
-    "close1": 322.96,
-    "pct": -4.18,
-    "points": -83.69
+    "close1": 322.31,
+    "pct": -4.37,
+    "points": -87.55
    },
    {
     "ticker": "CVX",
     "close0": 235.52,
-    "close1": 212.45,
-    "pct": -9.8,
-    "points": -137.12
+    "close1": 211.99,
+    "pct": -9.99,
+    "points": -139.85
    },
    {
     "ticker": "MSFT",
     "close0": 521.91,
-    "close1": 492.85,
-    "pct": -5.57,
-    "points": -172.72
+    "close1": 487.2,
+    "pct": -6.65,
+    "points": -206.3
    },
    {
     "ticker": "CRM",
     "close0": 229.17,
-    "close1": 198.21,
-    "pct": -13.51,
-    "points": -184.01
-   },
-   {
-    "ticker": "NVDA",
-    "close0": 204.64,
-    "close1": 150.49,
-    "pct": -26.46,
-    "points": -321.85
-   },
-   {
-    "ticker": "UNH",
-    "close0": 406.97,
-    "close1": 351.41,
-    "pct": -13.65,
-    "points": -330.23
+    "close1": 193.56,
+    "pct": -15.54,
+    "points": -211.65
    },
    {
     "ticker": "CAT",
     "close0": 622.75,
-    "close1": 561.74,
-    "pct": -9.8,
-    "points": -362.62
+    "close1": 572.28,
+    "pct": -8.1,
+    "points": -299.97
+   },
+   {
+    "ticker": "UNH",
+    "close0": 406.97,
+    "close1": 355.13,
+    "pct": -12.74,
+    "points": -308.12
+   },
+   {
+    "ticker": "NVDA",
+    "close0": 204.64,
+    "close1": 152.55,
+    "pct": -25.45,
+    "points": -309.6
    },
    {
     "ticker": "GS",
     "close0": 894.55,
-    "close1": 812.87,
-    "pct": -9.13,
-    "points": -485.47
+    "close1": 830.53,
+    "pct": -7.16,
+    "points": -380.51
    }
   ],
   "rose": 15,
@@ -3196,8 +3176,8 @@
  },
  "sp500": {
   "start": 7580.07,
-  "end": 7297.49,
-  "pct": -3.73,
+  "end": 7344.73,
+  "pct": -3.1,
   "low": {
    "date": "2026-11-20",
    "label": "20 Nov",
@@ -3303,6 +3283,11 @@
     "date": "2026-11-27",
     "label": "27 Nov",
     "close": 7297.49
+   },
+   {
+    "date": "2026-11-30",
+    "label": "30 Nov",
+    "close": 7344.73
    }
   ]
  },
@@ -3334,131 +3319,138 @@
    "sp": 5.6,
    "ndx": 6.78,
    "dow": 5.46
+  },
+  {
+   "week": "2026-11-30",
+   "label": "30 Nov",
+   "sp": 0.65,
+   "ndx": 1.27,
+   "dow": 0.1
   }
  ],
  "sectors": [
   {
    "ticker": "XLY",
    "name": "Consumer discretionary",
-   "pct": 3.98
+   "pct": 4.26
   },
   {
    "ticker": "XLP",
    "name": "Consumer staples",
-   "pct": 3.65
+   "pct": 2
   },
   {
    "ticker": "XLRE",
    "name": "Real estate",
-   "pct": 2.25
+   "pct": 1.2
   },
   {
    "ticker": "XLF",
    "name": "Financials",
-   "pct": 1.15
+   "pct": 0.64
   },
   {
    "ticker": "XLU",
    "name": "Utilities",
-   "pct": 0.69
+   "pct": 0.3
   },
   {
    "ticker": "XLV",
    "name": "Health care",
-   "pct": -0.36
+   "pct": -0.85
   },
   {
    "ticker": "XLB",
    "name": "Materials",
-   "pct": -1.12
+   "pct": -1.71
   },
   {
    "ticker": "XLK",
    "name": "Technology",
-   "pct": -10.78
+   "pct": -9.84
   },
   {
    "ticker": "XLE",
    "name": "Energy",
-   "pct": -11.93
+   "pct": -11.14
   }
  ],
  "size": [
   {
    "ticker": "SPY",
    "name": "S&P 500 fund (SPY)",
-   "pct": -3.63
+   "pct": -3.02
   },
   {
    "ticker": "QQQ",
    "name": "Nasdaq 100 fund (QQQ)",
-   "pct": -5.72
+   "pct": -4.68
   },
   {
    "ticker": "DIA",
    "name": "Dow fund (DIA)",
-   "pct": -1.84
+   "pct": -1.88
   },
   {
    "ticker": "IWM",
    "name": "Russell 2000 fund (IWM)",
-   "pct": -1.98
+   "pct": -2.05
   }
  ],
  "large": [
   {
    "ticker": "NVDA",
-   "pct": -26.46
+   "pct": -25.45
   },
   {
    "ticker": "MSFT",
-   "pct": -5.57
+   "pct": -6.65
   },
   {
    "ticker": "AAPL",
-   "pct": 4.04
+   "pct": 2.72
   },
   {
    "ticker": "AMZN",
-   "pct": 5.73
+   "pct": 7.65
   },
   {
    "ticker": "GOOGL",
-   "pct": -1.74
+   "pct": 5.47
   },
   {
    "ticker": "META",
-   "pct": 2.27
+   "pct": 3
   },
   {
    "ticker": "AVGO",
-   "pct": -4.21
+   "pct": -0.55
   },
   {
    "ticker": "TSLA",
-   "pct": 0.05
+   "pct": 3.48
   }
  ],
  "yields": {
   "3m": {
    "start": 4.16,
-   "end": 4.35,
-   "changeBp": 19
+   "end": 4.32,
+   "changeBp": 16
   },
   "2y": {
    "start": 4.56,
-   "end": 4.69,
-   "changeBp": 13
+   "end": 4.74,
+   "changeBp": 18
   },
   "10y": {
    "start": 4.94,
-   "end": 4.94,
-   "changeBp": 0
+   "end": 4.93,
+   "changeBp": -1
   },
   "30y": {
    "start": 5.31,
-   "end": 5.33,
-   "changeBp": 2
+   "end": 5.31,
+   "changeBp": 0
   }
  },
  "tenYearHigh": {

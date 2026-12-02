@@ -3,8 +3,8 @@
 // Dow Jones Industrial Average: a price-weighted index, level = sum of the 30 member prices / divisor. The divisor
 // is not published here, so it is solved each day as sum / FRED DJIA. A correct member list gives the same divisor
 // every day; the script fails if it moves by more than one part in a million over the month. Each stock's points
-// over the month are then (close on 27 November - close on 30 October) / divisor, and they add to the index change.
-// S&P 500 and Nasdaq 100 levels: FRED, with the S&P 500's 27 November close from the owner's Longhand Office.
+// over the month are then (close on 30 November - close on 30 October) / divisor, and they add to the index change.
+// S&P 500 and Nasdaq 100 levels: FRED. Longhand Office's S&P 500 closes and Nasdaq's quote are cross-checks only.
 // Stocks and funds: unadjusted closes from the owner's Longhand Office (Yahoo Finance data).
 // Yields: US Treasury daily par yield curve. VIX and WTI: FRED.
 // Run from the repository root: node scripts/build-us-2026-11.mjs
@@ -17,7 +17,7 @@ const sha = (p) => createHash('sha256').update(file(p).toString('latin1').replac
 const series = (name, col = 1) => Object.fromEntries(file(src + name).toString().trim().split(/\r?\n/).slice(1).map((l) => l.split(',')).filter((r) => r[col] && r[col] !== 'N/A').map((r) => [r[0], +r[col]]));
 const label = (d) => `${Number(d.slice(8))} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(d.slice(5, 7)) - 1]}`;
 const pct = (a, b) => +((b / a - 1) * 100).toFixed(2);
-const START = '2026-10-30', END = '2026-11-27';
+const START = '2026-10-30', END = '2026-11-30';
 
 const P = {};
 for (const l of file(src + 'longhand-office-us.csv').toString().trim().split(/\r?\n/).slice(1)) { const [d, t, c] = l.split(','); (P[t] ||= {})[d] = +c; }
@@ -39,7 +39,9 @@ if (Math.abs(pointsSum - dowChange) > 0.05) throw new Error(`Dow points add to $
 
 // ---- Index levels by day ----
 const sp = { ...series('SP500-longhand-office.csv'), ...series('SP500.csv') };
-const ndx = series('NASDAQ100.csv');
+// Nasdaq 100: FRED, with the 30 November close from Nasdaq's own index quote (FRED had not published it when read).
+const nq = JSON.parse(file(src + 'nasdaq-2026-11-30.json')).quotes.NDX;
+const ndx = { [nq.date]: nq.close, ...series('NASDAQ100.csv') };
 const spDays = Object.keys(sp).filter((d) => d >= START && d <= END).sort();
 const spCloses = spDays.map((d) => ({ date: d, label: label(d), close: sp[d] }));
 
@@ -51,7 +53,7 @@ const size = [fund('SPY', 'S&P 500 fund (SPY)'), fund('QQQ', 'Nasdaq 100 fund (Q
 const large = ['NVDA', 'MSFT', 'AAPL', 'AMZN', 'GOOGL', 'META', 'AVGO', 'TSLA'].map((t) => ({ ticker: t, pct: pct(P[t][START], P[t][END]) }));
 
 // ---- Weekly path, rates, volatility, oil ----
-const fridays = ['2026-10-30', '2026-11-06', '2026-11-13', '2026-11-20', '2026-11-27'];
+const fridays = ['2026-10-30', '2026-11-06', '2026-11-13', '2026-11-20', '2026-11-27', END];
 const weeks = fridays.slice(1).map((d, i) => ({ week: d, label: label(d), sp: pct(sp[fridays[i]], sp[d]), ndx: pct(ndx[fridays[i]], ndx[d]), dow: pct(djia[fridays[i]], djia[d]) }));
 const y = { '3m': series('treasury-yields.csv', 1), '2y': series('treasury-yields.csv', 2), '10y': series('treasury-yields.csv', 3), '30y': series('treasury-yields.csv', 4) };
 const tenHigh = Object.entries(y['10y']).filter(([d]) => d > START && d <= END).reduce((a, b) => (b[1] > a[1] ? b : a));
@@ -96,9 +98,9 @@ const basket = {
 };
 
 const out = {
-  note: 'US close-up for the November 2026 monthly, 30 October to 27 November. See scripts/build-us-2026-11.mjs for the method.',
+  note: 'US close-up for the November 2026 monthly, 30 October to 30 November. See scripts/build-us-2026-11.mjs for the method.',
   basket,
-  files: Object.fromEntries(['spdr-holdings.csv', 'longhand-office-basket.csv', 'longhand-office-us.csv', 'treasury-yields.csv', 'VIXCLS.csv', 'DCOILWTICO.csv', 'DJIA.csv', 'SP500.csv', 'SP500-longhand-office.csv', 'NASDAQ100.csv'].map((f) => [f, sha(src + f)])),
+  files: Object.fromEntries(['spdr-holdings.csv', 'longhand-office-basket.csv', 'longhand-office-us.csv', 'treasury-yields.csv', 'VIXCLS.csv', 'DCOILWTICO.csv', 'DJIA.csv', 'SP500.csv', 'SP500-longhand-office.csv', 'NASDAQ100.csv', 'nasdaq-2026-11-30.json'].map((f) => [f, sha(src + f)])),
   dow: { start: djia[START], end: djia[END], change: +dowChange.toFixed(2), divisor: +D.toFixed(10), divisorSpread: spread, pointsSum: +pointsSum.toFixed(4), days: divisor.length, stocks: dowStocks,
     rose: dowStocks.filter((s) => s.pct > 0).length, fell: dowStocks.filter((s) => s.pct < 0).length },
   sp500: { start: sp[START], end: sp[END], pct: pct(sp[START], sp[END]), low: spCloses.reduce((a, b) => (b.close < a.close ? b : a)), closes: spCloses },

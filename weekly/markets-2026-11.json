@@ -1,14 +1,15 @@
 {
- "note": "Seven markets, 30 October to 27 November 2026. Asian closes are IDX's Friday readings. Returns are price returns in local currency. Dollar returns divide by the currency move and leave out dividends and costs.",
+ "note": "Seven markets, 30 October to 30 November 2026, with the Friday closes between. Asian closes are IDX's readings. Returns are price returns in local currency. Dollar returns divide by the currency move and leave out dividends and costs.",
  "files": {
-  "SP500.csv": "624b37710f73e532dae9a50be59b8c05576a6283cdcb540a90ed84ff9be0cdd6",
-  "SP500-longhand-office.csv": "fba6d1f6290e5f24ac0054311e94957e0b1bf2a9a1d98ea1562885d49e02442d",
-  "NASDAQCOM.csv": "32b63e0189a42bc52c6fec510ffb650b0826dbc20a7247d585427cf580f7e8d1",
-  "NASDAQ100.csv": "33fed6938555c126f1fa8b6154283fd2fa2f9f4624bdb81dcf0a7b5be7e9e06f",
-  "DJIA.csv": "c214699ed3c4c5b71397c10b23ef4c16494968b9ccabbd4afa27732f5493555d",
-  "sx5e.txt": "3fb35b96159520d3488f89084ca212e4fc3a3771e48d173e7c4714924fe5d050",
-  "ecb.csv": "a9c063f3d2caea77a816b2889e3b891d0da28e759661c9f6bef6f092ce8532ba",
-  "DEXTAUS.csv": "aa824ae37c0432199f1d82d5d0e81cd77f5e186d2dfc6ec98af1bd7bc9187d58"
+  "SP500.csv": "013d1dfd32b0d4ffc84b4721270ac417ab49aaee3b42cf9c6d0fd790a1e0f774",
+  "SP500-longhand-office.csv": "8c17e0c7220f47352fbc73b3353f36022b82526c4e5e00a1787d02d6248a91a9",
+  "NASDAQCOM.csv": "ebcdd9fcfc70527d22cdb7ad165c8a55559152abdad437bc1f4d4573de279ede",
+  "NASDAQ100.csv": "6d2a73adfc607074abf2ebfa13f1fab97811e139bc8b27d54f6ae5f3682684aa",
+  "nasdaq-2026-11-30.json": "57d4e39ec515a41f73c77412095f659a2b8c8423c5b1492cd7db00c7416d7146",
+  "DJIA.csv": "7bf4b29f00d44c76b0b45619e8866f915bfeab5e0ef9a2cd969bf16ec77694af",
+  "sx5e.txt": "9403e21aa0a2fdd702cf1be60a05d46235b423a52bdac3d557085fef17879ddb",
+  "ecb.csv": "deb5ef1be40efbd00d9cc3b4dd705a45fdabb4305398eb8221af96468da1628d",
+  "DEXTAUS.csv": "88a0a7653a8f71f6f4122e993985099cc43fb7663870d6ab0b9e628d1e725700"
  },
  "idxPage8Nov27": {
   "Indonesia": 5338.46,
@@ -16,6 +17,16 @@
   "Japan": 58711.11,
   "Korea": 4915.68,
   "China": 3606.49
+ },
+ "idxDailyNov30": {
+  "page": 7,
+  "note": "IDX world index comparison, collected at 16.00 Jakarta time, read from the rendered page image",
+  "Indonesia": 5394.297,
+  "China": 3674.492,
+  "Japan": 60070.75,
+  "Korea": 5221.17,
+  "Taiwan": 41119.551,
+  "USDowPrevious": 50774.941
  },
  "markets": [
   {
@@ -42,17 +53,21 @@
     {
      "date": "2026-11-27",
      "close": 5338.457
+    },
+    {
+     "date": "2026-11-30",
+     "close": 5394.297
     }
    ],
    "fx": {
     "pair": "IDR per USD",
     "from": 18138,
-    "to": 18375,
-    "movePct": 1.31,
+    "to": 18392,
+    "movePct": 1.4,
     "source": "Bank Indonesia JISDOR, as printed on IDX daily statistics page 1 (USD/IDR BI)"
    },
    "source": "IDX weekly statistics, page 8",
-   "monthPct": 5.56,
+   "monthPct": 6.67,
    "rebased": [
     {
      "date": "2026-10-30",
@@ -73,9 +88,13 @@
     {
      "date": "2026-11-27",
      "value": 105.565
+    },
+    {
+     "date": "2026-11-30",
+     "value": 106.669
     }
    ],
-   "usdPct": 4.2
+   "usdPct": 5.2
   },
   {
    "id": "tw",
@@ -101,18 +120,22 @@
     {
      "date": "2026-11-27",
      "close": 39308.08
+    },
+    {
+     "date": "2026-11-30",
+     "close": 41119.551
     }
    ],
    "fx": {
     "pair": "TWD per USD",
     "from": 32.59,
-    "to": 32.97,
-    "toDate": "2026-11-20",
-    "source": "FRED DEXTAUS (Federal Reserve H.10), latest published 20 November",
-    "movePct": 1.17
+    "to": 32.87,
+    "toDate": "2026-11-23",
+    "source": "FRED DEXTAUS (Federal Reserve H.10), latest published 2026-11-23",
+    "movePct": 0.86
    },
    "source": "IDX weekly statistics, page 8",
-   "monthPct": -13.06,
+   "monthPct": -9.05,
    "rebased": [
     {
      "date": "2026-10-30",
@@ -133,9 +156,13 @@
     {
      "date": "2026-11-27",
      "value": 86.942
+    },
+    {
+     "date": "2026-11-30",
+     "value": 90.949
     }
    ],
-   "usdPct": -14.06
+   "usdPct": -9.83
   },
   {
    "id": "kr",
@@ -161,17 +188,21 @@
     {
      "date": "2026-11-27",
      "close": 4915.68
+    },
+    {
+     "date": "2026-11-30",
+     "close": 5221.17
     }
    ],
    "fx": {
     "pair": "KRW per USD",
     "from": 1335.2667,
-    "to": 1334.9001,
+    "to": 1330.8886,
     "source": "ECB euro reference rates, crossed through USD",
-    "movePct": -0.03
+    "movePct": -0.33
    },
    "source": "IDX weekly statistics, page 8",
-   "monthPct": -14.22,
+   "monthPct": -8.89,
    "rebased": [
     {
      "date": "2026-10-30",
@@ -192,9 +223,13 @@
     {
      "date": "2026-11-27",
      "value": 85.777
+    },
+    {
+     "date": "2026-11-30",
+     "value": 91.108
     }
    ],
-   "usdPct": -14.2
+   "usdPct": -8.59
   },
   {
    "id": "jp",
@@ -220,17 +255,21 @@
     {
      "date": "2026-11-27",
      "close": 58711.11
+    },
+    {
+     "date": "2026-11-30",
+     "close": 60070.75
     }
    ],
    "fx": {
     "pair": "JPY per USD",
     "from": 157.2503,
-    "to": 159.5418,
+    "to": 159.6383,
     "source": "ECB euro reference rates, crossed through USD",
-    "movePct": 1.46
+    "movePct": 1.52
    },
    "source": "IDX weekly statistics, page 8",
-   "monthPct": -7.23,
+   "monthPct": -5.09,
    "rebased": [
     {
      "date": "2026-10-30",
@@ -251,9 +290,13 @@
     {
      "date": "2026-11-27",
      "value": 92.765
+    },
+    {
+     "date": "2026-11-30",
+     "value": 94.913
     }
    ],
-   "usdPct": -8.57
+   "usdPct": -6.51
   },
   {
    "id": "cn",
@@ -279,17 +322,21 @@
     {
      "date": "2026-11-27",
      "close": 3606.49
+    },
+    {
+     "date": "2026-11-30",
+     "close": 3674.492
     }
    ],
    "fx": {
     "pair": "CNY per USD",
     "from": 6.6529,
-    "to": 6.6544,
+    "to": 6.6525,
     "source": "ECB euro reference rates, crossed through USD",
-    "movePct": 0.02
+    "movePct": -0.01
    },
    "source": "IDX weekly statistics, page 8",
-   "monthPct": 0.21,
+   "monthPct": 2.1,
    "rebased": [
     {
      "date": "2026-10-30",
@@ -310,9 +357,13 @@
     {
      "date": "2026-11-27",
      "value": 100.208
+    },
+    {
+     "date": "2026-11-30",
+     "value": 102.097
     }
    ],
-   "usdPct": 0.18
+   "usdPct": 2.1
   },
   {
    "id": "eu",
@@ -338,17 +389,21 @@
     {
      "date": "2026-11-27",
      "close": 6089.2
+    },
+    {
+     "date": "2026-11-30",
+     "close": 6092.09
     }
    ],
    "fx": {
     "pair": "EUR per USD",
     "from": 0.8951,
-    "to": 0.9127,
+    "to": 0.9179,
     "source": "ECB euro reference rates, crossed through USD",
-    "movePct": 1.97
+    "movePct": 2.55
    },
    "source": "STOXX history file h_3msx5e.txt",
-   "monthPct": -0.69,
+   "monthPct": -0.64,
    "rebased": [
     {
      "date": "2026-10-30",
@@ -369,9 +424,13 @@
     {
      "date": "2026-11-27",
      "value": 99.313
+    },
+    {
+     "date": "2026-11-30",
+     "value": 99.36
     }
    ],
-   "usdPct": -2.6
+   "usdPct": -3.11
   },
   {
    "id": "us",
@@ -397,11 +456,15 @@
     {
      "date": "2026-11-27",
      "close": 7297.49
+    },
+    {
+     "date": "2026-11-30",
+     "close": 7344.73
     }
    ],
    "fx": null,
-   "source": "FRED SP500, 27 November from Longhand Office",
-   "monthPct": -3.73,
+   "source": "FRED SP500",
+   "monthPct": -3.1,
    "rebased": [
     {
      "date": "2026-10-30",
@@ -422,6 +485,10 @@
     {
      "date": "2026-11-27",
      "value": 96.272
+    },
+    {
+     "date": "2026-11-30",
+     "value": 96.895
     }
    ]
   }
@@ -431,25 +498,25 @@
    "series": "NASDAQ100",
    "index": "Nasdaq 100",
    "from": 28384.85,
-   "to": 26726.39,
-   "toDate": "2026-11-27",
-   "pct": -5.84
+   "to": 27065.43,
+   "toDate": "2026-11-30",
+   "pct": -4.65
   },
   {
    "series": "NASDAQCOM",
    "index": "Nasdaq Composite",
    "from": 25437,
-   "to": 24129.5,
-   "toDate": "2026-11-27",
-   "pct": -5.14
+   "to": 24479.21,
+   "toDate": "2026-11-30",
+   "pct": -3.77
   },
   {
    "series": "DJIA",
    "index": "Dow Jones",
    "from": 51770.31,
-   "to": 50774.94,
-   "toDate": "2026-11-27",
-   "pct": -1.92
+   "to": 50823.73,
+   "toDate": "2026-11-30",
+   "pct": -1.83
   }
  ]
 }

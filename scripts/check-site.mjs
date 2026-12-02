@@ -123,9 +123,10 @@ for (const r of reports) {
           else if (sections.some(s => !s.id || !s.title || !Array.isArray(s.blocks))) weeklyBad('a section is missing its id, title or blocks list');
           // An edition style other than the built-in crayon look must ship its own stylesheet and script,
           // and may add its own block types.
-          const styleBlocks = { monthly: ['unitScrolly', 'marketScrolly', 'marketBoard', 'explorer', 'monthCloses', 'monthFlows', 'monthBars', 'sectorCards'] };
+          const styleBlocks = { monthly: ['unitScrolly', 'marketScrolly', 'marketBoard', 'explorer', 'monthCloses', 'monthFlows', 'monthBars', 'sectorCards', 'bigFigure', 'pointBridge'] };
           blocks.filter(b => b.type === 'monthBars').forEach(b => { if (!/^[a-zA-Z]+$/.test(String(b.rows)) || !Array.isArray(arrays[b.rows]) || !arrays[b.rows].length) weeklyBad(`month bars need observations ${b.rows}`); });
           blocks.filter(b => b.type === 'sectorCards').forEach(b => { const s = arrays[b.rows]; if (!Array.isArray(s) || !s.length || s.some(x => !x.name || !Number.isFinite(x.pct) || !Array.isArray(x.top) || !x.top.length || x.top.some(n => !n.ticker || !Number.isFinite(n.pct)))) weeklyBad(`sector cards need observations ${b.rows} with names`); });
+          blocks.filter(b => b.type === 'pointBridge').forEach(b => { const g = (data.observations || {})[b.rows || 'bridge']; if (!g || !Number.isFinite(g.start?.value) || !Number.isFinite(g.end?.value) || !Array.isArray(g.steps) || g.steps.length < 2 || g.steps.some(s => !s.name || !Number.isFinite(s.v)) || Math.abs(g.start.value + g.steps.reduce((a, s) => a + s.v, 0) - g.end.value) > 0.01) weeklyBad('a point bridge needs a start, steps and an end that add up'); });
           blocks.filter(b => b.type === 'monthCloses').forEach(b => { if (!numeric(arrays[b.rows || 'closes'], 'close', 5)) weeklyBad('the month closes chart needs at least five numeric closes'); });
           blocks.filter(b => b.type === 'monthBars').forEach(b => { if (Array.isArray(arrays[b.rows]) && !arrays[b.rows].every(r => Number.isFinite(r[b.value]))) weeklyBad(`month bars need numeric ${b.value} in ${b.rows}`); });
           if (types.has('monthFlows') && !numeric(arrays.foreignFlow, 'netBn', 5)) weeklyBad('the month flows chart needs at least five numeric daily nets');
