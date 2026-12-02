@@ -25,7 +25,7 @@
   {
    "label": "Official foreign net, November",
    "value": "−Rp2,757bn",
-   "note": "Sum of the daily nets from 2 to 30 November. Net selling of Rp824bn on the last day, as MSCI's changes took effect"
+   "note": "Sum of the daily nets from 2 to 30 November. Net selling of Rp824bn on the last day, the last session before MSCI's changes took effect"
   },
   {
    "label": "JISDOR, Rp per USD",
@@ -77,7 +77,7 @@
   "fred": {
    "label": "FRED, Dow Jones, Nasdaq Composite, Nasdaq 100 and S&P 500 daily closes",
    "url": "https://fred.stlouisfed.org/series/DJIA",
-   "note": "Read 1 December. FRED had published the S&P 500 and the two Nasdaq indices only to 27 November."
+   "note": "Read 2 December, when FRED had published the S&P 500, Nasdaq Composite, Nasdaq 100 and Dow to 30 November."
   },
   "ecb": {
    "label": "European Central Bank, euro reference rates",
@@ -182,10 +182,10 @@
   "kontanMsciReview": {
    "label": "Kontan, MSCI review drops BRPT and BRMS from the MSCI Global Standard Index, 12 November 2026",
    "url": "https://investasi.kontan.co.id/news/hasil-review-msci-saham-brpt-brms-dicoret-dari-msci-global-standard-index",
-   "note": "Single outlet read for the Indonesian names. Changes take effect at the 30 November close."
+   "note": "Changes take effect after the 30 November close. Katadata reported the same on 12 November."
   },
   "spxOffice": {
-   "label": "Yahoo Finance S&P 500 history, as stored in the owner's Longhand Office on 1 December 2026. Used only for the 30 November close, 7,344.73, which FRED had not published. It matches FRED on every day both have from 1 October to 27 November",
+   "label": "Yahoo Finance S&P 500 history, as stored in the owner's Longhand Office on 1 December 2026. A cross-check only. It equals FRED on every day both have from 1 October to 30 November, including 7,344.73 on 30 November",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/history/"
   },
   "usFile": {
@@ -230,8 +230,13 @@
   },
   "nasdaq": {
    "label": "Nasdaq, Nasdaq 100 and Nasdaq Composite index quotes, 30 November 2026",
-   "note": "Read 1 December, before FRED had published 30 November. Nasdaq's previous closes equal FRED's 27 November closes.",
+   "note": "A cross-check. Read 1 December, before FRED had published 30 November. Its 30 November closes equal FRED's, published the next day.",
    "url": "https://www.nasdaq.com/market-activity/index/ndx"
+  },
+  "katadataMsci": {
+   "label": "Katadata, MSCI takes BRPT and BRMS out of its global index, 12 November 2026",
+   "note": "BRPT and BRMS leave the MSCI Global Standard Indexes. All changes take effect after the close of 30 November 2026. Read 2 December.",
+   "url": "https://katadata.co.id/finansial/bursa/6af4ed8e37df4/msci-keluarkan-brpt-dan-brms-dari-indeks-global-depak-7-saham-dari-small-cap"
   }
  },
  "observations": {
@@ -6931,10 +6936,11 @@
      "rows": "bridge",
      "label": "Exhibit 02",
      "title": "Five stocks did most of the climb from 5,057 to 5,394",
-     "note": "IHSG points from the 30 October close to the 30 November close. The five largest contributors stand alone. The other members are grouped into those that added points and those that took points away. The last step is the stocks that left the index in mid November, plus rounding in our stock file. The scale does not start at zero, so the two totals are cut at the bottom.",
+     "note": "IHSG points from the 30 October close to the 30 November close. The five largest contributors stand alone. The other members are grouped into those that added points and those that took points away. The last step is the stocks that left the index during November, plus rounding in our stock file. Points count each day's move, so a stock can add points over the month and still end at its 30 October price. The scale does not start at zero, so the two totals are cut at the bottom.",
      "sources": [
       "stocksMonth"
-     ]
+     ],
+     "bracket": 5
     },
     {
      "type": "unitScrolly",
@@ -6976,7 +6982,7 @@
       {
        "state": "leaders",
        "title": "Five stocks, 72.65% of the gain",
-       "text": "BBCA added 93.540 points, ASII 48.632, BBRI 45.542, BMRI 42.390 and BBNI 14.919. Everything else, including stocks that left the index in mid November, added 92.224 points."
+       "text": "BBCA added 93.540 points, ASII 48.632, BBRI 45.542, BMRI 42.390 and BBNI 14.919. Everything else, including stocks that left the index during November, added 92.224 points."
       },
       {
        "state": "foreign",
@@ -7048,7 +7054,7 @@
      "sources": [
       "stocksMonth"
      ],
-     "text": "Only BBRI rose against foreign selling. Foreigners sold Rp622.49bn of it by our estimate while it gained 9.64%, so local investors did the buying. BMRI turned on the last day, when foreigners bought Rp375.82bn of it, which left it Rp126.02bn bought over the month. BBNI's foreign net was close to nil, Rp3.71bn of buying on a gain of 10.54%."
+     "text": "Of the five, only BBRI rose against foreign selling. Foreigners sold Rp622.49bn of it by our estimate while it gained 9.64%, so local investors did the buying. BMRI turned on the last day, when foreigners bought Rp375.82bn of it, which left it Rp126.02bn bought over the month. BBNI's foreign net was close to nil, Rp3.71bn of buying on a gain of 10.54%."
     },
     {
      "type": "paragraph",
@@ -7062,9 +7068,10 @@
      "type": "paragraph",
      "sources": [
       "kontanMsciReview",
-      "stocksMonth"
+      "stocksMonth",
+      "katadataMsci"
      ],
-     "text": "BRPT has a dated reason for some of the selling. MSCI said on 12 November that BRPT and BRMS would leave its main global index at the 30 November close, Kontan reported. On that last day foreigners sold Rp400.59bn of BRPT and Rp500.67bn of BRMS by our estimate, and BRPT fell 2.53%. We cannot say how much of BRPT's month that explains."
+     "text": "BRPT has a dated reason for some of the selling. MSCI's November review, reported by Kontan and Katadata on 12 November, took BRPT and BRMS out of its main global index from the close of 30 November. On that last day foreigners sold Rp400.59bn of BRPT and Rp500.67bn of BRMS by our estimate, and BRPT fell 2.53%. We cannot say how much of BRPT's month that explains."
     }
    ]
   },
@@ -7077,7 +7084,8 @@
      "type": "paragraph",
      "sources": [
       "weekly",
-      "priorWeeks"
+      "priorWeeks",
+      "day30"
      ],
      "text": "Large stocks did the work. LQ45 rose 9.18% and IDX30 9.86% over the month, while the IDX SMC Composite of smaller companies rose only 0.39%."
     },
@@ -7092,7 +7100,8 @@
      "title": "Financials and industrials led. Technology fell 10.81%",
      "sources": [
       "weekly",
-      "priorWeeks"
+      "priorWeeks",
+      "day30"
      ],
      "note": "IDX sector indices from 30 October to 30 November: four weekly changes and the 30 November session chained. Each weekly change is printed to two decimals, so a sector's month can be off by a few hundredths of a point."
     },
@@ -7100,7 +7109,8 @@
      "type": "paragraph",
      "sources": [
       "weekly",
-      "priorWeeks"
+      "priorWeeks",
+      "day30"
      ],
      "text": "Financials rose 6.54% with the banks, and industrials 5.31% with Astra, which IDX counts in that sector. Technology fell 10.81%, property 1.39% and basic materials 1.33%."
     }
@@ -7131,7 +7141,7 @@
     },
     {
      "type": "table",
-     "caption": "Exhibit 07. Foreign net by week",
+     "caption": "Exhibit 07. Foreign net by week. Each row adds that week's daily nets",
      "headers": [
       "Week to",
       "Foreign net",
@@ -7140,7 +7150,7 @@
      "rows": [
       [
        "6 November",
-       "−Rp167.11bn",
+       "−Rp167.10bn",
        "−0.13%"
       ],
       [
@@ -7178,7 +7188,7 @@
       "daily",
       "day30"
      ],
-     "text": "The heavy selling came in the week to 20 November, Rp2,608.57bn, when Taiwan had its worst week of the month. The Rp1,007.10bn of buying on 27 November was the largest day of buying of the month, and it did not last. On 30 November, the day MSCI's changes took effect, foreign investors sold a net Rp824.24bn, the second largest daily sale of the month after Rp947.41bn on 20 November."
+     "text": "The heavy selling came in the week to 20 November, Rp2,608.57bn, when Taiwan had its worst week of the month. The Rp1,007.10bn of buying on 27 November was the largest day of buying of the month, and it did not last. On 30 November, the last session before MSCI's changes took effect, foreign investors sold a net Rp824.24bn, the second largest daily sale of the month after Rp947.41bn on 20 November."
     },
     {
      "type": "paragraph",
@@ -7217,7 +7227,7 @@
       "spxOffice",
       "nasdaq"
      ],
-     "note": "Rebased to 100 on 30 October, with each Friday close and the 30 November close. Asian readings are from IDX weekly and daily statistics. The Euro Stoxx 50 is from STOXX and the S&P 500 from FRED, with its 30 November close from Longhand Office.",
+     "note": "Rebased to 100 on 30 October, with each Friday close and the 30 November close. Asian readings are from IDX weekly and daily statistics. The Euro Stoxx 50 is from STOXX and the S&P 500 from FRED.",
      "steps": [
       {
        "show": "id",
@@ -7418,7 +7428,7 @@
       "spxOffice",
       "nasdaq"
      ],
-     "note": "S&P 500 daily closes from 30 October to 30 November, from FRED, with the 30 November close from Longhand Office. Shaded bands are trading weeks. The dashed line is the 30 October close. The scale does not start at zero.",
+     "note": "S&P 500 daily closes from 30 October to 30 November, from FRED. Shaded bands are trading weeks. The dashed line is the 30 October close. The scale does not start at zero.",
      "decimals": 2
     },
     {
@@ -7510,7 +7520,7 @@
      "rowLabel": "Sector",
      "valueLabel": "Change over the month",
      "label": "Exhibit 11",
-     "title": "All eleven sectors: technology and energy fell hard, most of the rest rose",
+     "title": "All eleven sectors: technology and energy fell hard, the consumer sectors rose",
      "sources": [
       "usFile",
       "officeUs",
@@ -7533,7 +7543,7 @@
       "officeUs",
       "spdr"
      ],
-     "note": "Each sector's weight times its price change, in percentage points of the basket. The eleven add to the basket's change."
+     "note": "Each sector's weight times its price change, in percentage points of the basket. The eleven add to the basket's change within rounding."
     },
     {
      "type": "paragraph",
@@ -7592,7 +7602,7 @@
       "treasury",
       "priorWeeks"
      ],
-     "text": "Neutral on the index, cautious on the AI leaders. November repriced one theme. Technology took more off the basket than the whole basket lost, the median stock in our data rose and the 10-year yield did not fall. We do not read that as a recession trade. For Jakarta the link runs through foreign money. The week the Nasdaq 100 lost 10.43% was the week foreign investors sold Rp2,608.57bn of Indonesian stocks. We turn more cautious if the S&P 500 closes below its 20 November low of 6,910.39 while the consumer sectors fall too, which would mean the selling has spread. We turn positive if technology wins back its November loss with the 2-year yield below its 30 October level of 4.56%."
+     "text": "Neutral on the index, cautious on the AI leaders. November repriced one theme. Technology took more off the basket than the whole basket lost, the median stock in our data rose and the 10-year yield barely moved. We do not read that as a recession trade. For Jakarta the link runs through foreign money. The week the Nasdaq 100 lost 10.43% was the week foreign investors sold Rp2,608.57bn of Indonesian stocks. We turn more cautious if the S&P 500 closes below its 20 November low of 6,910.39 while the consumer sectors fall too, which would mean the selling has spread. We turn positive if technology wins back its November loss with the 2-year yield below its 30 October level of 4.56%."
     }
    ]
   },
@@ -7656,7 +7666,7 @@
       "nasdaq",
       "day30"
      ],
-     "text": "We wrote on Monday morning that our lean was a firmer session, not a forecast of a level. IHSG rose 1.05% to 5,394.297, so the lean held. Asia's chip markets did better than we hoped, KOSPI up 6.21% and TAIEX 4.61%. The other signposts went the other way. Foreign investors sold a net Rp824.24bn as MSCI's changes took effect, after buying Rp1,007.10bn on Friday, and JISDOR set another record at 18,392. One firm day with heavy foreign selling does not change our view."
+     "text": "We wrote on Monday morning that our lean was a firmer session, not a forecast of a level. IHSG rose 1.05% to 5,394.297, so the lean held. Asia's chip markets closed higher, KOSPI up 6.21% and TAIEX 4.61%. Two of the other signposts went the other way. Foreign investors sold a net Rp824.24bn in the last session before MSCI's changes took effect, after buying Rp1,007.10bn on Friday, and JISDOR set another record at 18,392. One firm day with heavy foreign selling does not change our view."
     },
     {
      "type": "table",
@@ -7693,7 +7703,7 @@
       [
        "MSCI changes at the close",
        "The index holds its gains through the closing auction",
-       "IHSG closed 1.05% higher, 14.582 points below the day's high"
+       "Not tested. Our data do not show the level before the closing auction. IHSG closed 1.05% higher"
       ]
      ]
     },
@@ -7769,7 +7779,7 @@
         "flow": "Buying",
         "chips": "Rising"
        },
-       "happen": "Foreign investors keep buying after the last week of November, the rupiah stops setting records and Asia keeps the rebound it began in the last week",
+       "happen": "Foreign investors return to buying after the selling of 30 November, the rupiah stops setting records and Asia keeps the rebound it began in the last week",
        "jakarta": "Smaller stocks join the banks and Astra, so the median stock rises and the IDX SMC Composite moves with LQ45",
        "first": "Two weeks running of foreign net buying, JISDOR back below 18,138 where November began, and the SMC Composite rising with LQ45"
       },
@@ -7816,7 +7826,7 @@
      "rows": [
       [
        "The rally broadens",
-       "Foreign investors keep buying after the last week of November, the rupiah stops setting records and Asia keeps the rebound it began in the last week",
+       "Foreign investors return to buying after the selling of 30 November, the rupiah stops setting records and Asia keeps the rebound it began in the last week",
        "Smaller stocks join the banks and Astra, so the median stock rises and the IDX SMC Composite moves with LQ45",
        "Two weeks running of foreign net buying, JISDOR back below 18,138 where November began, and the SMC Composite rising with LQ45"
       ],
@@ -8040,10 +8050,10 @@
     },
     {
      "source": "spxOffice",
-     "label": "Longhand Office S&P 500 close for 30 November"
+     "label": "Longhand Office S&P 500 cross-check"
     }
    ],
-   "note": "S&P 500 members and sectors from State Street, yields from the Treasury, volatility and oil from FRED. Stock and fund prices and the 30 November S&P 500 close come from the owner's Longhand Office, which stores Yahoo Finance data. The 30 Dow closes add, through one divisor, to FRED's Dow every day, and the S&P 500 closes match FRED on every day both have."
+   "note": "S&P 500 members and sectors from State Street, yields from the Treasury, volatility and oil from FRED. Stock and fund prices come from the owner's Longhand Office, which stores Yahoo Finance data. The 30 Dow closes add, through one divisor, to FRED's Dow every day, and the S&P 500 closes match FRED on every day both have."
   },
   {
    "label": "Central banks and companies",
@@ -8132,6 +8142,6 @@
    "note": "The call checked at the top of this edition."
   }
  ],
- "method": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Each day adds to IDX's own index change within 0.002 point. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close. Dollar returns divide the local return by the currency move and leave out dividends and costs. November here runs from the 30 October close to the 30 November close. US stock contributions come from a basket of the S&P 500 members with prices in our data, about 96% of the index by value by our measure, each weighted by market value on 30 October. It fell 3.09% against 3.10% for the index. Where FRED had not yet published 30 November, the S&P 500 close is from Longhand Office and the two Nasdaq closes from Nasdaq.",
+ "method": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Each day adds to IDX's own index change within 0.002 point. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close. Dollar returns divide the local return by the currency move and leave out dividends and costs. November here runs from the 30 October close to the 30 November close. US stock contributions come from a basket of the S&P 500 members with prices in our data, about 96% of the index by value by our measure, each weighted by market value on 30 October. It fell 3.09% against 3.10% for the index.",
  "displayMethod": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Each day adds to IDX's own index change within 0.002 point. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close. Dollar returns divide the local return by the currency move and leave out dividends and costs. November here runs from the 30 October close to the 30 November close."
 }

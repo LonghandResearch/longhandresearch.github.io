@@ -1,12 +1,12 @@
 {
  "note": "Seven markets, 30 October to 30 November 2026, with the Friday closes between. Asian closes are IDX's readings. Returns are price returns in local currency. Dollar returns divide by the currency move and leave out dividends and costs.",
  "files": {
-  "SP500.csv": "2ff24b4b1eb35d5476d0cc14b7b43ccf669e24eebb02a70ababa562d42557e3b",
+  "SP500.csv": "013d1dfd32b0d4ffc84b4721270ac417ab49aaee3b42cf9c6d0fd790a1e0f774",
   "SP500-longhand-office.csv": "8c17e0c7220f47352fbc73b3353f36022b82526c4e5e00a1787d02d6248a91a9",
-  "NASDAQCOM.csv": "c60c08ffb7ee6b22adacf6ba1b6ab7032caa6eb10df9c49ec47d5eb214d70dea",
-  "NASDAQ100.csv": "6c2394552350508e4ac0dd02c7768ff3568f918ef49cd5b40a62a656e6ce62de",
+  "NASDAQCOM.csv": "ebcdd9fcfc70527d22cdb7ad165c8a55559152abdad437bc1f4d4573de279ede",
+  "NASDAQ100.csv": "6d2a73adfc607074abf2ebfa13f1fab97811e139bc8b27d54f6ae5f3682684aa",
   "nasdaq-2026-11-30.json": "57d4e39ec515a41f73c77412095f659a2b8c8423c5b1492cd7db00c7416d7146",
-  "DJIA.csv": "1eae85c0c732fd6415ce02fa10e1923241a5374c1a7e1cb99576100164ebc02d",
+  "DJIA.csv": "7bf4b29f00d44c76b0b45619e8866f915bfeab5e0ef9a2cd969bf16ec77694af",
   "sx5e.txt": "9403e21aa0a2fdd702cf1be60a05d46235b423a52bdac3d557085fef17879ddb",
   "ecb.csv": "deb5ef1be40efbd00d9cc3b4dd705a45fdabb4305398eb8221af96468da1628d",
   "DEXTAUS.csv": "88a0a7653a8f71f6f4122e993985099cc43fb7663870d6ab0b9e628d1e725700"
@@ -463,7 +463,7 @@
     }
    ],
    "fx": null,
-   "source": "FRED SP500, 30 November from Longhand Office",
+   "source": "FRED SP500",
    "monthPct": -3.1,
    "rebased": [
     {

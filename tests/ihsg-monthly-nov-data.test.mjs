@@ -79,7 +79,7 @@ test('IHSG month, range and last-week call', () => {
   const before = daily.slice(0, -1).reduce((a, b) => (b.close > a.close ? b : a));
   assert.equal(before.date, '2026-11-13'); assert.equal(before.close, 5344.406); has('5,344.406, the 13 November close');
   has(`${fmt(5344.406 - fri, 3)} points short`);
-  has(`${fmt(day30.daily.high - end, 3)} points below the day's high`);
+  has('Not tested. Our data do not show the level before the closing auction');
   has(`IHSG rose ${fmt(day30.daily.changePct)}% to ${fmt(end, 3)}`);
 });
 
@@ -120,8 +120,11 @@ test('foreign flow for the month and by week', () => {
   const month = daily.reduce((a, d) => a + d.officialNetBn, 0);
   has(`Rp${fmt(month)}bn`); has(`Rp${fmt(Math.round(month), 0)}bn`);
   const byWeek = weeks.map((w) => w.daily.reduce((a, d) => a + d.officialNetBn, 0));
-  has(`Rp${fmt(weeks[0].weekly.officialNetBn.thisWeek)}bn`); has(`Rp${fmt(byWeek[2])}bn`); has(`Rp${fmt(byWeek[3])}bn`);
-  assert.equal(weeks[0].weekly.officialNetBn.thisWeek, -167.11);
+  has(`Rp${fmt(byWeek[0])}bn`); has(`Rp${fmt(byWeek[2])}bn`); has(`Rp${fmt(byWeek[3])}bn`);
+  // Exhibit 07: each row is that week's daily nets, so the rows add to the month.
+  const ex7 = edition.sections.find((s) => s.id === 'flow').blocks.find((b) => b.type === 'table').rows;
+  [...byWeek, day30.daily.officialNetBn].forEach((v, i) => assert.equal(ex7[i][1], `${v < 0 ? '−' : '+'}Rp${fmt(v)}bn`, ex7[i][0]));
+  assert.equal(fmt(ex7.reduce((a, r) => a + (r[1].startsWith('−') ? -1 : 1) * +r[1].replace(/[^\d.]/g, ''), 0)), fmt(month));
   const nets = daily.map((d) => d.officialNetBn);
   assert.equal(Math.max(...nets), 1007.1); has('largest day of buying of the month');
   const sells = [...nets].sort((a, b) => a - b);
@@ -172,31 +175,31 @@ test('seven markets, currencies and dollar returns', () => {
   assert.equal(usdRank[0], 'id'); assert.equal(usdRank.at(-1), 'tw');
   const ndx = Object.fromEntries(file('weekly/sources-2026-11/NASDAQ100.csv').toString().trim().split(/\r?\n/).slice(1).map((l) => l.split(',')));
   has(`Nasdaq 100 lost ${fmt((ndx['2026-11-20'] / ndx['2026-11-13'] - 1) * 100)}%`);
-  // The headline S&P 500 runs to 30 November with the Longhand Office close. The other US indices run to
-  // 30 November from FRED, or from Nasdaq's quote where FRED had not published.
+  // Every US index runs to 30 November from FRED. Nasdaq's quote and Longhand Office, read a day earlier, agree.
   const fred = (f) => Object.fromEntries(file(`weekly/sources-2026-11/${f}.csv`).toString().trim().split(/\r?\n/).slice(1).map((l) => l.split(',')).filter((r) => r[1]).map((r) => [r[0], +r[1]]));
   const spx = { ...fred('SP500-longhand-office'), ...fred('SP500') };
   assert.equal(by.us.monthPct, +((spx['2026-11-30'] / spx['2026-10-30'] - 1) * 100).toFixed(2));
   const nq = JSON.parse(file('weekly/sources-2026-11/nasdaq-2026-11-30.json')).quotes;
-  const close30 = { DJIA: fred('DJIA')['2026-11-30'], NASDAQCOM: nq.COMP.close, NASDAQ100: nq.NDX.close };
+  assert.equal(fred('NASDAQCOM')['2026-11-30'], nq.COMP.close); assert.equal(fred('NASDAQ100')['2026-11-30'], nq.NDX.close);
+  const close30 = { DJIA: fred('DJIA')['2026-11-30'], NASDAQCOM: fred('NASDAQCOM')['2026-11-30'], NASDAQ100: fred('NASDAQ100')['2026-11-30'] };
   assert.equal(fred('NASDAQCOM')['2026-11-27'], nq.COMP.previousClose); assert.equal(fred('NASDAQ100')['2026-11-27'], nq.NDX.previousClose);
   for (const [series, name] of [['DJIA', 'Dow Jones'], ['NASDAQCOM', 'Nasdaq Composite'], ['NASDAQ100', 'Nasdaq 100']]) {
     const v = (close30[series] / fred(series)['2026-10-30'] - 1) * 100;
     const a = edition.observations.markets.find((m) => m.id === 'us').also.find((x) => x.index === name);
     assert.equal(a.pct, +v.toFixed(2), name); assert.equal(a.toDate, '2026-11-30', name); has(`${fmt(v)}%`);
   }
-  // The Longhand Office closes (Yahoo data) match FRED on every day both have, and fill only 30 November.
+  // The Longhand Office closes (Yahoo data) match FRED on every day both have, 30 November included.
   const fr = fred('SP500'), lo = fred('SP500-longhand-office');
   const shared = Object.keys(fr).filter((dd) => lo[dd] !== undefined);
-  assert.ok(shared.length >= 22); shared.forEach((dd) => assert.equal(lo[dd], fr[dd], dd));
-  assert.equal(fr['2026-11-27'], 7297.49); assert.equal(fr['2026-11-30'], undefined); assert.equal(lo['2026-11-30'], 7344.73);
+  assert.ok(shared.length >= 42); shared.forEach((dd) => assert.equal(lo[dd], fr[dd], dd));
+  assert.equal(fr['2026-11-30'], 7344.73); assert.equal(lo['2026-11-30'], 7344.73);
   has('The S&P 500 fell 3.10%, after losing 8.61% in the week to 20 November');
 });
 
 test('Monday 30 November lean, checked against the close', () => {
   assert.ok(day30.daily.change > 0); has('so the lean held');
   has(`KOSPI up ${fmt((day30.worldTable.Korea / markets.idxPage8Nov27.Korea - 1) * 100)}% and TAIEX ${fmt((day30.worldTable.Taiwan / markets.idxPage8Nov27.Taiwan - 1) * 100)}%`);
-  assert.ok(day30.daily.officialNetBn < 0); has(`sold a net Rp${fmt(day30.daily.officialNetBn)}bn as MSCI's changes took effect`);
+  assert.ok(day30.daily.officialNetBn < 0); has(`sold a net Rp${fmt(day30.daily.officialNetBn)}bn in the last session before MSCI's changes took effect`);
   const prevRecord = Math.max(...daily.slice(0, -1).map((d) => d.biUsdIdr));
   assert.equal(prevRecord, 18390); assert.ok(day30.daily.biUsdIdr > prevRecord); has(`another record at ${fmt(day30.daily.biUsdIdr, 0)}`);
   has(`a new JISDOR record above ${fmt(day30.daily.biUsdIdr, 0)}`);
@@ -225,7 +228,7 @@ test('United States close-up: S&P 500 basket, sectors, Dow, yields', () => {
   const csvOf = (f, col = 1) => Object.fromEntries(src(f).filter((r) => r[col] && r[col] !== 'N/A').map((r) => [r[0], +r[col]]));
   const A = '2026-10-30', B = '2026-11-30';
   const pp = (v) => fmt(Math.abs(v));
-  // S&P 500 level: FRED with the Longhand Office close for 30 November.
+  // S&P 500 level: FRED.
   const sp = { ...csvOf('SP500-longhand-office.csv'), ...csvOf('SP500.csv') };
   const spPct = (sp[B] / sp[A] - 1) * 100;
   has(`from ${fmt(sp[A])} to ${fmt(sp[B])}`); has(`fell ${pp(spPct)}% in November`);

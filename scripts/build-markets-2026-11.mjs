@@ -4,9 +4,9 @@
 // read from the rendered page image of ws_261127.pdf and are typed below. The 30 November Asian closes are from
 // IDX daily statistics ds_261130.pdf page 7 (collected at 16.00 Jakarta time, after those markets closed), frozen in
 // weekly/idx-day-2026-11-30.json. Each chains with the 27 November reading by its printed daily change.
-// Europe: Euro Stoxx 50 from STOXX's history file. United States: FRED (DJIA, NASDAQ100, NASDAQCOM, SP500), with the
-// closes FRED had not published when read: the S&P 500 on 30 November from Longhand Office, and the two Nasdaq indices
-// on 30 November from Nasdaq's own index quote (nasdaq-2026-11-30.json).
+// Europe: Euro Stoxx 50 from STOXX's history file. United States: FRED (DJIA, NASDAQ100, NASDAQCOM, SP500). The
+// S&P 500 closes from Longhand Office and Nasdaq's own quote (nasdaq-2026-11-30.json), read before FRED had published
+// 30 November, are kept as cross-checks: FRED's values take precedence and the test asserts they agree.
 // Currencies: ECB euro reference rates, crossed through the dollar. TWD: FRED H.10 (DEXTAUS).
 // Run from the repository root: node scripts/build-markets-2026-11.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -65,8 +65,8 @@ const markets = [
   { id: 'jp', name: 'Japan', index: 'Nikkei 225', path: idxPath('Japan'), fx: fx('JPY'), source: 'IDX weekly statistics, page 8' },
   { id: 'cn', name: 'China', index: 'Shanghai Composite', path: idxPath('China'), fx: fx('CNY'), source: 'IDX weekly statistics, page 8' },
   { id: 'eu', name: 'Euro area', index: 'Euro Stoxx 50', path: fridays.map((d) => ({ date: d, close: stoxx[d] })), fx: fx('EUR'), source: 'STOXX history file h_3msx5e.txt' },
-  // The S&P 500 is the US headline. FRED had not published 30 November when read, so that close is from Longhand Office.
-  { id: 'us', name: 'United States', index: 'S&P 500', path: fridays.map((d) => ({ date: d, close: { ...csv('SP500-longhand-office.csv'), ...csv('SP500.csv') }[d] })), fx: null, source: 'FRED SP500, 30 November from Longhand Office' },
+  // The S&P 500 is the US headline, from FRED. Longhand Office's closes are a cross-check only.
+  { id: 'us', name: 'United States', index: 'S&P 500', path: fridays.map((d) => ({ date: d, close: { ...csv('SP500-longhand-office.csv'), ...csv('SP500.csv') }[d] })), fx: null, source: 'FRED SP500' },
 ];
 // Indonesia's 30 October, 27 November and 30 November closes at three decimals from IDX daily statistics.
 markets[0].path[0].close = 5057.05; markets[0].path[4].close = 5338.457; markets[0].path.at(-1).close = day.daily.close;

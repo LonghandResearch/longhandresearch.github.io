@@ -4,7 +4,7 @@
 // is not published here, so it is solved each day as sum / FRED DJIA. A correct member list gives the same divisor
 // every day; the script fails if it moves by more than one part in a million over the month. Each stock's points
 // over the month are then (close on 30 November - close on 30 October) / divisor, and they add to the index change.
-// S&P 500 and Nasdaq 100 levels: FRED, with the S&P 500's 30 November close from the owner's Longhand Office (FRED had not published it when read).
+// S&P 500 and Nasdaq 100 levels: FRED. Longhand Office's S&P 500 closes and Nasdaq's quote are cross-checks only.
 // Stocks and funds: unadjusted closes from the owner's Longhand Office (Yahoo Finance data).
 // Yields: US Treasury daily par yield curve. VIX and WTI: FRED.
 // Run from the repository root: node scripts/build-us-2026-11.mjs
