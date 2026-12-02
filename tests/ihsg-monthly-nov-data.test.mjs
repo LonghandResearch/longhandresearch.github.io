@@ -218,6 +218,13 @@ test('big figures equal the figures they stand for', () => {
   assert.ok(big[share].caption.includes(`${Math.abs(us.basket.pct).toFixed(2)}% fall`));
 });
 
+test('the method note the page shows includes the US basket', () => {
+  const shown = edition.displayMethod || edition.method, us = read('us-2026-11');
+  assert.ok(shown.includes('US stock contributions come from a basket of the S&P 500 members'));
+  assert.ok(shown.includes(`It fell ${fmt(us.basket.pct)}% against ${fmt(us.sp500.pct)}% for the index`));
+  assert.ok(shown.includes('November here runs from the 30 October close to the 30 November close'));
+});
+
 test('frozen source files are the ones recorded', () => {
   for (const [name, hash] of Object.entries(markets.files)) assert.equal(createHash('sha256').update(file(`weekly/sources-2026-11/${name}`).toString('latin1').replace(/\r\n/g, '\n'), 'latin1').digest('hex'), hash, name);
 });
