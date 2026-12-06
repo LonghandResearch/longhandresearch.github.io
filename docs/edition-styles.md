@@ -16,6 +16,8 @@ changes a value, a calculation or the order of the argument.
   - `validate(data, requireField)`: checks for those blocks' observations.
   - `enhance(main, data)`: behaviour attached after the page is drawn.
   - `crayon: true`: also apply the crayon marks to the standard charts.
+  - `uses: ['<other style>']`: build on another style. The renderer loads that style's files after
+    this one's, and `<main>` gets both classes, so the dependency's blocks can be reused and restyled.
 - `<main>` gets the class `weekly-<name>`, so every rule of the style is scoped to that edition.
 - `scripts/check-site.mjs` refuses an edition whose style has no stylesheet or script, lists each
   style's extra block types, and checks their observations.
@@ -45,3 +47,22 @@ masthead, type, palette and copy stay.
 
 Each block also writes its values into a table under "View exact observations", so nothing depends
 on the animation. Reduced motion shows every step at once.
+
+### tape (30 November to 4 December 2026 weekly, `weekly/2026-12-04.json`)
+
+A ticker tape and a broker's ledger, drawn in crayon. Cream tape paper with faint ruling, numbers in
+Martian Mono, rubber-stamp section numbers and a running tape of the week's largest movers under the
+opener. It builds on `monthly` (`uses: ['monthly']`): the monthly's blocks are reused with
+`period: 'week'`, so their labels speak of a week, and `tape.css` restyles them under
+`.weekly-tape.weekly-monthly`. The monthly blocks also accept `tick` (grid step) and, for
+`pointBridge`, `pad` and `decimals`, so a week's smaller moves get a finer scale.
+
+- `dayTape`: one perforated ticket per trading day (`observations.days`: date, label, weekday,
+  close, changePct, high, low, netBn, valueTn, jisdor). Every ticket's range bar uses the week's low
+  and high, so the days compare by eye.
+- `checkStamp`: last week's call as a rubber stamp with the verdict, then each signpost with a
+  small Met, Missed or Partly stamp. The statuses are the editor's words.
+- `callBoard`: the week's call, lean and confidence, with a tally of the readings that point up,
+  mixed or down. Disagreement shows beside the call and lowers the stated confidence.
+- A competing-explanations table whose last column is headed `Fits?` gets its verdicts drawn as
+  small stamps. The words stay the same.

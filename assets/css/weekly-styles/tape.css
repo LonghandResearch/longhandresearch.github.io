@@ -1,0 +1,245 @@
+/* Tape edition style ("style": "tape"). Loaded only by an edition that asks for it, together with the
+   monthly style it builds on. The page carries both classes, weekly-tape and weekly-monthly, so every rule
+   here is scoped to .weekly-tape.weekly-monthly to win over the monthly sheet whatever order they load in.
+   The look: ticker tape and a broker's ledger drawn in crayon. Cream tape paper with faint ruling, numbers in a
+   wide mono, crayon marks, ledger green for gains, a red for falls and a vermilion rubber stamp. */
+@import url('https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400..700&display=swap');
+
+.weekly-tape.weekly-monthly {
+  --tp-paper: #f4f0e2;
+  --tp-paper-2: #ebe5d0;
+  --tp-rule: rgb(31 74 60 / 0.13);
+  --tp-ink: #1c2420;
+  --tp-ink-2: #3b4640;
+  --tp-up: #1d7552;
+  --tp-down: #b3392a;
+  --tp-flat: #8a8676;
+  --tp-stamp: #c2321c;
+  --tp-gold: #8a5f12;
+  --tp-rule-page: rgb(31 74 60 / 0.07);
+  --tp-mono: 'Martian Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+  /* The monthly blocks read these, so they take the tape colours. */
+  --mo-up: var(--tp-up);
+  --mo-down: var(--tp-down);
+  --mo-flat: var(--tp-flat);
+  --mo-blue: var(--tp-gold);
+  --mo-ink: var(--tp-ink);
+  --mo-card: var(--tp-paper);
+  --mo-grid: rgb(31 74 60 / 0.07);
+  --viz-up: var(--tp-up);
+  --viz-down: var(--tp-down);
+  --viz-up-ink: #17603f;
+  --viz-down-ink: #9d2f21;
+  --viz-3: var(--tp-ink);
+  --viz-4: #e9c46a;
+}
+html[data-theme="dark"] .weekly-tape.weekly-monthly {
+  --tp-paper: #141b18;
+  --tp-paper-2: #1b2420;
+  --tp-rule: rgb(160 220 190 / 0.12);
+  --tp-ink: #ebe6d3;
+  --tp-ink-2: #c2c0b0;
+  --tp-up: #4cc28c;
+  --tp-down: #f07a64;
+  --tp-flat: #8f8d80;
+  --tp-stamp: #ff6a4d;
+  --tp-gold: #e2b04a;
+  --mo-grid: rgb(160 220 190 / 0.06);
+  --tp-rule-page: rgb(160 220 190 / 0.05);
+  --viz-up-ink: #6fd3a3;
+  --viz-down-ink: #ff8f7a;
+  --viz-3: var(--tp-ink);
+}
+
+/* Crayon marks, as in the monthly: the tape's own marks and stamps take the same paper-tooth grain. */
+.weekly-tape.weekly-monthly :is(.tp-range-bar, .tp-stamp, .tp-mini, .tp-verdict, .market-section > .market-number, .tp-ticket-close) { filter: url(#weekly-crayon); }
+.weekly-tape.weekly-monthly .tp-range-close { filter: url(#weekly-crayon-line); }
+html:not([data-theme="dark"]) .weekly-tape.weekly-monthly :is(.mo-bar:not(.total), .mo-sc-bar).up { fill: var(--tp-up); background: var(--tp-up); }
+html:not([data-theme="dark"]) .weekly-tape.weekly-monthly :is(.mo-bar, .mo-sc-bar).down { fill: var(--tp-down); background: var(--tp-down); }
+.weekly-tape.weekly-monthly .mo-bar { rx: 0; }
+.weekly-tape.weekly-monthly .mo-bar.up.total { fill: var(--tp-ink); }
+.weekly-tape.weekly-monthly .mo-line { stroke: var(--tp-ink); stroke-width: 3.6; }
+.weekly-tape.weekly-monthly .mo-area { fill: var(--tp-gold); opacity: 0.16; }
+.weekly-tape.weekly-monthly .mo-dot { stroke: var(--tp-ink); stroke-width: 2; }
+.weekly-tape.weekly-monthly .mo-dot.end { fill: var(--tp-stamp); stroke: var(--tp-stamp); }
+.weekly-tape.weekly-monthly .mo-weekband { fill: transparent; }
+.weekly-tape.weekly-monthly :is(.mo-axis, .mo-bar-num, .mo-bar-value, .mo-callout, .mo-end-note, .mo-bar-name, .mo-bracket text) { font-family: var(--tp-mono); letter-spacing: -0.01em; }
+.weekly-tape.weekly-monthly .mo-axis { font-size: 11px; }
+.weekly-tape.weekly-monthly :is(.mo-bar-num, .mo-bar-value, .mo-bar-name) { font-size: 12px; }
+.weekly-tape.weekly-monthly .mo-end-value { font: 600 19px var(--tp-mono); }
+.weekly-tape.weekly-monthly .mo-progress { background: var(--tp-stamp); height: 3px; }
+
+/* The page: tape paper with ledger ruling behind the reading column. */
+.weekly-tape.weekly-monthly .market-content {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--tp-rule-page) 31px 32px);
+  background-position: 0 12px;
+}
+.weekly-tape.weekly-monthly .market-rail { border-bottom: 2px solid var(--tp-ink); }
+.weekly-tape.weekly-monthly .market-rail a { font-family: var(--tp-mono); font-size: 12px; letter-spacing: 0; text-transform: uppercase; }
+
+/* Section numbers as rubber stamps. */
+.weekly-tape.weekly-monthly .market-section > .market-number {
+  display: table; margin: 0 auto 18px; padding: 6px 12px 5px;
+  font: 700 12px/1 var(--tp-mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--tp-stamp); border: 2px solid currentColor; border-radius: 3px;
+  transform: rotate(-2deg); box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 3px currentColor;
+}
+.weekly-tape.weekly-monthly .market-section > h2 { letter-spacing: -0.015em; }
+.weekly-tape.weekly-monthly .figure-label { font-family: var(--tp-mono); letter-spacing: 0.04em; color: var(--tp-stamp); }
+
+/* Stats and opener figures in the tape mono. */
+.weekly-tape.weekly-monthly :is(.market-stats strong, .ledger-row dd:not(.ledger-note)) { font-family: var(--tp-mono); font-weight: 600; font-size: clamp(19px, 1.9vw, 25px); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.weekly-tape.weekly-monthly .mo-big { border-top: 0; border-bottom: 0; padding: 0; position: relative; }
+.weekly-tape.weekly-monthly .mo-big-value {
+  display: inline-block; font: 600 clamp(48px, 13vw, 118px)/1 var(--tp-mono); letter-spacing: -0.06em; color: var(--tp-ink);
+  padding: 16px 22px 12px; background: var(--tp-paper); border-top: 2px dashed var(--tp-ink); border-bottom: 2px dashed var(--tp-ink);
+}
+.weekly-tape.weekly-monthly .mo-big-caption { font-size: 19px; }
+
+/* Tables: ledger columns, mono numbers. */
+.weekly-tape.weekly-monthly .market-table :is(td, .weekly-table-numeric) { font-variant-numeric: tabular-nums; }
+.weekly-tape.weekly-monthly .market-table thead th { font-family: var(--tp-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 2px solid var(--tp-ink); }
+.weekly-tape.weekly-monthly .market-table caption { font-family: var(--tp-mono); font-size: 12px; letter-spacing: 0.02em; color: var(--tp-ink-2); }
+
+/* ---------- Day tape: five perforated tickets ---------- */
+.tp-tape-fig { max-width: 1120px !important; margin-left: auto !important; margin-right: auto !important; }
+.tp-tape { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.12)); }
+.tp-ticket {
+  --edge: var(--tp-paper);
+  position: relative; padding: 16px 16px 14px; background: var(--tp-paper);
+  border-top: 5px solid var(--tp-flat); font-family: var(--tp-mono);
+  -webkit-mask: radial-gradient(circle 5px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 5px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+.tp-ticket + .tp-ticket { background-image: linear-gradient(to bottom, var(--tp-ink-2) 50%, transparent 0); background-size: 1px 8px; background-repeat: repeat-y; background-position: 0 0; }
+.tp-ticket.is-up { border-top-color: var(--tp-up); }
+.tp-ticket.is-down { border-top-color: var(--tp-down); }
+.tp-ticket-day { display: flex; justify-content: space-between; margin: 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tp-ink-2); }
+.tp-ticket-day span { font-weight: 700; color: var(--tp-ink); }
+.tp-ticket-close { margin: 12px 0 0; font-size: clamp(17px, 1.7vw, 22px); font-weight: 600; letter-spacing: -0.04em; color: var(--tp-ink); font-variant-numeric: tabular-nums; }
+.tp-ticket-chg { margin: 2px 0 0; font-size: 13px; font-weight: 700; }
+.tp-ticket.is-up .tp-ticket-chg, .tp-ticket-rows .is-up { color: var(--viz-up-ink); }
+.tp-ticket.is-down .tp-ticket-chg, .tp-ticket-rows .is-down { color: var(--viz-down-ink); }
+.tp-range { position: relative; height: 18px; margin: 14px 0 12px; background: linear-gradient(var(--tp-rule), var(--tp-rule)) center / 100% 1px no-repeat; }
+.tp-range-bar { position: absolute; top: 5px; height: 8px; background: var(--tp-ink); opacity: 0.85; }
+.tp-ticket.is-up .tp-range-bar { background: var(--tp-up); }
+.tp-ticket.is-down .tp-range-bar { background: var(--tp-down); }
+.tp-range-close { position: absolute; top: 0; width: 3px; height: 18px; margin-left: -1.5px; background: var(--tp-ink); }
+.tp-ticket-rows { margin: 0; display: grid; gap: 6px; border-top: 1px dashed var(--tp-rule); padding-top: 10px; }
+.tp-ticket-rows div { display: flex; justify-content: space-between; gap: 8px; }
+.tp-ticket-rows dt { font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tp-ink-2); }
+.tp-ticket-rows dd { margin: 0; font-size: 12px; font-weight: 600; color: var(--tp-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tp-tape-scale { display: flex; justify-content: space-between; margin: 10px 0 0; font: 500 11px var(--tp-mono); color: var(--tp-ink-2); }
+.tp-anim .tp-ticket { transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .7s ease; transition-delay: calc(var(--i) * 90ms); }
+.tp-anim .tp-tape:not(.is-in) .tp-ticket { opacity: 0; transform: translateY(-18px); }
+
+/* ---------- Check stamp ---------- */
+.tp-check { max-width: 980px !important; margin: 40px auto !important; padding: 26px; background: var(--tp-paper); border: 1px solid var(--tp-rule); }
+.tp-check-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; }
+.tp-stamp {
+  display: grid; justify-items: center; gap: 4px; padding: 14px 20px 12px; min-width: 168px;
+  color: var(--tp-stamp); border: 3px solid currentColor; border-radius: 6px; transform: rotate(-7deg);
+  box-shadow: inset 0 0 0 3px var(--tp-paper), inset 0 0 0 5px currentColor;
+  font-family: var(--tp-mono); text-transform: uppercase; mix-blend-mode: multiply;
+}
+html[data-theme="dark"] .tp-stamp { mix-blend-mode: normal; }
+.tp-stamp-top { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; }
+.tp-stamp strong { font-size: 26px; font-weight: 800; letter-spacing: 0.02em; line-height: 1; }
+.tp-stamp-verdict { font-size: 13px; font-weight: 700; letter-spacing: 0.3em; border-top: 2px solid currentColor; padding-top: 4px; }
+.tp-kicker { margin: 0 0 8px; font: 700 11px/1.2 var(--tp-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--tp-stamp); }
+.tp-check-text { margin: 0; font-size: 18px; line-height: 1.55; color: var(--tp-ink); }
+.tp-posts { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tp-post { position: relative; padding: 16px 16px 14px; border-top: 2px solid var(--tp-ink); background: color-mix(in srgb, var(--tp-paper-2) 60%, transparent); }
+.tp-post h4 { margin: 0 0 10px; padding-right: 86px; font: 700 13px/1.3 var(--tp-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+.tp-post p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--tp-ink-2); }
+.tp-post b { display: block; font: 600 10.5px/1.4 var(--tp-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tp-ink); }
+.tp-mini { position: absolute; top: 12px; right: 12px; padding: 3px 7px 2px; font: 800 11px/1.2 var(--tp-mono); letter-spacing: 0.12em; text-transform: uppercase; border: 2px solid currentColor; border-radius: 3px; transform: rotate(-5deg); }
+.tp-post.is-met .tp-mini { color: var(--viz-up-ink); }
+.tp-post.is-missed .tp-mini { color: var(--tp-ink-2); }
+.tp-post.is-partly .tp-mini { color: var(--tp-gold); }
+.tp-anim .tp-check .tp-stamp { transition: transform .45s cubic-bezier(.3, 1.6, .5, 1), opacity .25s ease; }
+.tp-anim .tp-check:not(.is-in) .tp-stamp { opacity: 0; transform: rotate(-7deg) scale(1.9); }
+.tp-anim .tp-check .tp-mini { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1) calc(.5s + var(--i) * 140ms), opacity .2s ease calc(.5s + var(--i) * 140ms); }
+.tp-anim .tp-check:not(.is-in) .tp-mini { opacity: 0; transform: rotate(-5deg) scale(1.8); }
+
+/* ---------- Call board ---------- */
+.tp-board { max-width: 980px; margin: 36px auto 0; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); background: var(--tp-ink); color: var(--tp-paper); }
+.tp-board-call { padding: 26px 24px; border-right: 1px dashed color-mix(in srgb, var(--tp-paper) 30%, transparent); }
+.tp-board .tp-kicker { color: #f0b9a8; }
+html[data-theme="dark"] .tp-board .tp-kicker { color: #a33a26; }
+.tp-board-word { margin: 6px 0 0; font: 700 clamp(30px, 3.3vw, 42px)/1 var(--tp-mono); letter-spacing: -0.06em; overflow-wrap: normal; word-break: keep-all; }
+.tp-board-lean { margin: 10px 0 0; font: 500 14px var(--tp-mono); opacity: 0.85; }
+.tp-board-conf { margin: 18px 0 0; font: 500 12px var(--tp-mono); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; }
+.tp-board-conf b { display: inline-block; margin-left: 6px; padding: 2px 8px; border: 1px solid currentColor; letter-spacing: 0.1em; }
+.tp-tally { display: flex; gap: 14px; margin: 18px 0 0; font: 700 14px var(--tp-mono); }
+.tp-tally-up { color: #7fe0b0; }
+.tp-tally-down { color: #ff9f8a; }
+.tp-tally-flat { color: #d8d4c2; }
+html[data-theme="dark"] .tp-tally-up { color: #11613f; }
+html[data-theme="dark"] .tp-tally-down { color: #9f2c1c; }
+html[data-theme="dark"] .tp-tally-flat { color: #4b4a40; }
+.tp-board-body { padding: 18px 24px 22px; }
+.tp-signals { list-style: none; margin: 0; padding: 0; }
+.tp-signal { display: grid; grid-template-columns: 20px 9.5em minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px dashed color-mix(in srgb, var(--tp-paper) 22%, transparent); font-size: 14px; line-height: 1.45; }
+.tp-signal b { font: 700 11.5px/1.4 var(--tp-mono); letter-spacing: 0.05em; text-transform: uppercase; }
+.tp-signal-arrow { font: 700 13px var(--tp-mono); }
+.tp-signal.is-up .tp-signal-arrow { color: #7fe0b0; }
+.tp-signal.is-down .tp-signal-arrow { color: #ff9f8a; }
+.tp-signal.is-flat .tp-signal-arrow { color: #d8d4c2; }
+html[data-theme="dark"] .tp-signal.is-up .tp-signal-arrow { color: #11613f; }
+html[data-theme="dark"] .tp-signal.is-down .tp-signal-arrow { color: #9f2c1c; }
+html[data-theme="dark"] .tp-signal.is-flat .tp-signal-arrow { color: #4b4a40; }
+.tp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.tp-board-text { margin: 16px 0 0; font-size: 15px; line-height: 1.55; opacity: 0.92; }
+.tp-anim .tp-signal { transition: opacity .5s ease calc(var(--i) * 80ms), transform .5s ease calc(var(--i) * 80ms); }
+.tp-anim .tp-board:not(.is-in) .tp-signal { opacity: 0; transform: translateX(-10px); }
+
+@media (max-width: 900px) {
+  .tp-tape { grid-template-columns: 1fr; filter: none; gap: 10px; }
+  .tp-ticket { -webkit-mask: none; mask: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; border-top-width: 0; border-left: 5px solid var(--tp-flat); }
+  .tp-ticket + .tp-ticket { background-image: none; }
+  .tp-ticket.is-up { border-left-color: var(--tp-up); }
+  .tp-ticket.is-down { border-left-color: var(--tp-down); }
+  .tp-ticket-day { grid-column: 1 / -1; }
+  .tp-range { grid-column: 1 / -1; margin: 10px 0 8px; }
+  .tp-ticket-rows { grid-column: 1 / -1; }
+  .tp-ticket-close { font-size: 20px; }
+  .tp-ticket-chg { align-self: end; text-align: right; font-size: 15px; }
+  .tp-check { padding: 18px; }
+  .tp-check-head { grid-template-columns: 1fr; gap: 18px; justify-items: start; }
+  .tp-board { grid-template-columns: 1fr; }
+  .tp-board-call { border-right: 0; border-bottom: 1px dashed color-mix(in srgb, var(--tp-paper) 30%, transparent); }
+  .tp-signal { grid-template-columns: 18px minmax(0, 1fr); }
+  .tp-signal > span:not(.tp-signal-arrow):not(.tp-sr) { grid-column: 2; }
+}
+@media (max-width: 699px) {
+  .weekly-tape.weekly-monthly :is(.tp-ticket-rows dt, .tp-tape-scale, .tp-stamp-top, .tp-post b, .tp-kicker) { font-size: 12px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-ticket, .tp-stamp, .tp-mini, .tp-signal { transition: none !important; }
+}
+@media print {
+  .tp-anim .tp-ticket, .tp-anim .tp-stamp, .tp-anim .tp-mini, .tp-anim .tp-signal { opacity: 1 !important; transform: none !important; }
+  .tp-tape { filter: none; }
+}
+
+/* ---------- The ticker: the week's biggest movers running under the opener ---------- */
+.tp-ticker { position: relative; overflow: hidden; margin: 0 0 8px; background: var(--tp-ink); color: var(--tp-paper); border-block: 3px double color-mix(in srgb, var(--tp-paper) 40%, var(--tp-ink)); }
+.tp-ticker-track { display: flex; width: max-content; animation: tp-run 70s linear infinite; }
+.tp-ticker:hover .tp-ticker-track { animation-play-state: paused; }
+.tp-ticker-run { display: flex; flex: none; }
+.tp-tick { display: inline-flex; gap: 8px; align-items: baseline; padding: 10px 22px; font: 600 13px/1 var(--tp-mono); white-space: nowrap; border-right: 1px dashed color-mix(in srgb, var(--tp-paper) 25%, transparent); }
+.tp-tick b { letter-spacing: 0.04em; }
+.tp-tick .is-up { color: #7fe0b0; }
+.tp-tick .is-down { color: #ff9f8a; }
+html[data-theme="dark"] .tp-tick .is-up { color: #11613f; }
+html[data-theme="dark"] .tp-tick .is-down { color: #9f2c1c; }
+@keyframes tp-run { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .tp-ticker-track { animation: none; } .tp-ticker { overflow-x: auto; } }
+@media print { .tp-ticker { display: none; } }
+
+/* Verdict stamps in the competing-explanations table. */
+.tp-verdict { display: inline-block; padding: 3px 8px 2px; font: 800 11px/1.2 var(--tp-mono); letter-spacing: 0.12em; text-transform: uppercase; border: 2px solid currentColor; border-radius: 3px; transform: rotate(-4deg); }
+.tp-verdict.is-yes { color: var(--viz-up-ink); }
+.tp-verdict.is-no { color: var(--viz-down-ink); }
+.tp-verdict.is-partly { color: var(--tp-gold); }

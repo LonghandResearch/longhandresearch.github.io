@@ -1,0 +1,509 @@
+{
+  "weekEnding": "2026-12-04",
+  "days": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "basis": "Liquid large caps only: market value of at least Rp10tn and average daily trading of at least Rp10bn over 20 days, at the week's last close. Regular market only. IDX gives foreign trading per stock in shares, so values are shares times each day's closing price.",
+  "universe": {
+    "rule": "Liquid large caps",
+    "minMarketCapTn": 10.0,
+    "minAdtvBn": 10.0,
+    "stocks": 72,
+    "marketCapSharePct": 57.7,
+    "foreignTradingSharePct": 92.5
+  },
+  "totals": {
+    "foreignNetBn": -568.23,
+    "foreignBuyBn": 21009.56,
+    "foreignSellBn": 21577.79,
+    "valueBn": 46215.46,
+    "allStocksForeignNetBn": -751.51
+  },
+  "daily": [
+    {
+      "date": "2026-11-30",
+      "foreignNetBn": -64.22,
+      "valueBn": 16274.87,
+      "volumeM": 24656.06,
+      "stocks": 72
+    },
+    {
+      "date": "2026-12-01",
+      "foreignNetBn": 592.55,
+      "valueBn": 8695.83,
+      "volumeM": 13069.43,
+      "stocks": 72
+    },
+    {
+      "date": "2026-12-02",
+      "foreignNetBn": -531.9,
+      "valueBn": 8852.78,
+      "volumeM": 15194.14,
+      "stocks": 72
+    },
+    {
+      "date": "2026-12-03",
+      "foreignNetBn": -653.44,
+      "valueBn": 7519.58,
+      "volumeM": 10589.77,
+      "stocks": 72
+    },
+    {
+      "date": "2026-12-04",
+      "foreignNetBn": 88.78,
+      "valueBn": 4872.4,
+      "volumeM": 8113.87,
+      "stocks": 72
+    }
+  ],
+  "topSells": [
+    {
+      "ticker": "BRPT",
+      "name": "Barito Pacific Tbk.",
+      "sector": "Basic materials",
+      "netBn": -717.57,
+      "buyBn": 1194.9,
+      "sellBn": 1912.46,
+      "close": 740.0,
+      "weekReturnPct": -6.33,
+      "read": "Fall with foreign selling"
+    },
+    {
+      "ticker": "BRMS",
+      "name": "Bumi Resources Minerals Tbk.",
+      "sector": "Basic materials",
+      "netBn": -626.9,
+      "buyBn": 1493.46,
+      "sellBn": 2120.36,
+      "close": 308.0,
+      "weekReturnPct": -4.94,
+      "read": "Fall with foreign selling"
+    },
+    {
+      "ticker": "AADI",
+      "name": "Adaro Andalan Indonesia Tbk.",
+      "sector": "Energy",
+      "netBn": -237.21,
+      "buyBn": 220.37,
+      "sellBn": 457.59,
+      "close": 9950.0,
+      "weekReturnPct": -5.91,
+      "read": "Fall with foreign selling"
+    },
+    {
+      "ticker": "BMRI",
+      "name": "Bank Mandiri (Persero) Tbk.",
+      "sector": "Financials",
+      "netBn": -120.82,
+      "buyBn": 1689.96,
+      "sellBn": 1810.78,
+      "close": 4000.0,
+      "weekReturnPct": -0.5,
+      "read": "Fall with foreign selling"
+    },
+    {
+      "ticker": "UNTR",
+      "name": "United Tractors Tbk.",
+      "sector": "Industrials",
+      "netBn": -106.06,
+      "buyBn": 282.87,
+      "sellBn": 388.93,
+      "close": 24575.0,
+      "weekReturnPct": 3.26,
+      "read": "Rise without foreign buying, treat with care"
+    },
+    {
+      "ticker": "BUMI",
+      "name": "Bumi Resources Tbk.",
+      "sector": "Energy",
+      "netBn": -86.6,
+      "buyBn": 435.21,
+      "sellBn": 521.8,
+      "close": 146.0,
+      "weekReturnPct": 3.55,
+      "read": "Rise without foreign buying, treat with care"
+    },
+    {
+      "ticker": "MDKA",
+      "name": "Merdeka Copper Gold Tbk.",
+      "sector": "Basic materials",
+      "netBn": -86.57,
+      "buyBn": 131.83,
+      "sellBn": 218.4,
+      "close": 2010.0,
+      "weekReturnPct": 8.06,
+      "read": "Rise without foreign buying, treat with care"
+    },
+    {
+      "ticker": "AMMN",
+      "name": "Amman Mineral Internasional Tbk.",
+      "sector": "Basic materials",
+      "netBn": -83.52,
+      "buyBn": 259.8,
+      "sellBn": 343.32,
+      "close": 3630.0,
+      "weekReturnPct": 7.72,
+      "read": "Rise without foreign buying, treat with care"
+    },
+    {
+      "ticker": "RAJA",
+      "name": "Rukun Raharja Tbk.",
+      "sector": "Energy",
+      "netBn": -66.21,
+      "buyBn": 114.24,
+      "sellBn": 180.45,
+      "close": 488.0,
+      "weekReturnPct": 11.93,
+      "read": "Rise without foreign buying, treat with care"
+    },
+    {
+      "ticker": "DEWA",
+      "name": "Darma Henwa Tbk",
+      "sector": "Energy",
+      "netBn": -63.52,
+      "buyBn": 208.94,
+      "sellBn": 272.46,
+      "close": 264.0,
+      "weekReturnPct": 0.76,
+      "read": "Rise without foreign buying, treat with care"
+    }
+  ],
+  "topBuys": [
+    {
+      "ticker": "BBCA",
+      "name": "Bank Central Asia Tbk.",
+      "sector": "Financials",
+      "netBn": 549.78,
+      "buyBn": 4445.0,
+      "sellBn": 3895.22,
+      "close": 6100.0,
+      "weekReturnPct": 1.67,
+      "read": "Rise backed by foreign buying"
+    },
+    {
+      "ticker": "BBRI",
+      "name": "Bank Rakyat Indonesia (Persero) Tbk.",
+      "sector": "Financials",
+      "netBn": 323.83,
+      "buyBn": 2037.25,
+      "sellBn": 1713.41,
+      "close": 3100.0,
+      "weekReturnPct": 0.0,
+      "read": "Flat price"
+    },
+    {
+      "ticker": "ASII",
+      "name": "Astra International Tbk.",
+      "sector": "Industrials",
+      "netBn": 218.64,
+      "buyBn": 1010.67,
+      "sellBn": 792.04,
+      "close": 5700.0,
+      "weekReturnPct": -0.87,
+      "read": "Foreigners bought into the fall"
+    },
+    {
+      "ticker": "TLKM",
+      "name": "Telkom Indonesia (Persero) Tbk.",
+      "sector": "Infrastructure",
+      "netBn": 179.37,
+      "buyBn": 1598.93,
+      "sellBn": 1419.56,
+      "close": 2120.0,
+      "weekReturnPct": 3.92,
+      "read": "Rise backed by foreign buying"
+    },
+    {
+      "ticker": "ANTM",
+      "name": "ANTAM (Persero) Tbk.",
+      "sector": "Basic materials",
+      "netBn": 166.54,
+      "buyBn": 395.34,
+      "sellBn": 228.79,
+      "close": 2770.0,
+      "weekReturnPct": 1.84,
+      "read": "Rise backed by foreign buying"
+    },
+    {
+      "ticker": "BBNI",
+      "name": "Bank Negara Indonesia (Persero) Tbk.",
+      "sector": "Financials",
+      "netBn": 152.91,
+      "buyBn": 603.73,
+      "sellBn": 450.82,
+      "close": 3640.0,
+      "weekReturnPct": 0.83,
+      "read": "Rise backed by foreign buying"
+    },
+    {
+      "ticker": "TINS",
+      "name": "TIMAH (Persero) Tbk.",
+      "sector": "Basic materials",
+      "netBn": 89.57,
+      "buyBn": 324.21,
+      "sellBn": 234.64,
+      "close": 3240.0,
+      "weekReturnPct": 8.0,
+      "read": "Rise backed by foreign buying"
+    },
+    {
+      "ticker": "ICBP",
+      "name": "Indofood CBP Sukses Makmur Tbk.",
+      "sector": "Consumer non-cyclicals",
+      "netBn": 65.67,
+      "buyBn": 115.07,
+      "sellBn": 49.4,
+      "close": 7225.0,
+      "weekReturnPct": 1.76,
+      "read": "Rise backed by foreign buying"
+    },
+    {
+      "ticker": "INDF",
+      "name": "Indofood Sukses Makmur Tbk.",
+      "sector": "Consumer non-cyclicals",
+      "netBn": 65.04,
+      "buyBn": 249.8,
+      "sellBn": 184.76,
+      "close": 7425.0,
+      "weekReturnPct": 3.12,
+      "read": "Rise backed by foreign buying"
+    },
+    {
+      "ticker": "AMRT",
+      "name": "Sumber Alfaria Trijaya Tbk.",
+      "sector": "Consumer non-cyclicals",
+      "netBn": 56.29,
+      "buyBn": 147.12,
+      "sellBn": 90.83,
+      "close": 1060.0,
+      "weekReturnPct": 1.44,
+      "read": "Rise backed by foreign buying"
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Basic materials",
+      "netBn": -1392.56,
+      "buyBn": 4559.85,
+      "sellBn": 5952.41,
+      "stocksTraded": 17,
+      "returnPct": -0.42,
+      "read": "Fall with foreign selling",
+      "leadStock": "BRPT",
+      "leadSharePct": 37.1,
+      "oneStock": false
+    },
+    {
+      "sector": "Energy",
+      "netBn": -423.7,
+      "buyBn": 2366.76,
+      "sellBn": 2790.46,
+      "stocksTraded": 15,
+      "returnPct": 4.3,
+      "read": "Rise without foreign buying, treat with care",
+      "leadStock": "AADI",
+      "leadSharePct": 31.4,
+      "oneStock": false
+    },
+    {
+      "sector": "Healthcare",
+      "netBn": 0.85,
+      "buyBn": 106.63,
+      "sellBn": 105.78,
+      "stocksTraded": 1,
+      "returnPct": -5.49,
+      "read": "Foreign flow too small to read",
+      "leadStock": "KLBF",
+      "leadSharePct": 100.0,
+      "oneStock": false
+    },
+    {
+      "sector": "Technology",
+      "netBn": 14.57,
+      "buyBn": 212.94,
+      "sellBn": 198.37,
+      "stocksTraded": 2,
+      "returnPct": 4.86,
+      "read": "Foreign flow too small to read",
+      "leadStock": "GOTO",
+      "leadSharePct": 64.4,
+      "oneStock": true
+    },
+    {
+      "sector": "Consumer cyclicals",
+      "netBn": 29.72,
+      "buyBn": 88.38,
+      "sellBn": 58.66,
+      "stocksTraded": 2,
+      "returnPct": 0.96,
+      "read": "Rise backed by foreign buying",
+      "leadStock": "MAPA",
+      "leadSharePct": 92.5,
+      "oneStock": true
+    },
+    {
+      "sector": "Infrastructure",
+      "netBn": 36.29,
+      "buyBn": 2285.1,
+      "sellBn": 2248.81,
+      "stocksTraded": 9,
+      "returnPct": 6.42,
+      "read": "Rise backed by foreign buying",
+      "leadStock": "TLKM",
+      "leadSharePct": 42.3,
+      "oneStock": false
+    },
+    {
+      "sector": "Property",
+      "netBn": 42.6,
+      "buyBn": 74.5,
+      "sellBn": 31.89,
+      "stocksTraded": 2,
+      "returnPct": -2.09,
+      "read": "Foreigners bought into the fall",
+      "leadStock": "PWON",
+      "leadSharePct": 90.7,
+      "oneStock": true
+    },
+    {
+      "sector": "Industrials",
+      "netBn": 103.28,
+      "buyBn": 1349.42,
+      "sellBn": 1246.14,
+      "stocksTraded": 4,
+      "returnPct": 0.63,
+      "read": "Rise backed by foreign buying",
+      "leadStock": "ASII",
+      "leadSharePct": 63.1,
+      "oneStock": true
+    },
+    {
+      "sector": "Consumer non-cyclicals",
+      "netBn": 165.18,
+      "buyBn": 1085.78,
+      "sellBn": 920.6,
+      "stocksTraded": 14,
+      "returnPct": 1.58,
+      "read": "Rise backed by foreign buying",
+      "leadStock": "ICBP",
+      "leadSharePct": 19.0,
+      "oneStock": false
+    },
+    {
+      "sector": "Financials",
+      "netBn": 855.53,
+      "buyBn": 8880.18,
+      "sellBn": 8024.65,
+      "stocksTraded": 6,
+      "returnPct": 0.59,
+      "read": "Rise backed by foreign buying",
+      "leadStock": "BBCA",
+      "leadSharePct": 45.9,
+      "oneStock": false
+    }
+  ],
+  "standouts": [
+    {
+      "ticker": "BRPT",
+      "name": "Barito Pacific Tbk.",
+      "sector": "Basic materials",
+      "netBn": -717.57,
+      "buyBn": 1194.9,
+      "sellBn": 1912.46,
+      "close": 740.0,
+      "weekReturnPct": -6.33,
+      "read": "Fall with foreign selling",
+      "flowPercentile": 0.8,
+      "flowZScore": -4.27,
+      "flowState": "distribution"
+    },
+    {
+      "ticker": "BRMS",
+      "name": "Bumi Resources Minerals Tbk.",
+      "sector": "Basic materials",
+      "netBn": -626.9,
+      "buyBn": 1493.46,
+      "sellBn": 2120.36,
+      "close": 308.0,
+      "weekReturnPct": -4.94,
+      "read": "Fall with foreign selling",
+      "flowPercentile": 0.0,
+      "flowZScore": -3.96,
+      "flowState": "distribution"
+    },
+    {
+      "ticker": "RAJA",
+      "name": "Rukun Raharja Tbk.",
+      "sector": "Energy",
+      "netBn": -66.21,
+      "buyBn": 114.24,
+      "sellBn": 180.45,
+      "close": 488.0,
+      "weekReturnPct": 11.93,
+      "read": "Rise without foreign buying, treat with care",
+      "flowPercentile": 3.3,
+      "flowZScore": -2.58,
+      "flowState": "sideways"
+    },
+    {
+      "ticker": "MTEL",
+      "name": "Dayamitra Telekomunikasi Tbk.",
+      "sector": "Infrastructure",
+      "netBn": -33.84,
+      "buyBn": 91.29,
+      "sellBn": 125.13,
+      "close": 254.0,
+      "weekReturnPct": -3.05,
+      "read": "Fall with foreign selling",
+      "flowPercentile": 2.5,
+      "flowZScore": -2.14,
+      "flowState": "distribution"
+    },
+    {
+      "ticker": "EXCL",
+      "name": "XLSMART Telecom Sejahtera Tbk.",
+      "sector": "Infrastructure",
+      "netBn": -45.51,
+      "buyBn": 73.64,
+      "sellBn": 119.15,
+      "close": 1830.0,
+      "weekReturnPct": 5.48,
+      "read": "Rise without foreign buying, treat with care",
+      "flowPercentile": 2.5,
+      "flowZScore": -1.64,
+      "flowState": "accumulation"
+    },
+    {
+      "ticker": "BBNI",
+      "name": "Bank Negara Indonesia (Persero) Tbk.",
+      "sector": "Financials",
+      "netBn": 152.91,
+      "buyBn": 603.73,
+      "sellBn": 450.82,
+      "close": 3640.0,
+      "weekReturnPct": 0.83,
+      "read": "Rise backed by foreign buying",
+      "flowPercentile": 97.5,
+      "flowZScore": 1.62,
+      "flowState": "accumulation"
+    },
+    {
+      "ticker": "TLKM",
+      "name": "Telkom Indonesia (Persero) Tbk.",
+      "sector": "Infrastructure",
+      "netBn": 179.37,
+      "buyBn": 1598.93,
+      "sellBn": 1419.56,
+      "close": 2120.0,
+      "weekReturnPct": 3.92,
+      "read": "Rise backed by foreign buying",
+      "flowPercentile": 98.3,
+      "flowZScore": 1.41,
+      "flowState": "distribution"
+    }
+  ]
+}
