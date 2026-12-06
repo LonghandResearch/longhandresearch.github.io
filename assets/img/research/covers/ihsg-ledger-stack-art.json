@@ -1,0 +1,22 @@
+{
+  "title": "A paper-cut stack of the five stocks that carried the week, with two cracked red blocks falling below last week's close",
+  "created": "2026-12-07",
+  "reportId": "ihsg-weekly-2026-12-04",
+  "method": "Drawn by Claude in one Python script, scripts/covers/collage-2026-12-04.py (Pillow and NumPy), at 2048 by 3072, then downscaled to 1024 by 1536 and encoded as WebP with 640 and 320 pixel variants. No generative image model, no photograph, and no artwork reused from earlier covers. Every object's size is read from weekly/idx-week-stocks-2026-12-04.csv, and the script stops if the top five stocks or the member counts differ from the audit.",
+  "width": 1024,
+  "height": 1536,
+  "conceptual": true,
+  "caption": "A paper-cut stack stands on a heavy ink rule in front of a pale gold sun: a gold bar, a banknote bundle, a green block printed with signal arcs, a plum block printed with benzene rings and a hammered copper plate, topped by a loose ream of slips. Beside it are rows of gold coins, empty rings and pale red coins, with two black coins in the middle. Below the rule, two cracked red blocks fall into dark rock strata. Conceptual editorial artwork.",
+  "files": [
+    "ihsg-ledger-stack-art.webp",
+    "ihsg-ledger-stack-art-640.webp",
+    "ihsg-ledger-stack-art-320.webp"
+  ],
+  "typography": "The website supplies the exact catalogue title, date, issue number and Longhand signature. The artwork contains no lettering. The top third is left clear for the headline.",
+  "concept": "Every height uses one scale of 17.31 pixels per index point. The rule is last week's close. The column is the week's net gain of 72.232 points. Its five lower blocks are the stocks that made 61.79% of it, each as tall as its points: AMMN 13.194 (gold bar), BBCA 9.963 (banknotes), TLKM 9.751 (signal arcs), TPIA 6.423 (benzene rings), MDKA 5.299 (copper plate). The ream of slips is the rest of the index, net, 27.601 points. The red blocks are BRPT (3.885 points) and BRMS (3.572 points), the two stocks MSCI removed, falling below the rule. The 522 coins are every IHSG member, sorted: 247 risers in gold, 140 unchanged as rings, 135 fallers in pale red. The two black coins are the median pair, in the unchanged band. The pale gold sun stands for the metal prices behind the miners.",
+  "ownerRevision": "On 7 December the owner rejected a collage that reused the 23 November Blender render and the November cover's squared paper, asked for a genuinely new idea, then asked for more interesting assets than flat rectangles. This is the seventh draft and the owner approved it.",
+  "review": "Checked at full size and in the site's cover frame at 320 pixels. No lettering, numbers, logos or people. The headline sits clear of the artwork on the front page card.",
+  "prompt": "No prompt. The image is defined by the script listed in method.",
+  "scriptSha256": "39dae279894762d89989dcdafef8a22d415acd1669cdbfe6e029c067863a614a",
+  "renderSha256": "5ee86f863b8829b3b2db7c223382126e171b6ca9190ba8a55de441bd9ae9f8d1"
+}

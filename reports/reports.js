@@ -46,7 +46,7 @@ window.LONGHAND_REPORTS = [
   "title": "Miners Lifted Jakarta While Foreign Funds Sold MSCI's Exits. We Would Not Chase It.",
   "date": "2026-12-07",
   "blurb": "IHSG rose 1.35% but five stocks made 61.79% of the gain and the median stock did not move. Foreign investors sold a net Rp1,407.26bn, more than half of it on 30 November, when MSCI's removal of BRPT and BRMS took effect.",
-  "summary": "Weekly research for 30 November to 4 December. Every IHSG stock's points, MSCI's November deletions and the selling in BRPT and BRMS, the metal miners carried by local money, foreign flow by investor pair, breadth, Asia and the US after Nvidia's Friday fall, the rupiah's two records, a check of last week's call and what would change our view.",
+  "summary": "Weekly research for 30 November to 4 December. Every IHSG stock's points, MSCI's November deletions and the selling in BRPT and BRMS, the metal miners carried by local money, foreign flow by investor pair, breadth, Asia and the US after Nvidia's Friday fall, the rupiah's two more records, a check of last week's call and what would change our view.",
   "tags": ["IHSG", "Weekly Market Update", "MSCI", "Foreign flow", "Mining", "Gold", "Copper", "Rupiah", "Global markets", "United States", "AI"],
   "rating": null,
   "currency": "IDR",

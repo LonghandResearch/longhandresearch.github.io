@@ -84,7 +84,12 @@ test('The point bridge and the stock groups', () => {
   has(`took away ${fmt(pts(exits), 3)} between them`);
   has(`Rp${fmt(sum(exits.map((m) => m.f)))}bn`);
   const miners = pick(['AMMN', 'MDKA', 'MBMA', 'ANTM', 'INCO', 'TINS', 'EMAS']);
-  has(`Seven metal miners added ${fmt(pts(miners), 3)} points`);
+  // The seven metal miners that added the most points, and with BRMS (removed by MSCI) counted in.
+  const metalsRanked = pick(['AMMN', 'MDKA', 'MBMA', 'ANTM', 'INCO', 'TINS', 'EMAS', 'ARCI', 'NICL', 'DKFT', 'BRMS']).sort((a, b) => b.pts - a.pts);
+  assert.deepEqual(metalsRanked.slice(0, 7).map((m) => m.t).sort(), miners.map((m) => m.t).sort());
+  has(`The seven leading metal miners added ${fmt(pts(miners), 3)} points`);
+  const withBrms = pts(miners) + pick(['BRMS'])[0].pts;
+  has(`the eight added ${fmt(withBrms, 3)} points, ${(withBrms / week * 100).toFixed(1)}% of the gain`);
   has(`added ${fmt(pts(miners))} points, ${(pts(miners) / week * 100).toFixed(1)}% of the gain`);
   has(`Rp${fmt(sum(miners.map((m) => m.f)))}bn of buying`);
   const allF = sum(members.map((m) => m.f));
@@ -100,7 +105,10 @@ test('Breadth, value, foreign share and Flowless', () => {
   const rest = raw.daily.slice(1).map((d) => d.markets.RG.valueIdr / 1e12);
   has(`Rp${(raw.daily[0].markets.RG.valueIdr / 1e12).toFixed(2)}tn on Monday against Rp${(sum(rest.map((v) => +v.toFixed(2))) / 4).toFixed(2)}tn`);
   const avg = raw.weekly.avgDailyValueBn;
-  has(`${pct(avg.lastWeek, avg.thisWeek).toFixed(2)}% to Rp${fmt(avg.thisWeek, 0)}bn`);
+  // IDX prints the change from unrounded values: 2,234 on 9,587, 23.30%. The rounded inputs give 23.29%.
+  assert.equal((2234 / avg.lastWeek * 100).toFixed(2), '23.30');
+  near(avg.thisWeek - avg.lastWeek, 2234, 1.01); // 2,233 from the rounded values
+  has(`23.30% to Rp${fmt(avg.thisWeek, 0)}bn`);
   const share = (m) => { const t = m.weekly.marketTotals; return (m.weekly.foreign.buyIdr + m.weekly.foreign.sellIdr) / 2 / (t.RG.valueIdr + t.NG.valueIdr + t.TN.valueIdr) * 100; };
   has(`rose to ${Math.round(share(raw))}% of the week's value from ${Math.round(share(prior))}%`);
   assert.deepEqual(pages.investors.foreignSharePct, { lastWeek: Math.round(share(prior)), thisWeek: Math.round(share(raw)) });

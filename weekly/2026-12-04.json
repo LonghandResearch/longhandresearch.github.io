@@ -7,7 +7,7 @@
  "title": "Miners Lifted Jakarta While Foreign Funds Sold MSCI's Exits. We Would Not Chase It.",
  "titleLead": "Miners lifted Jakarta while foreign funds sold MSCI's exits.",
  "titleEmphasis": "We would not chase it.",
- "deck": "IHSG rose 1.35% to 5,410.689. Five stocks made 61.79% of the gain and the median IHSG stock did not move. Foreign investors sold a net Rp1,407.26bn, most of it in BRPT and BRMS on the day MSCI dropped them. Asia rose faster, the rupiah set two records and Wall Street fell after Jakarta closed on Friday. We stay neutral.",
+ "deck": "IHSG rose 1.35% to 5,410.689. Five stocks made 61.79% of the gain and the median IHSG stock did not move. Foreign investors sold a net Rp1,407.26bn, Rp824.24bn of it on 30 November, when MSCI's removal of BRPT and BRMS took effect. Korea and Taiwan rose faster, the rupiah set two more records and Wall Street fell after Jakarta closed on Friday. We stay neutral.",
  "description": "Longhand IHSG weekly for 30 November to 4 December 2026. MSCI's November changes, the metal miners, foreign flow by stock and by investor pair, breadth, sectors, Asia and the United States, the rupiah, a check of last week's call and what would change our view.",
  "presentation": "refined",
  "style": "tape",
@@ -42,7 +42,7 @@
   "daily": {
    "label": "IDX Daily Statistics, 30 November to 4 December 2026",
    "url": "https://www.idx.co.id/en/market-data/statistical-reports/statistics",
-   "note": "Owner-supplied ds_261130 to ds_261204. Page 1 closes, range, foreign net, market values and the USD/IDR BI rate."
+   "note": "Owner-supplied ds_261130 to ds_261204. Page 1 closes, range, market values and the USD/IDR BI rate. Page 2 the foreign net."
   },
   "observations": {
    "label": "Frozen week, 30 November to 4 December",
@@ -100,7 +100,7 @@
    "note": "Gold and copper prices higher on 27 November."
   },
   "reutersGold": {
-   "label": "Reuters in the New Straits Times, gold rallies to a two-week high on a softer Fed rate outlook, 3 December 2026",
+   "label": "Reuters in the New Straits Times, gold rallies to a two-week high on a softer Fed rate outlook, published 4 December 2026 on the price of 3 December",
    "url": "https://www.nst.com.my/amp/business/economy/2026/12/1591944/gold-rallies-over-2-week-high-softer-fed-rate-outlook-crypto-sell",
    "note": "Spot gold up 2.6% to US$3,756 an ounce, the highest since 18 November."
   },
@@ -113,6 +113,11 @@
    "label": "Katadata, annual inflation of 3.01% in November 2026, 1 December 2026",
    "url": "https://katadata.co.id/finansial/makro/6b0e571947a22/inflasi-tahunan-november-2026-naik-jadi-3-01-harga-pangan-jadi-pemicunya",
    "note": "From the same BPS release."
+  },
+  "bpsInflation": {
+   "label": "BPS press release 43/02500/HM.240/2026, annual inflation of 3.23% in October 2026, 2 November 2026",
+   "url": "https://www.bps.go.id/id/news/2026/11/02/944/bps-catat-inflasi-tahunan-oktober-2026-mencapai-3-23-persen.html",
+   "note": "Primary source for the October figure."
   },
   "jisdor": {
    "label": "Bank Indonesia JISDOR",
@@ -3926,7 +3931,7 @@
       "stocksWeek",
       "flowless"
      ],
-     "text": "IHSG gained 72.232 points this week and we would not buy it. Five stocks made 61.79% of the move, led by two gold and copper miners. The median IHSG stock finished exactly where it started. Foreign investors sold a net Rp1,407.26bn, and most of that was index funds leaving BRPT and BRMS on the day MSCI removed them from its main Indonesia index."
+     "text": "IHSG gained 72.232 points this week and we would not buy it. Five stocks made 61.79% of the move, two of them gold and copper miners. The median IHSG stock finished exactly where it started. Foreign investors sold a net Rp1,407.26bn, Rp824.24bn of it on Monday, the day MSCI's removal of BRPT and BRMS from its main Indonesia index took effect. By our estimate, foreign selling in those two stocks alone came to Rp1,344.47bn over the week."
     },
     {
      "type": "paragraph",
@@ -4006,7 +4011,7 @@
       {
        "name": "Turn negative",
        "wanted": "A close below 5,146.326 together with a new JISDOR record",
-       "happened": "Two JISDOR records, but the lowest close was 5,394.297, 247.971 points clear of the line",
+       "happened": "Two new JISDOR records, but the lowest close was 5,394.297, 247.971 points clear of the line",
        "status": "missed"
       },
       {
@@ -4197,7 +4202,7 @@
       "daily",
       "pagesRead"
      ],
-     "text": "The trading shows it. Regular-market value was Rp18.29tn on Monday against Rp9.31tn a day for the rest of the week. Foreign investors traded Rp6.93tn with each other that day, 54.4% of the week's foreign to foreign trading. Against each stock's own history in our flow data, BRMS's week of foreign selling ranked at the very bottom and BRPT's at the 0.8th percentile."
+     "text": "The trading shows it. Regular-market value was Rp18.29tn on Monday against Rp9.31tn a day for the rest of the week. Foreign investors traded Rp6.93tn with each other that day, 54.4% of the week's foreign to foreign trading. Against each stock's own recent history in our flow data, BRMS's week of foreign selling ranked at the very bottom and BRPT's at the 0.8th percentile."
     },
     {
      "type": "paragraph",
@@ -4242,7 +4247,7 @@
       [
        "Metal prices lifted the miners",
        "Gold and copper names lead and commodity stocks beat the index",
-       "Seven metal miners added 26.948 points. IDX Commodity 20 rose 3.86%",
+       "The seven leading metal miners added 26.948 points. IDX Commodity 20 rose 3.86%",
        "Yes"
       ],
       [
@@ -4267,7 +4272,7 @@
   {
    "id": "miners",
    "nav": "Miners",
-   "title": "Gold and copper did the lifting, with local money",
+   "title": "The miners did the lifting, with local money",
    "blocks": [
     {
      "type": "paragraph",
@@ -4280,7 +4285,7 @@
     {
      "type": "monthBars",
      "label": "Exhibit 06",
-     "title": "Seven metal miners added 26.95 points, 37.3% of the gain",
+     "title": "The seven leading metal miners added 26.95 points, 37.3% of the gain",
      "rows": "minerRows",
      "value": "points",
      "nameField": "ticker",
@@ -4291,7 +4296,7 @@
       "stocksWeek",
       "stockSummary"
      ],
-     "note": "IHSG points over the week for AMMN, MDKA, MBMA, TINS, ANTM, INCO and EMAS."
+     "note": "IHSG points over the week for AMMN, MDKA, MBMA, TINS, ANTM, INCO and EMAS, the seven metal miners that added the most. BRMS, also a gold and copper miner, took away 3.572 points after MSCI removed it. Counted in, the eight added 23.376 points, 32.4% of the gain."
     },
     {
      "type": "paragraph",
@@ -4324,7 +4329,7 @@
       "weekly",
       "pagesRead"
      ],
-     "text": "Foreign investors sold a net Rp824.24bn on Monday, bought Rp619.22bn on Tuesday, then sold Rp524.16bn and Rp734.69bn on Wednesday and Thursday before a small purchase on Friday. Foreign trading rose to 42% of the week's value from 36% the week before, and average daily value rose 23.29% to Rp11,820bn. Year to date the foreign net now stands at −Rp101,261.61bn."
+     "text": "Foreign investors sold a net Rp824.24bn on Monday, bought Rp619.22bn on Tuesday, then sold Rp524.16bn and Rp734.69bn on Wednesday and Thursday before a small purchase on Friday. Foreign trading rose to 42% of the week's value from 36% the week before, and average daily value rose 23.30% to Rp11,820bn. Year to date the foreign net now stands at −Rp101,261.61bn."
     },
     {
      "type": "sankey",
@@ -4334,7 +4339,7 @@
       "weekly",
       "pagesRead"
      ],
-     "note": "Ribbon width is the value traded, in Rp tn, from seller to buyer. The foreign to foreign ribbon is large because of Monday's index trades."
+     "note": "Ribbon width is the value traded, in Rp tn, from seller to buyer. The foreign to foreign ribbon is large because of Monday, most likely index trades."
     },
     {
      "type": "table",
@@ -4440,14 +4445,14 @@
       "pagesRead",
       "flowless"
      ],
-     "text": "The sector table needs care. Basic materials rose 2.44% even though foreign investors sold Rp1,392.56bn of its liquid names by our estimate, nearly all of it BRPT and BRMS. Energy rose 2.82% with foreign selling of Rp423.70bn. Both sectors went up on local money and metal prices, not on foreign demand."
+     "text": "The sector table needs care. Basic materials rose 2.44% even though foreign investors sold Rp1,392.56bn of its liquid names by our estimate, nearly all of it BRPT and BRMS. Energy rose 2.82% with foreign selling of Rp423.70bn. Both sectors went up on local money, not on foreign demand. Metal prices help explain basic materials. We found no dated cause for energy."
     }
    ]
   },
   {
    "id": "world",
    "nav": "Asia and the US",
-   "title": "Asia ran ahead of Jakarta. Wall Street's Friday fall comes next",
+   "title": "Korea and Taiwan ran ahead of Jakarta. Wall Street's Friday fall comes next",
    "blocks": [
     {
      "type": "monthBars",
@@ -4474,7 +4479,7 @@
       "fred",
       "prior"
      ],
-     "text": "KOSPI rose 6.63% and TAIEX 4.21%, extending the chip rebound that began late in November. The Nikkei rose 2.10%, after a 2.70% fall on Friday. Hong Kong fell 1.86%. Jakarta's 1.35% was mid-table, and 1.12% in dollars once the rupiah's slide is counted."
+     "text": "KOSPI rose 6.63% and TAIEX 4.21%, extending the chip rebound that began late in November. The Nikkei rose 2.10% despite a 2.70% fall on Friday. Hong Kong fell 1.86%. Jakarta's 1.35% was mid-table, and 1.12% in dollars once the rupiah's slide is counted."
     },
     {
      "type": "monthCloses",
@@ -4540,7 +4545,7 @@
       "bloombergJobs",
       "officeUs"
      ],
-     "text": "The trigger came after Jakarta had closed. The November jobs report showed payrolls falling by 6,000 and unemployment at 4.0%. Nvidia fell 7.81% on Friday and 7.76% over the week, and Microsoft lost 8.69% over the week. AP reported that the drop wiped out Wall Street's gain for the week."
+     "text": "The fall came after Jakarta had closed, and AP put it on AI stocks. Nvidia fell 7.81% on Friday and 7.76% over the week, and Microsoft lost 8.69% over the week. AP reported that the drop wiped out Wall Street's gain for the week. The November jobs report, with payrolls down 6,000 and unemployment at 4.0%, pulled Treasury yields down instead."
     },
     {
      "type": "monthBars",
@@ -4572,7 +4577,7 @@
   {
    "id": "rupiah",
    "nav": "Rupiah and inflation",
-   "title": "The rupiah set two records while prices rose 3.01%",
+   "title": "The rupiah set two more records while annual inflation reached 3.01%",
    "blocks": [
     {
      "type": "paragraph",
@@ -4581,13 +4586,14 @@
       "daily",
       "prior"
      ],
-     "text": "JISDOR moved from 18,375 to 18,417 rupiah per dollar, 0.23% weaker. It set a record of 18,403 on Wednesday and another of 18,431 on Thursday, above last week's record of 18,392. Each record met one half of our downside trigger. The other half, a close below 5,146.326, was never close."
+     "text": "JISDOR moved from 18,375 to 18,417 rupiah per dollar, 0.23% weaker. It set a record of 18,403 on Wednesday and another of 18,431 on Thursday, above Monday's 18,392, a record already counted in last week's edition. Each new record met one half of our downside trigger. The other half, a close below 5,146.326, was never close."
     },
     {
      "type": "paragraph",
      "sources": [
       "technozInflation",
       "katadataInflation",
+      "bpsInflation",
       "biCalendar",
       "biRate"
      ],
@@ -4744,7 +4750,7 @@
       "fedCalendar",
       "biCalendar"
      ],
-     "text": "Three dates sit over every path. The Fed decides on 9 December and Bank Indonesia on 16 December. MSCI's consultation on moving Indonesia out of its emerging market index is still open, and its freeze on Indonesian index changes is still in place."
+     "text": "Two dates sit over every path. The Fed decides on 9 December and Bank Indonesia on 16 December. MSCI's consultation on a proposal to reclassify Indonesia is still open, and its freeze for Indonesia is still in place."
     }
    ]
   }
@@ -4835,6 +4841,10 @@
     {
      "source": "katadataInflation",
      "label": "Katadata"
+    },
+    {
+     "source": "bpsInflation",
+     "label": "BPS on October inflation"
     },
     {
      "source": "jisdor",
