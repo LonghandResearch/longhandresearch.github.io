@@ -197,6 +197,8 @@ An edition may name its own look with `"style"`. `crayon` is built in. Any other
 
 The November 2026 monthly (`ihsg-weekly.html?week=2026-11-27`) is the first edition with `"style": "monthly"`. It reads IHSG against Taiwan, South Korea, Japan, China, the euro area and the United States. Its observations are written by `node scripts/build-monthly-edition-2026-11.mjs` from frozen files, and the seven-market file by `node scripts/build-markets-2026-11.mjs`. Run both again after any change to the inputs. The source record is `audits/RPT-027-2026-11-27.md`.
 
+The 30 November to 4 December weekly (`ihsg-weekly.html?week=2026-12-04`) uses `"style": "tape"`, which builds on `monthly` through `uses: ['monthly']` and adds day tickets, a call check and a call board. Its observations are written by `node scripts/build-weekly-2026-12-04.mjs` from the frozen files (`--facts` prints the derived figures). The source record is `audits/RPT-028-2026-12-04.md`.
+
 ### Optional Flowless stock context
 
 The 16 October edition also demonstrates optional `riskChart` blocks with

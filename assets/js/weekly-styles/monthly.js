@@ -352,14 +352,20 @@
 
   function monthCloses(block, data) {
     const narrow = isNarrow(), rows = data.observations[block.rows || 'closes'], series = block.series || 'IHSG', dp = block.decimals ?? 3;
+    // block.period names the span in the end notes (default "month"), so a weekly style can reuse the chart.
+    const period = block.period || 'month', Period = period[0].toUpperCase() + period.slice(1);
     const W = narrow ? narrowW() : 900, H = narrow ? 280 : 340, m = narrow ? { l: 44, r: 78, t: 30, b: 40 } : { l: 64, r: 120, t: 26, b: 44 };
-    const vals = rows.map((r) => r.close), lo = Math.floor(Math.min(...vals) / 100) * 100 - 50, hi = Math.ceil(Math.max(...vals) / 100) * 100 + 50;
+    // block.tick sets the grid step (default 200 points). A week of closes needs a finer one.
+    const tick = block.tick || 200, g = tick / 2;
+    const vals = rows.map((r) => r.close), lo = Math.floor(Math.min(...vals) / g) * g - g / 2, hi = Math.ceil(Math.max(...vals) / g) * g + g / 2;
     const X = (i) => m.l + (i / (rows.length - 1)) * (W - m.l - m.r), Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
     const iLow = vals.indexOf(Math.min(...vals.slice(1))), iHigh = vals.indexOf(Math.max(...vals)), last = rows.length - 1;
     const path = rows.map((r, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(r.close).toFixed(1)}`).join('');
     const area = `${path}L${X(last).toFixed(1)},${(H - m.b).toFixed(1)}L${X(0).toFixed(1)},${(H - m.b).toFixed(1)}Z`;
-    const ticks = []; for (let v = Math.ceil(lo / 200) * 200; v <= hi; v += 200) ticks.push(v);
-    const weeks = mondays(rows), dpv = narrow ? 0 : dp;
+    const ticks = []; for (let v = Math.ceil(lo / tick) * tick; v <= hi; v += tick) ticks.push(v);
+    // A single week labels every day. The start's label moves left when the end sits close to the start.
+    const weeks = rows.length <= 7 ? rows.map((r, i) => i) : mondays(rows), dpv = narrow ? 0 : dp;
+    const nearStart = Math.abs(Y(vals[last]) - Y(vals[0])) < 30;
     // A week label is drawn only if it clears the one before by the width of a label.
     const gap = narrow ? 48 : 40, weekLabels = [];
     weeks.forEach((i, k) => { const end = k === weeks.length - 1; if (!weekLabels.length || X(i) - X(weekLabels.at(-1)) >= gap) weekLabels.push(i); else if (end) weekLabels[weekLabels.length - 1] = i; });
@@ -370,10 +376,10 @@
       <line class="mo-base" x1="${m.l}" x2="${W - m.r}" y1="${Y(vals[0])}" y2="${Y(vals[0])}"/>
       <path class="mo-area" d="${area}"/><path class="mo-line" d="${path}"/>
       ${weekLabels.map((i) => `<text class="mo-axis" x="${X(i)}" y="${H - 16}" text-anchor="middle">${esc(rows[i].label)}</text>`).join('')}
-      ${mark(iLow, `Low ${fmt(vals[iLow], dpv)}`, narrow ? 22 : 26, narrow ? 'start' : 'middle')}${iHigh === last ? '' : mark(iHigh, `High ${fmt(vals[iHigh], dpv)}`, -14)}
+      ${iLow === last ? '' : mark(iLow, `Low ${fmt(vals[iLow], dpv)}`, narrow ? 22 : 26, narrow ? 'start' : 'middle')}${iHigh === last ? '' : mark(iHigh, `High ${fmt(vals[iHigh], dpv)}`, -14)}
       <circle class="mo-dot end" cx="${X(last)}" cy="${Y(vals[last])}" r="${narrow ? 6 : 7}"/><text class="mo-end-value" x="${X(last) + 10}" y="${Y(vals[last]) + 5}">${fmt(vals[last], dpv)}</text>
-      <text class="mo-end-note ${vals[last] >= vals[0] ? 'up' : 'down'}" x="${X(last) + 10}" y="${Y(vals[last]) + 22}">${pct((vals[last] / vals[0] - 1) * 100)}${narrow ? '' : ' on the month'}</text>${iHigh === last ? `<text class="mo-end-note" x="${X(last) + 10}" y="${Y(vals[last]) + 38}">${narrow ? 'High' : 'Month high'}</text>` : ''}
-      ${narrow ? '' : `<text class="mo-axis" x="${W - m.r - 6}" y="${Y(vals[0]) + 18}" text-anchor="end">${esc(rows[0].label)} close ${fmt(vals[0], dp)}</text>`}
+      <text class="mo-end-note ${vals[last] >= vals[0] ? 'up' : 'down'}" x="${X(last) + 10}" y="${Y(vals[last]) + 22}">${pct((vals[last] / vals[0] - 1) * 100)}${narrow ? '' : ` on the ${period}`}</text>${iHigh === last ? `<text class="mo-end-note" x="${X(last) + 10}" y="${Y(vals[last]) + 38}">${narrow ? 'High' : `${Period} high`}</text>` : ''}
+      ${narrow ? '' : `<text class="mo-axis" x="${nearStart ? m.l + 6 : W - m.r - 6}" y="${Y(vals[0]) + 18}" text-anchor="${nearStart ? 'start' : 'end'}">${esc(rows[0].label)} close ${fmt(vals[0], dp)}</text>`}
     </svg></div>`;
     return fig(block, svg + detail(['Date', `${series} close`, 'Change on the day'], rows.map((r, i) => [r.label, fmt(r.close, dp), i ? pct((r.close / rows[i - 1].close - 1) * 100) : 'Start'])));
   }
@@ -421,13 +427,15 @@
     const Y = (v) => m.t + (1 - (v + max) / (2 * max)) * (H - m.t - m.b), slot = (W - m.l - m.r) / rows.length, bw = slot * 0.62;
     const X = (i) => m.l + slot * i + (slot - bw) / 2;
     const ticks = []; for (let v = Math.ceil(-max / 500) * 500; v <= max; v += 500) ticks.push(v);
-    const label = (v, i) => Math.abs(v) >= 400 || i === rows.length - 1;
+    // A single week has room for every day's date and value. A month labels week starts and large days.
+    const week = rows.length <= 7, days = week ? rows.map((r, i) => i) : weeks;
+    const label = (v, i) => week || Math.abs(v) >= 400 || i === rows.length - 1;
     const svg = `<div class="mo-chart-plot"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">
       ${ticks.map((v) => `<line class="mo-rule" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="mo-axis" x="${m.l - 10}" y="${Y(v) + 4}" text-anchor="end">${v > 0 ? '+' : ''}${fmt(v, 0)}</text>`).join('')}
       ${weeks.slice(1).map((i) => `<line class="mo-weekline" x1="${m.l + slot * i}" x2="${m.l + slot * i}" y1="${m.t - 8}" y2="${H - m.b + 6}"/>`).join('')}
       <line class="mo-zero" x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>
       ${vals.map((v, i) => `<rect class="mo-bar v ${v >= 0 ? 'up' : 'down'}" style="--i:${i}" x="${X(i)}" y="${Math.min(Y(v), Y(0))}" width="${bw}" height="${Math.max(1.5, Math.abs(Y(v) - Y(0)))}" rx="2"/>${label(v, i) ? `<text class="mo-bar-value ${v >= 0 ? 'up' : 'down'}" x="${X(i) + bw / 2}" y="${v >= 0 ? Y(v) - 8 : Y(v) + 18}" text-anchor="middle">${v > 0 ? '+' : ''}${fmt(v, 0)}</text>` : ''}`).join('')}
-      ${weeks.map((i) => `<text class="mo-axis" x="${m.l + slot * i + 4}" y="${H - 30}">${esc(rows[i].label)}</text>`).join('')}
+      ${days.map((i) => `<text class="mo-axis" x="${week ? m.l + slot * i + slot / 2 : m.l + slot * i + 4}" y="${H - 30}"${week ? ' text-anchor="middle"' : ''}>${esc(rows[i].label)}</text>`).join('')}
       <text class="mo-axis" x="${m.l}" y="${H - 10}">Rp bn. Bars above zero are net buying, below zero net selling.</text>
     </svg></div>`;
     return fig(block, svg + table);
@@ -466,8 +474,11 @@
     let level = b.start.value;
     const steps = b.steps.map((s) => { const from = level; level += s.v; return { ...s, from, to: level }; });
     const levels = [b.start.value, b.end.value, ...steps.map((s) => s.to)];
-    const lo = Math.floor((Math.min(...levels) - 60) / 100) * 100, hi = Math.ceil((Math.max(...levels) + 30) / 100) * 100;
-    const ticks = []; for (let v = lo; v <= hi; v += 100) ticks.push(v);
+    // block.tick sets the grid step in points (default 100) and block.pad the room below and above the levels
+    // (default 60 and 30), so a week's smaller steps can use a finer scale.
+    const step = block.tick || 100, [padLo, padHi] = block.pad || [60, 30];
+    const lo = Math.floor((Math.min(...levels) - padLo) / step) * step, hi = Math.ceil((Math.max(...levels) + padHi) / step) * step;
+    const ticks = []; for (let v = lo; v <= hi; v += step) ticks.push(v);
     const sign = (v) => `${v > 0 ? '+' : ''}${fmt(v, dp)}`;
     const aria = `${esc(block.title)}. IHSG from ${fmt(b.start.value, 3)} on ${esc(b.start.label)} to ${fmt(b.end.value, 3)} on ${esc(b.end.label)}, step by step in index points. The scale does not start at zero. Exact values follow in the table.`;
     const table = detail(['Step', 'IHSG points', 'Level after'], [[`${b.start.label} close`, '', fmt(b.start.value, 3)], ...steps.map((s) => [`${s.name}${s.sub ? ` ${s.sub}` : ''}`, sign(s.v), fmt(s.to, 3)]), [`${b.end.label} close`, '', fmt(b.end.value, 3)]]);
@@ -487,7 +498,7 @@
         row(steps.length + 1, `${b.end.label} close`, X(lo), X(b.end.value), 'up total', fmt(b.end.value, 0), 'start'),
       ].join('');
       const k5 = block.bracket || 0, s5 = steps.slice(0, k5).reduce((a, s) => a + s.v, 0);
-      const brace = k5 ? `<g class="mo-bracket" style="--i:${k5}"><path d="M${W - 10},${t + rowH + 14}h6V${t + (k5 + 1) * rowH - 4}h-6"/><text x="${W - 14}" y="${t + rowH + 8}" text-anchor="end">Five stocks ${sign(s5)}, ${fmt((s5 / (b.end.value - b.start.value)) * 100)}%</text></g>` : '';
+      const brace = k5 ? `<g class="mo-bracket" style="--i:${k5}"><path d="M${W - 10},${t + rowH + 14}h6V${t + (k5 + 1) * rowH - 4}h-6"/><text x="${W - 14}" y="${t + rowH + 8}" text-anchor="end">${k5 === 5 ? 'Five' : k5} stocks ${sign(s5)}, ${fmt((s5 / (b.end.value - b.start.value)) * 100)}%</text></g>` : '';
       const axis = ticks.filter((v, i) => i % 2 === 0 || ticks.length < 5).map((v) => `<line class="mo-rule" x1="${X(v)}" x2="${X(v)}" y1="${t}" y2="${H - 22}"/><text class="mo-axis" x="${X(v)}" y="${H - 6}" text-anchor="middle">${fmt(v, 0)}</text>`).join('');
       return fig(block, `<div class="mo-chart-plot mo-bridge"><svg class="is-narrow" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">${axis}${body}${brace}</svg></div>` + table);
     }
@@ -509,7 +520,7 @@
     const k = block.bracket || 0, alone = steps.slice(0, k);
     const sumK = alone.reduce((a, s) => a + s.v, 0), share = (sumK / (b.end.value - b.start.value)) * 100;
     const by = Math.min(...alone.map((s) => Y(Math.max(s.from, s.to)))) - 34;
-    const bracket = k ? `<g class="mo-bracket" style="--i:${k}"><path d="M${X(1)},${by + 8}V${by}H${X(k) + bw}V${by + 8}"/><text x="${(X(1) + X(k) + bw) / 2}" y="${by - 8}" text-anchor="middle">${k === 5 ? 'Five' : k} stocks ${sign(sumK)}, ${fmt(share)}% of the month</text></g>` : '';
+    const bracket = k ? `<g class="mo-bracket" style="--i:${k}"><path d="M${X(1)},${by + 8}V${by}H${X(k) + bw}V${by + 8}"/><text x="${(X(1) + X(k) + bw) / 2}" y="${by - 8}" text-anchor="middle">${k === 5 ? 'Five' : k} stocks ${sign(sumK)}, ${fmt(share)}% of the ${block.period || 'month'}</text></g>` : '';
     const svg = `<div class="mo-chart-plot mo-bridge"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">
       ${ticks.map((v) => `<line class="mo-rule" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="mo-axis" x="${m.l - 10}" y="${Y(v) + 4}" text-anchor="end">${fmt(v, 0)}</text>`).join('')}
       ${total(0, b.start.value, b.start.label)}${body}${lastLink}${total(n - 1, b.end.value, b.end.label)}${bracket}
