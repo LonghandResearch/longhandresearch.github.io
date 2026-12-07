@@ -22,7 +22,7 @@
   // assets/css/weekly-styles/<name>.css and assets/js/weekly-styles/<name>.js, loaded only for that edition.
   // A style may build on another ("uses": ["monthly"]): the other style's sheet and script load after it, and
   // its page class is added too, so the new style can reuse that style's blocks and restyle them.
-  const STYLE_VERSION = '2026-12-07a';
+  const STYLE_VERSION = '2026-12-07us';
   const styleModule = data => (data.style && window.IHSGWeeklyStyles?.[data.style]) || null;
   const styleUses = (name, seen = new Set()) => (window.IHSGWeeklyStyles?.[name]?.uses || []).filter(u => !seen.has(u) && seen.add(u)).flatMap(u => [u, ...styleUses(u, seen)]);
   // Each style loads once. A style already loading or loaded is skipped, so a style named twice, or two

@@ -2,13 +2,13 @@
  "schemaVersion": 1,
  "weekEnding": "2026-12-04",
  "published": "2026-12-07",
- "reviewed": "2026-12-06",
+ "reviewed": "2026-12-07",
  "period": "30 November to 4 December 2026",
- "title": "Miners Lifted Jakarta While Foreign Funds Sold MSCI's Exits. We Would Not Chase It.",
- "titleLead": "Miners lifted Jakarta while foreign funds sold MSCI's exits.",
- "titleEmphasis": "We would not chase it.",
- "deck": "IHSG rose 1.35% to 5,410.689. Five stocks made 61.79% of the gain and the median IHSG stock did not move. Foreign investors sold a net Rp1,407.26bn, Rp824.24bn of it on 30 November, when MSCI's removal of BRPT and BRMS took effect. Korea and Taiwan rose faster, the rupiah set two more records and Wall Street fell after Jakarta closed on Friday. We stay neutral.",
- "description": "Longhand IHSG weekly for 30 November to 4 December 2026. MSCI's November changes, the metal miners, foreign flow by stock and by investor pair, breadth, sectors, Asia and the United States, the rupiah, a check of last week's call and what would change our view.",
+ "title": "Jakarta and Wall Street Both Hung on a Few Big Stocks. We Stay Neutral on Both.",
+ "titleLead": "Jakarta and Wall Street both hung on a few big stocks.",
+ "titleEmphasis": "We stay neutral on both.",
+ "deck": "IHSG rose 1.35% to 5,410.689, mostly on five stocks, while foreign investors sold a net Rp1,407.26bn, Rp824.24bn of it on 30 November, when MSCI's removal of BRPT and BRMS took effect. The S&P 500 ended flat at 7,297.07 after Nvidia and other AI stocks gave back the week on Friday. A Fed rate rise is expected on 9 December, the 10-year Treasury yield reached 5.08% on Thursday and the rupiah set two more records. We stay neutral on both markets.",
+ "description": "Longhand weekly for 30 November to 4 December 2026, on Jakarta and Wall Street. IHSG and MSCI's exits, the metal miners, foreign flow, breadth, the S&P 500, Nasdaq and Dow day by day, AI stocks, the Fed and Treasury yields, the US budget, Indonesia's budget, Danantara and Bank Indonesia, the rupiah, a check of last week's call and what would change our view.",
  "presentation": "refined",
  "style": "tape",
  "stats": [
@@ -18,9 +18,9 @@
    "note": "+1.35%, or 72.232 points. Highest close 5,476.179 on Tuesday, then three lower days"
   },
   {
-   "label": "Five stocks",
-   "value": "+44.63 points",
-   "note": "AMMN, BBCA, TLKM, TPIA and MDKA, 61.79% of the gain. The median IHSG stock was unchanged"
+   "label": "S&P 500, 27 Nov to 4 Dec",
+   "value": "7,297.07",
+   "note": "−0.01%. Friday's −1.47% erased a 1.49% gain. Nvidia fell 7.8% that day"
   },
   {
    "label": "Official foreign net",
@@ -130,9 +130,9 @@
    "note": "December meeting 15 and 16 December."
   },
   "fred": {
-   "label": "FRED daily series SP500, NASDAQCOM, NASDAQ100, DJIA, NIKKEI225, VIXCLS, DGS2 and DGS10",
+   "label": "FRED daily series SP500, NASDAQCOM, NASDAQ100, DJIA, NIKKEI225, VIXCLS, DGS2, DGS10 and BAMLH0A0HYM2",
    "url": "https://fred.stlouisfed.org/series/SP500",
-   "note": "Graph CSVs read on 6 December. FRED had no 4 December value yet for the S&P 500, VIX and Treasury yields."
+   "note": "Graph CSVs read on 6 and 7 December. FRED had no 4 December value yet for the S&P 500, VIX, Treasury yields or the high-yield spread."
   },
   "worldFile": {
    "label": "Frozen United States and world file",
@@ -151,7 +151,7 @@
   },
   "apJobs": {
    "label": "AP, sharp drops for Nvidia and other AI stocks wipe out Wall Street's gain for the week, 4 December 2026",
-   "url": "https://www.ajc.com/news/2026/12/sharp-drops-for-nvidia-and-other-ai-stocks-wipe-out-wall-streets-gain-for-the-week/",
+   "url": "https://apnews.com/article/stocks-markets-bitcoin-rates-oil-241e864d287230b0b68d809d508db46d",
    "note": "S&P 500 down 1.5% to 7,297.07, Nvidia down 7.8%, the 10-year Treasury yield down to 5.01% from 5.07%."
   },
   "bloombergJobs": {
@@ -168,6 +168,131 @@
    "label": "Bank Indonesia press release No.28/254/DKom, board meeting of 17 and 18 November 2026",
    "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
    "note": "BI-Rate up 25 basis points to 6.00%."
+  },
+  "apMon": {
+   "label": "AP, more gains for tech stocks send Wall Street to its first 2-day winning streak in 3 weeks, 30 November 2026",
+   "url": "https://apnews.com/article/stocks-markets-oil-8957deb2d799308d1aeada9f4f2dd158",
+   "note": "Broadcom +3.8%, Micron +6.7%. The war with Iran since February."
+  },
+  "apTue": {
+   "label": "AP, Nvidia and other AI stocks recover more of their losses as Wall Street's winning streak hits 3 days, 1 December 2026",
+   "url": "https://apnews.com/article/stock-markets-ai-earnings-oil-8350c15ef1bf5669e44ec0e4163d64f9",
+   "note": "Nvidia +2.8% on Huang's House interviews. 10-year to 5.06%."
+  },
+  "apWed": {
+   "label": "AP, much of Wall Street rises, but Nvidia's drop keeps the US stock market in check, 2 December 2026",
+   "url": "https://apnews.com/article/stocks-markets-ai-earnings-oil-1a64d4af96f4dba9240cffb351b6af8c",
+   "note": "Nvidia −3%. Dow +321.99."
+  },
+  "apThu": {
+   "label": "AP, Bitcoin tumbles to a 2-year low as Wall Street zigzags with Nvidia's stock, 3 December 2026",
+   "url": "https://apnews.com/article/stocks-markets-nvidia-ai-oil-rates-17c2269d42045d58402e51f85057f3de",
+   "note": "NSA warning, bitcoin below $52,000, Nvidia −0.8%."
+  },
+  "apFri": {
+   "label": "AP, sharp drops for Nvidia and other AI stocks wipe out Wall Street's gain for the week, 4 December 2026",
+   "url": "https://apnews.com/article/stocks-markets-bitcoin-rates-oil-241e864d287230b0b68d809d508db46d",
+   "note": "Nvidia −7.8%, Broadcom −7.9%, AMD −8%. The OpenAI report. More stocks rose than fell. 10-year to 5.01%."
+  },
+  "apShutdown": {
+   "label": "AP, Democrats see looming shutdown as leverage to restrict Trump on Iran war, updated 5 December 2026",
+   "url": "https://apnews.com/article/government-funding-shutdown-deadline-trump-iran-war-eeccad52e4d6cdebb884339ee8b438ba",
+   "note": "Funding runs out after Friday 11 December. Democrats seek limits on offensive operations against Iran and a stopgap to March."
+  },
+  "treasuryCurve": {
+   "label": "US Treasury, Daily Treasury Par Yield Curve Rates, November and December 2026",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+   "note": "Read on 7 December. Equal to FRED's DGS series on every day shown. The 4 December row came from the HTML table, before it reached the CSV."
+  },
+  "treasuryMts": {
+   "label": "US Treasury, Monthly Treasury Statement table 1, reports for October 2026 and October 2025",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_1?filter=record_date:eq:2026-10-31&sort=src_line_nbr",
+   "note": "Fiscal Data API, read on 7 December. Receipts, net outlays and deficits in dollars."
+  },
+  "treasuryDebt": {
+   "label": "US Treasury, Debt to the Penny",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny",
+   "note": "Total public debt outstanding on 3 December 2026 and 3 December 2025, read on 7 December."
+  },
+  "fedStatement": {
+   "label": "Federal Reserve, FOMC statement, 28 October 2026",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+   "note": "Target range held at 3.75% to 4%, by 10 votes to 2."
+  },
+  "fedMinutes": {
+   "label": "Federal Reserve, minutes of the FOMC meeting of 27 and 28 October 2026, released 18 November",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
+   "note": "Further rises likely appropriate in almost all officials' view. AI investment, debt and long-term yields in the financial stability discussion."
+  },
+  "fredRates": {
+   "label": "FRED daily series DFEDTARL, DFEDTARU, DGS3MO, DGS30, T10Y2Y and T5YIE",
+   "url": "https://fred.stlouisfed.org/series/T10Y2Y",
+   "note": "Graph CSVs read on 7 December."
+  },
+  "fredMacro": {
+   "label": "FRED monthly and weekly series CPIAUCSL, PCEPI, PCEPILFE, PAYEMS, UNRATE, JTSJOL and ICSA",
+   "url": "https://fred.stlouisfed.org/series/PCEPI",
+   "note": "Graph CSVs read on 7 December. FRED has no October 2025 CPI reading."
+  },
+  "cnbcApbn": {
+   "label": "CNBC Indonesia, defisit APBN tembus Rp379,3 T per Oktober 2026, 13 November 2026",
+   "url": "https://www.cnbcindonesia.com/news/20261113101120-4-784911/defisit-apbn-tembus-rp3793-t-per-oktober-2026-ini-posisi-terbarunya",
+   "note": "Revenue, spending, tax revenue and the deficit to 31 October."
+  },
+  "katadataApbn": {
+   "label": "Katadata, defisit APBN Oktober 2026 tembus Rp 379 triliun, 13 November 2026",
+   "url": "https://katadata.co.id/finansial/makro/6af68853666d4/defisit-apbn-oktober-2026-tembus-rp-379-triliun",
+   "note": "The same figures and the 2.85% outlook, which CNBC Indonesia did not give."
+  },
+  "tempoDanantara": {
+   "label": "Tempo, Pandu Sjahrir steps down from Danantara Indonesia, 1 December 2026",
+   "url": "https://en.tempo.co/read/2124777/pandu-sjahrir-steps-down-from-danantara-indonesia",
+   "note": "Resignation effective 30 November. Rosan Roeslani takes over the investment arm."
+  },
+  "afpDanantara": {
+   "label": "AFP in The Star, Indonesian sovereign fund executive resigns as profits lag, 1 December 2026",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/01/indonesian-sovereign-fund-executive-resigns-as-profits-lag",
+   "note": "The investment arm's projected 2026 profit of Rp800bn against a Rp3.4tn target."
+  },
+  "cnbcDanantara": {
+   "label": "CNBC Indonesia, Prabowo pamer capaian Danantara di depan investor asing, 3 December 2026",
+   "url": "https://www.cnbcindonesia.com/market/20261203125923-17-790828/prabowo-pamer-capaian-danantara-di-depan-investor-asing",
+   "note": "400 of 1,074 state companies closed, 650 by year end, about 70 left by August 2027."
+  },
+  "afpForum": {
+   "label": "Kuwait Times, from agencies, Indonesia defends economic policies amid market turmoil, 3 December 2026",
+   "url": "https://kuwaittimes.com/article/54896/business/indonesia-defends-economic-policies-amid-market-turmoil/",
+   "note": "The same consolidation figures from the New Asia Forum in Bali."
+  },
+  "cnbcPrabowo": {
+   "label": "CNBC Indonesia, Prabowo sentil profesor ekonomi soal rupiah, 30 November 2026",
+   "url": "https://www.cnbcindonesia.com/news/20261129230110-4-789534/prabowo-sentil-profesor-ekonomi-soal-rupiah-kamu-doakan-kolaps",
+   "note": "The president's speech at Golkar's anniversary on 29 November."
+  },
+  "afpRupiah": {
+   "label": "AFP in Malay Mail, Prabowo lashes out as currency sinks to record low, 2 December 2026",
+   "url": "https://www.malaymail.com/news/money/2026/12/02/praying-for-the-collapse-of-rupiah-indonesian-president-prabowo-lashes-out-as-currency-sinks-to-record-low/245615",
+   "note": "The speech, the expected Fed rise, and a subsidy budget set on a rupiah of about 16,500."
+  },
+  "cnnBi": {
+   "label": "CNN Indonesia, BI buka suara soal rupiah melemah hingga nyaris Rp18.400 per dolar, 1 December 2026",
+   "url": "https://www.cnnindonesia.com/ekonomi/20261201150630-78-1433693/bi-buka-suara-soal-rupiah-melemah-hingga-nyaris-rp18400-per-dolar",
+   "note": "Governor Destry Damayanti on the dollar index, oil, intervention and US$14.1bn of inflows."
+  },
+  "detikBi": {
+   "label": "detikFinance, dolar AS tembus Rp 18.400 lagi, bos BI: banyak hal di luar kontrol kita, 1 December 2026",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8777945/dolar-as-tembus-rp-18-400-lagi-bos-bi-banyak-hal-di-luar-kontrol-kita",
+   "note": "The same remarks."
+  },
+  "reutersFri": {
+   "label": "Reuters in Free Malaysia Today, Wall Street records sharp drop as Nvidia sparks fresh AI worries, 5 December 2026",
+   "url": "https://freemalaysiatoday.com/category/business/2026/12/05/wall-street-records-sharp-drop-as-nvidia-sparks-fresh-ai-worries",
+   "note": "Nvidia −7.8% after a report that it would delay its 10-Q. The OpenAI report. Oracle −9.5%. A 25 basis point Fed rise widely expected."
+  },
+  "secNvidia": {
+   "label": "Nvidia, Form NT 10-Q filed with the SEC, 4 December 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+   "note": "Filed after the close. Board investigation of Jensen Huang, a review of export control compliance and material weaknesses in internal control."
   }
  },
  "observations": {
@@ -3915,13 +4040,112 @@
      0
     ]
    ]
-  }
+  },
+  "usDays": [
+   {
+    "date": "2026-11-30",
+    "label": "30 Nov",
+    "weekday": "Monday",
+    "sp": 7344.73,
+    "spPct": 0.65,
+    "nasdaqPct": 1.45,
+    "dowPct": 0.1,
+    "y10": 4.93,
+    "note": "Chip and storage stocks led. Broadcom +3.8%, Micron +6.7%. More S&P 500 stocks fell than rose"
+   },
+   {
+    "date": "2026-12-01",
+    "label": "1 Dec",
+    "weekday": "Tuesday",
+    "sp": 7404.2,
+    "spPct": 0.81,
+    "nasdaqPct": 1.31,
+    "dowPct": 0.22,
+    "y10": 5.06,
+    "note": "Nvidia +2.7% as Jensen Huang faced House committees. Strong factory and job openings data and a jump in oil lifted the 10-year above 5%"
+   },
+   {
+    "date": "2026-12-02",
+    "label": "2 Dec",
+    "weekday": "Wednesday",
+    "sp": 7401.26,
+    "spPct": -0.04,
+    "nasdaqPct": -0.45,
+    "dowPct": 0.63,
+    "y10": 5.07,
+    "note": "Nvidia −3.2% after lawmakers called Huang evasive. Most stocks rose and the Dow gained 321.99 points"
+   },
+   {
+    "date": "2026-12-03",
+    "label": "3 Dec",
+    "weekday": "Thursday",
+    "sp": 7405.98,
+    "spPct": 0.06,
+    "nasdaqPct": 0.34,
+    "dowPct": -0.2,
+    "y10": 5.08,
+    "note": "An NSA warning on AI and encryption sent bitcoin below $52,000. Cybersecurity stocks jumped"
+   },
+   {
+    "date": "2026-12-04",
+    "label": "4 Dec",
+    "weekday": "Friday",
+    "sp": 7297.07,
+    "spPct": -1.47,
+    "nasdaqPct": -2.37,
+    "dowPct": -0.77,
+    "y10": 5.01,
+    "note": "Nvidia −7.8% on reports of a delayed quarterly filing and of OpenAI missing revenue targets. Broadcom −7.8%, AMD −8%. Payrolls fell 6,000 and the 10-year eased to 5.01%"
+   }
+  ],
+  "usMega": [
+   {
+    "name": "Alphabet",
+    "ticker": "GOOGL",
+    "weekly": 3.79
+   },
+   {
+    "name": "Tesla",
+    "ticker": "TSLA",
+    "weekly": 2.66
+   },
+   {
+    "name": "Broadcom",
+    "ticker": "AVGO",
+    "weekly": 1.55
+   },
+   {
+    "name": "Amazon",
+    "ticker": "AMZN",
+    "weekly": 0.16
+   },
+   {
+    "name": "Meta",
+    "ticker": "META",
+    "weekly": -0.52
+   },
+   {
+    "name": "Apple",
+    "ticker": "AAPL",
+    "weekly": -3.53
+   },
+   {
+    "name": "Nvidia",
+    "ticker": "NVDA",
+    "weekly": -7.76
+   },
+   {
+    "name": "Microsoft",
+    "ticker": "MSFT",
+    "weekly": -8.69
+   }
+  ]
  },
  "sections": [
   {
    "id": "call",
-   "nav": "The call",
-   "title": "We stay neutral. The rise was narrow and part of it was mechanical",
+   "nav": "The calls",
+   "title": "We stay neutral on both. Each market hung on a few big stocks",
    "blocks": [
     {
      "type": "paragraph",
@@ -3931,7 +4155,7 @@
       "stocksWeek",
       "flowless"
      ],
-     "text": "IHSG gained 72.232 points this week and we would not buy it. Five stocks made 61.79% of the move, two of them gold and copper miners. The median IHSG stock finished exactly where it started. Foreign investors sold a net Rp1,407.26bn, Rp824.24bn of it on Monday, the day MSCI's removal of BRPT and BRMS from its main Indonesia index took effect. By our estimate, foreign selling in those two stocks alone came to Rp1,344.47bn over the week."
+     "text": "Both markets came down to a few big stocks this week, and we would buy neither. IHSG gained 72.232 points. Five stocks made 61.79% of the move, two of them gold and copper miners. The median IHSG stock finished exactly where it started. Foreign investors sold a net Rp1,407.26bn, Rp824.24bn of it on Monday, the day MSCI's removal of BRPT and BRMS from its main Indonesia index took effect. By our estimate, foreign selling in those two stocks alone came to Rp1,344.47bn over the week."
     },
     {
      "type": "paragraph",
@@ -3943,8 +4167,20 @@
      "text": "That second point cuts both ways. The MSCI selling was a one-off, so the headline outflow overstates how much foreign money left. By our estimate foreign investors bought BBCA, BBRI, ASII and TLKM. But take Monday out and they still sold a net Rp583.02bn over the other four days. That is not the second week of buying we said would turn us positive."
     },
     {
+     "type": "paragraph",
+     "sources": [
+      "fred",
+      "officeUs",
+      "apFri",
+      "fedMinutes",
+      "apShutdown",
+      "treasuryCurve"
+     ],
+     "text": "Wall Street told the same story from the other side. The S&P 500 ended 0.42 points below last Friday, at 7,297.07, because a handful of AI giants fell on Friday while most of its stocks rose. Nvidia lost 7.8% that day, on a report that it would delay its quarterly filing as well as on worries about OpenAI's revenue. Behind the index, a Fed rate rise is expected on 9 December, the 10-year Treasury yield reached 5.08% on Thursday and the government's funding runs out after 11 December. We see no edge there in either direction."
+    },
+    {
      "type": "callBoard",
-     "label": "Our read",
+     "label": "Our read on Jakarta",
      "call": "Neutral",
      "lean": "Leaning cautious",
      "confidence": "Medium",
@@ -3984,6 +4220,66 @@
       {
        "name": "Against Asia",
        "reading": "KOSPI +6.63%, TAIEX +4.21%, IHSG +1.35%",
+       "tone": "down"
+      }
+     ]
+    },
+    {
+     "type": "callBoard",
+     "label": "Our read on Wall Street",
+     "call": "Neutral",
+     "lean": "Leaning cautious",
+     "confidence": "Low",
+     "sources": [
+      "fred",
+      "officeUs",
+      "apFri",
+      "fedMinutes",
+      "treasuryCurve",
+      "treasuryMts",
+      "apShutdown",
+      "bls"
+     ],
+     "text": "Two readings point up, four point down and two are mixed. Credit and volatility say investors are calm. Rates, the Fed, the budget and the narrow AI leadership say the calm is thin. With the readings split this evenly, our confidence is low.",
+     "signals": [
+      {
+       "name": "Price",
+       "reading": "S&P 500 −0.01%, Nasdaq +0.24%, Dow −0.03%",
+       "tone": "flat"
+      },
+      {
+       "name": "Leadership",
+       "reading": "S&P 500 −1.47% on Friday while more of its stocks rose than fell. Nvidia −7.8%",
+       "tone": "down"
+      },
+      {
+       "name": "Rates",
+       "reading": "10-year Treasury 4.94% to 5.08% by Thursday, 5.01% after Friday's jobs report",
+       "tone": "down"
+      },
+      {
+       "name": "The Fed",
+       "reading": "A rise expected on 9 December. In October almost all officials saw further rises ahead",
+       "tone": "down"
+      },
+      {
+       "name": "Jobs",
+       "reading": "Payrolls −6,000, unemployment 4.0%. Bad for growth, good for rates",
+       "tone": "flat"
+      },
+      {
+       "name": "Credit",
+       "reading": "High-yield spread down from 3.68 to 3.48 points by Thursday",
+       "tone": "up"
+      },
+      {
+       "name": "Volatility",
+       "reading": "VIX down from 23.81 to 18.46 by Thursday",
+       "tone": "up"
+      },
+      {
+       "name": "Budget",
+       "reading": "October deficit $404.06bn against $284.33bn a year earlier. Funding runs out after 11 December",
        "tone": "down"
       }
      ]
@@ -4451,8 +4747,8 @@
   },
   {
    "id": "world",
-   "nav": "Asia and the US",
-   "title": "Korea and Taiwan ran ahead of Jakarta. Wall Street's Friday fall comes next",
+   "nav": "Asia",
+   "title": "Korea and Taiwan ran ahead of Jakarta",
    "blocks": [
     {
      "type": "monthBars",
@@ -4480,10 +4776,70 @@
       "prior"
      ],
      "text": "KOSPI rose 6.63% and TAIEX 4.21%, extending the chip rebound that began late in November. The Nikkei rose 2.10% despite a 2.70% fall on Friday. Hong Kong fell 1.86%. Jakarta's 1.35% was mid-table, and 1.12% in dollars once the rupiah's slide is counted."
+    }
+   ]
+  },
+  {
+   "id": "us",
+   "nav": "Wall Street",
+   "title": "Wall Street ended flat because a few AI giants fell on Friday",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "lede": true,
+     "sources": [
+      "fred",
+      "officeUs",
+      "apFri",
+      "reutersFri",
+      "bloombergJobs",
+      "secNvidia"
+     ],
+     "text": "The S&P 500 went into Friday up 1.49% on the week and came out of it down 0.01%. That one day was the week. Nvidia, Broadcom and AMD each fell about 8% and Oracle more than 9% after The Wall Street Journal reported that OpenAI is behind its internal revenue targets for the fourth quarter, AP and Reuters reported. Nvidia also had a problem of its own. During the day Reuters and Bloomberg reported that it would delay its quarterly report. After the close it told the SEC so, citing a board investigation of chief executive Jensen Huang, a review of possible export control breaches and weaknesses in its internal controls. More of the index's stocks rose than fell that day. The Nasdaq Composite, heavier in chips, still ended 0.24% up because it had gained more earlier in the week."
+    },
+    {
+     "type": "marketTape",
+     "label": "Exhibit 12",
+     "title": "Four quiet days, then Friday took the week back",
+     "rows": "usDays",
+     "head": {
+      "key": "sp",
+      "change": "spPct",
+      "label": "S&P 500",
+      "dp": 2
+     },
+     "fields": [
+      {
+       "key": "nasdaqPct",
+       "label": "Nasdaq",
+       "signed": true
+      },
+      {
+       "key": "dowPct",
+       "label": "Dow",
+       "signed": true
+      },
+      {
+       "key": "y10",
+       "label": "10-year yield",
+       "unit": "%"
+      }
+     ],
+     "sources": [
+      "fred",
+      "officeUs",
+      "treasuryCurve",
+      "apMon",
+      "apTue",
+      "apWed",
+      "apThu",
+      "apFri"
+     ],
+     "note": "Index closes from FRED. The S&P 500's 4 December close from the Longhand Office, matching AP. 10-year yields from the Treasury's daily par curve. Each day's driver is AP's account in our words."
     },
     {
      "type": "monthCloses",
-     "label": "Exhibit 12",
+     "label": "Exhibit 13",
      "title": "The S&P 500 gave back the whole week on Friday",
      "rows": "usCloses",
      "series": "S&P 500",
@@ -4499,7 +4855,7 @@
     },
     {
      "type": "table",
-     "caption": "Exhibit 13. The four US indices, 27 November to 4 December",
+     "caption": "Exhibit 14. The four US indices, 27 November to 4 December",
      "headers": [
       "Index",
       "4 December",
@@ -4538,18 +4894,79 @@
      ]
     },
     {
+     "type": "table",
+     "caption": "Exhibit 15. Four ways to read Wall Street's week, tested against the data",
+     "headers": [
+      "Explanation",
+      "What it predicts",
+      "What we saw",
+      "Fits?"
+     ],
+     "sources": [
+      "apTue",
+      "apWed",
+      "apThu",
+      "apFri",
+      "treasuryCurve",
+      "fred",
+      "reutersFri",
+      "bloombergJobs",
+      "secNvidia"
+     ],
+     "rows": [
+      [
+       "Doubts about AI profits",
+       "AI stocks fall harder than the rest, on a dated piece of news",
+       "Nvidia, Broadcom and AMD fell about 8% on Friday after the OpenAI report, while more S&P 500 stocks rose than fell",
+       "Yes"
+      ],
+      [
+       "Higher interest rates",
+       "Stocks fall on the days yields rise",
+       "The 10-year jumped 0.13 points on Tuesday and the S&P 500 rose 0.81%. On Friday yields fell and stocks fell",
+       "No"
+      ],
+      [
+       "A slowing economy after the jobs report",
+       "Cyclical and smaller stocks lead the fall",
+       "Homebuilders rose on Friday and most stocks were up. The fall sat in chip and other AI names",
+       "No"
+      ],
+      [
+       "Nvidia's own troubles in Washington",
+       "Nvidia moves on the days Jensen Huang testifies",
+       "Nvidia rose 2.7% on the day of his House interviews, fell 3.2% the next day and 0.8% after the Senate hearing. On Friday a report that it would delay its quarterly filing added to the fall, and after the close its SEC notice named a board investigation of Huang and possible export control breaches",
+       "Yes"
+      ]
+     ]
+    },
+    {
      "type": "paragraph",
      "sources": [
-      "bls",
-      "apJobs",
-      "bloombergJobs",
-      "officeUs"
+      "officeUs",
+      "apFri",
+      "reutersFri"
      ],
-     "text": "The fall came after Jakarta had closed, and AP put it on AI stocks. Nvidia fell 7.81% on Friday and 7.76% over the week, and Microsoft lost 8.69% over the week. AP reported that the drop wiped out Wall Street's gain for the week. The November jobs report, with payrolls down 6,000 and unemployment at 4.0%, pulled Treasury yields down instead."
+     "text": "Nvidia's Friday had two causes, and only one of them is about AI spending. Broadcom, AMD and Oracle fell about as hard with no filing problem, so we still read the week as a market asking whether AI spending will pay. News on that question moved the index more than news on the economy did. Nvidia fell 7.76% over the week and Microsoft 8.69%, by the Longhand Office closes. Alphabet rose 3.79% and Tesla 2.66%. We found no dated report that explains Microsoft's fall or Alphabet's rise, so we leave both unexplained."
     },
     {
      "type": "monthBars",
-     "label": "Exhibit 14",
+     "label": "Exhibit 16",
+     "title": "Eight of the largest US stocks split down the middle",
+     "rows": "usMega",
+     "value": "weekly",
+     "decimals": 2,
+     "unit": "%",
+     "rowLabel": "Stock",
+     "valueLabel": "Change over the week",
+     "sources": [
+      "officeUs"
+     ],
+     "note": "Price change from 27 November to 4 December, from the Longhand Office closes. Broadcom ended the week up despite Friday's fall."
+    },
+    {
+     "type": "monthBars",
+     "label": "Exhibit 17",
      "title": "Energy and utilities led the US sector funds. Financials trailed",
      "rows": "usSectors",
      "value": "weekly",
@@ -4565,19 +4982,178 @@
     {
      "type": "paragraph",
      "sources": [
-      "fred",
-      "apJobs",
-      "bloombergJobs",
-      "fedCalendar"
+      "officeUs"
      ],
-     "text": "Rates moved the wrong way for most of the week. FRED's 10-year Treasury yield rose from 4.94% to 5.08% by Thursday, the latest reading, and the two-year from 4.69% to 4.86%. AP reported the 10-year back at 5.01% after the jobs data. The Fed meets on 8 and 9 December, and Bloomberg reported that a rate rise was still expected. For Jakarta the first test is Monday morning, when Seoul and Taipei open on Nvidia's fall."
+     "text": "Energy led the sector funds with a 2.01% gain, then utilities with 1.55%. Technology kept 0.41% because it had risen 4.33% over the first four days before Friday's fall in chips. Financials fell 1.24%, the weakest of the nine."
+    }
+   ]
+  },
+  {
+   "id": "fed",
+   "nav": "The Fed and yields",
+   "title": "The Fed is expected to raise rates, and the 10-year crossed 5%",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "lede": true,
+     "sources": [
+      "fedStatement",
+      "fedMinutes",
+      "fredRates"
+     ],
+     "text": "The Fed's target range is 3.75% to 4%. It rose in September and held in October, when two of the twelve voters, Lisa Cook and Beth Hammack, wanted another quarter point. The minutes of that meeting, released on 18 November, said almost all officials saw further rises as likely to be appropriate. A couple said a rise of more than 25 basis points could be considered in December if inflation data were unfavorable. Fed officials gave no policy speeches this week, the quiet period before a meeting."
+    },
+    {
+     "type": "table",
+     "caption": "Exhibit 18. Most Treasury yields rose over the four days before the jobs report",
+     "headers": [
+      "Measure",
+      "27 November",
+      "3 December",
+      "Change, points"
+     ],
+     "sources": [
+      "treasuryCurve",
+      "fredRates"
+     ],
+     "rows": [
+      [
+       "3-month bill",
+       "4.35%",
+       "4.34%",
+       "−0.01"
+      ],
+      [
+       "2-year note",
+       "4.69%",
+       "4.86%",
+       "+0.17"
+      ],
+      [
+       "10-year note",
+       "4.94%",
+       "5.08%",
+       "+0.14"
+      ],
+      [
+       "30-year bond",
+       "5.33%",
+       "5.42%",
+       "+0.09"
+      ],
+      [
+       "10-year less 2-year",
+       "0.25",
+       "0.22",
+       "−0.03"
+      ],
+      [
+       "5-year breakeven inflation",
+       "2.16%",
+       "2.15%",
+       "−0.01"
+      ]
+     ]
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "treasuryCurve",
+      "fredMacro",
+      "bls",
+      "apFri",
+      "bloombergJobs",
+      "reutersFri"
+     ],
+     "text": "The two-year yield, which follows what traders expect from the Fed, rose 0.17 points in four days. The data gave the Fed reasons to act. Job openings rose to 7.739 million in October, weekly jobless claims fell to 181,000 and the PCE price index was 3.84% above a year earlier in October, 3.26% without food and energy. Then Friday's report showed payrolls down 6,000 and unemployment at 4.0%, and the 10-year yield eased to 5.01%. AP reported that traders pulled back on the small chance they had seen of a rise larger than a quarter point. A quarter point on 9 December is still the central case in Reuters' and Bloomberg's reporting."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "fedMinutes",
+      "cnnBi",
+      "detikBi",
+      "afpRupiah"
+     ],
+     "text": "The minutes show the Fed watching the same thing as the stock market. Almost all officials discussed what would happen if returns on AI investment disappointed, and staff flagged the fast growth of debt tied to the AI buildout. For Jakarta the channel is plainer. Bank Indonesia's governor named the strong dollar and oil as the pressure on the rupiah on Tuesday, and AFP added the expected Fed rise."
+    }
+   ]
+  },
+  {
+   "id": "budget",
+   "nav": "US budget",
+   "title": "Washington is borrowing faster, and its funding runs out after 11 December",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "lede": true,
+     "sources": [
+      "treasuryMts"
+     ],
+     "text": "The US government ran a deficit of $1,992.57bn in the fiscal year to September 2026, 12.23% more than a year earlier, by the Treasury's monthly statement. October, the first month of the new year, was worse. The deficit was $404.06bn against $284.33bn a year earlier, as receipts fell 8.76% and outlays rose 12.24%. One month can mislead, but 1 November fell on a weekend in both years, so both Octobers carry some November payments. October 2025 also fell during the full shutdown of late 2025. The statement gives no reason for the fall in receipts and we found none we could date."
+    },
+    {
+     "type": "table",
+     "caption": "Exhibit 19. The US budget in the Treasury's own figures",
+     "headers": [
+      "Measure",
+      "Latest",
+      "A year earlier",
+      "Change"
+     ],
+     "sources": [
+      "treasuryMts",
+      "treasuryDebt"
+     ],
+     "rows": [
+      [
+       "Deficit, fiscal year to September",
+       "$1,992.57bn",
+       "$1,775.38bn",
+       "+12.23%"
+      ],
+      [
+       "October deficit",
+       "$404.06bn",
+       "$284.33bn",
+       "+42.11%"
+      ],
+      [
+       "October receipts",
+       "$368.94bn",
+       "$404.37bn",
+       "−8.76%"
+      ],
+      [
+       "October outlays",
+       "$773.00bn",
+       "$688.70bn",
+       "+12.24%"
+      ],
+      [
+       "Federal debt, 3 December",
+       "$40,809.30bn",
+       "$38,403.53bn",
+       "+6.26%"
+      ]
+     ]
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "apShutdown",
+      "fedMinutes",
+      "fredMacro",
+      "treasuryDebt"
+     ],
+     "text": "The money to run the government runs out after Friday 11 December. AP reported that Democrats, who take control of both houses of Congress next year, want any stopgap to bar funding for offensive operations against Iran and to last until March. The Senate's Republican leader hoped for a deal over the weekend. A shutdown would hold up federal data. The full shutdown of late 2025 left no October 2025 consumer price index at all, which is why we compare PCE prices above. It would also land on a bond market where the 10-year yield is near 5% and federal debt rose $2,405.76bn in a year. In October some Fed officials raised concerns about how government debt, rising long-term yields and financial stability interact."
     }
    ]
   },
   {
    "id": "rupiah",
    "nav": "Rupiah and inflation",
-   "title": "The rupiah set two more records while annual inflation reached 3.01%",
+   "title": "The rupiah set two more records while annual inflation eased to 3.01%",
    "blocks": [
     {
      "type": "paragraph",
@@ -4602,6 +5178,114 @@
    ]
   },
   {
+   "id": "policy",
+   "nav": "Jakarta's politics",
+   "title": "Jakarta's own politics added to the pressure",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "lede": true,
+     "sources": [
+      "cnbcApbn",
+      "katadataApbn",
+      "tempoDanantara",
+      "afpDanantara",
+      "cnbcPrabowo",
+      "afpRupiah"
+     ],
+     "text": "Not all of Jakarta's trouble comes from abroad. On the Sunday before the week began the president attacked economists. Then the sovereign fund lost its investment chief, and the budget forecast still pointed to a wider deficit than planned. We cannot tie any single day's move to these events. They are the backdrop against which foreign investors keep selling and the rupiah keeps setting records."
+    },
+    {
+     "type": "table",
+     "caption": "Exhibit 20. The state budget to 31 October 2026",
+     "headers": [
+      "Item",
+      "To 31 October",
+      "Full-year target",
+      "Share of target"
+     ],
+     "sources": [
+      "cnbcApbn",
+      "katadataApbn"
+     ],
+     "rows": [
+      [
+       "Revenue",
+       "Rp2,618.0tn",
+       "Rp3,153.6tn",
+       "83.0%"
+      ],
+      [
+       "Spending",
+       "Rp2,997.2tn",
+       "Rp3,842.7tn",
+       "78.0%"
+      ],
+      [
+       "Tax revenue",
+       "Rp1,796.8tn",
+       "Rp2,357.7tn",
+       "76.2%"
+      ],
+      [
+       "Deficit",
+       "Rp379.3tn, 1.47% of GDP",
+       "Rp689.1tn, 2.68% of GDP",
+       "Outlook 2.85% of GDP"
+      ]
+     ]
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "cnbcApbn",
+      "katadataApbn"
+     ],
+     "text": "To the end of October the government had collected 83.0% of its revenue target and spent 78.0% of its budget, for a deficit of 1.47% of GDP, finance minister Suahasil Nazara said on 13 November. Spending was 15.6% higher than a year earlier. The full-year outlook is a deficit of 2.85% of GDP, Katadata reported, up from 2.68% in the budget law and close to the legal limit of 3%. By CNBC Indonesia's figures, 23.8% of the year's tax target was still to be collected in the last two months."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "tempoDanantara",
+      "afpDanantara",
+      "cnbcDanantara",
+      "afpForum"
+     ],
+     "text": "Danantara, the sovereign fund that now holds the state companies, said on 1 December that its chief investment officer, Pandu Sjahrir, had resigned with effect from 30 November, Tempo and AFP reported. AFP added that the fund had projected a 2026 profit of Rp800bn for its investment arm against a target of Rp3.4tn, mostly because of the stock market. Two days later President Prabowo Subianto told foreign investors in Bali that the fund had closed 400 of 1,074 state companies and aimed to leave about 70 by August 2027, CNBC Indonesia and the Kuwait Times reported. CNBC Indonesia added that 650 would be closed by the end of the year."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "cnbcPrabowo",
+      "afpRupiah",
+      "cnnBi",
+      "detikBi"
+     ],
+     "text": "At a Golkar party anniversary on 29 November, Prabowo accused economists who forecast a rupiah collapse of praying for one, CNBC Indonesia and AFP reported. Bank Indonesia's governor, Destry Damayanti, took a different line on 1 December. She said the dollar index was back at 104 and oil above $96, both beyond the bank's control, and that it would keep intervening through swaps and domestic forwards. Its hedging incentives had drawn about US$14.1bn of inflows from June to November, she said, CNN Indonesia and detikFinance reported."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "apMon",
+      "apShutdown",
+      "afpRupiah",
+      "jisdor"
+     ],
+     "text": "The war with Iran sits behind much of this. The United States and Israel attacked Iran in February, AP reported. Indonesia imports oil and has kept subsidised fuel prices unchanged. AFP reported that this year's subsidy budget assumed a rupiah of about 16,500, against JISDOR's 18,417 on Friday. Each new rupiah record raises the cost of that promise."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "cnbcPrabowo",
+      "tempoDanantara",
+      "cnbcApbn",
+      "msciReview"
+     ],
+     "text": "Our read is that this noise matters more for the rupiah and for foreign money than for the miners that lifted IHSG this week. A government that answers a weak currency by blaming forecasters, while its fund reshuffles and its deficit outlook rises, gives foreign investors little reason to come back while MSCI's consultation is open. We would want the deficit held at or under the new outlook, and a calmer tone toward markets, before we call that risk smaller."
+    }
+   ]
+  },
+  {
    "id": "ahead",
    "nav": "What would change our view",
    "title": "What would change our view",
@@ -4614,11 +5298,11 @@
       "jisdor",
       "pagesRead"
      ],
-     "text": "We do not forecast a level. We set out what would move us off neutral, with lines drawn from this week's data. The trigger for a positive call is unchanged. The line for a negative call moves up to where this week began."
+     "text": "We do not forecast a level. We set out what would move us off neutral in Jakarta and on Wall Street, with lines drawn from this week's data. The trigger for a positive Jakarta call is unchanged. The line for a negative one moves up to where this week began."
     },
     {
      "type": "table",
-     "caption": "Exhibit 15. Our signposts for next week",
+     "caption": "Exhibit 21. Our signposts for Jakarta next week",
      "headers": [
       "Signpost",
       "Would turn us positive",
@@ -4649,6 +5333,43 @@
        "The index",
        "A close above Tuesday's 5,476.179",
        "A close below 5,338.457, giving back this week, with a new JISDOR record"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Exhibit 22. Our signposts for Wall Street next week",
+     "headers": [
+      "Signpost",
+      "Would turn us positive",
+      "Would turn us negative"
+     ],
+     "sources": [
+      "fedMinutes",
+      "treasuryCurve",
+      "officeUs",
+      "apShutdown"
+     ],
+     "rows": [
+      [
+       "The Fed",
+       "A quarter-point rise on 9 December with no hint of a larger step next",
+       "A half-point rise, or projections that point to several more"
+      ],
+      [
+       "Rates",
+       "The 10-year back below 4.94%, where the week began",
+       "The 10-year above 5.08% and holding there"
+      ],
+      [
+       "Leadership",
+       "A week of steady AI stocks with the index holding its ground",
+       "Another day like Friday, the index down more than 1% on AI news while most of its stocks rise"
+      ],
+      [
+       "The budget",
+       "A stopgap passed before 11 December",
+       "A shutdown that delays the next inflation data"
       ]
      ]
     },
@@ -4748,14 +5469,15 @@
      "sources": [
       "msciReview",
       "fedCalendar",
-      "biCalendar"
+      "biCalendar",
+      "apShutdown"
      ],
-     "text": "Two dates sit over every path. The Fed decides on 9 December and Bank Indonesia on 16 December. MSCI's consultation on a proposal to reclassify Indonesia is still open, and its freeze for Indonesia is still in place."
+     "text": "Three dates sit over every path. The Fed decides on 9 December, US government funding runs out after 11 December and Bank Indonesia decides on 16 December. MSCI's consultation on a proposal to reclassify Indonesia is still open, and its freeze for Indonesia is still in place."
     }
    ]
   }
  ],
- "sourceIntro": "Primary sources first. Press reports only where two outlets agree, or named where only one carried the fact. Figures run to the 4 December close and were checked on 6 December.",
+ "sourceIntro": "Primary sources first. Press reports only where two outlets agree, or named where only one carried the fact. Figures run to the 4 December close and were checked on 6 and 7 December.",
  "sourceGroups": [
   {
    "label": "IDX",
@@ -4862,7 +5584,7 @@
    "note": "Single-outlet facts are named in the text."
   },
   {
-   "label": "United States",
+   "label": "Wall Street",
    "links": [
     {
      "source": "fred",
@@ -4873,23 +5595,131 @@
      "label": "Longhand Office closes"
     },
     {
-     "source": "bls",
-     "label": "BLS jobs report"
+     "source": "apMon",
+     "label": "AP, Monday"
     },
     {
-     "source": "apJobs",
-     "label": "AP"
+     "source": "apTue",
+     "label": "AP, Tuesday"
+    },
+    {
+     "source": "apWed",
+     "label": "AP, Wednesday"
+    },
+    {
+     "source": "apThu",
+     "label": "AP, Thursday"
+    },
+    {
+     "source": "apFri",
+     "label": "AP, Friday"
     },
     {
      "source": "bloombergJobs",
      "label": "Bloomberg"
     },
     {
-     "source": "fedCalendar",
-     "label": "Federal Reserve calendar"
+     "source": "reutersFri",
+     "label": "Reuters"
+    },
+    {
+     "source": "secNvidia",
+     "label": "Nvidia's SEC notice"
     }
    ],
-   "note": "Index levels from FRED, fund and stock prices from the owner's Longhand Office, which stores Yahoo Finance data and matches FRED on every shared day."
+   "note": "Index levels from FRED, fund and stock prices from the owner's Longhand Office, which stores Yahoo Finance data and matches FRED on every shared day. Each day's driver from AP. The Friday move and the rate outlook also from Reuters and Bloomberg. Nvidia's delayed filing from its own SEC notice."
+  },
+  {
+   "label": "The Fed, Treasury yields and the US budget",
+   "links": [
+    {
+     "source": "fedStatement",
+     "label": "FOMC statement"
+    },
+    {
+     "source": "fedMinutes",
+     "label": "FOMC minutes"
+    },
+    {
+     "source": "fedCalendar",
+     "label": "Federal Reserve calendar"
+    },
+    {
+     "source": "treasuryCurve",
+     "label": "Treasury yield curve"
+    },
+    {
+     "source": "fredRates",
+     "label": "FRED rates"
+    },
+    {
+     "source": "fredMacro",
+     "label": "FRED prices and jobs"
+    },
+    {
+     "source": "bls",
+     "label": "BLS jobs report"
+    },
+    {
+     "source": "treasuryMts",
+     "label": "Monthly Treasury Statement"
+    },
+    {
+     "source": "treasuryDebt",
+     "label": "Debt to the Penny"
+    },
+    {
+     "source": "apShutdown",
+     "label": "AP on the funding deadline"
+    }
+   ],
+   "note": "Primary sources for every rate, price, budget and debt figure. The funding talks from AP alone, named in the text."
+  },
+  {
+   "label": "Indonesia's budget and politics",
+   "links": [
+    {
+     "source": "cnbcApbn",
+     "label": "CNBC Indonesia on the budget"
+    },
+    {
+     "source": "katadataApbn",
+     "label": "Katadata on the budget"
+    },
+    {
+     "source": "tempoDanantara",
+     "label": "Tempo on Danantara"
+    },
+    {
+     "source": "afpDanantara",
+     "label": "AFP on Danantara"
+    },
+    {
+     "source": "cnbcDanantara",
+     "label": "CNBC Indonesia on the forum"
+    },
+    {
+     "source": "afpForum",
+     "label": "Kuwait Times on the forum"
+    },
+    {
+     "source": "cnbcPrabowo",
+     "label": "CNBC Indonesia on the speech"
+    },
+    {
+     "source": "afpRupiah",
+     "label": "AFP on the rupiah"
+    },
+    {
+     "source": "cnnBi",
+     "label": "CNN Indonesia on Bank Indonesia"
+    },
+    {
+     "source": "detikBi",
+     "label": "detikFinance on Bank Indonesia"
+    }
+   ],
+   "note": "Each fact from two outlets where we could find two. The 2.85% outlook, the tax figures, the 650 closures, the fund's profit projection and the subsidy assumption came from one outlet each and are named in the text."
   },
   {
    "label": "Last week",
@@ -4902,6 +5732,6 @@
    "note": "The call and signposts checked in this edition."
   }
  ],
- "method": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Each day adds to IDX's own index change within 0.002 point. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close, regular market only. Dollar returns divide the local return by the move in JISDOR and leave out dividends and costs. The week runs from the 27 November close to the 4 December close.",
- "displayMethod": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Each day adds to IDX's own index change within 0.002 point. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close, regular market only. Dollar returns divide the local return by the move in JISDOR and leave out dividends and costs. The week runs from the 27 November close to the 4 December close."
+ "method": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Each day adds to IDX's own index change within 0.002 point. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close, regular market only. Dollar returns divide the local return by the move in JISDOR and leave out dividends and costs. The week runs from the 27 November close to the 4 December close. US index changes are computed from FRED closes, with the S&P 500's 4 December close from the Longhand Office, which matches AP. Treasury yields are the Treasury's par curve. US budget changes compare the Treasury's monthly statements for October 2026 and October 2025.",
+ "displayMethod": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Each day adds to IDX's own index change within 0.002 point. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close, regular market only. Dollar returns divide the local return by the move in JISDOR and leave out dividends and costs. The week runs from the 27 November close to the 4 December close. US index changes are computed from FRED closes, with the S&P 500's 4 December close from the Longhand Office, which matches AP. Treasury yields are the Treasury's par curve. US budget changes compare the Treasury's monthly statements for October 2026 and October 2025."
 }
