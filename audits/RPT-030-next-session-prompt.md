@@ -1,0 +1,55 @@
+# RPT-030 next session prompt
+
+Paste this into a new Claude Code session opened in the site repo.
+
+---
+
+Continue RPT-030, the Longhand Outlook 2027 report, on branch `claude/outlook-2027`. Load the longhand-publish skill. Read `audits/RPT-030-outlook-2027-prep.md` first, then the memory notes outlook-2027-plan and admit-mistakes-plainly.
+
+Already done on the branch:
+- `scripts/outlook-2027-scorecard.mjs`: grades every weekly call since 25 September. Week by week 4 of 9 directional calls were right. The cautious stance held over the whole run (IHSG −13.32%). The 9 October positive call was followed by a 14.91% fall. Admit these plainly, with no section promising fixes.
+- `scripts/outlook-2027-freeze-data.py` and `outlook-2027/data/series-2026-12-07.json`: 66 monthly series from FRED, Shiller, NY Fed, Damodaran, World Bank, EIA STEO and Kenneth French. The raw files were in the old session scratchpad. If they are gone, download them again from the URLs in the prep notes, then rerun the script.
+- Python venv with pandas, statsmodels, arch, scipy and scikit-learn at `C:\Users\user\.venvs\longhand-outlook`.
+
+Do next, in this order:
+1. Check whether the owner has put IDX history files (monthly statistics or Fact Books) under `C:\Users\user\OneDrive\Documents\Equity Research\` or Downloads. Never download IDX files by CLI.
+2. Collect the remaining data from primary sources and add it to the freeze script:
+   - Indonesia: BI SEKI, JISDOR, BPS, and the APBN 2027 figures from Kemenkeu
+   - IMF WEO projections
+   - AI market: WSTS, SIA, IEA Energy and AI, Census data center construction
+   - IFR World Robotics
+   - FBI IC3 report
+   - BSSN and OJK for Indonesian cyber figures
+3. Build the models with standard documented methods only, each script in `scripts/`:
+   - bootstrap of S&P return distributions conditioned on CAPE and the 10-year yield
+   - CAPE regression on forward returns
+   - recession probit check against the NY Fed series
+   - VAR for the transmission from US yields, Nasdaq and the dollar to IHSG and the rupiah
+   - GARCH ranges
+   - futures and institutional forecasts against a random walk for commodities
+
+   Test each one out of sample against a naive benchmark and report it honestly, including where a model is no better than the benchmark.
+4. Grade the theme reports and the ADRO, INET, NVDA and TSMC initiations for the scorecard.
+5. After the 9 December FOMC, add its decision and the December SEP.
+
+Scope (agreed with the owner on 7 December 2026):
+- Global research in the manner of The Economist and J.P. Morgan.
+- Markets: US (S&P 500, Nasdaq Composite, Nasdaq 100, Dow) and Indonesia (IHSG, LQ45, IDX30 and others), with Asia as context.
+- AI and technology as the biggest section, analysed as a market, never stock by stock. It covers size, demand, compute, power, geopolitics, capital markets in aggregate, and Asia and Indonesia, plus frontier markets: AI agents, humanoid and industrial robots, and cyber crime and cybersecurity.
+- All 11 IDX-IC and all 11 GICS sectors, as themes with no stock lists.
+- World commodities (oil, coal, nickel, gold, copper) without listed companies.
+- Forecasts as probability ranges per scenario, scored later with Brier.
+- Media kept to a minimum.
+- A strong argument in every section: thesis, primary evidence, an ACH table, base rates, the counter-argument, then checkable triggers.
+
+Extras to include:
+- Longhand concentration index
+- Wall Street to Jakarta transmission model
+- registered prediction log
+- consensus against Longhand table
+- pre-mortem
+- interactive scenario tool
+- methodology appendix
+- downloadable data
+
+Follow the house copy rules. Don't invent thresholds. Trace every figure to its source. Talk to the owner in casual Indonesian. Don't push, open a PR or merge without the owner's say-so.
