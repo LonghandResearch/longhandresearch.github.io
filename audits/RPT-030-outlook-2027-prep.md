@@ -113,17 +113,19 @@ Readings: BI reserves $146,764.59m (October 2026). BI rate 5.75% (October 2026).
 
 | Source | Published | What was taken |
 | --- | --- | --- |
-| IEA, Energy and AI, executive summary | 2025 | Data centre electricity 2024, shares by region, growth since 2017, 2030 and 2035 cases, investment, projects at risk, emissions |
+| IEA, Energy and AI, executive summary | 2025 (the page's own citation reads IEA (2025)) | Data centre electricity 2024, shares by region, growth since 2017, 2030 and 2035 cases, investment, projects at risk, emissions |
 | WSTS Autumn 2026 forecast | 1 December 2026 | Market, Memory, Logic and regions for 2025, 2026 and 2027 |
 | WSTS Q2 2026 release | before 1 December | First-half 2026 actuals only. Its full-year calculation ($1,655bn for 2026, about $2.1tn for 2027) is superseded by the Autumn forecast and must not be used |
 | IFR World Robotics 2026, industrial | 24 September 2026 | Operational stock, installations, China, Japan, Korea, India |
 | IFR World Robotics 2026, service | 30 September 2026 | Professional service robots, logistics, medical, consumer, humanoids |
-| FBI IC3 2025 Annual Report | 2026 | Complaints, losses, cyber-enabled fraud, age 60 and over (pages 6, 9, 44) |
+| FBI IC3 2025 Annual Report | Not printed. PDF file created 16 April 2026 | Complaints, losses, cyber-enabled fraud, age 60 and over (pages 6, 9, 44) |
 | Kemenkeu SP-172/KLI/2026 | 29 September 2026 | APBN 2027 revenue, spending, financing, deficit, education, social protection, food security, transfers |
 
 Checks run:
 
-- Every fact was re-read from the saved copy of its source before it was written down.
+- Every fact carries `check`, the text exactly as its source prints it. `scripts/outlook-2027-verify-facts.py` extracts each saved source and confirms all 56 are present. A planted wrong value (416 TWh for 415) made it fail, so the check does catch errors.
+- A separate script pass confirmed each typed `value` matches the number inside its `check` text (56 of 56).
+- Only Kemenkeu SP-172 was read for the APBN. The Media Keuangan, anggaran.kemenkeu.go.id and DPR pages that search results pointed to were not opened (they render with JavaScript and refused plain requests), so they are not cited. The DPR page was about the draft budget, not the final law.
 - APBN 2027 figures from search summaries matched SP-172 exactly: revenue Rp3,435.1tn, spending Rp4,106.3tn, financing Rp671.2tn, deficit 2.40% of GDP.
 - The WSTS page carried a newer release than the one first read. The Autumn 2026 table replaced the Q2 calculation.
 

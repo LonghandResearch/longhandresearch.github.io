@@ -1,107 +1,557 @@
 {
-  "readOn": "2026-12-07",
-  "note": "Single figures read by hand from primary documents for the Outlook 2027 report. Each value was checked against the saved copy of its source on the read date. Statements are paraphrased, not quoted. Time series live in series-2026-12-07.json.",
-  "sources": {
-    "iea-energy-ai": {
-      "title": "IEA, Energy and AI, executive summary",
-      "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
-      "published": "2025, exact date not captured in the saved copy"
-    },
-    "wsts-autumn-2026": {
-      "title": "WSTS Autumn 2026 semiconductor market forecast, press release",
-      "url": "https://www.wsts.org/esraCMS/extension/media/f/WST/7884/WSTS-Autumn-FC-Release-2026-12-01-draft.pdf",
-      "page": "https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027",
-      "published": "2026-12-01"
-    },
-    "wsts-q2-2026": {
-      "title": "WSTS Q2 2026 statistics release",
-      "url": "https://www.wsts.org/76/Recent-News-Release",
-      "published": "not captured, before 2026-12-01. Its full-year calculation is superseded by the Autumn 2026 forecast. Only the first-half actuals are kept here."
-    },
-    "ifr-industrial-2026": {
-      "title": "IFR press release, World Robotics 2026 Industrial Robots",
-      "url": "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally",
-      "published": "2026-09-24"
-    },
-    "ifr-service-2026": {
-      "title": "IFR press release, World Robotics 2026 Service Robots",
-      "url": "https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent",
-      "published": "2026-09-30"
-    },
-    "fbi-ic3-2025": {
-      "title": "FBI Internet Crime Complaint Center, 2025 IC3 Annual Report",
-      "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
-      "published": "2026"
-    },
-    "kemenkeu-sp172": {
-      "title": "Kemenkeu press release SP-172/KLI/2026, Pemerintah Apresiasi DPR Atas Disahkannya RUU APBN Tahun 2027 Menjadi Undang-Undang",
-      "url": "https://media.kemenkeu.go.id/getmedia/3dcba971-f2cb-4bbc-9dd8-615726bb6283/sp-172?ext=.pdf",
-      "published": "2026-09-29"
-    }
+ "readOn": "2026-12-07",
+ "note": "Single figures read by hand from primary documents for the Outlook 2027 report. Each value was checked against the saved copy of its source on the read date. Statements are paraphrased, not quoted. Time series live in series-2026-12-07.json. Each fact carries `check`, the text exactly as its source prints it. scripts/outlook-2027-verify-facts.py confirms each one is present in the saved source.",
+ "sources": {
+  "iea-energy-ai": {
+   "title": "IEA, Energy and AI, executive summary",
+   "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
+   "published": "2025, exact date not captured in the saved copy"
   },
-  "facts": [
-    {"key": "iea.dc.electricity2024", "value": 415, "unit": "TWh", "period": "2024", "statement": "Data centres used about 415 TWh, around 1.5% of world electricity consumption.", "source": "iea-energy-ai"},
-    {"key": "iea.dc.shareWorld2024", "value": 1.5, "unit": "% of world electricity", "period": "2024", "statement": "Data centres were around 1.5% of world electricity consumption.", "source": "iea-energy-ai"},
-    {"key": "iea.dc.shareUS2024", "value": 45, "unit": "% of data centre electricity", "period": "2024", "statement": "The United States had the largest share of data centre electricity use.", "source": "iea-energy-ai"},
-    {"key": "iea.dc.shareChina2024", "value": 25, "unit": "% of data centre electricity", "period": "2024", "statement": "China had the second largest share.", "source": "iea-energy-ai"},
-    {"key": "iea.dc.shareEurope2024", "value": 15, "unit": "% of data centre electricity", "period": "2024", "statement": "Europe had the third largest share.", "source": "iea-energy-ai"},
-    {"key": "iea.dc.growthSince2017", "value": 12, "unit": "% a year", "period": "2017 to 2024", "statement": "Data centre electricity use grew about 12% a year, more than four times faster than total electricity use.", "source": "iea-energy-ai"},
-    {"key": "iea.dc.electricity2030", "value": 945, "unit": "TWh", "period": "2030, Base Case", "statement": "Data centre electricity use more than doubles to around 945 TWh by 2030.", "source": "iea-energy-ai"},
-    {"key": "iea.dc.electricity2035", "value": 1200, "unit": "TWh", "period": "2035, Base Case", "statement": "The Base Case reaches around 1,200 TWh by 2035.", "source": "iea-energy-ai"},
-    {"key": "iea.dc.electricity2035Low", "value": 700, "unit": "TWh", "period": "2035, lowest case", "statement": "Across the IEA cases, 2035 demand ranges from 700 TWh.", "source": "iea-energy-ai"},
-    {"key": "iea.dc.electricity2035High", "value": 1700, "unit": "TWh", "period": "2035, highest case", "statement": "Across the IEA cases, 2035 demand ranges up to 1,700 TWh.", "source": "iea-energy-ai"},
-    {"key": "iea.dc.investment2024", "value": 0.5, "unit": "USD trillion", "period": "2024", "statement": "Global data centre investment was about half a trillion dollars, nearly double 2022.", "source": "iea-energy-ai"},
-    {"key": "iea.dc.projectsAtRisk", "value": 20, "unit": "% of planned projects", "period": "outlook", "statement": "About 20% of planned data centre projects could face delays unless grid risks are dealt with.", "source": "iea-energy-ai"},
-    {"key": "iea.dc.emissionsNow", "value": 180, "unit": "Mt CO2", "period": "report base year", "statement": "Emissions from data centre electricity use are about 180 Mt.", "source": "iea-energy-ai"},
-    {"key": "iea.dc.emissions2035", "value": 300, "unit": "Mt CO2", "period": "2035, Base Case", "statement": "They rise to 300 Mt by 2035 in the Base Case and up to 500 Mt in the Lift-Off Case.", "source": "iea-energy-ai"},
-
-    {"key": "wsts.market2025", "value": 795640, "unit": "USD million", "period": "2025", "statement": "World semiconductor market in 2025, up 26.2%.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.market2026", "value": 1803240, "unit": "USD million", "period": "2026 forecast", "statement": "WSTS forecasts the 2026 market at about USD 1.8 trillion, up 126.6%.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.market2027", "value": 2598558, "unit": "USD million", "period": "2027 forecast", "statement": "WSTS forecasts the 2027 market at about USD 2.6 trillion, up 44.1%.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.growth2026", "value": 126.6, "unit": "% year on year", "period": "2026 forecast", "statement": "Growth of the world market in 2026.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.growth2027", "value": 44.1, "unit": "% year on year", "period": "2027 forecast", "statement": "Growth of the world market in 2027.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.revision2026", "value": 292, "unit": "USD billion", "period": "2026 forecast", "statement": "The 2026 forecast was raised by about USD 292 billion, or 37 points of growth, against the Spring 2026 forecast.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.memory2026", "value": 1023261, "unit": "USD million", "period": "2026 forecast", "statement": "Memory sales pass USD 1 trillion in 2026, up 344.8%.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.memory2027", "value": 1534825, "unit": "USD million", "period": "2027 forecast", "statement": "Memory reaches about USD 1.53 trillion in 2027, up 50.0%.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.logic2026", "value": 464472, "unit": "USD million", "period": "2026 forecast", "statement": "Logic grows 55.1% in 2026.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.logic2027", "value": 690697, "unit": "USD million", "period": "2027 forecast", "statement": "Logic grows 48.7% in 2027.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.memory2025", "value": 230042, "unit": "USD million", "period": "2025", "statement": "Memory sales in 2025.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.logic2025", "value": 299547, "unit": "USD million", "period": "2025", "statement": "Logic sales in 2025.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.americas2026", "value": 666497, "unit": "USD million", "period": "2026 forecast", "statement": "Americas sales in 2026, up 159.9%.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.asiaPacific2026", "value": 966828, "unit": "USD million", "period": "2026 forecast", "statement": "Asia Pacific sales in 2026, up 119.9%.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.americas2027", "value": 991006, "unit": "USD million", "period": "2027 forecast", "statement": "Americas sales in 2027, up 48.7%.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.asiaPacific2027", "value": 1374801, "unit": "USD million", "period": "2027 forecast", "statement": "Asia Pacific sales in 2027, up 42.2%.", "source": "wsts-autumn-2026"},
-    {"key": "wsts.h1_2026", "value": 702, "unit": "USD billion", "period": "first half 2026, actual", "statement": "The market reached USD 702 billion in the first half of 2026, up 102% year on year. Memory rose 305% and Logic 45%.", "source": "wsts-q2-2026"},
-
-    {"key": "ifr.industrialStock2025", "value": 5000000, "unit": "units", "period": "2025", "statement": "The operational stock of industrial robots rose 9% to a record 5 million.", "source": "ifr-industrial-2026"},
-    {"key": "ifr.installations2025", "value": 600000, "unit": "units, more than", "period": "2025", "statement": "Factories installed more than 600,000 industrial robots, up 11%.", "source": "ifr-industrial-2026"},
-    {"key": "ifr.chinaInstallations2025", "value": 354000, "unit": "units", "period": "2025", "statement": "China installed 354,000 industrial robots, up 20%, which is 59% of global installations.", "source": "ifr-industrial-2026"},
-    {"key": "ifr.chinaDomesticMakers2025", "value": 195000, "unit": "units", "period": "2025", "statement": "Chinese makers installed 195,000 units at home, up 15%, a 55% domestic share against 57% in 2024.", "source": "ifr-industrial-2026"},
-    {"key": "ifr.japanInstallations2025", "value": 36219, "unit": "units", "period": "2025", "statement": "Japan installed 36,219 units, down 19%, and fell to third place behind the United States.", "source": "ifr-industrial-2026"},
-    {"key": "ifr.koreaInstallations2025", "value": 30000, "unit": "units", "period": "2025", "statement": "Korea installed 30,000 units, down 1%, and stayed fourth.", "source": "ifr-industrial-2026"},
-    {"key": "ifr.indiaInstallations2025", "value": 10500, "unit": "units, almost", "period": "2025", "statement": "India installed almost 10,500 units, up 15%, sixth behind Germany.", "source": "ifr-industrial-2026"},
-    {"key": "ifr.professionalService2025", "value": 250000, "unit": "units, almost", "period": "2025", "statement": "Professional service robot sales rose 24% to almost 250,000 units.", "source": "ifr-service-2026"},
-    {"key": "ifr.logistics2025", "value": 117500, "unit": "units", "period": "2025", "statement": "Transport and logistics robots sold 117,500 units, up 21%, a 47% share of professional service robots.", "source": "ifr-service-2026"},
-    {"key": "ifr.medicalGrowth2025", "value": 19, "unit": "% year on year", "period": "2025", "statement": "Medical robot sales grew 19%.", "source": "ifr-service-2026"},
-    {"key": "ifr.consumerGrowth2025", "value": 37, "unit": "% year on year", "period": "2025", "statement": "Consumer service robot sales grew 37%.", "source": "ifr-service-2026"},
-    {"key": "ifr.humanoids2025", "value": 7000, "unit": "units, about", "period": "2025", "statement": "About 7,000 full-size humanoids above 140 cm were sold for commercial and professional use. IFR says most uses remain specialised and often need human teleoperation.", "source": "ifr-service-2026"},
-
-    {"key": "ic3.complaints2025", "value": 1008597, "unit": "complaints", "period": "2025", "statement": "IC3 received 1,008,597 complaints.", "source": "fbi-ic3-2025", "where": "page 6"},
-    {"key": "ic3.losses2025", "value": 20.877, "unit": "USD billion", "period": "2025", "statement": "Reported losses were USD 20.877 billion, up 26% on 2024. The average loss was USD 20,699.", "source": "fbi-ic3-2025", "where": "page 6"},
-    {"key": "ic3.lossGrowth2025", "value": 26, "unit": "% year on year", "period": "2025", "statement": "Reported losses rose 26% from 2024.", "source": "fbi-ic3-2025", "where": "page 6"},
-    {"key": "ic3.cyberFraudLosses2025", "value": 17697074980, "unit": "USD", "period": "2025", "statement": "Cyber-enabled fraud made up 452,868 complaints, 45% of the total, and 85% of losses.", "source": "fbi-ic3-2025", "where": "page 9"},
-    {"key": "ic3.elderLosses2025", "value": 7.748, "unit": "USD billion", "period": "2025", "statement": "People aged 60 and over filed 201,266 complaints, up 37%, and reported USD 7.748 billion of losses, up 59%.", "source": "fbi-ic3-2025", "where": "page 44"},
-
-    {"key": "apbn2027.revenue", "value": 3435.1, "unit": "IDR trillion", "period": "2027 budget law", "statement": "State revenue in the 2027 budget law.", "source": "kemenkeu-sp172"},
-    {"key": "apbn2027.spending", "value": 4106.3, "unit": "IDR trillion", "period": "2027 budget law", "statement": "State spending in the 2027 budget law.", "source": "kemenkeu-sp172"},
-    {"key": "apbn2027.financing", "value": 671.2, "unit": "IDR trillion", "period": "2027 budget law", "statement": "Financing in the 2027 budget law.", "source": "kemenkeu-sp172"},
-    {"key": "apbn2027.deficitPctGdp", "value": 2.40, "unit": "% of GDP", "period": "2027 budget law", "statement": "The 2027 budget deficit is 2.40% of GDP. The DPR plenary passed the law on 29 September 2026.", "source": "kemenkeu-sp172"},
-    {"key": "apbn2027.education", "value": 824.0, "unit": "IDR trillion", "period": "2027 budget law", "statement": "Education budget.", "source": "kemenkeu-sp172"},
-    {"key": "apbn2027.socialProtection", "value": 539.7, "unit": "IDR trillion", "period": "2027 budget law", "statement": "Social protection budget.", "source": "kemenkeu-sp172"},
-    {"key": "apbn2027.foodSecurity", "value": 195.3, "unit": "IDR trillion", "period": "2027 budget law", "statement": "Food security budget.", "source": "kemenkeu-sp172"},
-    {"key": "apbn2027.transfersToRegions", "value": 735.0, "unit": "IDR trillion", "period": "2027 budget law", "statement": "Transfers to regions.", "source": "kemenkeu-sp172"}
-  ],
-  "notVerified": [
-    "APBN 2027 macro assumptions (growth 6.0%, inflation 2.5%, 10-year SBN about 6.9%, rupiah about Rp17,500) came from search summaries of Kemenkeu and DPR pages. SP-172 does not print them. Read them from the budget law or the Nota Keuangan before use."
-  ]
+  "wsts-autumn-2026": {
+   "title": "WSTS Autumn 2026 semiconductor market forecast, press release",
+   "url": "https://www.wsts.org/esraCMS/extension/media/f/WST/7884/WSTS-Autumn-FC-Release-2026-12-01-draft.pdf",
+   "page": "https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027",
+   "published": "2026-12-01",
+   "note": "The PDF filename on the WSTS site ends in -draft. Its text matches the release page."
+  },
+  "wsts-q2-2026": {
+   "title": "WSTS Q2 2026 statistics release",
+   "url": "https://www.wsts.org/76/Recent-News-Release",
+   "published": "not captured, before 2026-12-01. Its full-year calculation is superseded by the Autumn 2026 forecast. Only the first-half actuals are kept here."
+  },
+  "ifr-industrial-2026": {
+   "title": "IFR press release, World Robotics 2026 Industrial Robots",
+   "url": "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally",
+   "published": "2026-09-24"
+  },
+  "ifr-service-2026": {
+   "title": "IFR press release, World Robotics 2026 Service Robots",
+   "url": "https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent",
+   "published": "2026-09-30"
+  },
+  "fbi-ic3-2025": {
+   "title": "FBI Internet Crime Complaint Center, 2025 IC3 Annual Report",
+   "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+   "published": "publication date not printed in the report. The PDF file was created on 2026-04-16 (file metadata)"
+  },
+  "kemenkeu-sp172": {
+   "title": "Kemenkeu press release SP-172/KLI/2026, Pemerintah Apresiasi DPR Atas Disahkannya RUU APBN Tahun 2027 Menjadi Undang-Undang",
+   "url": "https://media.kemenkeu.go.id/getmedia/3dcba971-f2cb-4bbc-9dd8-615726bb6283/sp-172?ext=.pdf",
+   "published": "2026-09-29"
+  }
+ },
+ "facts": [
+  {
+   "key": "iea.dc.electricity2024",
+   "value": 415,
+   "unit": "TWh",
+   "period": "2024",
+   "statement": "Data centres used about 415 TWh, around 1.5% of world electricity consumption.",
+   "source": "iea-energy-ai",
+   "check": "415 terawatt-hours (TWh)"
+  },
+  {
+   "key": "iea.dc.shareWorld2024",
+   "value": 1.5,
+   "unit": "% of world electricity",
+   "period": "2024",
+   "statement": "Data centres were around 1.5% of world electricity consumption.",
+   "source": "iea-energy-ai",
+   "check": "around 1.5% of the world’s electricity consumption in 2024"
+  },
+  {
+   "key": "iea.dc.shareUS2024",
+   "value": 45,
+   "unit": "% of data centre electricity",
+   "period": "2024",
+   "statement": "The United States had the largest share of data centre electricity use.",
+   "source": "iea-energy-ai",
+   "check": "in 2024 (45%)"
+  },
+  {
+   "key": "iea.dc.shareChina2024",
+   "value": 25,
+   "unit": "% of data centre electricity",
+   "period": "2024",
+   "statement": "China had the second largest share.",
+   "source": "iea-energy-ai",
+   "check": "followed by China (25%)"
+  },
+  {
+   "key": "iea.dc.shareEurope2024",
+   "value": 15,
+   "unit": "% of data centre electricity",
+   "period": "2024",
+   "statement": "Europe had the third largest share.",
+   "source": "iea-energy-ai",
+   "check": "and Europe (15%)"
+  },
+  {
+   "key": "iea.dc.growthSince2017",
+   "value": 12,
+   "unit": "% a year",
+   "period": "2017 to 2024",
+   "statement": "Data centre electricity use grew about 12% a year, more than four times faster than total electricity use.",
+   "source": "iea-energy-ai",
+   "check": "grown by around 12% per year since 2017"
+  },
+  {
+   "key": "iea.dc.electricity2030",
+   "value": 945,
+   "unit": "TWh",
+   "period": "2030, Base Case",
+   "statement": "Data centre electricity use more than doubles to around 945 TWh by 2030.",
+   "source": "iea-energy-ai",
+   "check": "around 945 TWh by 2030"
+  },
+  {
+   "key": "iea.dc.electricity2035",
+   "value": 1200,
+   "unit": "TWh",
+   "period": "2035, Base Case",
+   "statement": "The Base Case reaches around 1,200 TWh by 2035.",
+   "source": "iea-energy-ai",
+   "check": "around 1 200 TWh by 2035"
+  },
+  {
+   "key": "iea.dc.electricity2035Low",
+   "value": 700,
+   "unit": "TWh",
+   "period": "2035, lowest case",
+   "statement": "Across the IEA cases, 2035 demand ranges from 700 TWh.",
+   "source": "iea-energy-ai",
+   "check": "spans from 700 to 1 700 TWh"
+  },
+  {
+   "key": "iea.dc.electricity2035High",
+   "value": 1700,
+   "unit": "TWh",
+   "period": "2035, highest case",
+   "statement": "Across the IEA cases, 2035 demand ranges up to 1,700 TWh.",
+   "source": "iea-energy-ai",
+   "check": "spans from 700 to 1 700 TWh"
+  },
+  {
+   "key": "iea.dc.investment2024",
+   "value": 0.5,
+   "unit": "USD trillion",
+   "period": "2024",
+   "statement": "Global data centre investment was about half a trillion dollars, nearly double 2022.",
+   "source": "iea-energy-ai",
+   "check": "amounted to half a trillion dollars in 2024"
+  },
+  {
+   "key": "iea.dc.projectsAtRisk",
+   "value": 20,
+   "unit": "% of planned projects",
+   "period": "outlook",
+   "statement": "About 20% of planned data centre projects could face delays unless grid risks are dealt with.",
+   "source": "iea-energy-ai",
+   "check": "around 20% of planned data centre projects could be at risk of delays"
+  },
+  {
+   "key": "iea.dc.emissionsNow",
+   "value": 180,
+   "unit": "Mt CO2",
+   "period": "report base year",
+   "statement": "Emissions from data centre electricity use are about 180 Mt.",
+   "source": "iea-energy-ai",
+   "check": "from 180 million tonnes (Mt) today"
+  },
+  {
+   "key": "iea.dc.emissions2035",
+   "value": 300,
+   "unit": "Mt CO2",
+   "period": "2035, Base Case",
+   "statement": "They rise to 300 Mt by 2035 in the Base Case and up to 500 Mt in the Lift-Off Case.",
+   "source": "iea-energy-ai",
+   "check": "to 300 Mt in the Base Case by 2035, and up to 500 Mt"
+  },
+  {
+   "key": "wsts.market2025",
+   "value": 795640,
+   "unit": "USD million",
+   "period": "2025",
+   "statement": "World semiconductor market in 2025, up 26.2%.",
+   "source": "wsts-autumn-2026",
+   "check": "Total World - $M 795,640"
+  },
+  {
+   "key": "wsts.market2026",
+   "value": 1803240,
+   "unit": "USD million",
+   "period": "2026 forecast",
+   "statement": "WSTS forecasts the 2026 market at about USD 1.8 trillion, up 126.6%.",
+   "source": "wsts-autumn-2026",
+   "check": "Total World - $M 795,640 1,803,240"
+  },
+  {
+   "key": "wsts.market2027",
+   "value": 2598558,
+   "unit": "USD million",
+   "period": "2027 forecast",
+   "statement": "WSTS forecasts the 2027 market at about USD 2.6 trillion, up 44.1%.",
+   "source": "wsts-autumn-2026",
+   "check": "1,803,240 2,598,558 26.2 126.6 44.1"
+  },
+  {
+   "key": "wsts.growth2026",
+   "value": 126.6,
+   "unit": "% year on year",
+   "period": "2026 forecast",
+   "statement": "Growth of the world market in 2026.",
+   "source": "wsts-autumn-2026",
+   "check": "26.2 126.6 44.1"
+  },
+  {
+   "key": "wsts.growth2027",
+   "value": 44.1,
+   "unit": "% year on year",
+   "period": "2027 forecast",
+   "statement": "Growth of the world market in 2027.",
+   "source": "wsts-autumn-2026",
+   "check": "26.2 126.6 44.1"
+  },
+  {
+   "key": "wsts.revision2026",
+   "value": 292,
+   "unit": "USD billion",
+   "period": "2026 forecast",
+   "statement": "The 2026 forecast was raised by about USD 292 billion, or 37 points of growth, against the Spring 2026 forecast.",
+   "source": "wsts-autumn-2026",
+   "check": "approximately USD 292 billion, or 37 percentage points"
+  },
+  {
+   "key": "wsts.memory2026",
+   "value": 1023261,
+   "unit": "USD million",
+   "period": "2026 forecast",
+   "statement": "Memory sales pass USD 1 trillion in 2026, up 344.8%.",
+   "source": "wsts-autumn-2026",
+   "check": "Memory 230,042 1,023,261"
+  },
+  {
+   "key": "wsts.memory2027",
+   "value": 1534825,
+   "unit": "USD million",
+   "period": "2027 forecast",
+   "statement": "Memory reaches about USD 1.53 trillion in 2027, up 50.0%.",
+   "source": "wsts-autumn-2026",
+   "check": "1,023,261 1,534,825 39.0 344.8 50.0"
+  },
+  {
+   "key": "wsts.logic2026",
+   "value": 464472,
+   "unit": "USD million",
+   "period": "2026 forecast",
+   "statement": "Logic grows 55.1% in 2026.",
+   "source": "wsts-autumn-2026",
+   "check": "Logic 299,547 464,472"
+  },
+  {
+   "key": "wsts.logic2027",
+   "value": 690697,
+   "unit": "USD million",
+   "period": "2027 forecast",
+   "statement": "Logic grows 48.7% in 2027.",
+   "source": "wsts-autumn-2026",
+   "check": "464,472 690,697 38.8 55.1 48.7"
+  },
+  {
+   "key": "wsts.memory2025",
+   "value": 230042,
+   "unit": "USD million",
+   "period": "2025",
+   "statement": "Memory sales in 2025.",
+   "source": "wsts-autumn-2026",
+   "check": "Memory 230,042"
+  },
+  {
+   "key": "wsts.logic2025",
+   "value": 299547,
+   "unit": "USD million",
+   "period": "2025",
+   "statement": "Logic sales in 2025.",
+   "source": "wsts-autumn-2026",
+   "check": "Logic 299,547"
+  },
+  {
+   "key": "wsts.americas2026",
+   "value": 666497,
+   "unit": "USD million",
+   "period": "2026 forecast",
+   "statement": "Americas sales in 2026, up 159.9%.",
+   "source": "wsts-autumn-2026",
+   "check": "Americas 256,476 666,497 991,006 31.4 159.9 48.7"
+  },
+  {
+   "key": "wsts.asiaPacific2026",
+   "value": 966828,
+   "unit": "USD million",
+   "period": "2026 forecast",
+   "statement": "Asia Pacific sales in 2026, up 119.9%.",
+   "source": "wsts-autumn-2026",
+   "check": "Asia Pacific 439,747 966,828 1,374,801 30.3 119.9 42.2"
+  },
+  {
+   "key": "wsts.americas2027",
+   "value": 991006,
+   "unit": "USD million",
+   "period": "2027 forecast",
+   "statement": "Americas sales in 2027, up 48.7%.",
+   "source": "wsts-autumn-2026",
+   "check": "Americas 256,476 666,497 991,006 31.4 159.9 48.7"
+  },
+  {
+   "key": "wsts.asiaPacific2027",
+   "value": 1374801,
+   "unit": "USD million",
+   "period": "2027 forecast",
+   "statement": "Asia Pacific sales in 2027, up 42.2%.",
+   "source": "wsts-autumn-2026",
+   "check": "Asia Pacific 439,747 966,828 1,374,801 30.3 119.9 42.2"
+  },
+  {
+   "key": "wsts.h1_2026",
+   "value": 702,
+   "unit": "USD billion",
+   "period": "first half 2026, actual",
+   "statement": "The market reached USD 702 billion in the first half of 2026, up 102% year on year. Memory rose 305% and Logic 45%.",
+   "source": "wsts-q2-2026",
+   "check": "702 billion US dollars in the first half of 2026, representing a 102 percent increase"
+  },
+  {
+   "key": "ifr.industrialStock2025",
+   "value": 5000000,
+   "unit": "units",
+   "period": "2025",
+   "statement": "The operational stock of industrial robots rose 9% to a record 5 million.",
+   "source": "ifr-industrial-2026",
+   "check": "surged 9% to a record 5 million units in 2025"
+  },
+  {
+   "key": "ifr.installations2025",
+   "value": 600000,
+   "unit": "units, more than",
+   "period": "2025",
+   "statement": "Factories installed more than 600,000 industrial robots, up 11%.",
+   "source": "ifr-industrial-2026",
+   "check": "installed more than 600,000 new units"
+  },
+  {
+   "key": "ifr.chinaInstallations2025",
+   "value": 354000,
+   "unit": "units",
+   "period": "2025",
+   "statement": "China installed 354,000 industrial robots, up 20%, which is 59% of global installations.",
+   "source": "ifr-industrial-2026",
+   "check": "354,000 industrial robots have been installed in 2025"
+  },
+  {
+   "key": "ifr.chinaDomesticMakers2025",
+   "value": 195000,
+   "unit": "units",
+   "period": "2025",
+   "statement": "Chinese makers installed 195,000 units at home, up 15%, a 55% domestic share against 57% in 2024.",
+   "source": "ifr-industrial-2026",
+   "check": "reaching 195,000 units – a domestic market share of 55% in 2025 compared to 57% in 2024"
+  },
+  {
+   "key": "ifr.japanInstallations2025",
+   "value": 36219,
+   "unit": "units",
+   "period": "2025",
+   "statement": "Japan installed 36,219 units, down 19%, and fell to third place behind the United States.",
+   "source": "ifr-industrial-2026",
+   "check": "36,219 units installed in 2025 – a 19% decrease"
+  },
+  {
+   "key": "ifr.koreaInstallations2025",
+   "value": 30000,
+   "unit": "units",
+   "period": "2025",
+   "statement": "Korea installed 30,000 units, down 1%, and stayed fourth.",
+   "source": "ifr-industrial-2026",
+   "check": "installed 30,000 units in 2025 – down 1%"
+  },
+  {
+   "key": "ifr.indiaInstallations2025",
+   "value": 10500,
+   "unit": "units, almost",
+   "period": "2025",
+   "statement": "India installed almost 10,500 units, up 15%, sixth behind Germany.",
+   "source": "ifr-industrial-2026",
+   "check": "India installed almost 10,500 units in 2025 - up 15%"
+  },
+  {
+   "key": "ifr.professionalService2025",
+   "value": 250000,
+   "unit": "units, almost",
+   "period": "2025",
+   "statement": "Professional service robot sales rose 24% to almost 250,000 units.",
+   "source": "ifr-service-2026",
+   "check": "increased by 24% to almost 250,000 units in 2025"
+  },
+  {
+   "key": "ifr.logistics2025",
+   "value": 117500,
+   "unit": "units",
+   "period": "2025",
+   "statement": "Transport and logistics robots sold 117,500 units, up 21%, a 47% share of professional service robots.",
+   "source": "ifr-service-2026",
+   "check": "117,500 units sold in 2025. This was up 21%, and represents a market share of 47%"
+  },
+  {
+   "key": "ifr.medicalGrowth2025",
+   "value": 19,
+   "unit": "% year on year",
+   "period": "2025",
+   "statement": "Medical robot sales grew 19%.",
+   "source": "ifr-service-2026",
+   "check": "medical robots grew 19%"
+  },
+  {
+   "key": "ifr.consumerGrowth2025",
+   "value": 37,
+   "unit": "% year on year",
+   "period": "2025",
+   "statement": "Consumer service robot sales grew 37%.",
+   "source": "ifr-service-2026",
+   "check": "consumer service robots surged by an impressive 37%"
+  },
+  {
+   "key": "ifr.humanoids2025",
+   "value": 7000,
+   "unit": "units, about",
+   "period": "2025",
+   "statement": "About 7,000 full-size humanoids above 140 cm were sold for commercial and professional use. IFR says most uses remain specialised and often need human teleoperation.",
+   "source": "ifr-service-2026",
+   "check": "about 7,000 units of full-size humanoids (above 140 cm) were sold globally"
+  },
+  {
+   "key": "ic3.complaints2025",
+   "value": 1008597,
+   "unit": "complaints",
+   "period": "2025",
+   "statement": "IC3 received 1,008,597 complaints.",
+   "source": "fbi-ic3-2025",
+   "where": "page 6",
+   "check": "1,008,597 complaints; $20.877 billion in losses"
+  },
+  {
+   "key": "ic3.losses2025",
+   "value": 20.877,
+   "unit": "USD billion",
+   "period": "2025",
+   "statement": "Reported losses were USD 20.877 billion, up 26% on 2024. The average loss was USD 20,699.",
+   "source": "fbi-ic3-2025",
+   "where": "page 6",
+   "check": "$20.877 billion in losses; 26% increase in losses from 2024; $20,699 Average Loss"
+  },
+  {
+   "key": "ic3.lossGrowth2025",
+   "value": 26,
+   "unit": "% year on year",
+   "period": "2025",
+   "statement": "Reported losses rose 26% from 2024.",
+   "source": "fbi-ic3-2025",
+   "where": "page 6",
+   "check": "26% increase in losses from 2024"
+  },
+  {
+   "key": "ic3.cyberFraudLosses2025",
+   "value": 17697074980,
+   "unit": "USD",
+   "period": "2025",
+   "statement": "Cyber-enabled fraud made up 452,868 complaints, 45% of the total, and 85% of losses.",
+   "source": "fbi-ic3-2025",
+   "where": "page 9",
+   "check": "452,868 Complaints $17,697,074,980 Losses 45% of 2025 Complaints 85% of 2025 Losses"
+  },
+  {
+   "key": "ic3.elderLosses2025",
+   "value": 7.748,
+   "unit": "USD billion",
+   "period": "2025",
+   "statement": "People aged 60 and over filed 201,266 complaints, up 37%, and reported USD 7.748 billion of losses, up 59%.",
+   "source": "fbi-ic3-2025",
+   "where": "page 44",
+   "check": "201,266 Complaints 37% FROM 2024 $7.748 Billion in Losses 59% FROM 2024"
+  },
+  {
+   "key": "apbn2027.revenue",
+   "value": 3435.1,
+   "unit": "IDR trillion",
+   "period": "2027 budget law",
+   "statement": "State revenue in the 2027 budget law.",
+   "source": "kemenkeu-sp172",
+   "check": "Rp3.435,1 triliun"
+  },
+  {
+   "key": "apbn2027.spending",
+   "value": 4106.3,
+   "unit": "IDR trillion",
+   "period": "2027 budget law",
+   "statement": "State spending in the 2027 budget law.",
+   "source": "kemenkeu-sp172",
+   "check": "Rp4.106,3 triliun"
+  },
+  {
+   "key": "apbn2027.financing",
+   "value": 671.2,
+   "unit": "IDR trillion",
+   "period": "2027 budget law",
+   "statement": "Financing in the 2027 budget law.",
+   "source": "kemenkeu-sp172",
+   "check": "Rp671,2 triliun"
+  },
+  {
+   "key": "apbn2027.deficitPctGdp",
+   "value": 2.4,
+   "unit": "% of GDP",
+   "period": "2027 budget law",
+   "statement": "The 2027 budget deficit is 2.40% of GDP. The DPR plenary passed the law on 29 September 2026.",
+   "source": "kemenkeu-sp172",
+   "check": "defisit sebesar 2,40 persen"
+  },
+  {
+   "key": "apbn2027.education",
+   "value": 824.0,
+   "unit": "IDR trillion",
+   "period": "2027 budget law",
+   "statement": "Education budget.",
+   "source": "kemenkeu-sp172",
+   "check": "Anggaran Pendidikan sebesar Rp824,0 triliun"
+  },
+  {
+   "key": "apbn2027.socialProtection",
+   "value": 539.7,
+   "unit": "IDR trillion",
+   "period": "2027 budget law",
+   "statement": "Social protection budget.",
+   "source": "kemenkeu-sp172",
+   "check": "Anggaran Perlindungan Sosial sebesar Rp539,7 triliun"
+  },
+  {
+   "key": "apbn2027.foodSecurity",
+   "value": 195.3,
+   "unit": "IDR trillion",
+   "period": "2027 budget law",
+   "statement": "Food security budget.",
+   "source": "kemenkeu-sp172",
+   "check": "Anggaran Ketahanan Pangan sebesar Rp195,3 triliun"
+  },
+  {
+   "key": "apbn2027.transfersToRegions",
+   "value": 735.0,
+   "unit": "IDR trillion",
+   "period": "2027 budget law",
+   "statement": "Transfers to regions.",
+   "source": "kemenkeu-sp172",
+   "check": "Transfer ke Daerah dialokasikan sebesar Rp735,0 triliun"
+  }
+ ],
+ "notVerified": [
+  "APBN 2027 macro assumptions (growth 6.0%, inflation 2.5%, 10-year SBN about 6.9%, rupiah about Rp17,500) came from search summaries of Kemenkeu and DPR pages. SP-172 does not print them. Read them from the budget law or the Nota Keuangan before use."
+ ]
 }
