@@ -17,7 +17,7 @@ Do next, in this order:
 2. Collect what is still missing, from primary sources, and add it to the freeze script or the facts file:
    - Done on 7 and 8 December (see prep notes 2.3): APBN 2027 macro assumptions, BPS GDP, SIA monthly sales, INSG nickel, ICSG copper (Internet Archive copy), WGC gold, OJK IASC, BSSN anomalies. 119 facts verified.
    - Still missing: the BSSN Lanskap report itself, a 2026 IASC reported loss total (OJK stopped printing it), JISDOR daily if the SEKI monthly series is not enough
-3. Build the models with standard documented methods only, each script in `scripts/`:
+3. Done on 8 December (prep notes section 4): CAPE regression, S&P 500 bootstrap, recession probit, GARCH ranges, Wall Street to Jakarta VAR and the EIA oil forecast test, each tested out of sample. Still open: the World Bank commodity forecast test (4.7). The original list was:
    - bootstrap of S&P return distributions conditioned on CAPE and the 10-year yield
    - CAPE regression on forward returns
    - recession probit check against the NY Fed series

@@ -1,0 +1,303 @@
+{
+ "model": "Wall Street to Jakarta transmission VAR",
+ "method": "Sims (1980) VAR on monthly changes, BIC lag length, Cholesky ordering US 10-year yield, US equities, broad dollar, rupiah, IHSG. Cumulative orthogonalised impulse responses with 90% Monte Carlo bands, 12-month variance decomposition, Granger tests. Recursive out-of-sample tests from January 2017 against the historical mean (Clark and West 2007).",
+ "data": [
+  "fred.DGS10",
+  "fred.NASDAQCOM",
+  "fred.SP500",
+  "fred.DTWEXBGS",
+  "bi.usdidr",
+  "bi.ihsg plus weekly edition closes"
+ ],
+ "units": "Changes in percent (log points times 100), yield change in percentage points, monthly.",
+ "ihsgExtendedWith": {
+  "2026-10": {
+   "date": "2026-10-30",
+   "close": 5057.05,
+   "file": "weekly/2026-10-30.json"
+  },
+  "2026-11": {
+   "date": "2026-11-30",
+   "close": 5394.297,
+   "file": "weekly/2026-11-27.json"
+  }
+ },
+ "main": {
+  "label": "Nasdaq Composite as the US equity variable",
+  "sample": [
+   "2010-02",
+   "2026-10"
+  ],
+  "n": 201,
+  "lagsBIC": 1,
+  "stable": true,
+  "residCorr": {
+   "us10y": {
+    "us10y": 1.0,
+    "usEq": 0.03,
+    "dollar": 0.056,
+    "usdidr": 0.078,
+    "ihsg": 0.115
+   },
+   "usEq": {
+    "us10y": 0.03,
+    "usEq": 1.0,
+    "dollar": -0.516,
+    "usdidr": -0.364,
+    "ihsg": 0.366
+   },
+   "dollar": {
+    "us10y": 0.056,
+    "usEq": -0.516,
+    "dollar": 1.0,
+    "usdidr": 0.464,
+    "ihsg": -0.415
+   },
+   "usdidr": {
+    "us10y": 0.078,
+    "usEq": -0.364,
+    "dollar": 0.464,
+    "usdidr": 1.0,
+    "ihsg": -0.511
+   },
+   "ihsg": {
+    "us10y": 0.115,
+    "usEq": 0.366,
+    "dollar": -0.415,
+    "usdidr": -0.511,
+    "ihsg": 1.0
+   }
+  },
+  "usEquityShock": {
+   "usEq": {
+    "impact": 5.019638619733792,
+    "cum12": 4.7656456505987705,
+    "cum12Band90": [
+     4.082365174195973,
+     5.436202815443715
+    ]
+   },
+   "ihsg": {
+    "impact": 1.6595427566592207,
+    "cum12": 1.3037727038097526,
+    "cum12Band90": [
+     0.42156207761977543,
+     2.1869150557024875
+    ]
+   },
+   "usdidr": {
+    "impact": -0.8320016302795537,
+    "cum12": -0.5471603796495844,
+    "cum12Band90": [
+     -0.9277684735367694,
+     -0.17680477919615892
+    ]
+   },
+   "shockSize": 5.021891720372348
+  },
+  "passThrough12m": {
+   "ihsg": 0.2735773490934943,
+   "usdidr": -0.11481348378909319
+  },
+  "fevd12m": {
+   "usdidr": {
+    "fromUSBlock": 0.25053040057508047,
+    "fromUSEquity": 0.14247836595347704,
+    "fromOwnAndRupiahOrIHSG": 0.7494695994249194
+   },
+   "ihsg": {
+    "fromUSBlock": 0.22504568575339928,
+    "fromUSEquity": 0.13094077195975842,
+    "fromOwnAndRupiahOrIHSG": 0.7749543142466008
+   }
+  },
+  "grangerFromUSEquity": {
+   "ihsg": {
+    "F": 1.8694319974379607,
+    "p": 0.1718568893647711
+   },
+   "usdidr": {
+    "F": 3.9815119625306816,
+    "p": 0.04628158844116015
+   }
+  }
+ },
+ "orderingCheck_ihsgBeforeRupiah": {
+  "usEq": {
+   "impact": 5.019638619733792,
+   "cum12": 4.76564565059877,
+   "cum12Band90": [
+    4.092480116017116,
+    5.421443486548437
+   ]
+  },
+  "ihsg": {
+   "impact": 1.6595427566592211,
+   "cum12": 1.3037727038097544,
+   "cum12Band90": [
+    0.4214959575850908,
+    2.29307880778064
+   ]
+  },
+  "usdidr": {
+   "impact": -0.8320016302795537,
+   "cum12": -0.5471603796495844,
+   "cum12Band90": [
+    -0.9507677426853935,
+    -0.16604009150589696
+   ]
+  },
+  "shockSize": 5.021891720372348
+ },
+ "sp500Robustness": {
+  "label": "S&P 500 as the US equity variable (short sample)",
+  "sample": [
+   "2017-01",
+   "2026-10"
+  ],
+  "n": 118,
+  "lagsBIC": 1,
+  "stable": true,
+  "residCorr": {
+   "us10y": {
+    "us10y": 1.0,
+    "usEq": -0.19,
+    "dollar": 0.307,
+    "usdidr": 0.117,
+    "ihsg": 0.14
+   },
+   "usEq": {
+    "us10y": -0.19,
+    "usEq": 1.0,
+    "dollar": -0.55,
+    "usdidr": -0.512,
+    "ihsg": 0.384
+   },
+   "dollar": {
+    "us10y": 0.307,
+    "usEq": -0.55,
+    "dollar": 1.0,
+    "usdidr": 0.489,
+    "ihsg": -0.392
+   },
+   "usdidr": {
+    "us10y": 0.117,
+    "usEq": -0.512,
+    "dollar": 0.489,
+    "usdidr": 1.0,
+    "ihsg": -0.491
+   },
+   "ihsg": {
+    "us10y": 0.14,
+    "usEq": 0.384,
+    "dollar": -0.392,
+    "usdidr": -0.491,
+    "ihsg": 1.0
+   }
+  },
+  "usEquityShock": {
+   "usEq": {
+    "impact": 4.358907821240073,
+    "cum12": 3.9710827741466312,
+    "cum12Band90": [
+     3.2719915212952455,
+     4.728652323149328
+    ]
+   },
+   "ihsg": {
+    "impact": 1.984909033161932,
+    "cum12": 1.8029101115702264,
+    "cum12Band90": [
+     0.5860893791908665,
+     3.0562482761496685
+    ]
+   },
+   "usdidr": {
+    "impact": -1.1387555181259095,
+    "cum12": -0.9655029380872397,
+    "cum12Band90": [
+     -1.4335211496437668,
+     -0.512087265302131
+    ]
+   },
+   "shockSize": 4.439586458231211
+  },
+  "passThrough12m": {
+   "ihsg": 0.4540097031741334,
+   "usdidr": -0.24313342053030415
+  },
+  "fevd12m": {
+   "usdidr": {
+    "fromUSBlock": 0.32816451595808827,
+    "fromUSEquity": 0.24518802869892292,
+    "fromOwnAndRupiahOrIHSG": 0.6718354840419113
+   },
+   "ihsg": {
+    "fromUSBlock": 0.27018781546180626,
+    "fromUSEquity": 0.16593045444395868,
+    "fromOwnAndRupiahOrIHSG": 0.729812184538194
+   }
+  },
+  "grangerFromUSEquity": {
+   "ihsg": {
+    "F": 1.6810372803980673,
+    "p": 0.195325494690908
+   },
+   "usdidr": {
+    "F": 1.2601554127273746,
+    "p": 0.2621070643901905
+   }
+  }
+ },
+ "outOfSample": {
+  "start": "2017-01",
+  "end": "2026-10",
+  "n": 118,
+  "lagsChosen": {
+   "1": 118
+  },
+  "ihsg": {
+   "unconditional": {
+    "oosR2_vsMean": -0.004153324433590289,
+    "oosR2_vsNoChange": -0.025516340786010394,
+    "clarkWestT_vsMean": 0.5015860022558064
+   },
+   "conditionalOnUSEquity": {
+    "oosR2_vsMean": 0.06873243164406939,
+    "clarkWestT_vsMean": 2.6485578573298563
+   }
+  },
+  "usdidr": {
+   "unconditional": {
+    "oosR2_vsMean": -0.07625876971449386,
+    "oosR2_vsNoChange": -0.07388497888565082,
+    "clarkWestT_vsMean": 0.2567577552929168
+   },
+   "conditionalOnUSEquity": {
+    "oosR2_vsMean": 0.1710432126549135,
+    "clarkWestT_vsMean": 2.5686702881248245
+   }
+  }
+ },
+ "rollingBeta36m": {
+  "ihsg": {
+   "window": 36,
+   "min": 0.027541542763163052,
+   "max": 0.6768481278395805,
+   "minMonth": "2015-05",
+   "maxMonth": "2013-08",
+   "latest": 0.2655302362860388,
+   "latestMonth": "2026-10"
+  },
+  "usdidr": {
+   "window": 36,
+   "min": -0.41833483488009165,
+   "max": 0.05922624928806481,
+   "minMonth": "2021-12",
+   "maxMonth": "2015-06",
+   "latest": -0.07994186846472272,
+   "latestMonth": "2026-10"
+  }
+ },
+ "note": "The VAR describes average co-movement since 2010. It does not forecast next month: see outOfSample. Its use in the outlook is the conditional mapping, how far IHSG and the rupiah have tended to move when Wall Street moves."
+}

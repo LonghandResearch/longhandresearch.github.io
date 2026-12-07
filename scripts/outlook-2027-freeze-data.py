@@ -269,7 +269,7 @@ if (RAW / 'bi').exists():
         ('TABEL9_8.xls', lambda L, i: 'Indonesia' in L[i], 'bi.policyRate.IDN', '% a year, period average', 'Table IX.8, from Bloomberg'),
         ('TABEL9_8.xls', lambda L, i: 'Amerika Serikat' in L[i], 'bi.policyRate.USA', '% a year, period average', 'Table IX.8, from Bloomberg'),
         ('TABEL3_3.xls', lambda L, i: 'IHSG' in L[i] or 'CSPI' in L[i], 'bi.ihsg', 'index, end of period', 'Table III.3, from capital market statistics'),
-        ('TABEL5_40.xls', lambda L, i: L[i].strip().startswith('USD') or ' USD ' in f' {L[i]} ', 'bi.usdidr', 'rupiah per US dollar, BI middle rate', 'Table V.40'),
+        ('TABEL5_40.xls', lambda L, i: L[i].strip().startswith('USD') or ' USD ' in f' {L[i]} ', 'bi.usdidr', 'rupiah per US dollar, BI middle rate', 'Table V.41 (file TABEL5_40.xls)'),
         ('TABEL5_1.xls', lambda L, i: 'Current Account' in L[i] or 'Transaksi Berjalan' in L[i], 'bi.currentAccount', 'million USD, quarterly', 'Table V.1'),
     ]
     for fname, pick, key, unit, table in picks:
@@ -306,3 +306,48 @@ for k, v in out['series'].items():
     print(f"{k:34s} {v['first']} to {v['last']}  n={v['count']}  last={v['rows'][-1][1]}")
 print('series', len(out['series']), 'bytes', OUT.stat().st_size)
 print('SEKI sheets skipped:', SKIPPED)
+
+# Daily closes for the volatility models (GARCH needs close-to-close returns, which the
+# monthly averages in Shiller's file and the month-end values above cannot give).
+daily = {'readOn': READ_ON, 'note': 'Daily FRED observations copied as published. Holidays and missing days are left out.', 'series': {}}
+for sid in ['SP500', 'NASDAQCOM', 'NASDAQ100', 'DJIA', 'DGS10', 'DTWEXBGS', 'DCOILBRENTEU', 'DCOILWTICO']:
+    df = pd.read_csv(RAW / 'fred' / f'{sid}.csv')
+    df.columns = ['date', 'value']
+    df['value'] = pd.to_numeric(df['value'], errors='coerce')
+    df = df.dropna()
+    rows = [[d, round(float(v), 6)] for d, v in zip(df['date'], df['value'])]
+    daily['series'][f'fred.{sid}'] = {'source': 'FRED, Federal Reserve Bank of St. Louis', 'url': f'https://fred.stlouisfed.org/series/{sid}',
+                                      'unit': fred_units[sid], 'first': rows[0][0], 'last': rows[-1][0], 'count': len(rows), 'rows': rows}
+DAILY = OUT.with_name(OUT.name.replace('series-', 'daily-'))
+DAILY.write_text(json.dumps(daily, separators=(',', ':')), encoding='utf-8')
+print('daily series', {k: v['count'] for k, v in daily['series'].items()}, 'bytes', DAILY.stat().st_size)
+
+# EIA Short-Term Energy Outlook archive vintages (January, April, July, October 2011 to 2025),
+# table 2, Brent and WTI spot averages as printed in each release, history and forecast.
+# Files from https://www.eia.gov/outlooks/steo/archives/ (for example oct25_base.xlsx).
+# The release month comes from the file's own "Dates" sheet. Brent first appears in July 2012.
+arch = RAW / 'eia_steo_archive'
+if arch.exists():
+    mnum = {m: i + 1 for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
+    months_full = {m: i + 1 for i, m in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+                                                    'September', 'October', 'November', 'December'])}
+    vint = {'readOn': READ_ON, 'source': 'US EIA Short-Term Energy Outlook archives, table 2 (2tab)',
+            'url': 'https://www.eia.gov/outlooks/steo/outlook.php', 'unit': '$/bbl, monthly spot average', 'vintages': {}}
+    for f in sorted(arch.glob('*_base.xls*')):
+        x = pd.ExcelFile(f)
+        rel = str(pd.read_excel(x, 'Dates', header=None).iat[0, 3]).strip()
+        mname, yr = rel.split()
+        release = f'{int(yr)}-{months_full[mname]:02d}'
+        t = pd.read_excel(x, '2tab', header=None)
+        years, months = t.iloc[2].ffill(), t.iloc[3]
+        cols = [c for c in range(2, t.shape[1]) if isinstance(months[c], str) and months[c].strip() in mnum and pd.notna(years[c])]
+        entry = {'file': f.name, 'release': release}
+        codes = t[0].astype(str).str.strip()
+        for code, key in [('BREPUUS', 'brent'), ('WTIPUUS', 'wti')]:
+            if (codes == code).any():
+                row = t[codes == code].iloc[0]
+                entry[key] = rows_of(pd.Series({f'{int(years[c])}-{mnum[months[c].strip()]:02d}': row[c] for c in cols}))
+        vint['vintages'][release] = entry
+    VFILE = OUT.with_name(OUT.name.replace('series-', 'steo-vintages-'))
+    VFILE.write_text(json.dumps(vint, separators=(',', ':')), encoding='utf-8')
+    print('steo vintages', len(vint['vintages']), 'with brent', sum('brent' in v for v in vint['vintages'].values()), 'bytes', VFILE.stat().st_size)

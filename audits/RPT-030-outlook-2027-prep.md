@@ -101,7 +101,7 @@ Check: the DataMapper page set to 2027 shows growth of 2.3 for the US, 5.1 for I
 
 | File | Source | Used for |
 | --- | --- | --- |
-| SEKI tables 3_3, 5_1, 5_9, 5_40, 8_1, 9_8 (xls) | Bank Indonesia, Statistik Ekonomi dan Keuangan Indonesia | IHSG monthly (2010 on), current account (quarterly), reserves, USD/IDR, CPI, BI and Fed policy rates |
+| SEKI tables 3_3, 5_1, 5_9, 5_40, 8_1, 9_8 (xls). The file TABEL5_40.xls is headed Table V.41 (middle rates), so the source label now says V.41 | Bank Indonesia, Statistik Ekonomi dan Keuangan Indonesia | IHSG monthly (2010 on), current account (quarterly), reserves, USD/IDR, CPI, BI and Fed policy rates |
 | `privsatime` | US Census Bureau, construction spending | Data center, office and manufacturing construction (SAAR) |
 | RPSGENAIUSAGESHARE ALL, WORK, NONWORK | FRED (St. Louis Fed Real-Time Population Survey) | Generative AI adoption in the US |
 
@@ -165,3 +165,115 @@ Not obtained from a primary source, so not in the facts file:
 | Indonesian cyber figures | BSSN, OJK | Frontier section |
 | Commodity balances | LME, World Gold Council, INSG (nickel), ICSG (copper) | Commodities section |
 | FOMC decision and December SEP | Federal Reserve, after 9 December | US rates section |
+
+## 4. Models built on 8 December, with out-of-sample tests
+
+Every model reads only frozen files, so a rerun gives the same numbers (checked: all five model outputs came back byte for byte identical on a second run). Scripts are in `scripts/`, outputs in `outlook-2027/data/models/`. Shared helpers in `scripts/outlook2027_lib.py`. Run with the venv at `C:\Users\user\.venvs\longhand-outlook`.
+
+New frozen inputs, built by `scripts/outlook-2027-freeze-data.py` from the raw folder:
+
+- `outlook-2027/data/daily-2026-12-07.json`: daily FRED closes for the S&P 500, Nasdaq Composite, Nasdaq 100, Dow, the 10-year yield, the broad dollar, Brent and WTI.
+- `outlook-2027/data/steo-vintages-2026-12-07.json`: 60 EIA STEO releases (January, April, July, October, 2011 to 2025) as printed at the time, Brent and WTI, from `https://www.eia.gov/outlooks/steo/archives/` (for example `oct25_base.xlsx`). Brent first appears in July 2012, so Brent has 54 releases and WTI 60.
+- The monthly series file changed only in the `bi.usdidr` source label (V.40 to V.41). Its rows are unchanged.
+
+Checks on inputs: BI's rupiah value for September 2026 (17,998) equals JISDOR on 29 September, and October (18,128) equals JISDOR on 29 October, from the weekly editions. So the BI series is a month-end rate, one working day before the last JISDOR fixing. The monthly average of FRED's daily Brent equals the EIA STEO history exactly for September and October 2026 (114.16, 123.93). WTI differs slightly for October (102.07 against 102.93).
+
+### 4.1 CAPE regression (`outlook-2027-cape-regression.py`)
+
+Campbell and Shiller regression of the annualised real total return on log CAPE, Newey-West errors, recursive out-of-sample test from 1950 against the historical mean (Goyal and Welch, Campbell and Thompson).
+
+| Horizon | In-sample slope (HAC t) | In-sample R² | Out-of-sample R² | 1950-79 | 1980-99 | 2000-26 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 10 years | −0.066 (−4.85) | 0.257 | 0.125 | 0.379 | 0.094 | −0.702 |
+| 1 year | −0.090 (−2.64) | 0.038 | −0.070 | 0.024 | −0.335 | 0.008 |
+
+Current: CAPE 38.33 (December 2026, partial month), above 97.8% of months since 1881. The 10-year fit gives 0.77% a year real, with a residual band of −5.47% to 6.71%. What to say: CAPE has worked over ten years on the full history, but its out-of-sample record since 2000 is worse than the historical mean, and it says nothing useful about one year.
+
+### 4.2 S&P 500 bootstrap (`outlook-2027-sp-bootstrap.py`)
+
+Stationary bootstrap (Politis and Romano), mean block 5.36 months (Politis and White rule), 76 annual out-of-sample origins from December 1950 to December 2025, scored with CRPS.
+
+| Version | Mean CRPS | 10-90 coverage | Skill against unconditional (t) |
+| --- | --- | --- | --- |
+| Unconditional | 0.0906 | 0.83 | |
+| Same CAPE quintile | 0.0923 | 0.79 | −1.8% (0.80) |
+| CAPE quintile and 10-year above median (3.84%) | 0.0950 | 0.68 | −4.8% (1.28) |
+
+Conditioning on valuation made the forecasts worse, not better. Use the unconditional distribution. Next 12 months, price return: p5 −21.9%, p10 −15.5%, p50 +6.4%, p90 +27.5%, p95 +34.2%. Probability of a loss 34.3%, of a fall of more than 20% 6.1%. These are Shiller monthly averages, so average to average.
+
+### 4.3 Recession probit (`outlook-2027-recession-probit.py`)
+
+Estrella and Mishkin probit on the NY Fed 10-year minus 3-month spread, 12 months ahead. Fit 1959 to November 2025: intercept −0.774, slope −0.552, pseudo R² 0.205. Against the NY Fed's published probabilities: mean gap 3.6 points, correlation 0.997, so the replication holds.
+
+Out of sample from January 1985 (491 months): Brier 0.0725 against 0.0748 for the base rate, skill 3.1%. Highest probability in the year before each recession: 31% (1990), 22% (2001), 40% (2008), 26% (2020). None crossed 50%. It gave 17 false-alarm months above 50%, January 2023 to August 2024. Current: spread 0.98 in October 2026 gives 9.4% for October 2027. The NY Fed publishes 12.4%. What to say: the curve has only marginal skill, missed every recession's 50% line, and gave its loudest signal in 2023 with no recession.
+
+### 4.4 GARCH ranges (`outlook-2027-garch-ranges.py`)
+
+GARCH(1,1), Student t, zero mean. Out of sample against the rolling past-year variance (QLIKE, Diebold-Mariano with Newey-West errors; negative favours GARCH).
+
+| Series | 1 day | 21 days | 252 days |
+| --- | --- | --- | --- |
+| S&P 500 (2021-26) | −2.64 | −1.64 | +1.12 (GARCH forecast vol 29.9%, realised 16.7%) |
+| Nasdaq Composite (1976-2026) | −3.07 | −3.26 | −0.19 |
+| Nasdaq 100 (1990-2026) | −3.20 | −2.54 | −0.20 |
+| Dow (2021-26) | −2.14 | −1.06 | +1.01 |
+| IHSG, monthly (one step, and 12 months) | −0.25 | | −1.01 |
+| Rupiah, monthly | −1.26 | | −1.13 |
+
+The 1-day test uses the second half of the last ten years (from late 2021) for every US series. The 21 and 252-day tests use the history in brackets. The monthly series use one month and 12 months.
+
+GARCH helps for days and a month, ties or loses at a year because persistence near 1 (0.996 for the S&P 500) carries today's volatility too far. Decision: GARCH for the one-month read only. The 12-month ranges use the past-year variance (normal, zero mean, so the median is today's level and carries no view):
+
+| Series | Last | p10 | p50 | p90 | Vol | P(fall over 20%) |
+| --- | --- | --- | --- | --- | --- | --- |
+| S&P 500 (3 Dec) | 7,405.98 | 6,111 | 7,406 | 8,976 | 15.0% | 6.8% |
+| Nasdaq Composite (4 Dec) | 24,186.78 | 18,361 | 24,187 | 31,861 | 21.5% | 15.0% |
+| Nasdaq 100 (4 Dec) | 26,895.39 | 19,896 | 26,895 | 36,357 | 23.5% | 17.1% |
+| Dow (4 Dec) | 50,760.79 | 42,389 | 50,761 | 60,786 | 14.1% | 5.6% |
+| IHSG (end November) | 5,394.30 | 4,047 | 5,394 | 7,191 | 22.4% | 16.0% |
+| Rupiah (end October) | 18,128 | 16,703 | 18,128 | 19,675 | 6.4% | 0.0% |
+
+### 4.5 Wall Street to Jakarta VAR (`outlook-2027-var-transmission.py`)
+
+Monthly VAR, February 2010 to October 2026 (201 months): US 10-year change, Nasdaq Composite return, broad dollar, rupiah, IHSG. BIC picked one lag. Stable. Cholesky order with the US block first. Nasdaq Composite stands in for Wall Street because FRED's month-end S&P 500 starts only in 2017. The S&P 500 version (2017 to 2026, 118 months) is the check.
+
+A one standard deviation US equity shock (5.0%):
+
+| | Impact | Cumulative 12 months | 90% band |
+| --- | --- | --- | --- |
+| Nasdaq Composite | +5.02% | +4.77% | +4.08 to +5.44 |
+| IHSG | +1.66% | +1.30% | +0.42 to +2.19 |
+| Rupiah per dollar | −0.83% | −0.55% | −0.93 to −0.18 |
+
+Pass-through over 12 months: 0.27% on IHSG and −0.12% on the rupiah per 1% on the Nasdaq. With the S&P 500 (short sample): 0.45% and −0.24%. The US block explains 22.5% of IHSG's 12-month forecast variance and 25.1% of the rupiah's. Granger tests from US equities: IHSG p = 0.17 (no lead), rupiah p = 0.046. The 36-month rolling IHSG beta has ranged from 0.03 (May 2015) to 0.68 (August 2013). It was 0.27 in October 2026. Putting IHSG before the rupiah leaves the responses to a US shock unchanged, as it should.
+
+Out of sample, January 2017 to October 2026 (118 months), recursive:
+
+| Test | IHSG | Rupiah |
+| --- | --- | --- |
+| VAR forecast of next month, R² against the mean | −0.004 (Clark-West t 0.50) | −0.076 (0.26) |
+| Same month, given the US move, R² against the mean | 0.069 (Clark-West t 2.65) | 0.171 (2.57) |
+
+What to say: Wall Street does not tell you next month in Jakarta. It does tell you how far Jakarta and the rupiah tend to move in the same month, and that mapping held out of sample. The outlook uses the VAR only for the second.
+
+### 4.6 Oil forecasts against no change (`outlook-2027-oil-forecast-test.py`)
+
+EIA STEO real-time vintages against a no-change forecast from the last full month known at each release (Alquist, Kilian and Vigfusson). Outcome: monthly average of EIA daily spot prices. Ratio below 1 means EIA did better. Negative DM favours EIA.
+
+| Brent (54 releases, July 2012 to October 2025) | Ratio | DM t | Direction right |
+| --- | --- | --- | --- |
+| 1 month | 0.323 | −1.56 | 70% |
+| 3 months | 1.111 | +0.76 | 46% |
+| 6 months | 1.015 | +0.13 | 57% |
+| 12 months | 0.983 | −0.11 | 54% |
+| Average of the next 12 months | 1.020 | +0.15 | 61% |
+
+WTI (60 releases) gives the same picture: 0.328, 1.085, 0.995, 0.987 and 1.010. EIA's 12-month error was about 35% (Brent, root mean square), the same as no change. Its edge is only in the current month. Dropping the 2019 and 2020 releases makes EIA look worse at every Brent horizon except 3 months, where it ties (ratio 1.000).
+
+Current: the November 2026 STEO puts Brent at an average $86.0 in 2027 and WTI at $80.75. November has now ended: Brent averaged $95.66 against EIA's $104 for that month, WTI $89.38 against $97. The band from EIA's own past errors on the 12-month average: Brent $64.9 to $114.4, WTI $64.8 to $106.1. No change from November, with the band from past no-change errors: Brent $95.66 ($72.4 to $128.1), WTI $89.38 ($71.2 to $116.0). What to say: present EIA's path as one view beside the no-change level, with the empirical band, and do not claim the EIA path is more likely.
+
+### 4.7 Not built yet
+
+- A World Bank forecast test for coal, nickel, palm oil, gold and copper. The forecasts sit in one PDF or workbook per edition, twice a year (for example `CMO-October-2025-Forecasts.pdf` on thedocs.worldbank.org), with a different address for each edition. That gives at most about 18 vintages since 2017, so any test will be weak. Next installment, if the owner wants it.
+- Futures as a benchmark. No futures history in the frozen data.
+

@@ -1,0 +1,108 @@
+{
+ "model": "CAPE regression on forward S&P 500 real total returns",
+ "method": "Campbell and Shiller (1998) regression on log CAPE, Newey-West HAC errors, recursive out-of-sample test against the historical mean (Goyal and Welch 2008, Campbell and Thompson 2008).",
+ "data": [
+  "shiller.price",
+  "shiller.dividend",
+  "shiller.cpi",
+  "shiller.cape"
+ ],
+ "results": {
+  "120m": {
+   "horizonMonths": 120,
+   "sample": [
+    "1881-01",
+    "2016-09"
+   ],
+   "n": 1629,
+   "inSample": {
+    "intercept": 0.2470699845789645,
+    "slopeLogCape": -0.06564713779097013,
+    "slopeT_HAC": -4.845616337804556,
+    "r2": 0.2572062291378817
+   },
+   "outOfSample": {
+    "start": "1950-01",
+    "end": "2016-09",
+    "n": 801,
+    "oosR2_vsHistoricalMean": 0.1249082840351261,
+    "rmseCape": 0.05353152655073128,
+    "rmseMean": 0.05722461005663643,
+    "bySubperiod": {
+     "1950-1979": {
+      "n": 360,
+      "oosR2": 0.3785382200807246
+     },
+     "1980-1999": {
+      "n": 240,
+      "oosR2": 0.09384352186165534
+     },
+     "2000-2026": {
+      "n": 201,
+      "oosR2": -0.7023798509104633
+     }
+    },
+    "note": "Overlapping windows: the out-of-sample observations are not independent, so no p-value is given."
+   },
+   "current": {
+    "capeMonth": "2026-12",
+    "cape": 38.331392,
+    "capePercentileSince1881": 0.9777397260273972,
+    "forecastAnnualRealReturn": 0.007702848316132577,
+    "band10to90": [
+     -0.05470908788895405,
+     0.06708518573059724
+    ],
+    "note": "December 2026 CAPE uses a partial month of prices (Shiller file)."
+   }
+  },
+  "12m": {
+   "horizonMonths": 12,
+   "sample": [
+    "1881-01",
+    "2025-09"
+   ],
+   "n": 1737,
+   "inSample": {
+    "intercept": 0.33382137987979255,
+    "slopeLogCape": -0.08954309483301891,
+    "slopeT_HAC": -2.6414124887953814,
+    "r2": 0.03837460021115646
+   },
+   "outOfSample": {
+    "start": "1950-01",
+    "end": "2025-09",
+    "n": 909,
+    "oosR2_vsHistoricalMean": -0.07034453872598934,
+    "rmseCape": 0.16928836225249072,
+    "rmseMean": 0.16363089460402797,
+    "bySubperiod": {
+     "1950-1979": {
+      "n": 360,
+      "oosR2": 0.023994024732299613
+     },
+     "1980-1999": {
+      "n": 240,
+      "oosR2": -0.3350808703504804
+     },
+     "2000-2026": {
+      "n": 309,
+      "oosR2": 0.007510603767619584
+     }
+    },
+    "note": "Overlapping windows: the out-of-sample observations are not independent, so no p-value is given."
+   },
+   "current": {
+    "capeMonth": "2026-12",
+    "cape": 38.331392,
+    "capePercentileSince1881": 0.9777397260273972,
+    "forecastAnnualRealReturn": 0.007323151571061115,
+    "band10to90": [
+     -0.22519475653747315,
+     0.23397700559129908
+    ],
+    "note": "December 2026 CAPE uses a partial month of prices (Shiller file)."
+   }
+  }
+ }
+}

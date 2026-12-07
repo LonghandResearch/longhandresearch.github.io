@@ -1,0 +1,68 @@
+{
+ "model": "Yield-curve recession probit (10-year minus 3-month)",
+ "method": "Estrella and Mishkin (1998) probit of NBER recession 12 months ahead on the New York Fed 10y-3m spread. Recursive out-of-sample Brier test against the base rate.",
+ "data": [
+  "nyfed.spread10y3m",
+  "fred.USREC",
+  "nyfed.recessionProbability"
+ ],
+ "fullSample": {
+  "sample": [
+   "1959-01",
+   "2025-11"
+  ],
+  "n": 803,
+  "intercept": -0.7740017278795944,
+  "slope": -0.5519902289487463,
+  "pseudoR2": 0.2046027224648509
+ },
+ "checkAgainstNYFed": {
+  "overlapMonths": 814,
+  "meanAbsGap": 0.035526103212027586,
+  "maxAbsGap": 0.14108572921501805,
+  "correlation": 0.9967649503111758,
+  "note": "The New York Fed estimates on its own sample, so small gaps are expected."
+ },
+ "outOfSample": {
+  "start": "1985-01",
+  "end": "2025-11",
+  "n": 491,
+  "brierModel": 0.07249380660293016,
+  "brierBaseRate": 0.0748119768031544,
+  "brierSkill": 0.03098661871111663,
+  "recessions": [
+   {
+    "firstRecessionMonth": "1990-08",
+    "maxProbIn12mBeforeOrigin": 0.30597938439054173,
+    "probAtOrigin": 0.28496575867260404
+   },
+   {
+    "firstRecessionMonth": "2001-04",
+    "maxProbIn12mBeforeOrigin": 0.22238634065545648,
+    "probAtOrigin": 0.22238634065545648
+   },
+   {
+    "firstRecessionMonth": "2008-01",
+    "maxProbIn12mBeforeOrigin": 0.3962947961848282,
+    "probAtOrigin": 0.36090830140819724
+   },
+   {
+    "firstRecessionMonth": "2020-03",
+    "maxProbIn12mBeforeOrigin": 0.2631311552569473,
+    "probAtOrigin": 0.2631311552569473
+   }
+  ],
+  "falseAlarmMonthsAbove50pct": 17,
+  "falseAlarmSpan": [
+   "2023-01",
+   "2024-08"
+  ]
+ },
+ "current": {
+  "spreadMonth": "2026-10",
+  "spread": 0.981277,
+  "targetMonth": "2027-10",
+  "probability": 0.09414458905181267,
+  "nyfedPublishedForTarget": 0.124158
+ }
+}

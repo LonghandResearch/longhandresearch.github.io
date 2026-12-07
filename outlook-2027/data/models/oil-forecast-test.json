@@ -1,0 +1,214 @@
+{
+ "model": "EIA STEO oil forecasts against a no-change forecast",
+ "method": "Real-time vintages of the EIA Short-Term Energy Outlook (quarterly releases 2011 to 2025) scored against the monthly average of EIA daily spot prices. Mean squared log error ratio, Diebold-Mariano t with Newey-West errors, direction hit rate (Alquist, Kilian and Vigfusson 2013).",
+ "data": [
+  "steo-vintages-2026-12-07.json",
+  "daily fred.DCOILBRENTEU, fred.DCOILWTICO",
+  "eia.steo.brent, eia.steo.wti (November 2026 release)"
+ ],
+ "results": {
+  "brent": {
+   "releases": 54,
+   "first": "2012-07",
+   "last": "2025-10",
+   "originValueVsFred": {
+    "meanAbsPctGap": 0.020774031052908752,
+    "maxAbsPctGap": 0.2869719559815298
+   },
+   "byHorizon": {
+    "1": {
+     "n": 54,
+     "msleRatio_eiaOverNoChange": 0.3227614752657795,
+     "dmT_negativeFavoursEIA": -1.555359844818,
+     "directionRight": 0.7037037037037037,
+     "rmsePctEIA": 6.025732771839717,
+     "rmsePctNoChange": 10.606424914180263,
+     "meanErrorPctEIA": 0.14982913171860154,
+     "msleRatioExcluding2019to2020Releases": 0.4938258783986908
+    },
+    "3": {
+     "n": 54,
+     "msleRatio_eiaOverNoChange": 1.110823665755874,
+     "dmT_negativeFavoursEIA": 0.7627985930960218,
+     "directionRight": 0.46296296296296297,
+     "rmsePctEIA": 19.528595770082806,
+     "rmsePctNoChange": 18.528849510763898,
+     "meanErrorPctEIA": 0.35070358209068986,
+     "msleRatioExcluding2019to2020Releases": 1.0002790695319737
+    },
+    "6": {
+     "n": 54,
+     "msleRatio_eiaOverNoChange": 1.0146670987416986,
+     "dmT_negativeFavoursEIA": 0.12593027475393975,
+     "directionRight": 0.5740740740740741,
+     "rmsePctEIA": 26.197794021341984,
+     "rmsePctNoChange": 26.007759114539354,
+     "meanErrorPctEIA": 0.20500517205956584,
+     "msleRatioExcluding2019to2020Releases": 1.1036455078642688
+    },
+    "12": {
+     "n": 54,
+     "msleRatio_eiaOverNoChange": 0.9832106953302263,
+     "dmT_negativeFavoursEIA": -0.11262559183266896,
+     "directionRight": 0.5370370370370371,
+     "rmsePctEIA": 35.535045285519615,
+     "rmsePctNoChange": 35.83715921617748,
+     "meanErrorPctEIA": -1.8262922744984749,
+     "msleRatioExcluding2019to2020Releases": 1.1536642910102113,
+     "errorPercentilesPct": {
+      "p10": -52.82601293783661,
+      "p50": -1.656851237425282,
+      "p90": 39.71935123377492
+     },
+     "noChangeErrorPercentilesPct": {
+      "p10": -49.475655710544785,
+      "p50": -1.0623897952537873,
+      "p90": 50.4175224581355
+     }
+    },
+    "Avg": {
+     "n": 54,
+     "msleRatio_eiaOverNoChange": 1.0203333042589167,
+     "dmT_negativeFavoursEIA": 0.1518339831507703,
+     "directionRight": 0.6111111111111112,
+     "rmsePctEIA": 21.342563943358847,
+     "rmsePctNoChange": 21.128835408350163,
+     "meanErrorPctEIA": 0.6907856952754247,
+     "msleRatioExcluding2019to2020Releases": 1.1281889862657035,
+     "errorPercentilesPct": {
+      "p10": -28.09478956582262,
+      "p50": 2.159445309359792,
+      "p90": 28.515733601130577
+     },
+     "noChangeErrorPercentilesPct": {
+      "p10": -27.899469346311108,
+      "p50": 0.5267790685349769,
+      "p90": 29.222411997939844
+     }
+    }
+   },
+   "current": {
+    "release": "November 2026",
+    "lastActualMonth": "2026-10",
+    "lastActual": 123.93,
+    "eia2027Average": 86.0,
+    "eiaForecastForLatestMonth": 104.0,
+    "latestCompleteMonth": "2026-11",
+    "latestCompleteMonthActual": 95.66238095238096,
+    "noChangeFromLatestMonth": 95.66238095238096,
+    "noChangeBand10to90_fromPastNoChangeErrors": [
+     72.37279247490932,
+     128.13049639436326
+    ],
+    "band10to90_fromPastAvgErrors": [
+     64.93582020132264,
+     114.37752870698459
+    ],
+    "medianBiasAdjusted": 87.87731986175145,
+    "note": "Band applies EIA past errors on the 12-month average (release month to 11 months later) to the 2027 calendar average, which starts two months later than that window."
+   }
+  },
+  "wti": {
+   "releases": 60,
+   "first": "2011-01",
+   "last": "2025-10",
+   "originValueVsFred": {
+    "meanAbsPctGap": 0.02580071218739229,
+    "maxAbsPctGap": 0.4928485266241678
+   },
+   "byHorizon": {
+    "1": {
+     "n": 60,
+     "msleRatio_eiaOverNoChange": 0.3276815381304145,
+     "dmT_negativeFavoursEIA": -1.535449208659233,
+     "directionRight": 0.7666666666666667,
+     "rmsePctEIA": 5.923989627547343,
+     "rmsePctNoChange": 10.348759699918803,
+     "meanErrorPctEIA": 0.5657044128135732,
+     "msleRatioExcluding2019to2020Releases": 0.541722563076736
+    },
+    "3": {
+     "n": 60,
+     "msleRatio_eiaOverNoChange": 1.0850919299058561,
+     "dmT_negativeFavoursEIA": 0.4751256257833488,
+     "directionRight": 0.5333333333333333,
+     "rmsePctEIA": 19.359047824111027,
+     "rmsePctNoChange": 18.58449335262169,
+     "meanErrorPctEIA": 0.10842055582747964,
+     "msleRatioExcluding2019to2020Releases": 0.8844095219704813
+    },
+    "6": {
+     "n": 60,
+     "msleRatio_eiaOverNoChange": 0.9945761451739117,
+     "dmT_negativeFavoursEIA": -0.053072319373407235,
+     "directionRight": 0.55,
+     "rmsePctEIA": 24.966296313836107,
+     "rmsePctNoChange": 25.034279771854006,
+     "meanErrorPctEIA": -0.25657684458189245,
+     "msleRatioExcluding2019to2020Releases": 1.0341995385378695
+    },
+    "12": {
+     "n": 60,
+     "msleRatio_eiaOverNoChange": 0.9870290938279794,
+     "dmT_negativeFavoursEIA": -0.08813574116207684,
+     "directionRight": 0.5833333333333334,
+     "rmsePctEIA": 32.894196778655584,
+     "rmsePctNoChange": 33.109628588142705,
+     "meanErrorPctEIA": -2.293308726470576,
+     "msleRatioExcluding2019to2020Releases": 1.1228603545204368,
+     "errorPercentilesPct": {
+      "p10": -47.54636591424168,
+      "p50": -3.060664668935047,
+      "p90": 43.77111717130928
+     },
+     "noChangeErrorPercentilesPct": {
+      "p10": -46.89443416279253,
+      "p50": 1.276234599739414,
+      "p90": 41.93074429176574
+     }
+    },
+    "Avg": {
+     "n": 60,
+     "msleRatio_eiaOverNoChange": 1.0098586041434092,
+     "dmT_negativeFavoursEIA": 0.0883019258390042,
+     "directionRight": 0.55,
+     "rmsePctEIA": 19.978996707615096,
+     "rmsePctNoChange": 19.8812364416402,
+     "meanErrorPctEIA": 0.4093162570349843,
+     "msleRatioExcluding2019to2020Releases": 1.0399405521170495,
+     "errorPercentilesPct": {
+      "p10": -21.968428895100057,
+      "p50": 0.47244253404203107,
+      "p90": 27.293148421591575
+     },
+     "noChangeErrorPercentilesPct": {
+      "p10": -22.764364240784946,
+      "p50": -0.10647782316906637,
+      "p90": 26.08225741581633
+     }
+    }
+   },
+   "current": {
+    "release": "November 2026",
+    "lastActualMonth": "2026-10",
+    "lastActual": 102.93,
+    "eia2027Average": 80.75,
+    "eiaForecastForLatestMonth": 97.0,
+    "latestCompleteMonth": "2026-11",
+    "latestCompleteMonthActual": 89.3795,
+    "noChangeFromLatestMonth": 89.3795,
+    "noChangeBand10to90_fromPastNoChangeErrors": [
+     71.1825502049318,
+     116.01435385206331
+    ],
+    "band10to90_fromPastAvgErrors": [
+     64.82385531256182,
+     106.09017566900688
+    ],
+    "medianBiasAdjusted": 81.13239994496418,
+    "note": "Band applies EIA past errors on the 12-month average (release month to 11 months later) to the 2027 calendar average, which starts two months later than that window."
+   }
+  }
+ },
+ "decision": "EIA did not beat a no-change forecast at any horizon with statistical significance. Present the EIA path as one view, with the empirical error band, and keep the no-change level beside it."
+}
