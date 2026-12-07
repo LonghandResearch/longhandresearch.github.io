@@ -142,6 +142,21 @@ for j, ind in enumerate(hdr[1:], start=1):
     put(f'french.vw.{ind}', 'Kenneth R. French Data Library, 12 industry portfolios (CRSP), value-weighted', 'https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html',
         '% monthly return', rows_of(s), note='Fama-French industry definitions, not GICS')
 
+# IMF World Economic Outlook, October 2026, from the IMF's public SDMX API:
+# https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/~/USA+IDN+CHN+JPN+KOR+IND+TWN+G001.NGDP_RPCH+PCPIPCH+GGXCNL_NGDP+GGXWDG_NGDP+BCA_NGDPD.A
+imf_file = RAW / 'imf' / 'weo_sdmx.csv'
+if imf_file.exists():
+    w = pd.read_csv(imf_file, dtype=str)
+    w = w[w['TIME_PERIOD'].notna() & w['OBS_VALUE'].notna()]
+    imf_units = {'NGDP_RPCH': '% real GDP growth', 'PCPIPCH': '% average consumer price inflation', 'GGXCNL_NGDP': '% of GDP, general government net lending',
+                 'GGXWDG_NGDP': '% of GDP, general government gross debt', 'BCA_NGDPD': '% of GDP, current account balance'}
+    for (country, ind), grp in w.groupby(['COUNTRY', 'INDICATOR']):
+        s = pd.Series(grp['OBS_VALUE'].values, index=grp['TIME_PERIOD'].values).sort_index()
+        upd = grp['COUNTRY_UPDATE_DATE'].dropna()
+        put(f'imf.weo.{ind}.{country}', 'IMF World Economic Outlook, October 2026 (dataflow IMF.RES:WEO 9.0.0)', 'https://data.imf.org/en/datasets/IMF.RES:WEO',
+            imf_units.get(ind, ind), rows_of(s), country=country, countryUpdate=upd.iloc[0] if len(upd) else None,
+            note='Annual. Years after the latest actual are IMF projections. G001 is the world aggregate')
+
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(out, separators=(',', ':')), encoding='utf-8')
 for k, v in out['series'].items():

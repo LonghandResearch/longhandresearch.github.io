@@ -91,11 +91,16 @@ Limits to state in the report:
 
 Readings worth noting (copied, not yet analysed): CAPE 38.33 for December 2026 (partial month). Damodaran's trailing ERP 3.97% at the start of December. ACM 10-year term premium 0.63% in November. NY Fed recession probability for October 2027 12.4%. GSCPI 1.08 in November. EIA's November STEO puts Brent at $75 in December 2027.
 
+### IMF World Economic Outlook, October 2026
+
+The IMF website refuses command-line requests, and the DataMapper page does not make clear which year it lists. The IMF's own public SDMX API (api.imf.org, dataflow IMF.RES:WEO version 9.0.0) answered normally. Saved as `weo_sdmx.csv` (164 KB): real GDP growth, inflation, government balance, government debt and the current account for the US, Indonesia, China, Japan, Korea, India, Taiwan and the world, 1980 to 2031. Country update dates run from 11 to 30 September 2026.
+
+Check: the DataMapper page set to 2027 shows growth of 2.3 for the US, 5.1 for Indonesia, 4 for China, 0.7 for Japan and 2.8 for Korea. The API gives 2.29, 5.10, 4.01, 0.67 and 2.83 for 2027. They match.
+
 ## 3. Data still to collect
 
 | Data | Source | Use |
 | --- | --- | --- |
-| Global growth and inflation projections | IMF World Economic Outlook database | Global section |
 | Indonesia | BI SEKI and JISDOR, BPS, Kemenkeu APBN 2027 | Indonesia section |
 | IHSG and IDX-IC history | IDX statistics files from the owner | IHSG and sector models. Waiting on the owner |
 | AI market data | WSTS, SIA, IEA Energy and AI, Census construction spending | AI section |
