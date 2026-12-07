@@ -59,7 +59,7 @@ In chat on 7 December I said gradable calls only began on 30 October. That was w
 
 ## 2. Public data downloaded and frozen on 7 December 2026
 
-The owner said to go ahead with the background work. Raw files sit outside the repo in the session scratchpad. `scripts/outlook-2027-freeze-data.py` turns them into `outlook-2027/data/series-2026-12-07.json`: 66 monthly series, each with its source, URL and unit. A rerun rebuilds it from the raw files.
+The owner said to go ahead with the background work. Raw files sit outside the repo in the session scratchpad. `scripts/outlook-2027-freeze-data.py` turns them into `outlook-2027/data/series-2026-12-07.json`: 117 series (FRED 31, Shiller 6, NY Fed 6, Damodaran 3, World Bank 9, EIA 2, Census 3, French 12, IMF 37, BI 8), each with its source, URL and unit. A rerun rebuilds it from the raw files. Single figures read by hand from reports are in `outlook-2027/data/facts-2026-12-07.json` (56 facts, section 2.2).
 
 | File | Source | Size |
 | --- | --- | --- |
@@ -97,11 +97,47 @@ The IMF website refuses command-line requests, and the DataMapper page does not 
 
 Check: the DataMapper page set to 2027 shows growth of 2.3 for the US, 5.1 for Indonesia, 4 for China, 0.7 for Japan and 2.8 for Korea. The API gives 2.29, 5.10, 4.01, 0.67 and 2.83 for 2027. They match.
 
+### BI SEKI, Census and FRED genAI (added 7 December)
+
+| File | Source | Used for |
+| --- | --- | --- |
+| SEKI tables 3_3, 5_1, 5_9, 5_40, 8_1, 9_8 (xls) | Bank Indonesia, Statistik Ekonomi dan Keuangan Indonesia | IHSG monthly (2010 on), current account (quarterly), reserves, USD/IDR, CPI, BI and Fed policy rates |
+| `privsatime` | US Census Bureau, construction spending | Data center, office and manufacturing construction (SAAR) |
+| RPSGENAIUSAGESHARE ALL, WORK, NONWORK | FRED (St. Louis Fed Real-Time Population Survey) | Generative AI adoption in the US |
+
+SEKI years sit inside merged header blocks, so the script counts Januaries (or Q1s) from the smallest year label and checks the count against the largest label. One sheet failed that check and was skipped: TABEL3_3 sheet "Th 2004-2009" (counted 2017, label 2018). The pre-2010 IHSG row also printed zeros, so `bi.ihsg` starts in 2010.
+
+Readings: BI reserves $146,764.59m (October 2026). BI rate 5.75% (October 2026). USD/IDR 18,128 (October 2026). Current account −$2,021.75m (2026 Q3). CPI index 112.51 (November 2026, base year changes noted in the JSON). Census data center construction $105,186m SAAR in October 2026 against $58,121m in March 2026. GenAI adoption 60.8% overall and 40.5% at work (July 2026).
+
+### 2.2 Report facts (`facts-2026-12-07.json`)
+
+| Source | Published | What was taken |
+| --- | --- | --- |
+| IEA, Energy and AI, executive summary | 2025 | Data centre electricity 2024, shares by region, growth since 2017, 2030 and 2035 cases, investment, projects at risk, emissions |
+| WSTS Autumn 2026 forecast | 1 December 2026 | Market, Memory, Logic and regions for 2025, 2026 and 2027 |
+| WSTS Q2 2026 release | before 1 December | First-half 2026 actuals only. Its full-year calculation ($1,655bn for 2026, about $2.1tn for 2027) is superseded by the Autumn forecast and must not be used |
+| IFR World Robotics 2026, industrial | 24 September 2026 | Operational stock, installations, China, Japan, Korea, India |
+| IFR World Robotics 2026, service | 30 September 2026 | Professional service robots, logistics, medical, consumer, humanoids |
+| FBI IC3 2025 Annual Report | 2026 | Complaints, losses, cyber-enabled fraud, age 60 and over (pages 6, 9, 44) |
+| Kemenkeu SP-172/KLI/2026 | 29 September 2026 | APBN 2027 revenue, spending, financing, deficit, education, social protection, food security, transfers |
+
+Checks run:
+
+- Every fact was re-read from the saved copy of its source before it was written down.
+- APBN 2027 figures from search summaries matched SP-172 exactly: revenue Rp3,435.1tn, spending Rp4,106.3tn, financing Rp671.2tn, deficit 2.40% of GDP.
+- The WSTS page carried a newer release than the one first read. The Autumn 2026 table replaced the Q2 calculation.
+
+Not verified yet: the APBN 2027 macro assumptions (growth 6.0%, inflation 2.5%, 10-year SBN about 6.9%, rupiah about Rp17,500). SP-172 does not print them. Read them from the budget law or the Nota Keuangan.
+
 ## 3. Data still to collect
 
 | Data | Source | Use |
 | --- | --- | --- |
-| Indonesia | BI SEKI and JISDOR, BPS, Kemenkeu APBN 2027 | Indonesia section |
-| IHSG and IDX-IC history | IDX statistics files from the owner | IHSG and sector models. Waiting on the owner |
-| AI market data | WSTS, SIA, IEA Energy and AI, Census construction spending | AI section |
-| Robots, cyber crime | IFR World Robotics, FBI IC3 report | Frontier section |
+| IHSG, LQ45, IDX30 and IDX-IC history | IDX statistics files from the owner (Fact Books, monthly statistics) | IHSG and sector models. Waiting on the owner |
+| APBN 2027 macro assumptions | Budget law or Nota Keuangan 2027 (Kemenkeu) | Indonesia section |
+| Indonesia GDP | BPS, or SEKI tables 7_x | Indonesia section |
+| JISDOR daily | bi.go.id in the built-in browser | Rupiah section, if the SEKI monthly series is not enough |
+| SIA monthly semiconductor sales | semiconductors.org (the news URL returned 404) | AI section, monthly pulse |
+| Indonesian cyber figures | BSSN, OJK | Frontier section |
+| Commodity balances | LME, World Gold Council, INSG (nickel), ICSG (copper) | Commodities section |
+| FOMC decision and December SEP | Federal Reserve, after 9 December | US rates section |

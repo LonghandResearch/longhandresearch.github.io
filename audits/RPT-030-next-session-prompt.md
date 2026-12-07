@@ -8,17 +8,18 @@ Continue RPT-030, the Longhand Outlook 2027 report, on branch `claude/outlook-20
 
 Already done on the branch:
 - `scripts/outlook-2027-scorecard.mjs`: grades every weekly call since 25 September. Week by week 4 of 9 directional calls were right. The cautious stance held over the whole run (IHSG −13.32%). The 9 October positive call was followed by a 14.91% fall. Admit these plainly, with no section promising fixes.
-- `scripts/outlook-2027-freeze-data.py` and `outlook-2027/data/series-2026-12-07.json`: 103 series from FRED, Shiller, NY Fed, Damodaran, World Bank, EIA STEO, Kenneth French and the IMF October 2026 WEO (from the official SDMX API at api.imf.org, because imf.org blocks command-line requests). The raw files were in the old session scratchpad. If they are gone, download them again from the URLs in the prep notes, then rerun the script.
+- `scripts/outlook-2027-freeze-data.py` and `outlook-2027/data/series-2026-12-07.json`: 117 series from FRED, Shiller, NY Fed, Damodaran, World Bank, EIA STEO, Census, Kenneth French, the IMF October 2026 WEO (from the official SDMX API at api.imf.org, because imf.org blocks command-line requests) and BI SEKI. The raw files were in the old session scratchpad. If they are gone, download them again from the URLs in the prep notes, then rerun the script.
+- `outlook-2027/data/facts-2026-12-07.json`: 56 single figures read by hand from IEA Energy and AI, the WSTS Autumn 2026 forecast (1 December 2026), IFR World Robotics 2026, the FBI IC3 2025 report and Kemenkeu SP-172 on the APBN 2027. Use the WSTS Autumn figures, not the older Q2 calculation.
 - Python venv with pandas, statsmodels, arch, scipy and scikit-learn at `C:\Users\user\.venvs\longhand-outlook`.
 
 Do next, in this order:
 1. Check whether the owner has put IDX history files (monthly statistics or Fact Books) under `C:\Users\user\OneDrive\Documents\Equity Research\` or Downloads. Never download IDX files by CLI.
-2. Collect the remaining data from primary sources and add it to the freeze script:
-   - Indonesia: BI SEKI, JISDOR, BPS, and the APBN 2027 figures from Kemenkeu
-   - AI market: WSTS, SIA, IEA Energy and AI, Census data center construction
-   - IFR World Robotics
-   - FBI IC3 report
+2. Collect what is still missing, from primary sources, and add it to the freeze script or the facts file:
+   - APBN 2027 macro assumptions from the budget law or Nota Keuangan (search summaries gave growth 6.0%, inflation 2.5%, SBN about 6.9%, rupiah about Rp17,500, not yet checked)
+   - BPS GDP (or SEKI tables 7_x), JISDOR daily if needed
+   - SIA monthly semiconductor sales
    - BSSN and OJK for Indonesian cyber figures
+   - LME, World Gold Council, INSG and ICSG for commodity balances
 3. Build the models with standard documented methods only, each script in `scripts/`:
    - bootstrap of S&P return distributions conditioned on CAPE and the 10-year yield
    - CAPE regression on forward returns
