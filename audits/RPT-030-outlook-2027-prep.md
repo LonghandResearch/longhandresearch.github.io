@@ -38,6 +38,15 @@ Planning case 4,437 to 5,185 over four to twelve weeks, with a relief case from 
 
 So the range was too low. The market recovered more than the planning case allowed for, but never reached the relief case.
 
+### What we got wrong (for the report, stated plainly)
+
+The owner wants the mistakes admitted as they are, with no section promising fixes.
+
+- We were cautious for eight weeks running while the market alternated up and down, so we missed every rebound: +4.90% after the 16 October crash, +5.82% in the week to 13 November and +3.73% in the week to 27 November.
+- Our only positive call, on 9 October, came the week before IHSG fell 14.91%.
+- Our 16 October range of 4,437 to 5,185 was too low. The market spent 23 of 35 sessions above it.
+- We moved to neutral only on 27 November.
+
 ### Earlier claim corrected
 
 In chat on 7 December I said gradable calls only began on 30 October. That was wrong. Every edition from 25 September states a stance.
