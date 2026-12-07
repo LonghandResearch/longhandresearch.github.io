@@ -127,6 +127,34 @@ for code, key in [('BREPUUS', 'brent'), ('WTIPUUS', 'wti')]:
     put(f'eia.steo.{key}', 'US EIA Short-Term Energy Outlook, November 2026, table 2', 'https://www.eia.gov/outlooks/steo/', '$/bbl', rows_of(s),
         forecastFrom='2026-11', note='Values from November 2026 on are EIA forecasts')
 
+# US Census, value of private construction put in place, seasonally adjusted annual rate
+cfile = RAW / 'census' / 'privsatime.xlsx'
+if cfile.exists():
+    c = pd.read_excel(cfile, header=None)
+    hdr = next(i for i in range(10) if str(c.iat[i, 0]).strip() == 'Date')
+    cols = {' '.join(str(v).replace('_x000D_', ' ').split()): j for j, v in enumerate(c.iloc[hdr])}
+    body = c.iloc[hdr + 1:]
+    body = body[pd.to_datetime(body[0].astype(str).str.rstrip('pr'), format='%b-%y', errors='coerce').notna()]
+    idx = pd.to_datetime(body[0].astype(str).str.rstrip('pr'), format='%b-%y').dt.strftime('%Y-%m')
+    for name, key in [('Data center', 'dataCenter'), ('Office', 'office'), ('Power', 'power'), ('Manufacturing', 'manufacturing')]:
+        j = next((v for k, v in cols.items() if k == name), None)
+        if j is None:
+            continue
+        put(f'census.construction.{key}', 'US Census Bureau, Value of Construction Put in Place, private, seasonally adjusted (privsatime.xlsx)',
+            'https://www.census.gov/construction/c30/historical_data.html', 'million dollars, seasonally adjusted annual rate',
+            rows_of(pd.Series(body[j].values, index=idx.values).sort_index()), note='The latest months are preliminary (p) or revised (r)')
+
+# St. Louis Fed Real-Time Population Survey, generative AI adoption (on FRED)
+for sid, label in [('RPSGENAIUSAGESHAREALL', 'overall, working-age adults'), ('RPSGENAIUSAGESHAREWORK', 'for work, employed adults'),
+                   ('RPSGENAIUSAGESHARENONWORK', 'outside work, working-age adults')]:
+    f = RAW / 'fred' / f'{sid}.csv'
+    if f.exists():
+        df = pd.read_csv(f)
+        df.columns = ['date', 'value']
+        df['date'] = pd.to_datetime(df['date']).dt.strftime('%Y-%m')
+        put(f'fred.{sid}', 'Federal Reserve Bank of St. Louis, Real-Time Population Survey, via FRED', f'https://fred.stlouisfed.org/series/{sid}',
+            f'% adopting generative AI, {label}', rows_of(df.set_index('date')['value']))
+
 # Kenneth French 12 industry portfolios, value-weighted monthly returns
 lines = (RAW / 'french' / '12_Industry_Portfolios.csv').read_text(encoding='latin-1').splitlines()
 start = next(i for i, l in enumerate(lines) if 'Average Value Weighted Returns -- Monthly' in l)
@@ -157,8 +185,124 @@ if imf_file.exists():
             imf_units.get(ind, ind), rows_of(s), country=country, countryUpdate=upd.iloc[0] if len(upd) else None,
             note='Annual. Years after the latest actual are IMF projections. G001 is the world aggregate')
 
+# Bank Indonesia SEKI tables (https://www.bi.go.id/id/statistik/ekonomi-keuangan/seki/default.aspx)
+MONTHS = {m: i + 1 for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
+MONTHS.update({'Mei': 5, 'Agu': 8, 'Agt': 8, 'Okt': 10, 'Des': 12, 'Ags': 8})
+
+
+SKIPPED = []
+
+
+def seki_sheet(d):
+    """Return (header columns -> period, data frame). Period is YYYY-MM or YYYY-Qn."""
+    hdr = None
+    for r in range(2, min(15, len(d))):
+        vals = [str(v).strip().rstrip('*') for v in d.iloc[r]]
+        if sum(v[:3] in MONTHS for v in vals) >= 3 or sum(v in ('Q1', 'Q2', 'Q3', 'Q4') for v in vals) >= 2:
+            hdr = r
+            break
+    if hdr is None:
+        return {}, hdr
+    # SEKI places each year label anywhere inside its merged block (often at the
+    # end), so years are assigned by counting: the first year in the label row,
+    # then one more at every January (or Q1) after the first period.
+    yrs = pd.to_numeric(d.iloc[hdr - 1], errors='coerce')
+    yrs = yrs[(yrs > 1900) & (yrs < 2100)]
+    if not len(yrs):
+        return {}, hdr
+    y = int(yrs.min())
+    periods, seen = {}, False
+    for c in range(d.shape[1]):
+        v = str(d.iat[hdr, c]).strip().rstrip('*')
+        if v[:3] in MONTHS:
+            m = MONTHS[v[:3]]
+            if m == 1 and seen:
+                y += 1
+            seen = True
+            periods[c] = f'{y}-{m:02d}'
+        elif v in ('Q1', 'Q2', 'Q3', 'Q4'):
+            if v == 'Q1' and seen:
+                y += 1
+            seen = True
+            periods[c] = f'{y}-{v}'
+    # check: the last labelled year must match the counted year
+    if int(yrs.max()) != y:
+        SKIPPED.append(f'counted {y}, label {int(yrs.max())}')
+        return {}, hdr
+    return periods, hdr
+
+
+def seki_series(fname, pick):
+    """pick(row_labels_list, row_index) -> True for the wanted row. Joins all sheets, later sheets win."""
+    x = pd.ExcelFile(RAW / 'bi' / fname)
+    out_s = {}
+    for sh in x.sheet_names:
+        d = pd.read_excel(x, sh, header=None)
+        periods, hdr = seki_sheet(d)
+        if not periods:
+            if SKIPPED and SKIPPED[-1].startswith('counted'):
+                SKIPPED[-1] = f'{fname} sheet {sh}: {SKIPPED[-1]}'
+            continue
+        labels = [' '.join(str(v) for v in d.iloc[i, :d.shape[1]].values if isinstance(v, str)) for i in range(len(d))]
+        rows = [i for i in range(hdr + 1, len(d)) if pick(labels, i)]
+        if not rows:
+            continue
+        i = rows[0]
+        for c, p in periods.items():
+            v = clean(d.iat[i, c])
+            if v is not None:
+                out_s[p] = v
+    return pd.Series(out_s).sort_index()
+
+
+def lab_is(text):
+    t = text.lower()
+    return lambda L, i: any(t == s.strip().lower() for s in [str(v) for v in L[i].split('  ')]) or f' {t} ' in f' {L[i].lower()} '
+
+
+bi_src = 'Bank Indonesia, SEKI'
+bi_url = 'https://www.bi.go.id/id/statistik/ekonomi-keuangan/seki/default.aspx'
+if (RAW / 'bi').exists():
+    picks = [
+        ('TABEL5_9.xls', lambda L, i: 'Total' in L[i] and 'Cadangan' not in L[i] and i > 10, 'bi.reserves', 'million USD, official reserve assets', 'Table V.9'),
+        ('TABEL5_9.xls', lambda L, i: 'Emas Moneter' in L[i], 'bi.reservesGold', 'million USD, monetary gold', 'Table V.9'),
+        ('TABEL9_8.xls', lambda L, i: 'Indonesia' in L[i], 'bi.policyRate.IDN', '% a year, period average', 'Table IX.8, from Bloomberg'),
+        ('TABEL9_8.xls', lambda L, i: 'Amerika Serikat' in L[i], 'bi.policyRate.USA', '% a year, period average', 'Table IX.8, from Bloomberg'),
+        ('TABEL3_3.xls', lambda L, i: 'IHSG' in L[i] or 'CSPI' in L[i], 'bi.ihsg', 'index, end of period', 'Table III.3, from capital market statistics'),
+        ('TABEL5_40.xls', lambda L, i: L[i].strip().startswith('USD') or ' USD ' in f' {L[i]} ', 'bi.usdidr', 'rupiah per US dollar, BI middle rate', 'Table V.40'),
+        ('TABEL5_1.xls', lambda L, i: 'Current Account' in L[i] or 'Transaksi Berjalan' in L[i], 'bi.currentAccount', 'million USD, quarterly', 'Table V.1'),
+    ]
+    for fname, pick, key, unit, table in picks:
+        s = seki_series(fname, pick)
+        if key == 'bi.ihsg':
+            # Only the 2010 onward sheet reads cleanly. The 1990-2003 sheet gives zeros on
+            # this row and the 2004-2009 sheet has inconsistent year labels, so both are dropped.
+            s = s[(s.index >= '2010-01') & (s != 0)]
+        if len(s):
+            put(key, f'{bi_src}, {table}', bi_url, unit, rows_of(s))
+    # CPI general index and change: the two rows after the UMUM heading
+    x = pd.ExcelFile(RAW / 'bi' / 'TABEL8_1.xls')
+    cpi = {}
+    for sh in x.sheet_names:
+        d = pd.read_excel(x, sh, header=None)
+        periods, hdr = seki_sheet(d)
+        if not periods:
+            continue
+        um = [i for i in range(len(d)) if any(isinstance(v, str) and v.strip().upper() == 'UMUM' for v in d.iloc[i].values)]
+        if not um:
+            continue
+        for c, p in periods.items():
+            v = clean(d.iat[um[0] + 1, c])
+            if v is not None:
+                cpi[p] = v
+    if cpi:
+        s = pd.Series(cpi).sort_index()
+        put('bi.cpi', f'{bi_src}, Table VIII.1 (BPS consumer price index, general)', bi_url, 'index, base changes across sheets', rows_of(s),
+            note='Base year changes between sheets (2018=100 then 2022=100). Do not compute changes across a base change')
+
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(out, separators=(',', ':')), encoding='utf-8')
 for k, v in out['series'].items():
     print(f"{k:34s} {v['first']} to {v['last']}  n={v['count']}  last={v['rows'][-1][1]}")
 print('series', len(out['series']), 'bytes', OUT.stat().st_size)
+print('SEKI sheets skipped:', SKIPPED)
