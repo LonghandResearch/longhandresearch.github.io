@@ -57,20 +57,46 @@ In chat on 7 December I said gradable calls only began on 30 October. That was w
 - Initiations (ADRO, INET, NVDA, TSMC): rating and target against a current price from a permitted source.
 - Grade the 4 December neutral call once the 11 December edition exists.
 
-## 2. Data still to collect (free primary sources)
+## 2. Public data downloaded and frozen on 7 December 2026
 
-Nothing below has been downloaded yet. Each download needs the owner's go-ahead.
+The owner said to go ahead with the background work. Raw files sit outside the repo in the session scratchpad. `scripts/outlook-2027-freeze-data.py` turns them into `outlook-2027/data/series-2026-12-07.json`: 66 monthly series, each with its source, URL and unit. A rerun rebuilds it from the raw files.
+
+| File | Source | Size |
+| --- | --- | --- |
+| 28 FRED series as CSV | fred.stlouisfed.org | about 2.8 MB in all |
+| `ie_data.xls` | Robert Shiller, shillerdata.com | 1.67 MB |
+| `ACMTermPremium.xls` | NY Fed | 10.2 MB |
+| `allmonth.xls` (recession probability) | NY Fed | 139 KB |
+| `gscpi_data.xlsx` | NY Fed | 279 KB |
+| `ERPbymonth.xlsx` | Aswath Damodaran, NYU Stern | 48 KB |
+| `histimpl.xls` | Aswath Damodaran | 113 KB, not used: its header says updated January 2024 |
+| `CMO-Historical-Data-Monthly.xlsx` | World Bank Pink Sheet, updated 2 December 2026 | 589 KB |
+| `STEO_m.xlsx` | EIA, November 2026 STEO, modelled 5 November 2026 | 1.1 MB |
+| `12_Industry_Portfolios_CSV.zip` | Kenneth French Data Library, CRSP to September 2026 | 139 KB |
+
+Checks run:
+
+- Shiller's November 2026 price, 7,390.204, equals the mean of FRED's daily S&P 500 closes for November, 7,390.20.
+- World Bank Brent for November 2026, $95.3, is close to the mean of FRED's daily Brent, $95.66. September and October differ by about $2.6 and $1.1 ($116.8 against $114.16, $125.0 against $123.93). The two use different price assessments, so the report must name which one it uses.
+- FRED's 10-year stops at 3 December (5.08%). The Treasury's 4 December reading, 5.01%, is in the weekly's world file.
+
+Limits to state in the report:
+
+- FRED carries only about 10 years of the S&P 500 and the Dow, so long histories come from Shiller.
+- FRED's ICE high-yield and corporate spreads start in December 2023 (three years, a licence limit).
+- The December 2026 value of every daily series is a partial month. The JSON records the last daily date.
+- NY Fed recession probabilities after October 2026 are the model's forward readings, 12 months ahead of each spread.
+- EIA values from November 2026 on are forecasts.
+- French industries follow Fama and French definitions, not GICS.
+
+Readings worth noting (copied, not yet analysed): CAPE 38.33 for December 2026 (partial month). Damodaran's trailing ERP 3.97% at the start of December. ACM 10-year term premium 0.63% in November. NY Fed recession probability for October 2027 12.4%. GSCPI 1.08 in November. EIA's November STEO puts Brent at $75 in December 2027.
+
+## 3. Data still to collect
 
 | Data | Source | Use |
 | --- | --- | --- |
-| US macro, yields, inflation, jobs, credit spreads | FRED | Fed, rates and recession sections |
-| S&P composite since 1871, earnings, CAPE | Robert Shiller, Yale (`ie_data.xls`) | Valuation base rates and long return distributions |
-| US industry returns since 1926 | Kenneth French Data Library (industry portfolios) | Sector base rates. Not GICS, so this must be stated |
-| Equity risk premium, sector multiples | Aswath Damodaran, NYU | Valuation context |
-| Recession probability, ACM term premium | Federal Reserve Bank of New York | Recession and 10-year sections |
-| Monthly commodity prices since 1960 | World Bank Pink Sheet (`CMO-Historical-Data-Monthly.xlsx`) | Oil, coal, nickel, gold, copper |
-| Energy projections | EIA Short-Term Energy Outlook tables | Oil scenarios |
 | Global growth and inflation projections | IMF World Economic Outlook database | Global section |
-| Supply chain pressure | NY Fed GSCPI | Global section |
 | Indonesia | BI SEKI and JISDOR, BPS, Kemenkeu APBN 2027 | Indonesia section |
 | IHSG and IDX-IC history | IDX statistics files from the owner | IHSG and sector models. Waiting on the owner |
+| AI market data | WSTS, SIA, IEA Energy and AI, Census construction spending | AI section |
+| Robots, cyber crime | IFR World Robotics, FBI IC3 report | Frontier section |

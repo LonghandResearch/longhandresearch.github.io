@@ -1,0 +1,149 @@
+"""Freeze the public data used by the Outlook 2027 models.
+
+Reads the raw downloads (kept outside the repo) and writes one JSON file of
+monthly series, each with its source, URL and unit, so every model input can
+be traced and the build can be rerun.
+
+Usage (any Python with pandas, openpyxl and xlrd):
+    python -I scripts/outlook-2027-freeze-data.py <raw folder> outlook-2027/data/series-2026-12-07.json
+
+Rules: values are copied, never adjusted. Daily FRED series become month-end
+values (the last observation in each month). Missing markers become null.
+"""
+import json
+import sys
+import warnings
+from pathlib import Path
+
+import pandas as pd
+
+warnings.filterwarnings('ignore')
+RAW = Path(sys.argv[1])
+OUT = Path(sys.argv[2])
+READ_ON = '2026-12-07'
+
+
+def clean(v):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    if f != f or f in (-99.99, -999.0):
+        return None
+    return round(f, 6)
+
+
+def rows_of(series):
+    return [[k, clean(v)] for k, v in series.items() if clean(v) is not None]
+
+
+out = {'readOn': READ_ON, 'note': 'Monthly series copied from primary or institutional sources. Daily FRED series are month-end values.', 'series': {}}
+
+
+def put(key, source, url, unit, rows, **extra):
+    out['series'][key] = {'source': source, 'url': url, 'unit': unit, 'first': rows[0][0], 'last': rows[-1][0], 'count': len(rows), **extra, 'rows': rows}
+
+
+# FRED
+fred_units = {
+    'DGS10': '% 10-year Treasury', 'DGS2': '% 2-year Treasury', 'DGS3MO': '% 3-month Treasury',
+    'T10Y3M': 'percentage points', 'T10Y2Y': 'percentage points', 'DFEDTARU': '% upper target', 'DFEDTARL': '% lower target',
+    'FEDFUNDS': '% effective', 'CPIAUCSL': 'index 1982-84=100', 'CPILFESL': 'index 1982-84=100', 'PCEPI': 'index 2017=100',
+    'PCEPILFE': 'index 2017=100', 'UNRATE': '%', 'PAYEMS': 'thousands', 'GDPC1': 'billions of chained 2017 dollars, SAAR',
+    'BAMLH0A0HYM2': 'percentage points', 'BAMLC0A0CM': 'percentage points', 'VIXCLS': 'index', 'DTWEXBGS': 'index Jan 2006=100',
+    'SP500': 'index', 'NASDAQCOM': 'index', 'NASDAQ100': 'index', 'DJIA': 'index', 'DCOILBRENTEU': '$/bbl', 'DCOILWTICO': '$/bbl',
+    'GFDEBTN': 'millions of dollars', 'FYFSD': 'millions of dollars, fiscal year', 'USREC': '1 = NBER recession month',
+}
+for sid, unit in fred_units.items():
+    df = pd.read_csv(RAW / 'fred' / f'{sid}.csv')
+    df.columns = ['date', 'value']
+    df['date'] = pd.to_datetime(df['date'])
+    df['value'] = pd.to_numeric(df['value'], errors='coerce')
+    df = df.dropna().set_index('date')['value']
+    m = df.groupby(df.index.to_period('M')).last()
+    m.index = m.index.astype(str)
+    put(f'fred.{sid}', 'FRED, Federal Reserve Bank of St. Louis', f'https://fred.stlouisfed.org/series/{sid}', unit, rows_of(m),
+        lastDaily=str(df.index[-1].date()))
+
+# Shiller
+d = pd.read_excel(RAW / 'shiller_ie_data.xls', sheet_name='Data', header=None, skiprows=8)
+d = d[pd.to_numeric(d[0], errors='coerce').notna()]
+dates = d[0].map(lambda x: f'{int(x):04d}-{int(round((x - int(x)) * 100)):02d}')
+for col, key, unit in [(1, 'price', 'index'), (2, 'dividend', '$ per share, annualised'), (3, 'earnings', '$ per share, trailing 12 months'),
+                       (4, 'cpi', 'index'), (6, 'gs10', '% long rate'), (12, 'cape', 'ratio')]:
+    put(f'shiller.{key}', 'Robert J. Shiller, Yale, ie_data.xls', 'https://shillerdata.com/', unit, rows_of(pd.Series(d[col].values, index=dates.values)))
+
+# NY Fed recession probability (12 months ahead, from the 10-year less 3-month spread)
+r = pd.read_excel(RAW / 'nyfed_recession_allmonth.xls', header=0)
+r['m'] = pd.to_datetime(r['Date']).dt.to_period('M').astype(str)
+put('nyfed.recessionProbability', 'Federal Reserve Bank of New York, yield curve as a leading indicator', 'https://www.newyorkfed.org/research/capital_markets/ycfaq',
+    'probability of a recession 12 months ahead', rows_of(r.set_index('m')['Rec_prob']))
+put('nyfed.spread10y3m', 'Federal Reserve Bank of New York, yield curve as a leading indicator', 'https://www.newyorkfed.org/research/capital_markets/ycfaq',
+    'percentage points, bond-equivalent', rows_of(r.set_index('m')['Spread']))
+
+# ACM term premium
+a = pd.read_excel(RAW / 'ACMTermPremium.xls', sheet_name='ACM Monthly', header=0)
+a['m'] = pd.to_datetime(a['DATE'], format='%d-%b-%Y').dt.to_period('M').astype(str)
+for col, key, unit in [('ACMTP10', 'termPremium10y', '% 10-year term premium'), ('ACMY10', 'yield10y', '% 10-year fitted yield'),
+                       ('ACMRNY10', 'riskNeutral10y', '% 10-year risk-neutral yield')]:
+    put(f'nyfed.acm.{key}', 'Federal Reserve Bank of New York, ACM term premium', 'https://www.newyorkfed.org/research/data_indicators/term-premia-tabs', unit,
+        rows_of(a.set_index('m')[col]))
+
+# GSCPI
+g = pd.read_excel(RAW / 'gscpi_data.xlsx', sheet_name='GSCPI Monthly Data', header=None)
+g = g[pd.to_datetime(g[0], errors='coerce', format='mixed').notna()]
+g['m'] = pd.to_datetime(g[0], format='mixed').dt.to_period('M').astype(str)
+put('nyfed.gscpi', 'Federal Reserve Bank of New York, Global Supply Chain Pressure Index', 'https://www.newyorkfed.org/research/policy/gscpi',
+    'standard deviations from average', rows_of(g.set_index('m')[1]))
+
+# Damodaran implied equity risk premium
+e = pd.read_excel(RAW / 'damodaran_ERPbymonth.xlsx', sheet_name=0, header=0)
+e = e[pd.to_datetime(e['Start of month'], errors='coerce').notna()]
+e['m'] = pd.to_datetime(e['Start of month']).dt.to_period('M').astype(str)
+for col, key in [('ERP (T12m)', 'erpTrailing12m'), ('T.Bond Rate', 'tbond'), ('Expected Return', 'expectedReturn')]:
+    put(f'damodaran.{key}', 'Aswath Damodaran, NYU Stern, implied ERP by month', 'https://pages.stern.nyu.edu/~adamodar/',
+        'decimal, start of month', rows_of(e.set_index('m')[col]))
+
+# World Bank Pink Sheet
+w = pd.read_excel(RAW / 'CMO-Historical-Data-Monthly.xlsx', sheet_name='Monthly Prices', header=None)
+names, units = list(w.iloc[4]), list(w.iloc[5])
+body = w.iloc[6:]
+body = body[body[0].astype(str).str.match(r'^\d{4}M\d{2}$')]
+idx = body[0].map(lambda s: f'{s[:4]}-{s[5:]}')
+for name, key in [('Crude oil, Brent', 'brent'), ('Crude oil, WTI', 'wti'), ('Coal, Australian', 'coalAustralia'), ('Nickel', 'nickel'),
+                  ('Gold', 'gold'), ('Copper', 'copper'), ('Palm oil', 'palmOil'), ('Natural gas, Europe', 'gasEurope'), ('Iron ore, cfr spot', 'ironOre')]:
+    j = names.index(name)
+    put(f'worldbank.{key}', 'World Bank Commodity Price Data (Pink Sheet), monthly', 'https://www.worldbank.org/en/research/commodity-markets',
+        units[j], rows_of(pd.Series(body[j].values, index=idx.values)), label=name)
+
+# EIA STEO November 2026: Brent and WTI history and forecast
+t = pd.read_excel(RAW / 'STEO_m.xlsx', sheet_name='2tab', header=None)
+years, months = t.iloc[2].ffill(), t.iloc[3]
+cols = [c for c in range(2, t.shape[1]) if pd.notna(months[c]) and pd.notna(years[c])]
+mnum = {m: i + 1 for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
+for code, key in [('BREPUUS', 'brent'), ('WTIPUUS', 'wti')]:
+    row = t[t[0] == code].iloc[0]
+    s = pd.Series({f'{int(years[c])}-{mnum[str(months[c]).strip()]:02d}': row[c] for c in cols})
+    put(f'eia.steo.{key}', 'US EIA Short-Term Energy Outlook, November 2026, table 2', 'https://www.eia.gov/outlooks/steo/', '$/bbl', rows_of(s),
+        forecastFrom='2026-11', note='Values from November 2026 on are EIA forecasts')
+
+# Kenneth French 12 industry portfolios, value-weighted monthly returns
+lines = (RAW / 'french' / '12_Industry_Portfolios.csv').read_text(encoding='latin-1').splitlines()
+start = next(i for i, l in enumerate(lines) if 'Average Value Weighted Returns -- Monthly' in l)
+hdr = [h.strip() for h in lines[start + 1].split(',')]
+recs = []
+for l in lines[start + 2:]:
+    p = [x.strip() for x in l.split(',')]
+    if len(p) != len(hdr) or not p[0].isdigit() or len(p[0]) != 6:
+        break
+    recs.append(p)
+for j, ind in enumerate(hdr[1:], start=1):
+    s = pd.Series({f'{r[0][:4]}-{r[0][4:]}': r[j] for r in recs})
+    put(f'french.vw.{ind}', 'Kenneth R. French Data Library, 12 industry portfolios (CRSP), value-weighted', 'https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html',
+        '% monthly return', rows_of(s), note='Fama-French industry definitions, not GICS')
+
+OUT.parent.mkdir(parents=True, exist_ok=True)
+OUT.write_text(json.dumps(out, separators=(',', ':')), encoding='utf-8')
+for k, v in out['series'].items():
+    print(f"{k:34s} {v['first']} to {v['last']}  n={v['count']}  last={v['rows'][-1][1]}")
+print('series', len(out['series']), 'bytes', OUT.stat().st_size)
