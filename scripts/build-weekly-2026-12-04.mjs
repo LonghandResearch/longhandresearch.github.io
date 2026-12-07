@@ -101,6 +101,25 @@ const usSectors = Object.keys(fundName).map((f) => ({ name: fundName[f], fund: f
 const usIdx = { 'S&P 500': sp, 'Nasdaq Composite': fred.NASDAQCOM, 'Nasdaq 100': fred.NASDAQ100, 'Dow Jones Industrial Average': fred.DJIA };
 const usWeek = Object.fromEntries(Object.entries(usIdx).map(([k, v]) => [k, { from: v[0], to: v[5], week: r(pct(v[0], v[5]), 2), friday: r(pct(v[4], v[5]), 2) }]));
 
+// Wall Street day tickets: closes and changes from FRED and the 4 December close, the 10-year from the Treasury curve
+// (Friday's row read from the Treasury's HTML table before it reached the CSV). The notes come from the AP market stories, with stock moves from the office closes.
+const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const usNotes = {
+  '2026-11-30': 'Chip and storage stocks led. Broadcom +3.8%, Micron +6.7%. More S&P 500 stocks fell than rose',
+  '2026-12-01': 'Nvidia +2.7% as Jensen Huang faced House committees. Strong factory and job openings data and a jump in oil lifted the 10-year above 5%',
+  '2026-12-02': 'Nvidia −3.2% after lawmakers called Huang evasive. Most stocks rose and the Dow gained 321.99 points',
+  '2026-12-03': 'An NSA warning on AI and encryption sent bitcoin below $52,000. Cybersecurity stocks jumped',
+  '2026-12-04': 'Nvidia −7.8% on reports of a delayed quarterly filing and of OpenAI missing revenue targets. Broadcom −7.8%, AMD −8%. Payrolls fell 6,000 and the 10-year eased to 5.01%',
+};
+const curve = world.treasury.yieldCurve.rows;
+const usDays = fd.slice(1).map((d, j) => {
+  const i = j + 1, y = curve[d];
+  if (y && fred.DGS10[i] != null && y['10Y'] !== fred.DGS10[i]) throw new Error(`10-year on ${d}: Treasury ${y['10Y']} against FRED ${fred.DGS10[i]}`);
+  return { date: d, label: label(d), weekday: weekdays[new Date(`${d}T00:00:00Z`).getUTCDay()], sp: sp[i], spPct: r(pct(sp[i - 1], sp[i]), 2), nasdaqPct: r(pct(fred.NASDAQCOM[i - 1], fred.NASDAQCOM[i]), 2), dowPct: r(pct(fred.DJIA[i - 1], fred.DJIA[i]), 2), y10: y ? y['10Y'] : null, note: usNotes[d] };
+});
+const megaName = { GOOGL: 'Alphabet', TSLA: 'Tesla', AVGO: 'Broadcom', AMZN: 'Amazon', META: 'Meta', AAPL: 'Apple', NVDA: 'Nvidia', MSFT: 'Microsoft' };
+const usMega = Object.keys(megaName).map((t) => ({ name: megaName[t], ticker: t, weekly: r(pct(lo[t]['2026-11-27'], lo[t]['2026-12-04']), 2) })).sort((a, b) => b.weekly - a.weekly);
+
 const sankey = {
   unit: 'Rp tn', columns: ['Seller', 'Who traded with whom', 'Buyer'], measure: 'Value traded',
   description: "Ribbons show the week's trading value, from the seller's side, through the type of pair, to the buyer's side.",
@@ -157,6 +176,7 @@ const edition = JSON.parse(readFileSync(p, 'utf8'));
 edition.observations = {
   closes, foreignFlow, jisdor, days, bridge, movers, minerRows, sectors, globalWeek, usCloses, usSectors, sankey,
   units: { note: 'IHSG members on 4 December: ticker, IHSG points over the week, price change from 27 November, estimated foreign net in Rp bn', rows },
+  usDays, usMega,
 };
 writeFileSync(p, JSON.stringify(edition, null, 1) + '\n');
 console.log(`closes ${closes.length}, days ${days.length}, units ${rows.length}, bridge ${bridge.steps.length} steps, global ${globalWeek.length}, US sectors ${usSectors.length}`);

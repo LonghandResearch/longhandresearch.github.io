@@ -1,7 +1,8 @@
 /* Tape edition style for the shared weekly renderer ("style": "tape").
    A ticker-tape and ledger look for the weekly, drawn in crayon. It builds on the monthly style ("uses": ["monthly"]): the
    monthly's charts are reused as they are, told to speak of a week, and restyled by tape.css. It adds three
-   blocks of its own: dayTape (one perforated ticket per trading day), checkStamp (last week's call, stamped)
+   blocks of its own: dayTape (one perforated ticket per trading day), marketTape (the same tickets for another
+   market, such as Wall Street), checkStamp (last week's call, stamped)
    and callBoard (the week's call with the readings behind it). It never supplies market facts: every value
    comes from the edition's observations or the block's own text. */
 (function () {
@@ -38,6 +39,26 @@
     return `<figure class="research-figure tp-tape-fig"><figcaption><span class="figure-label">${esc(block.label || 'DATA')}</span><h3>${esc(block.title || '')}</h3></figcaption><ol class="tp-tape">${tickets}</ol><p class="tp-tape-scale"><span>Week low ${fmt(lo, 3)}</span><span>Week high ${fmt(hi, 3)}</span></p>${block.note ? `<p class="figure-note">${esc(block.note)}</p>` : ''}${table}</figure>`;
   }
 
+  // The same tickets for a market without IDX's daily tables (Wall Street): the headline index's close and change,
+  // a notch for where that close sat among the week's closes, the other readings named by block.fields, and the
+  // day's driver in the edition's words. A missing reading prints "n/a", never a guess.
+  function marketTape(block, data) {
+    const rows = data.observations[block.rows], h = block.head, fields = block.fields || [];
+    const closes = rows.map((r) => r[h.key]), lo = Math.min(...closes), hi = Math.max(...closes), span = hi - lo || 1;
+    const at = (v) => ((v - lo) / span) * 100;
+    const show = (r, f) => (Number.isFinite(r[f.key]) ? (f.signed ? pct(r[f.key], f.dp ?? 2) : `${fmt(r[f.key], f.dp ?? 2)}${f.unit || ''}`) : 'n/a');
+    const tickets = rows.map((r, i) => `<li class="tp-ticket ${tone(r[h.change])}" style="--i:${i}">
+      <p class="tp-ticket-day"><span>${esc(r.weekday.slice(0, 3))}</span><time datetime="${esc(r.date)}">${esc(r.label)}</time></p>
+      <p class="tp-ticket-close"><small class="tp-ticket-index">${esc(h.label)}</small>${fmt(r[h.key], h.dp ?? 2)}</p>
+      <p class="tp-ticket-chg">${pct(r[h.change])}</p>
+      <div class="tp-range is-level" role="img" aria-label="${esc(h.label)} close ${fmt(r[h.key], h.dp ?? 2)}, between the week's lowest close ${fmt(lo, h.dp ?? 2)} and highest ${fmt(hi, h.dp ?? 2)}"><span class="tp-range-close" style="left:${at(r[h.key]).toFixed(2)}%"></span></div>
+      <dl class="tp-ticket-rows">${fields.map((f) => `<div><dt>${esc(f.label)}</dt><dd class="${f.signed && Number.isFinite(r[f.key]) ? tone(r[f.key]) : ''}">${show(r, f)}</dd></div>`).join('')}</dl>
+      ${r.note ? `<p class="tp-ticket-note">${esc(r.note)}</p>` : ''}</li>`).join('');
+    const table = detail(['Day', h.label, 'Change', ...fields.map((f) => f.label), 'What moved it'],
+      rows.map((r) => [`${r.weekday} ${r.label}`, fmt(r[h.key], h.dp ?? 2), pct(r[h.change]), ...fields.map((f) => show(r, f)), r.note || '']));
+    return `<figure class="research-figure tp-tape-fig"><figcaption><span class="figure-label">${esc(block.label || 'DATA')}</span><h3>${esc(block.title || '')}</h3></figcaption><ol class="tp-tape">${tickets}</ol><p class="tp-tape-scale"><span>Lowest close ${fmt(lo, h.dp ?? 2)}</span><span>Highest close ${fmt(hi, h.dp ?? 2)}</span></p>${block.note ? `<p class="figure-note">${esc(block.note)}</p>` : ''}${table}</figure>`;
+  }
+
   // Last week's call, checked: a rubber stamp with the old call and the verdict, then each signpost with a
   // small stamp of its own. The statuses are the edition's words, never computed here.
   const STATUS = { met: 'Met', missed: 'Missed', partly: 'Partly' };
@@ -58,7 +79,7 @@
 
   // The monthly blocks, each told it is drawing a week.
   const reused = ['unitScrolly', 'marketScrolly', 'marketBoard', 'explorer', 'monthCloses', 'monthFlows', 'monthBars', 'sectorCards', 'bigFigure', 'pointBridge'];
-  const blocks = { dayTape, checkStamp, callBoard };
+  const blocks = { dayTape, marketTape, checkStamp, callBoard };
   reused.forEach((name) => { blocks[name] = (block, data) => monthly().blocks[name]({ period: 'week', ...block }, data); });
 
   function validate(data, requireField) {
@@ -67,6 +88,10 @@
     for (const b of all.filter((x) => x.type === 'dayTape')) {
       const r = o[b.rows || 'days'];
       requireField(Array.isArray(r) && r.length >= 1 && r.every((d) => d.date && d.label && d.weekday && ['close', 'changePct', 'high', 'low', 'netBn', 'valueTn', 'jisdor'].every((k) => Number.isFinite(d[k])) && d.low <= d.close && d.close <= d.high), 'Day tickets are incomplete.');
+    }
+    for (const b of all.filter((x) => x.type === 'marketTape')) {
+      const r = o[b.rows], h = b.head || {};
+      requireField(/^[a-zA-Z]+$/.test(b.rows || '') && h.key && h.change && h.label && Array.isArray(r) && r.length >= 1 && r.every((d) => d.date && d.label && d.weekday && Number.isFinite(d[h.key]) && Number.isFinite(d[h.change])) && (b.fields || []).every((f) => f.key && f.label), 'Market tickets are incomplete.');
     }
     for (const b of all.filter((x) => x.type === 'checkStamp')) requireField(b.previous && b.verdict && b.text && Array.isArray(b.signposts) && b.signposts.length && b.signposts.every((s) => s.name && s.wanted && s.happened && STATUS[s.status]), 'The call check is incomplete.');
     for (const b of all.filter((x) => x.type === 'callBoard')) requireField(b.call && b.confidence && b.text && Array.isArray(b.signals) && b.signals.length && b.signals.every((s) => s.name && s.reading && ARROW[s.tone]), 'The call board is incomplete.');
