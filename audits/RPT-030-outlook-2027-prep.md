@@ -131,7 +131,7 @@ Checks run:
 
 The APBN 2027 macro assumptions are now verified, see 2.3.
 
-### 2.3 Facts added on 7 and 8 December (58, now 114 in all)
+### 2.3 Facts added on 7 and 8 December (63, now 119 in all)
 
 | Source | Published | What was taken |
 | --- | --- | --- |
@@ -141,13 +141,15 @@ The APBN 2027 macro assumptions are now verified, see 2.3.
 | INSG October 2026 meetings | 13 October 2026 | Primary nickel production 3.868Mt (2026) and 4.071Mt (2027), usage 3.849Mt and 4.002Mt, surpluses of 299kt (2025), 19kt (2026) and 70kt (2027) |
 | WGC Gold Demand Trends Q3 2026 | November 2026 | Demand 1,369t, central banks 321t (675t year to date), ETFs +211t, jewellery 313t, mine output 1,071t, LBMA average $4,262/oz |
 | ICSG Copper Market Forecast 2026/2027 (Internet Archive copy of 15 October, because icsg.org refused connections) | 14 October 2026 | Mine growth 1.3% (2026) and 3.1% (2027), refined output 0.4% and 3.4%, usage 1.5% and 2.5%, China 59% of usage, refined surplus 104,000t (2026) and 368,000t (2027) |
+| BSSN news releases (SUSEC 2026, Indonesia 4.0 Conference) | 13 and 14 October 2026 | About 5.2bn traffic anomalies from January to mid-November 2025, 182 a second, 94% malware, monitoring reaches under 10% of traffic. A 5.5bn "landscape 2026" figure whose year the release does not state |
+| OJK RDK releases for October 2026 and December 2025 | 5 Nov 2026, 9 Jan 2026 | IASC 737,686 reports and Rp967.5bn blocked to 28 October 2026 (above the Rp950.98bn given for 30 November, unexplained). Reported losses Rp9tn to 23 December 2025 |
 | OJK siaran pers on anti-scam cooperation | 3 December 2026 | IASC to 30 November 2026: 780,706 reports, 792,397 accounts blocked, Rp950.98bn frozen, Rp210.89bn returned. GASA survey estimates quoted by OJK (more than Rp100tn in Indonesia, $358bn a year worldwide), labelled as survey estimates |
 
-Checks run: the verify script now covers all 114 facts and found every one in its saved source. A planted wrong value (322t for 321t central bank buying) made it fail. A second pass confirmed each typed value appears in its `check` text. The verify script now decodes all HTML entities.
+Checks run: the verify script now covers all 119 facts and found every one in its saved source. A planted wrong value (322t for 321t central bank buying) made it fail. A second pass confirmed each typed value appears in its `check` text. The verify script now decodes all HTML entities.
 
 Not obtained from a primary source, so not in the facts file:
-- BSSN traffic anomalies for 2025. News reports give 5.2bn to 5.5bn, but no BSSN document could be found. The old Lanskap Keamanan Siber PDF links on bssn.go.id return 404.
-- Total scam losses reported to the IASC. News reports give Rp9.1tn (January 2026) and Rp9.3tn (May 2026). The OJK release read does not print a loss total.
+- The Lanskap Keamanan Siber Indonesia report itself. bssn.go.id moved its uploads, the old PDF links return 404 and the Internet Archive copies are blocked (403). BSSN figures come from two BSSN news releases instead, found through the site's sitemap.
+- A 2026 total of losses reported to the IASC. OJK's 2026 releases stopped printing it. The latest primary figure is Rp9tn to 23 December 2025. News reports of Rp9.1tn and Rp9.3tn were not traced to an OJK document.
 - LME stocks and prices. Not attempted. LME history sits behind a login. The World Bank Pink Sheet in the series file covers metal prices.
 - APBN 2027: read from Kemenkeu's own magazine, not the law text or the Nota Keuangan.
 

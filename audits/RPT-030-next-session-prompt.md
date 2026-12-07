@@ -15,8 +15,8 @@ Already done on the branch:
 Do next, in this order:
 1. Check whether the owner has put IDX history files (monthly statistics or Fact Books) under `C:\Users\user\OneDrive\Documents\Equity Research\` or Downloads. Never download IDX files by CLI.
 2. Collect what is still missing, from primary sources, and add it to the freeze script or the facts file:
-   - Done on 7 and 8 December (see prep notes 2.3): APBN 2027 macro assumptions, BPS GDP, SIA monthly sales, INSG nickel, ICSG copper (Internet Archive copy), WGC gold, OJK IASC. 114 facts verified.
-   - Still missing: a BSSN document for 2025 traffic anomalies, the IASC reported loss total, JISDOR daily if the SEKI monthly series is not enough
+   - Done on 7 and 8 December (see prep notes 2.3): APBN 2027 macro assumptions, BPS GDP, SIA monthly sales, INSG nickel, ICSG copper (Internet Archive copy), WGC gold, OJK IASC, BSSN anomalies. 119 facts verified.
+   - Still missing: the BSSN Lanskap report itself, a 2026 IASC reported loss total (OJK stopped printing it), JISDOR daily if the SEKI monthly series is not enough
 3. Build the models with standard documented methods only, each script in `scripts/`:
    - bootstrap of S&P return distributions conditioned on CAPE and the 10-year yield
    - CAPE regression on forward returns
