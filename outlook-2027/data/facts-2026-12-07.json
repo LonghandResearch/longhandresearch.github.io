@@ -100,6 +100,14 @@
    "url": "https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/OJK-Perkuat-Kerja-Sama-Internasional-Anti-Scam-Hadapi-Ancaman-Penipuan-Daring-Global.aspx",
    "published": "2026-12-03",
    "retrieved": "2026-12-08"
+  },
+  "icsg-oct-2026": {
+   "title": "ICSG press release, Copper Market Forecast 2026/2027",
+   "url": "https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/",
+   "archivedCopy": "https://web.archive.org/web/20261015110303/https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/?wpdmdl=9365&refresh=6acf881b31a461791985691",
+   "published": "2026-10-14",
+   "retrieved": "2026-12-08",
+   "note": "icsg.org refused connections on 7 and 8 December 2026. The PDF was taken from the Internet Archive capture of 15 October 2026. PDF metadata: created 2026-10-14."
   }
  },
  "facts": [
@@ -1060,10 +1068,90 @@
    "unit": "USD billion",
    "statement": "GASA Global State of Scams 2026, quoted by OJK. A survey estimate.",
    "check": "358 miliar dolar AS per tahun"
+  },
+  {
+   "key": "icsg.mine.growth2026",
+   "source": "icsg-oct-2026",
+   "period": "2026 forecast",
+   "value": 1.3,
+   "unit": "% y/y",
+   "statement": "World copper mine production growth, cut from 1.6% in April.",
+   "check": "World copper mine production is expected to increase by 1.3% in 2026"
+  },
+  {
+   "key": "icsg.mine.growth2027",
+   "source": "icsg-oct-2026",
+   "period": "2027 forecast",
+   "value": 3.1,
+   "unit": "% y/y",
+   "statement": "World copper mine production growth.",
+   "check": "with growth of about 3.1% forecast in 2027"
+  },
+  {
+   "key": "icsg.refined.growth2026",
+   "source": "icsg-oct-2026",
+   "period": "2026 forecast",
+   "value": 0.4,
+   "unit": "% y/y",
+   "statement": "World refined copper production growth.",
+   "check": "forecast to rise by about 0.4% in 2026 and 3.4% in 2027"
+  },
+  {
+   "key": "icsg.refined.growth2027",
+   "source": "icsg-oct-2026",
+   "period": "2027 forecast",
+   "value": 3.4,
+   "unit": "% y/y",
+   "statement": "World refined copper production growth.",
+   "check": "forecast to rise by about 0.4% in 2026 and 3.4% in 2027"
+  },
+  {
+   "key": "icsg.usage.growth2026",
+   "source": "icsg-oct-2026",
+   "period": "2026 forecast",
+   "value": 1.5,
+   "unit": "% y/y",
+   "statement": "World apparent refined copper usage growth.",
+   "check": "increase by about 1.5% in 2026 and 2.5% in 2027"
+  },
+  {
+   "key": "icsg.usage.growth2027",
+   "source": "icsg-oct-2026",
+   "period": "2027 forecast",
+   "value": 2.5,
+   "unit": "% y/y",
+   "statement": "World apparent refined copper usage growth.",
+   "check": "increase by about 1.5% in 2026 and 2.5% in 2027"
+  },
+  {
+   "key": "icsg.usage.chinaShare",
+   "source": "icsg-oct-2026",
+   "period": "2026",
+   "value": 59,
+   "unit": "% of world",
+   "statement": "China share of world refined copper usage.",
+   "check": "China’s share of world refined copper usage is currently 59%"
+  },
+  {
+   "key": "icsg.balance.2026",
+   "source": "icsg-oct-2026",
+   "period": "2026 forecast",
+   "value": 104000,
+   "unit": "tonnes surplus",
+   "statement": "Refined copper surplus, up from 96,000t in April. China demand is apparent, ignoring unreported stocks.",
+   "check": "surplus of about 104,000 tonnes for 2026"
+  },
+  {
+   "key": "icsg.balance.2027",
+   "source": "icsg-oct-2026",
+   "period": "2027 forecast",
+   "value": 368000,
+   "unit": "tonnes surplus",
+   "statement": "Refined copper surplus.",
+   "check": "368,000 tonnes for 2027"
   }
  ],
  "notVerified": [
-  "ICSG copper balance (October 2026: refined surplus of about 104kt in 2026 and 368kt in 2027) is known only from news reports. icsg.org refused connections on 7-8 December 2026, from the command line and from Chrome. Not used until the ICSG release itself is read.",
   "BSSN traffic anomaly counts for 2025 (about 5.2bn to 5.5bn in news reports) are not from a BSSN document. The Lanskap Keamanan Siber page and PDF could not be found on bssn.go.id. Not used.",
   "Total scam losses reported to the IASC (Rp9.1tn by January 2026, Rp9.3tn by May 2026 in news reports) were not in the OJK release that was read.",
   "APBN 2027 macro assumptions were read from Media Keuangan, the Kemenkeu magazine, not from the law text or the Nota Keuangan."

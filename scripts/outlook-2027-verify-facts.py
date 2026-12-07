@@ -27,6 +27,7 @@ FILES = {
     'insg-oct-2026': 'insg_press_oct2026.pdf',
     'wgc-gdt-q3-2026': 'wgc_gdt_q3_2026.pdf',
     'ojk-iasc-2026-12-03': 'ojk_antiscam_intl.html',
+    'icsg-oct-2026': 'icsg_forecast_2026-10-14.pdf',
 }
 
 def text_of(path):
