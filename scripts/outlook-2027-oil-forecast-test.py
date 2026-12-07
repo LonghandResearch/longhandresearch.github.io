@@ -115,7 +115,10 @@ def current(commodity, key, fred_key, res):
     latest_m, latest = real.index[-1], float(real.iloc[-1])
     er = res['byHorizon']['Avg']['_errRw']
     rlo, rhi = np.percentile(er, [10, 90])
-    return {'release': 'November 2026', 'lastActualMonth': str(fc_from - 1), 'lastActual': float(last_actual),
+    hist = real.loc['2022-01':]
+    chart = {'actual': [[str(k), round(float(v), 2)] for k, v in hist.items()],
+             'eiaPath': [[str(k), round(float(v), 2)] for k, v in path.items()]}
+    return {'chart': chart, 'release': 'November 2026', 'lastActualMonth': str(fc_from - 1), 'lastActual': float(last_actual),
             'eia2027Average': avg, 'eiaForecastForLatestMonth': float(path.get(latest_m, np.nan)),
             'latestCompleteMonth': str(latest_m), 'latestCompleteMonthActual': latest,
             'noChangeFromLatestMonth': latest,

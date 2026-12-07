@@ -90,6 +90,14 @@ def main():
         'current': {'spreadMonth': str(t_now), 'spread': x_now.iloc[-1], 'targetMonth': str(t_now + H),
                     'probability': p_now, 'nyfedPublishedForTarget': nyfed.get(t_now + H)},
     }
+    # Monthly chart series dated at the target month: recursive out-of-sample probability,
+    # the New York Fed's published probability, our full-sample fit and the NBER indicator.
+    oos_t = pd.Series(oos['p'].values, index=oos.index + H)
+    months = pd.period_range(OOS_START + H, max(ours.index.max(), nyfed.index.max()), freq='M')
+    def r(v):
+        return None if v is None or pd.isna(v) else round(float(v), 4)
+    out['chart'] = {'fields': ['month', 'oosProbability', 'nyfedPublished', 'fullSampleFit', 'nberRecession'],
+                    'rows': [[str(m), r(oos_t.get(m)), r(nyfed.get(m)), r(ours.get(m)), (None if pd.isna(rec.get(m, np.nan)) else int(rec.get(m)))] for m in months]}
     path = L.write('recession-probit', out)
     print('fit', round(a, 3), round(b, 3), 'pseudoR2', round(fit.prsquared, 3))
     print('vs NYFed mean gap', round(gap.mean(), 4), 'corr', round(out['checkAgainstNYFed']['correlation'], 4))

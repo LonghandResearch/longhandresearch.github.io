@@ -65,7 +65,13 @@ def run(h):
     # How unusual is today's CAPE in the history used?
     pct_rank = (df['cape'].dropna() < cape_now.iloc[-1]).mean()
 
+    chart = None
+    if h == 120:
+        # every month's CAPE and the real return over the following ten years, for the scatter
+        chart = {'points': [[str(t), round(float(np.exp(x)), 2), round(float(y), 4)] for t, x, y in zip(pairs.index, pairs['x'], pairs['y'])],
+                 'fields': ['month', 'cape', 'annualRealReturnNext10y']}
     return {
+        'chart': chart,
         'horizonMonths': h,
         'sample': [str(pairs.index[0]), str(pairs.index[-1])],
         'n': int(len(pairs)),

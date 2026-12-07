@@ -66,3 +66,25 @@ opener. It builds on `monthly` (`uses: ['monthly']`): the monthly's blocks are r
   mixed or down. Disagreement shows beside the call and lowers the stated confidence.
 - A competing-explanations table whose last column is headed `Fits?` gets its verdicts drawn as
   small stamps. The words stay the same.
+
+## Standalone pages
+
+### ranges (Outlook 2027, `outlook-2027.html`)
+
+A chart book read in ranges. The Outlook is its own page, not a weekly edition, so the style lives
+in `assets/css/outlook-2027.css` (scoped under `.page-outlook27`) and its charts in
+`assets/js/outlook-2027/charts.js` (a small SVG kit with no dependencies) and `page.js`.
+
+- Cool white paper (`#f7f7f4`, dark `#111418`), one ink and hairline rules. Oxblood (`--o-call`) is
+  kept for Longhand's own call and nothing else.
+- Every forecast is a bar from the 10th to the 90th percentile with a notch at the median. The
+  opener's board puts the four US indices, the IHSG, the rupiah and Brent on one percent scale.
+- Type: Instrument Serif for display, Literata for text, IBM Plex Sans Condensed for labels and
+  numbers. None of them is used elsewhere on the site.
+- Layout: a numbered rail of ten sections beside the text, exhibits numbered in order, each with a
+  "Show the numbers" table and a link to its model file.
+- Charts read the frozen model files in `outlook-2027/data/models/`, redraw when their width changes
+  and when the theme changes, and carry a hover tooltip. On a phone the oil accuracy chart moves its
+  row names above each track and the range bars carry their values above the bar.
+- Series colours are the `--viz-*` slots, validated with the dataviz palette script in light and
+  dark. Motion runs only when the reader has not asked for reduced motion.

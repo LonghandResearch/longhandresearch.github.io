@@ -83,6 +83,8 @@ def responses(res, shock, targets, repl=2000):
         out[t] = {
             'impact': float(irf.orth_irfs[0, i, j]),
             'cum12': float(cum[H, i, j]), 'cum12Band90': [float(lo[H, i, j]), float(hi[H, i, j])],
+            'path': [round(float(v), 4) for v in cum[:, i, j]],
+            'pathLo': [round(float(v), 4) for v in lo[:, i, j]], 'pathHi': [round(float(v), 4) for v in hi[:, i, j]],
         }
     out['shockSize'] = float(np.sqrt(res.sigma_u.loc[shock, shock]))
     return out

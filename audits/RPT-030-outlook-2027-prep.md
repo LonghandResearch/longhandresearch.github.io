@@ -277,3 +277,20 @@ Current: the November 2026 STEO puts Brent at an average $86.0 in 2027 and WTI a
 - A World Bank forecast test for coal, nickel, palm oil, gold and copper. The forecasts sit in one PDF or workbook per edition, twice a year (for example `CMO-October-2025-Forecasts.pdf` on thedocs.worldbank.org), with a different address for each edition. That gives at most about 18 vintages since 2017, so any test will be weak. Next installment, if the owner wants it.
 - Futures as a benchmark. No futures history in the frozen data.
 
+
+## 5. Design installment, 8 December
+
+The page `outlook-2027.html` is built in the "ranges" style (see `docs/edition-styles.md`). It draws
+eight exhibits straight from the model files: CAPE against ten-year returns with the out-of-sample
+test by era, the S&P 500 bootstrap, the recession probit against the New York Fed, the GARCH table,
+the VAR responses of the IHSG and the rupiah, the VAR out-of-sample test, Brent with the EIA path and
+no change, and the EIA accuracy ratios. The model scripts gained chart exports only. Their results
+were compared with the committed files after removing the chart keys, and nothing else changed.
+
+The text on the page is a draft built from the results above. It will be rewritten in the copy
+installment. Sections for the scorecard, Indonesia, AI, other commodities, sectors and scenarios are
+placeholders. No cover yet: the cover is to be discussed with the owner first.
+
+Checked: copy lint clean, `node --check` on both scripts, `check-site.mjs` passes, 179 tests pass,
+no console errors, desktop dark and light, phone width (375 px) with no horizontal scroll, hover
+tooltips. Not checked: a real phone, print, or a screen reader.

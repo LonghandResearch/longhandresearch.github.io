@@ -1,0 +1,501 @@
+/* Longhand Outlook 2027: draws the exhibits from the frozen model files.
+   Every value on screen is read from outlook-2027/data/models/*.json. Nothing is typed in. */
+(function () {
+  'use strict';
+  const C = window.OutlookCharts;
+  const { el, text, num, pct, signed, linear, logScale, ticks, extent, path, bar, tooltip, row, mount, svgIn, table, xAxis, yAxis } = C;
+  const BASE = 'outlook-2027/data/models/';
+  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission'];
+  const css = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
+  const q = (sel) => document.querySelector(sel);
+  const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const monthName = (p) => new Date(p + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const monthLong = (p) => new Date(p + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' });
+  const monthIndex = (p) => { const [y, m] = p.split('-').map(Number); return y * 12 + (m - 1); };
+  const narrow = (w) => w < 560;
+
+  /* ---------- The range board ---------- */
+  function boardRows(m) {
+    const g = m['garch-ranges'].results;
+    const rows = [];
+    const add = (key, label, sub, digits) => {
+      const r = g[key], h = r.next12mHistVariance, last = h.lastLevel;
+      rows.push({
+        label, sub, digits, last,
+        lo: h.level.p10 / last - 1, q1: h.level.p25 / last - 1, med: h.level.p50 / last - 1, q3: h.level.p75 / last - 1, hi: h.level.p90 / last - 1,
+        levels: [h.level.p10, h.level.p50, h.level.p90],
+        method: 'Past year of volatility, twelve months ahead',
+      });
+    };
+    add('fred.SP500', 'S&P 500', `${num(g['fred.SP500'].next12mHistVariance.lastLevel, 2)} on ${fmtDate(g['fred.SP500'].lastDate)}`, 0);
+    add('fred.NASDAQCOM', 'Nasdaq Composite', `${num(g['fred.NASDAQCOM'].next12mHistVariance.lastLevel, 2)} on ${fmtDate(g['fred.NASDAQCOM'].lastDate)}`, 0);
+    add('fred.NASDAQ100', 'Nasdaq 100', `${num(g['fred.NASDAQ100'].next12mHistVariance.lastLevel, 2)} on ${fmtDate(g['fred.NASDAQ100'].lastDate)}`, 0);
+    add('fred.DJIA', 'Dow Jones', `${num(g['fred.DJIA'].next12mHistVariance.lastLevel, 2)} on ${fmtDate(g['fred.DJIA'].lastDate)}`, 0);
+    add('ihsg', 'IHSG', `${num(g.ihsg.next12mHistVariance.lastLevel, 2)} at end ${monthLong(g.ihsg.lastMonth)}`, 0);
+    add('usdidr', 'Rupiah per dollar', `${num(g.usdidr.next12mHistVariance.lastLevel, 0)} at end ${monthLong(g.usdidr.lastMonth)}, up means weaker`, 0);
+    const b = m['oil-forecast-test'].results.brent.current;
+    const base = b.latestCompleteMonthActual;
+    rows.push({
+      label: 'Brent, 2027 average', sub: `$${num(base, 2)} in ${monthLong(b.latestCompleteMonth)}`, digits: 1, last: base,
+      lo: b.band10to90_fromPastAvgErrors[0] / base - 1, med: b.eia2027Average / base - 1, hi: b.band10to90_fromPastAvgErrors[1] / base - 1,
+      levels: [b.band10to90_fromPastAvgErrors[0], b.eia2027Average, b.band10to90_fromPastAvgErrors[1]],
+      method: `EIA path from the ${b.release} outlook, band from EIA's past errors`, prefix: '$',
+    });
+    return rows;
+  }
+
+  function drawBoard(container, rows) {
+    container.classList.add('animate');
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const labelW = sm ? 0 : Math.min(230, w * 0.24);
+      const valW = sm ? 0 : Math.min(190, w * 0.2);
+      const rowH = sm ? 74 : 54, top = 30, h = top + rows.length * rowH + 12;
+      const svg = svgIn(container, w, h, 'Twelve month ranges for US indices, the IHSG, the rupiah and Brent');
+      const all = rows.flatMap((r) => [r.lo, r.hi]);
+      const [lo0, hi0] = extent(all, 0.06);
+      const lo = Math.min(lo0, -0.05), hi = Math.max(hi0, 0.05);
+      const x = linear(lo, hi, labelW + 8, w - valW - (sm ? 0 : 20));
+      const tv = ticks(lo, hi, sm ? 4 : 8);
+      const g = el('g', {}, svg);
+      tv.forEach((v) => {
+        el('line', { x1: x(v), x2: x(v), y1: top - 6, y2: h - 8, class: v === 0 ? 'rng-zero' : 'rng-track' }, g);
+        text(g, x(v), top - 12, v === 0 ? '0' : signed(v * 100, 0, '%'), { 'text-anchor': 'middle', class: v === 0 ? 'strong' : '' });
+      });
+      if (!sm) {
+        ['10th', 'Median', '90th'].forEach((t, i) => text(g, w - valW + 8 + i * (valW / 3) + valW / 6, top - 12, t, { 'text-anchor': 'middle' }));
+      }
+      rows.forEach((r, i) => {
+        const y0 = top + i * rowH;
+        const gr = el('g', { class: 'rng-row', style: `--i:${i}` }, g);
+        el('line', { x1: 0, x2: w, y1: y0 + rowH, y2: y0 + rowH, class: 'rng-track' }, gr);
+        const by = sm ? y0 + 40 : y0 + rowH / 2 - 7, bh = 14;
+        if (sm) {
+          text(gr, 0, y0 + 18, r.label, { class: 'rng-label' });
+          text(gr, 0, y0 + 34, r.sub, { class: 'rng-sub' });
+        } else {
+          text(gr, 0, y0 + rowH / 2 - 2, r.label, { class: 'rng-label' });
+          text(gr, 0, y0 + rowH / 2 + 15, r.sub, { class: 'rng-sub' });
+        }
+        const origin = ((x(r.med) - x(r.lo)) / Math.max(1, x(r.hi) - x(r.lo))) * 100;
+        el('rect', { x: x(r.lo), y: by, width: x(r.hi) - x(r.lo), height: bh, rx: 4, class: 'rng-bar', style: `--o-origin:${origin}%` }, gr);
+        if (r.q1 !== undefined) {
+          el('rect', { x: x(r.q1), y: by, width: x(r.q3) - x(r.q1), height: bh, rx: 3, class: 'rng-core', style: `--o-origin:${((x(r.med) - x(r.q1)) / Math.max(1, x(r.q3) - x(r.q1))) * 100}%` }, gr);
+        }
+        el('line', { x1: x(r.med), x2: x(r.med), y1: by - 5, y2: by + bh + 5, class: 'rng-med' }, gr);
+        if (sm) {
+          text(gr, x(r.lo) - 4, by + 11, signed(r.lo * 100, 0, '%'), { class: 'rng-val', 'text-anchor': 'end' });
+          text(gr, x(r.hi) + 4, by + 11, signed(r.hi * 100, 0, '%'), { class: 'rng-val' });
+        } else {
+          const p = r.prefix || '';
+          r.levels.forEach((v, j) => text(gr, w - valW + 8 + j * (valW / 3) + valW / 6, y0 + rowH / 2 + 5, p + num(v, r.digits), { 'text-anchor': 'middle', class: 'rng-val' + (j === 1 ? ' med' : '') }));
+        }
+        const hit = el('rect', { x: 0, y: y0, width: w, height: rowH, class: 'hit' }, gr);
+        const html = `<b>${r.label}</b>${row('10th percentile', (r.prefix || '') + num(r.levels[0], r.digits) + ` (${signed(r.lo * 100, 1, '%')})`)}${row('Median', (r.prefix || '') + num(r.levels[1], r.digits) + ` (${signed(r.med * 100, 1, '%')})`)}${row('90th percentile', (r.prefix || '') + num(r.levels[2], r.digits) + ` (${signed(r.hi * 100, 1, '%')})`)}<div class="row"><span>${r.method}</span><span></span></div>`;
+        hit.addEventListener('pointermove', (e) => { const b = container.getBoundingClientRect(); tip.show(html, e.clientX - b.left, e.clientY - b.top); });
+        hit.addEventListener('pointerleave', tip.hide);
+      });
+    });
+    table(q('[data-table="board"]'), ['Series', 'Latest', '10th percentile', 'Median', '90th percentile', 'Method'],
+      rows.map((r) => [r.label, (r.prefix || '') + num(r.last, 2), (r.prefix || '') + num(r.levels[0], r.digits), (r.prefix || '') + num(r.levels[1], r.digits), (r.prefix || '') + num(r.levels[2], r.digits), r.method]));
+  }
+
+  /* ---------- Key figures ---------- */
+  function drawFigures(container, m) {
+    const p = m['recession-probit'].current, b = m['sp-bootstrap'].forecastNext12m.unconditional;
+    const v = m['var-transmission'].main.passThrough12m, o = m['oil-forecast-test'].results.brent.byHorizon['12'];
+    const figs = [
+      [pct(p.probability, 1), `Chance of a US recession by ${monthName(p.targetMonth)} from the yield curve. The New York Fed's own model says ${pct(p.nyfedPublishedForTarget, 1)}.`],
+      [pct(b.probLoss, 0), 'Chance the S&P 500 is lower in twelve months, drawn from its own history.'],
+      [num(v.ihsg, 2), 'Typical IHSG move for each 1% move in the Nasdaq over a year, in the same direction.'],
+      [num(o.rmsePctEIA, 1) + '%', 'Typical error of an EIA Brent forecast one year out. Assuming no change did as well.'],
+    ];
+    container.replaceChildren(...figs.map(([n, t]) => { const d = document.createElement('div'); d.className = 'o-fig'; d.innerHTML = `<strong>${n}</strong><span>${t}</span>`; return d; }));
+  }
+
+  /* ---------- CAPE ---------- */
+  function drawCape(container, model) {
+    const r = model.results['120m'];
+    const pts = r.chart.points.map(([mo, cape, ret]) => ({ mo, cape, ret, late: monthIndex(mo) >= monthIndex('2000-01') }));
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const h = Math.round(Math.min(440, Math.max(300, w * 0.62)));
+      const L = 46, R = narrow(w) ? 70 : 92, T = 14, B = 34;
+      const svg = svgIn(container, w, h, 'Scatter of CAPE against the next ten years of real returns');
+      const capeNow = r.current.cape;
+      const x = logScale(4.5, capeNow * 1.12, L, w - R);
+      const ys = extent(pts.map((p) => p.ret).concat(r.current.band10to90), 0.05);
+      const y = linear(ys[0], ys[1], h - B, T);
+      const g = el('g', {}, svg);
+      xAxis(g, x, [5, 10, 20, 40], T, h - B, (v) => String(v));
+      yAxis(g, y, ticks(ys[0], ys[1], 5), L, w - R, (v) => pct(v, 0));
+      el('line', { x1: L, x2: w - R, y1: y(0), y2: y(0), class: 'ref' }, g);
+      const c3 = css('--viz-3'), c2 = css('--viz-2');
+      const dots = el('g', {}, g);
+      pts.forEach((p) => el('circle', { cx: x(p.cape), cy: y(p.ret), r: 2.3, fill: p.late ? c2 : c3, 'fill-opacity': 0.5 }, dots));
+      const a = r.inSample.intercept, s = r.inSample.slopeLogCape;
+      const fx = [5, capeNow * 1.12];
+      el('path', { d: path(fx.map((c) => [x(c), y(a + s * Math.log(c))])), class: 'line ink', stroke: css('--o-ink') }, g);
+      // today's CAPE, the model's forecast and its band
+      const xn = x(capeNow);
+      el('line', { x1: xn, x2: xn, y1: T, y2: h - B, class: 'ref' }, g);
+      el('rect', { x: xn - 6, y: y(r.current.band10to90[1]), width: 12, height: y(r.current.band10to90[0]) - y(r.current.band10to90[1]), rx: 4, class: 'rng-bar' }, g);
+      el('line', { x1: xn - 9, x2: xn + 9, y1: y(r.current.forecastAnnualRealReturn), y2: y(r.current.forecastAnnualRealReturn), class: 'rng-med' }, g);
+      const lx = xn - 10;
+      text(g, lx, T + 12, `${monthName(r.current.capeMonth)}`, { 'text-anchor': 'end', class: 'mid' });
+      text(g, lx, T + 28, `CAPE ${num(capeNow, 1)}`, { 'text-anchor': 'end', class: 'strong' });
+      text(g, w - R + 8, y(r.current.forecastAnnualRealReturn) - 2, `${pct(r.current.forecastAnnualRealReturn, 1)} a year`, { class: 'strong' });
+      text(g, w - R + 8, y(r.current.forecastAnnualRealReturn) + 13, 'model, next', { class: 'mid' });
+      text(g, w - R + 8, y(r.current.forecastAnnualRealReturn) + 27, 'ten years', { class: 'mid' });
+      el('line', { x1: xn + 9, x2: w - R + 4, y1: y(r.current.forecastAnnualRealReturn), y2: y(r.current.forecastAnnualRealReturn), class: 'ref' }, g);
+      const hit = el('rect', { x: L, y: T, width: w - L - R, height: h - T - B, class: 'hit' }, g);
+      const ring = el('circle', { r: 5, fill: 'none', stroke: css('--o-ink'), 'stroke-width': 2, visibility: 'hidden' }, g);
+      hit.addEventListener('pointermove', (e) => {
+        const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * (w / b.width), py = (e.clientY - b.top) * (h / b.height);
+        let best = null, bd = 1e9;
+        for (const p of pts) { const d = (x(p.cape) - px) ** 2 + (y(p.ret) - py) ** 2; if (d < bd) { bd = d; best = p; } }
+        if (!best || bd > 900) { tip.hide(); ring.setAttribute('visibility', 'hidden'); return; }
+        ring.setAttribute('cx', x(best.cape)); ring.setAttribute('cy', y(best.ret)); ring.setAttribute('visibility', 'visible');
+        const cb = container.getBoundingClientRect();
+        tip.show(`<b>${monthName(best.mo)}</b>${row('CAPE', num(best.cape, 1))}${row('Real return a year, next ten years', pct(best.ret, 1))}`, e.clientX - cb.left, e.clientY - cb.top);
+      });
+      hit.addEventListener('pointerleave', () => { tip.hide(); ring.setAttribute('visibility', 'hidden'); });
+    });
+    table(q('[data-table="cape"]'), ['Measure', 'Value'], [
+      ['Sample of finished ten year windows', `${monthName(r.sample[0])} to ${monthName(r.sample[1])}`],
+      ['Slope on log CAPE (Newey West t)', `${num(r.inSample.slopeLogCape, 3)} (${num(r.inSample.slopeT_HAC, 2)})`],
+      ['In sample R²', num(r.inSample.r2, 3)],
+      ['Out of sample R² from 1950', num(r.outOfSample.oosR2_vsHistoricalMean, 3)],
+      ...Object.entries(r.outOfSample.bySubperiod).map(([k, v]) => [`Out of sample R², ${k.replace('-', ' to ')}`, num(v.oosR2, 3)]),
+      ['One year horizon, out of sample R²', num(model.results['12m'].outOfSample.oosR2_vsHistoricalMean, 3)],
+      [`CAPE, ${monthName(r.current.capeMonth)}`, num(r.current.cape, 2)],
+      ['Share of months since 1881 below today', pct(r.current.capePercentileSince1881, 1)],
+      ['Model forecast, real return a year for ten years', pct(r.current.forecastAnnualRealReturn, 2)],
+      ['Residual band, 10th to 90th percentile', `${pct(r.current.band10to90[0], 2)} to ${pct(r.current.band10to90[1], 2)}`],
+    ]);
+  }
+
+  function drawCapeEras(container, model) {
+    const o = model.results['120m'].outOfSample;
+    const rows = [['1950 to 2026', o.oosR2_vsHistoricalMean], ...Object.entries(o.bySubperiod).map(([k, v]) => [k.replace('-', ' to '), v.oosR2])];
+    mount(container, (w) => {
+      const rowH = 48, T = 44, h = T + rows.length * rowH + 8;
+      const svg = svgIn(container, w, h, 'Out of sample R squared of the CAPE regression by era');
+      const g = el('g', {}, svg);
+      text(g, 0, 14, 'Beat the historical mean?', { class: 'strong' });
+      text(g, 0, 30, 'Out of sample R², ten years ahead', { class: 'mid' });
+      const lo = Math.min(-0.8, ...rows.map((r) => r[1])), hi = Math.max(0.5, ...rows.map((r) => r[1]));
+      const x = linear(lo, hi, 44, w - 44);
+      el('line', { x1: x(0), x2: x(0), y1: T, y2: h - 4, class: 'rng-zero' }, g);
+      rows.forEach(([label, v], i) => {
+        const y0 = T + i * rowH;
+        text(g, x(0) + 6, y0 + 13, label, { class: 'mid' });
+        bar(g, x(0), x(v), y0 + 21, 14, { fill: v >= 0 ? css('--viz-1') : css('--viz-2') });
+        text(g, x(v) + (v < 0 ? -6 : 6), y0 + 32, num(v, 2), { 'text-anchor': v < 0 ? 'end' : 'start', class: 'strong' });
+      });
+    });
+  }
+
+  /* ---------- Bootstrap ---------- */
+  function drawBootstrap(container, model) {
+    const hst = model.chart.unconditionalHistogram, f = model.forecastNext12m.unconditional.simpleReturnPercentiles, u = model.forecastNext12m.unconditional;
+    const edges = hst.binEdgesSimpleReturn, share = hst.share;
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const h = Math.round(Math.min(340, Math.max(240, w * 0.4)));
+      const L = 44, R = 10, T = 40, B = 32;
+      const svg = svgIn(container, w, h, 'Histogram of simulated twelve month S&P 500 returns');
+      const x = linear(edges[0], edges[edges.length - 1], L, w - R);
+      const ymax = Math.max(...share) * 1.08;
+      const y = linear(0, ymax, h - B, T);
+      const g = el('g', {}, svg);
+      yAxis(g, y, ticks(0, ymax, 4), L, w - R, (v) => pct(v, 0));
+      const c = css('--viz-3');
+      share.forEach((s, i) => {
+        const a = edges[i], b = edges[i + 1], inside = b > f.p10 && a < f.p90;
+        const x0 = x(a) + 1, bw = Math.max(1, Math.min(24, x(b) - x(a) - 2));
+        const shape = bar(g, x0, bw, y(0), y(s), { fill: c, 'fill-opacity': inside ? 1 : 0.32 }, false);
+        const hit = el('rect', { x: x(a), y: T, width: x(b) - x(a), height: h - T - B, class: 'hit' }, g);
+        hit.addEventListener('pointermove', (e) => { const cb = container.getBoundingClientRect(); shape.setAttribute('fill-opacity', inside ? 0.8 : 0.5); tip.show(`<b>${signed(a * 100, 1, '%')} to ${signed(b * 100, 1, '%')}</b>${row('Share of simulated years', pct(s, 1))}`, e.clientX - cb.left, e.clientY - cb.top); });
+        hit.addEventListener('pointerleave', () => { shape.setAttribute('fill-opacity', inside ? 1 : 0.32); tip.hide(); });
+      });
+      el('line', { x1: L, x2: w - R, y1: y(0), y2: y(0), class: 'ref' }, g);
+      ticks(edges[0], edges[edges.length - 1], narrow(w) ? 4 : 7).forEach((v) => text(g, x(v), h - B + 18, v === 0 ? '0' : signed(v * 100, 0, '%'), { 'text-anchor': 'middle' }));
+      el('line', { x1: x(0), x2: x(0), y1: T - 6, y2: h - B, class: 'rng-zero' }, g);
+      [['10th', f.p10], ['Median', f.p50], ['90th', f.p90]].forEach(([lab, v], i) => {
+        const xx = x(v);
+        el('line', { x1: xx, x2: xx, y1: T - 8, y2: T + 4, class: 'rng-med' }, g);
+        text(g, xx, T - 26, lab, { 'text-anchor': 'middle', class: 'mid' });
+        text(g, xx, T - 12, signed(v * 100, 1, '%'), { 'text-anchor': 'middle', class: 'strong' });
+      });
+    });
+    table(q('[data-table="bootstrap"]'), ['Measure', 'Value'], [
+      ...Object.entries(f).map(([k, v]) => [`${k.slice(1)}th percentile`, signed(v * 100, 1, '%')]),
+      ['Chance of a loss', pct(u.probLoss, 1)], ['Chance of a fall of more than 20%', pct(u.probFallOver20pct, 1)],
+      ['Mean block length, months', num(model.meanBlockLengthMonths, 2)],
+      ...Object.entries(model.outOfSample.results).map(([k, v]) => [`Forecast test, ${k === 'unconditional' ? 'all of history' : k === 'cape' ? 'same CAPE quintile' : 'CAPE and yield'}, mean CRPS`, num(v.meanCRPS, 4)]),
+    ]);
+  }
+
+  /* ---------- Recession probit ---------- */
+  function drawProbit(container, model) {
+    const rows = model.chart.rows.map(([mo, oos, ny, fit, rec]) => ({ mo, i: monthIndex(mo), oos, ny, fit, rec }));
+    const lastKnown = model.current.spreadMonth;
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const h = Math.round(Math.min(360, Math.max(250, w * 0.42)));
+      const L = 40, R = 14, T = 12, B = 30;
+      const svg = svgIn(container, w, h, 'Recession probability from the yield curve, 1986 to 2027');
+      const x = linear(rows[0].i, rows[rows.length - 1].i, L, w - R);
+      const y = linear(0, 1, h - B, T);
+      const g = el('g', {}, svg);
+      // recession bands
+      let start = null;
+      rows.forEach((r, k) => {
+        if (r.rec === 1 && start === null) start = r.i;
+        if ((r.rec !== 1 || k === rows.length - 1) && start !== null) { el('rect', { x: x(start), y: T, width: Math.max(2, x(r.i) - x(start)), height: h - T - B, class: 'shade' }, g); start = null; }
+      });
+      // forward readings
+      const fwd = monthIndex(lastKnown) + 1;
+      el('rect', { x: x(fwd), y: T, width: w - R - x(fwd), height: h - T - B, fill: css('--o-band'), opacity: 0.5 }, g);
+      text(g, w - R - 4, T + 14, 'Forward', { 'text-anchor': 'end', class: 'mid' });
+      yAxis(g, y, [0, 0.25, 0.5, 0.75, 1], L, w - R, (v) => pct(v, 0));
+      const years = rows.filter((r) => r.mo.endsWith('-01') && (Number(r.mo.slice(0, 4)) % (narrow(w) ? 10 : 5) === 0));
+      years.forEach((r) => text(g, x(r.i), h - B + 18, r.mo.slice(0, 4), { 'text-anchor': 'middle' }));
+      el('line', { x1: L, x2: w - R, y1: y(0.5), y2: y(0.5), class: 'ref' }, g);
+      text(g, L + 4, y(0.5) - 5, 'Even odds', { class: 'mid' });
+      el('path', { d: path(rows.map((r) => [x(r.i), r.ny === null ? null : y(r.ny)])), class: 'line', stroke: css('--viz-3') }, g);
+      el('path', { d: path(rows.map((r) => [x(r.i), r.oos === null ? null : y(r.oos)])), class: 'line', stroke: css('--viz-1') }, g);
+      const cur = rows.find((r) => r.mo === model.current.targetMonth);
+      if (cur) {
+        el('circle', { cx: x(cur.i), cy: y(cur.ny), r: 4.5, fill: css('--viz-3'), class: 'dotring' }, g);
+        text(g, w - R - 4, T + 32, `${pct(cur.ny, 1)} for ${monthName(cur.mo)}`, { 'text-anchor': 'end', class: 'strong' });
+        text(g, w - R - 4, T + 47, 'New York Fed', { 'text-anchor': 'end', class: 'mid' });
+      }
+      const cross = el('line', { y1: T, y2: h - B, class: 'cross', visibility: 'hidden' }, g);
+      const hit = el('rect', { x: L, y: T, width: w - L - R, height: h - T - B, class: 'hit' }, g);
+      hit.addEventListener('pointermove', (e) => {
+        const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * (w / b.width);
+        const i = Math.round(x.invert(px)), r = rows.find((d) => d.i === i);
+        if (!r) return;
+        cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+        const cb = container.getBoundingClientRect();
+        tip.show(`<b>${monthName(r.mo)}${r.rec === 1 ? ', recession' : ''}</b>${row('New York Fed', r.ny === null ? 'n/a' : pct(r.ny, 1), css('--viz-3'))}${row('Our model, real time', r.oos === null ? 'n/a' : pct(r.oos, 1), css('--viz-1'))}`, e.clientX - cb.left, e.clientY - cb.top);
+      });
+      hit.addEventListener('pointerleave', () => { tip.hide(); cross.setAttribute('visibility', 'hidden'); });
+    });
+    const o = model.outOfSample;
+    table(q('[data-table="probit"]'), ['Recession began', 'Highest probability in the year before', 'Probability a year before'],
+      o.recessions.map((r) => [monthName(r.firstRecessionMonth), pct(r.maxProbIn12mBeforeOrigin, 1), pct(r.probAtOrigin, 1)]),
+      `Out of sample ${monthName(o.start)} to ${monthName(o.end)}. Brier score ${num(o.brierModel, 4)} against ${num(o.brierBaseRate, 4)} for the base rate. ${o.falseAlarmMonthsAbove50pct} months above even odds with no recession, ${monthName(o.falseAlarmSpan[0])} to ${monthName(o.falseAlarmSpan[1])}.`);
+  }
+
+  /* ---------- GARCH test table ---------- */
+  function drawGarch(container, model) {
+    const res = model.results;
+    const cell = (t) => {
+      if (t === null || t === undefined) return '<td>n/a</td>';
+      const tag = t <= -1.96 ? 'GARCH' : t >= 1.96 ? 'Past year' : 'Tie';
+      return `<td class="${t <= -1.96 ? 'good' : t >= 1.96 ? 'bad' : ''}">${num(t, 2)} <small>${tag}</small></td>`;
+    };
+    const rows = Object.values(res).map((r) => {
+      const daily = r.frequency === 'daily';
+      const ht = (hz) => (r.horizonTests.find((h) => h.horizonDays === hz) || {}).dmT_negativeFavoursGarch;
+      return `<tr><th scope="row">${r.label.replace(' (Jakarta Composite)', '').replace(' (BI middle rate)', '')}</th>${daily ? cell(r.outOfSample.QLIKE.dmT_negativeFavoursGarch) : '<td>n/a</td>'}${daily ? cell(ht(21)) : cell(r.outOfSample.QLIKE.dmT_negativeFavoursGarch)}${daily ? cell(ht(252)) : cell(ht(12))}</tr>`;
+    }).join('');
+    container.querySelectorAll('.loading').forEach((n) => n.remove());
+    const wrap = document.createElement('div');
+    wrap.className = 'scroll';
+    wrap.style.overflowX = 'auto';
+    wrap.innerHTML = `<table class="o-tbl"><thead><tr><th scope="col">Series</th><th scope="col">1 day</th><th scope="col">1 month</th><th scope="col">1 year</th></tr></thead><tbody>${rows}</tbody></table>`;
+    container.appendChild(wrap);
+  }
+
+  /* ---------- Transmission ---------- */
+  function drawIrf(container, resp, label, color) {
+    // the model is linear, so a fall is the mirror image of the estimated rise
+    const p = resp.path.map((v) => -v), lo = resp.pathHi.map((v) => -v), hi = resp.pathLo.map((v) => -v);
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const h = Math.round(Math.min(280, Math.max(210, w * 0.55)));
+      const L = 40, R = 64, T = 34, B = 30;
+      const svg = svgIn(container, w, h, label);
+      const ys = extent(p.concat(lo, hi, [0]), 0.12);
+      const x = linear(0, 12, L, w - R), y = linear(ys[0], ys[1], h - B, T);
+      const g = el('g', {}, svg);
+      text(g, 0, 14, label, { class: 'strong' });
+      yAxis(g, y, ticks(ys[0], ys[1], 4), L, w - R, (v) => num(v, 1) + '%');
+      [0, 3, 6, 9, 12].forEach((m) => text(g, x(m), h - B + 18, m === 0 ? 'Shock' : `${m}m`, { 'text-anchor': 'middle' }));
+      el('line', { x1: L, x2: w - R, y1: y(0), y2: y(0), class: 'rng-zero' }, g);
+      const area = p.map((_, i) => [x(i), y(hi[i])]).concat(p.map((_, i) => [x(12 - i), y(lo[12 - i])]).slice());
+      el('path', { d: path(area) + 'Z', class: 'area', fill: color }, g);
+      el('path', { d: path(p.map((v, i) => [x(i), y(v)])), class: 'line', stroke: color }, g);
+      el('circle', { cx: x(12), cy: y(p[12]), r: 4.5, fill: color, class: 'dotring' }, g);
+      text(g, x(12) + 9, y(p[12]) + 4, signed(p[12], 2, '%'), { class: 'strong' });
+      const cross = el('line', { y1: T, y2: h - B, class: 'cross', visibility: 'hidden' }, g);
+      const hit = el('rect', { x: L, y: T, width: w - L - R, height: h - T - B, class: 'hit' }, g);
+      hit.addEventListener('pointermove', (e) => {
+        const b = svg.getBoundingClientRect(), i = Math.max(0, Math.min(12, Math.round(x.invert((e.clientX - b.left) * (w / b.width)))));
+        cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+        const cb = container.getBoundingClientRect();
+        tip.show(`<b>${i === 0 ? 'Month of the shock' : `${i} months after`}</b>${row('Cumulative move', signed(p[i], 2, '%'), color)}${row('90% range', `${signed(lo[i], 2, '%')} to ${signed(hi[i], 2, '%')}`)}`, e.clientX - cb.left, e.clientY - cb.top);
+      });
+      hit.addEventListener('pointerleave', () => { tip.hide(); cross.setAttribute('visibility', 'hidden'); });
+    });
+  }
+
+  function drawVarOos(container, model) {
+    const o = model.outOfSample;
+    const groups = [['IHSG', o.ihsg], ['Rupiah', o.usdidr]];
+    mount(container, (w) => {
+      const groupH = 64, T = 26, h = T + groups.length * groupH + 6;
+      const svg = svgIn(container, w, h, 'Out of sample R squared of the transmission model');
+      const g = el('g', {}, svg);
+      const vals = groups.flatMap(([, v]) => [v.conditionalOnUSEquity.oosR2_vsMean, v.unconditional.oosR2_vsMean]);
+      const lab = narrow(w) ? 70 : 110;
+      const x = linear(Math.min(-0.1, ...vals), Math.max(0.2, ...vals) * 1.15, lab, w - 60);
+      ticks(x.domain[0], x.domain[1], 5).forEach((v) => { el('line', { x1: x(v), x2: x(v), y1: T - 6, y2: h - 4, class: v === 0 ? 'rng-zero' : 'rng-track' }, g); text(g, x(v), T - 12, v === 0 ? '0' : signed(v * 100, 0, '%'), { 'text-anchor': 'middle' }); });
+      groups.forEach(([name, v], i) => {
+        const y0 = T + i * groupH;
+        text(g, 0, y0 + 30, name, { class: 'strong' });
+        [[v.conditionalOnUSEquity, css('--viz-3'), 'same month'], [v.unconditional, css('--viz-4'), 'next month']].forEach(([s, c], j) => {
+          const val = s.oosR2_vsMean, yb = y0 + 10 + j * 22;
+          bar(g, x(0), x(val), yb, 16, { fill: c });
+          text(g, x(Math.max(val, 0)) + 6, yb + 12, `${signed(val * 100, 1, '%')}  t ${num(s.clarkWestT_vsMean, 2)}`, { class: 'mid' });
+        });
+      });
+    });
+  }
+
+  /* ---------- Oil ---------- */
+  function drawOilPath(container, model) {
+    const cur = model.results.brent.current;
+    const act = cur.chart.actual.map(([m, v]) => ({ i: monthIndex(m), m, v }));
+    const eia = cur.chart.eiaPath.map(([m, v]) => ({ i: monthIndex(m), m, v }));
+    const nc = cur.noChangeFromLatestMonth, ncStart = monthIndex(cur.latestCompleteMonth), end = monthIndex('2027-12');
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const h = Math.round(Math.min(380, Math.max(260, w * 0.46)));
+      const sm = narrow(w);
+      const L = 40, R = sm ? 96 : 150, T = 14, B = 30;
+      const svg = svgIn(container, w, h, 'Brent monthly average with the EIA path and a no change forecast');
+      const ys = extent(act.map((d) => d.v).concat(eia.map((d) => d.v), cur.band10to90_fromPastAvgErrors, cur.noChangeBand10to90_fromPastNoChangeErrors), 0.06);
+      const x = linear(act[0].i, end, L, w - R), y = linear(ys[0], ys[1], h - B, T);
+      const g = el('g', {}, svg);
+      el('rect', { x: x(monthIndex('2027-01')), y: T, width: x(end) - x(monthIndex('2027-01')), height: h - T - B, fill: css('--o-band'), opacity: 0.45 }, g);
+      text(g, x(monthIndex('2027-01')) + 6, T + 14, '2027', { class: 'mid' });
+      yAxis(g, y, ticks(ys[0], ys[1], 5), L, w - R, (v) => '$' + num(v, 0));
+      ['2022', '2023', '2024', '2025', '2026', '2027'].forEach((yr) => text(g, x(monthIndex(yr + '-01')), h - B + 18, yr, { 'text-anchor': 'middle' }));
+      el('path', { d: path(act.map((d) => [x(d.i), y(d.v)])), class: 'line', stroke: css('--o-ink') }, g);
+      el('path', { d: path(eia.map((d) => [x(d.i), y(d.v)])), class: 'line', stroke: css('--viz-2') }, g);
+      el('path', { d: path([[x(ncStart), y(nc)], [x(end), y(nc)]]), class: 'line', stroke: css('--viz-4') }, g);
+      const lastA = act[act.length - 1];
+      el('circle', { cx: x(lastA.i), cy: y(lastA.v), r: 4.5, fill: css('--o-ink'), class: 'dotring' }, g);
+      // 2027 average ranges at the right
+      const bands = [['EIA', cur.eia2027Average, cur.band10to90_fromPastAvgErrors, css('--viz-2')], ['No change', nc, cur.noChangeBand10to90_fromPastNoChangeErrors, css('--viz-4')]];
+      bands.forEach(([name, med, band, c], k) => {
+        const bx = w - R + 28 + k * (sm ? 34 : 60);
+        el('rect', { x: bx - 6, y: y(band[1]), width: 12, height: y(band[0]) - y(band[1]), rx: 4, fill: c, 'fill-opacity': 0.25 }, g);
+        el('line', { x1: bx - 9, x2: bx + 9, y1: y(med), y2: y(med), class: 'rng-med' }, g);
+        if (sm) text(g, bx, y(band[1]) - 7, '$' + num(med, 0), { 'text-anchor': 'middle', class: 'strong' });
+        else text(g, bx + 12, y(med) + 4, '$' + num(med, 0), { class: 'strong' });
+        if (sm && k) { text(g, bx, h - B + 14, 'No', { 'text-anchor': 'middle', class: 'mid' }); text(g, bx, h - B + 26, 'change', { 'text-anchor': 'middle', class: 'mid' }); }
+        else text(g, bx, h - B + 18, name, { 'text-anchor': 'middle', class: 'mid' });
+      });
+      const cross = el('line', { y1: T, y2: h - B, class: 'cross', visibility: 'hidden' }, g);
+      const hit = el('rect', { x: L, y: T, width: x(end) - L, height: h - T - B, class: 'hit' }, g);
+      hit.addEventListener('pointermove', (e) => {
+        const b = svg.getBoundingClientRect(), i = Math.round(x.invert((e.clientX - b.left) * (w / b.width)));
+        const a = act.find((d) => d.i === i), f = eia.find((d) => d.i === i);
+        if (!a && !f) return;
+        cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+        const label = (a || f).m, cb = container.getBoundingClientRect();
+        tip.show(`<b>${monthName(label)}</b>${a ? row('Actual', '$' + num(a.v, 2), css('--o-ink')) : ''}${f ? row('EIA path', '$' + num(f.v, 2), css('--viz-2')) : ''}${i >= ncStart ? row('No change', '$' + num(nc, 2), css('--viz-4')) : ''}`, e.clientX - cb.left, e.clientY - cb.top);
+      });
+      hit.addEventListener('pointerleave', () => { tip.hide(); cross.setAttribute('visibility', 'hidden'); });
+    });
+    table(q('[data-table="oilPath"]'), ['2027 average', 'Middle', '10th percentile', '90th percentile'], [
+      ['EIA path, November 2026 outlook', '$' + num(cur.eia2027Average, 2), '$' + num(cur.band10to90_fromPastAvgErrors[0], 2), '$' + num(cur.band10to90_fromPastAvgErrors[1], 2)],
+      [`No change from ${monthLong(cur.latestCompleteMonth)}`, '$' + num(nc, 2), '$' + num(cur.noChangeBand10to90_fromPastNoChangeErrors[0], 2), '$' + num(cur.noChangeBand10to90_fromPastNoChangeErrors[1], 2)],
+    ], 'Bands apply each method\'s own past errors on the twelve month average.');
+  }
+
+  function drawOilRatio(container, model) {
+    const names = { 1: '1 month', 3: '3 months', 6: '6 months', 12: '12 months', Avg: 'Average of next 12 months' };
+    const keys = ['1', '3', '6', '12', 'Avg'];
+    const series = [['Brent', model.results.brent.byHorizon, css('--viz-3')], ['WTI', model.results.wti.byHorizon, css('--viz-1')]];
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      // On a phone the row names sit above each track, so the scale gets the full width
+      const sm = narrow(w), lab = sm ? 0 : 190, rowH = sm ? 50 : 38, T = 26, h = T + keys.length * rowH + 8;
+      const svg = svgIn(container, w, h, 'Accuracy of EIA oil forecasts relative to no change');
+      const g = el('g', {}, svg);
+      const x = linear(0, 1.3, lab + (sm ? 6 : 0), w - 20);
+      const tv = sm ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1, 1.25];
+      tv.forEach((v) => { el('line', { x1: x(v), x2: x(v), y1: T - 6, y2: h - 4, class: v === 1 ? 'rng-zero' : 'rng-track' }, g); text(g, x(v), T - 12, v === 1 ? '1 = no change' : num(v, 2), { 'text-anchor': sm && v === 0 ? 'start' : 'middle', class: v === 1 ? 'strong' : '' }); });
+      keys.forEach((k, i) => {
+        const yy = T + i * rowH + rowH / 2 + (sm ? 8 : 0);
+        if (sm) text(g, 0, yy - 13, names[k], { class: 'mid' });
+        else text(g, 0, yy + 4, names[k], { class: 'mid' });
+        el('line', { x1: lab, x2: w - 20, y1: yy, y2: yy, class: 'rng-track' }, g);
+        series.forEach(([n, bh, c]) => {
+          const v = bh[k];
+          const dot = el('circle', { cx: x(v.msleRatio_eiaOverNoChange), cy: yy, r: 5.5, fill: c, class: 'dotring' }, g);
+          const hit = el('circle', { cx: x(v.msleRatio_eiaOverNoChange), cy: yy, r: 12, class: 'hit' }, g);
+          hit.addEventListener('pointermove', (e) => { const cb = container.getBoundingClientRect(); dot.setAttribute('r', 7); tip.show(`<b>${n}, ${names[k]}</b>${row('Error relative to no change', num(v.msleRatio_eiaOverNoChange, 3), c)}${row('Diebold Mariano t', num(v.dmT_negativeFavoursEIA, 2))}${row('Direction right', pct(v.directionRight, 0))}${row('Releases', String(v.n))}`, e.clientX - cb.left, e.clientY - cb.top); });
+          hit.addEventListener('pointerleave', () => { dot.setAttribute('r', 5.5); tip.hide(); });
+        });
+      });
+    });
+  }
+
+  /* ---------- Rail ---------- */
+  function rail() {
+    const links = [...document.querySelectorAll('.o-rail a[href^="#"]:not(.o-data-link)')];
+    const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { links.forEach((a) => a.removeAttribute('aria-current')); const a = map.get(en.target.id); if (a) a.setAttribute('aria-current', 'true'); } });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  }
+
+  /* ---------- Load ---------- */
+  async function load() {
+    const out = {};
+    await Promise.all(FILES.map(async (f) => { const r = await fetch(BASE + f + '.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(f + ' ' + r.status); out[f] = await r.json(); }));
+    return out;
+  }
+  function fail(err) {
+    document.querySelectorAll('[data-exhibit] .loading').forEach((n) => { n.textContent = 'The exhibit could not load. The model files are listed under Method and data.'; });
+    console.error(err);
+  }
+  function start() {
+    rail();
+    load().then((m) => {
+      const at = (k) => q(`[data-exhibit="${k}"]`);
+      const steps = [
+        () => drawBoard(at('board'), boardRows(m)),
+        () => drawFigures(at('figures'), m),
+        () => drawCape(at('cape'), m['cape-regression']),
+        () => drawCapeEras(at('capeEras'), m['cape-regression']),
+        () => drawBootstrap(at('bootstrap'), m['sp-bootstrap']),
+        () => drawProbit(at('probit'), m['recession-probit']),
+        () => drawGarch(at('garch'), m['garch-ranges']),
+        () => {
+          const s = m['var-transmission'].main.usEquityShock;
+          drawIrf(at('irfIhsg'), s.ihsg, 'IHSG, cumulative %', css('--viz-3'));
+          drawIrf(at('irfIdr'), s.usdidr, 'Rupiah per dollar, cumulative %', css('--viz-1'));
+          const rowsT = s.ihsg.path.map((_, i) => [i === 0 ? 'Shock' : `${i}`, signed(-s.ihsg.path[i], 2, '%'), `${signed(-s.ihsg.pathHi[i], 2, '%')} to ${signed(-s.ihsg.pathLo[i], 2, '%')}`, signed(-s.usdidr.path[i], 2, '%'), `${signed(-s.usdidr.pathHi[i], 2, '%')} to ${signed(-s.usdidr.pathLo[i], 2, '%')}`]);
+          table(q('[data-table="irf"]'), ['Month', 'IHSG', 'IHSG 90% range', 'Rupiah per dollar', 'Rupiah 90% range'], rowsT, `After a ${num(s.shockSize, 2)}% fall in the Nasdaq Composite.`);
+        },
+        () => drawVarOos(at('varOos'), m['var-transmission']),
+        () => drawOilPath(at('oilPath'), m['oil-forecast-test']),
+        () => drawOilRatio(at('oilRatio'), m['oil-forecast-test']),
+      ];
+      steps.forEach((s) => { try { s(); } catch (e) { console.error(e); } });
+    }).catch(fail);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

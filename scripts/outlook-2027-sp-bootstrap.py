@@ -114,6 +114,12 @@ def main():
             starts = state_starts(df, t_now, use_y)
             starts = starts[starts < len(r_all) - 1]
         s = simulate(r_all, starts, block, DRAWS, rng)
+        if use_y is None:
+            edges = np.arange(-0.50, 0.725, 0.025)
+            simple = np.clip(np.expm1(s), edges[0], edges[-1] - 1e-9)
+            counts, _ = np.histogram(simple, bins=edges)
+            hist = {'binEdgesSimpleReturn': [round(float(e), 3) for e in edges], 'share': [round(float(c) / DRAWS, 5) for c in counts],
+                    'note': 'Outcomes beyond the end bins are counted in them.'}
         pct = np.percentile(s, [5, 10, 25, 50, 75, 90, 95])
         sp_now[name] = {
             'startMonths': int(len(starts)),
@@ -132,6 +138,7 @@ def main():
                   'gs10MedianSince1881': df['gs10'].median()},
         'outOfSample': {'origins': f'December 1950 to December 2025, {len(oos)} annual forecasts', 'results': test},
         'forecastNext12m': sp_now,
+        'chart': {'unconditionalHistogram': hist},
         'note': 'Shiller prices are monthly averages of daily closes, so returns are average to average, not close to close.',
     }
     path = L.write('sp-bootstrap', out)

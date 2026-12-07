@@ -1,0 +1,241 @@
+/* Longhand Outlook 2027: the "ranges" edition style.
+   A chart book read in ranges. Cool white paper, one ink, hairline rules, and a single
+   oxblood mark reserved for Longhand's own call. Every forecast is drawn the same way:
+   a p10 to p90 bar with a notch at the median. Charts keep the validated --viz palette
+   (checked on these surfaces with the dataviz validator, light and dark).
+   Everything here is scoped to body.page-outlook27. */
+
+body.page-outlook27 {
+  --o-paper: #f7f7f4;
+  --o-panel: #eeefea;
+  --o-ink: #14171c;
+  --o-ink-2: #464d58;
+  --o-ink-3: #636b77;
+  --o-rule: #d6d8d2;
+  --o-rule-2: #c4c7c0;
+  --o-call: #8e2a1b;
+  --o-band: color-mix(in srgb, var(--viz-3) 16%, transparent);
+  --o-shade: color-mix(in srgb, var(--o-ink) 7%, transparent);
+  --o-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --o-text: 'Literata', 'Iowan Old Style', Georgia, serif;
+  --o-label: 'IBM Plex Sans Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --o-wrap: 1240px;
+  --o-gutter: clamp(18px, 4vw, 44px);
+  --bg: var(--o-paper);
+  --glass: color-mix(in srgb, var(--o-paper) 78%, transparent);
+  background: var(--o-paper);
+  color: var(--o-ink);
+}
+html[data-theme="dark"] body.page-outlook27 {
+  --o-paper: #111418;
+  --o-panel: #181c21;
+  --o-ink: #e8e9e5;
+  --o-ink-2: #b7bcc4;
+  --o-ink-3: #959ca7;
+  --o-rule: #2b3037;
+  --o-rule-2: #3a4049;
+  --o-call: #e2836a;
+  --o-band: color-mix(in srgb, var(--viz-3) 24%, transparent);
+  --o-shade: color-mix(in srgb, var(--o-ink) 8%, transparent);
+  --bg: var(--o-paper);
+  --glass: color-mix(in srgb, var(--o-paper) 76%, transparent);
+}
+html[data-theme="light"] body.page-outlook27.grove-chrome.v2-page { --glass: color-mix(in srgb, #f7f7f4 78%, transparent); }
+html[data-theme="dark"] body.page-outlook27.grove-chrome.v2-page { --bg: #111418; --glass: color-mix(in srgb, #111418 76%, transparent); }
+
+.page-outlook27 main { font-family: var(--o-text); font-optical-sizing: auto; }
+.page-outlook27 .o-wrap { max-width: var(--o-wrap); margin-inline: auto; padding-inline: var(--o-gutter); }
+.page-outlook27 .o-label,
+.page-outlook27 .o-kicker { font-family: var(--o-label); font-weight: 500; font-size: 12.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--o-ink-3); font-variant-numeric: tabular-nums; }
+
+/* Draft notice: visible until the copy installment replaces the draft text */
+.o-draft { border-bottom: 1px solid var(--o-rule); background: var(--o-panel); }
+.o-draft p { margin: 0; padding: 10px 0; font-family: var(--o-label); font-size: 13.5px; color: var(--o-ink-2); letter-spacing: .01em; }
+.o-draft strong { color: var(--o-call); font-weight: 600; }
+
+/* Opener */
+.o-opener { padding: clamp(40px, 7vw, 96px) 0 0; }
+.o-opener-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
+.o-title { font-family: var(--o-display); font-weight: 400; font-size: clamp(64px, 11vw, 168px); line-height: .86; letter-spacing: -.02em; margin: 18px 0 0; }
+.o-title em { font-style: italic; color: var(--o-ink-2); }
+.o-deck { font-size: clamp(19px, 1.9vw, 23px); line-height: 1.45; color: var(--o-ink-2); margin: 0 0 6px; max-width: 30em; font-weight: 350; }
+.o-meta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--o-ink); }
+.o-meta span { font-family: var(--o-label); font-size: 13.5px; color: var(--o-ink-2); }
+.o-meta b { font-weight: 600; color: var(--o-ink); margin-right: 6px; }
+
+/* The range board: every forecast on one percent axis */
+.o-board { margin-top: clamp(40px, 6vw, 72px); border-top: 1px solid var(--o-ink); }
+.o-board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0 6px; flex-wrap: wrap; }
+.o-board-head h2 { font-family: var(--o-text); font-size: 19px; font-weight: 600; margin: 0; letter-spacing: -.005em; }
+.o-board-head p { margin: 0; font-family: var(--o-label); font-size: 13.5px; color: var(--o-ink-3); }
+
+/* Layout: rail plus body */
+.o-layout { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(56px, 8vw, 104px); }
+.o-rail { position: sticky; top: 92px; align-self: start; padding-top: 4px; }
+.o-rail nav { display: grid; gap: 2px; margin-top: 12px; }
+.o-rail a { display: grid; grid-template-columns: 28px 1fr; gap: 6px; padding: 6px 0; font-family: var(--o-label); font-size: 14px; color: var(--o-ink-2); text-decoration: none; border-top: 1px solid var(--o-rule); }
+.o-rail a span { color: var(--o-ink-3); font-variant-numeric: tabular-nums; }
+.o-rail a:hover, .o-rail a[aria-current="true"] { color: var(--o-ink); }
+.o-rail a[aria-current="true"] span { color: var(--o-call); }
+.o-rail .o-data-link { display: inline-block; margin-top: 18px; border: 0; font-family: var(--o-label); font-size: 13.5px; color: var(--o-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Sections */
+.o-section { padding: 0 0 clamp(64px, 9vw, 120px); scroll-margin-top: 84px; }
+.o-section-head { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 20px; border-top: 1px solid var(--o-ink); padding-top: 18px; }
+.o-num { font-family: var(--o-display); font-size: 64px; line-height: .8; color: var(--o-ink); font-variant-numeric: lining-nums; }
+.o-section h2 { font-family: var(--o-display); font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -.012em; margin: 8px 0 0; max-width: 17em; }
+.o-section h2 em { font-style: italic; color: var(--o-ink-2); }
+.o-section .o-standfirst { font-size: clamp(18px, 1.6vw, 20.5px); line-height: 1.5; color: var(--o-ink-2); margin: 18px 0 0; max-width: 36em; font-weight: 350; }
+.o-sub { font-family: var(--o-text); font-size: 22px; font-weight: 600; letter-spacing: -.01em; margin: 52px 0 0; max-width: 32em; }
+
+.o-prose { max-width: 40rem; margin-top: 28px; }
+.o-prose p { font-size: 18px; line-height: 1.66; margin: 0 0 1.05em; hyphens: manual; }
+.o-prose p:last-child { margin-bottom: 0; }
+.o-with-note { display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 15rem); gap: clamp(20px, 3vw, 44px); align-items: start; }
+.o-note { margin-top: 32px; padding-top: 10px; border-top: 2px solid var(--o-call); font-family: var(--o-label); font-size: 14.5px; line-height: 1.5; color: var(--o-ink-2); }
+.o-note .o-label { display: block; color: var(--o-call); margin-bottom: 6px; }
+.o-note p { margin: 0; }
+
+/* Exhibits */
+.o-exhibit { margin: 44px 0 0; padding-top: 12px; border-top: 1px solid var(--o-rule-2); position: relative; }
+.o-exhibit-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
+.o-exhibit-head h3 { font-family: var(--o-text); font-size: 19px; font-weight: 600; letter-spacing: -.005em; margin: 4px 0 0; max-width: 34em; }
+.o-exhibit-head p { margin: 4px 0 0; font-family: var(--o-label); font-size: 14px; color: var(--o-ink-3); max-width: 46em; }
+.o-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; padding: 0; list-style: none; font-family: var(--o-label); font-size: 13.5px; color: var(--o-ink-2); }
+.o-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.o-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: currentColor; }
+.o-legend i.dot { width: 9px; height: 9px; border-radius: 50%; }
+.o-legend i.block { width: 12px; height: 12px; border-radius: 2px; }
+.o-chart { position: relative; margin-top: 14px; min-height: 120px; }
+.o-chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--o-label); }
+.o-chart .loading { font-family: var(--o-label); font-size: 14px; color: var(--o-ink-3); padding: 40px 0; }
+.o-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.o-grid-3-1 { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: start; }
+.o-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-family: var(--o-label); font-size: 13px; color: var(--o-ink-3); }
+.o-foot a { color: var(--o-ink-2); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* SVG marks */
+.o-chart .ax line, .o-chart .grid line { stroke: var(--o-rule); stroke-width: 1; shape-rendering: crispEdges; }
+.o-chart .ax .base { stroke: var(--o-ink-3); }
+.o-chart text { fill: var(--o-ink-3); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.o-chart text.strong { fill: var(--o-ink); font-weight: 600; }
+.o-chart text.mid { fill: var(--o-ink-2); }
+.o-chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.o-chart .area { stroke: none; opacity: .14; }
+.o-chart .shade { fill: var(--o-shade); }
+.o-chart .ref { stroke: var(--o-ink-2); stroke-width: 1; }
+.o-chart .ink { stroke: var(--o-ink); }
+.o-chart .dotring { stroke: var(--o-paper); stroke-width: 2; }
+.o-chart .hit { fill: transparent; cursor: crosshair; }
+.o-chart .cross { stroke: var(--o-ink-2); stroke-width: 1; pointer-events: none; }
+
+/* The range mark, shared by board and exhibits */
+.o-chart .rng-track { stroke: var(--o-rule); stroke-width: 1; }
+.o-chart .rng-bar { fill: var(--o-band); stroke: none; }
+.o-chart .rng-core { fill: color-mix(in srgb, var(--viz-3) 34%, transparent); }
+.o-chart .rng-med { stroke: var(--o-ink); stroke-width: 2.5; stroke-linecap: round; }
+.o-chart .rng-zero { stroke: var(--o-ink); stroke-width: 1; }
+.o-chart .rng-row:hover .rng-bar { fill: color-mix(in srgb, var(--viz-3) 24%, transparent); }
+.o-chart .rng-label { fill: var(--o-ink); font-size: 14.5px; font-weight: 500; }
+.o-chart .rng-sub { fill: var(--o-ink-3); font-size: 12.5px; }
+.o-chart .rng-val { fill: var(--o-ink-2); font-size: 13px; }
+.o-chart .rng-val.med { fill: var(--o-ink); font-weight: 600; }
+
+/* Draw-in on load, only for readers who allow motion */
+@media (prefers-reduced-motion: no-preference) {
+  .o-chart.animate .rng-bar, .o-chart.animate .rng-core { transform-box: fill-box; transform-origin: var(--o-origin, 50%) 50%; animation: o-grow 900ms cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 120ms); }
+  .o-chart.animate .rng-med { animation: o-fade 500ms ease both; animation-delay: calc(var(--i, 0) * 70ms + 520ms); }
+  .o-chart.animate .line.draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: o-draw 1400ms cubic-bezier(.3, .6, .2, 1) 150ms forwards; }
+  .o-opener .o-title, .o-opener .o-deck, .o-opener .o-meta { animation: o-rise 700ms cubic-bezier(.2, .7, .2, 1) both; }
+  .o-opener .o-deck { animation-delay: 90ms; }
+  .o-opener .o-meta { animation-delay: 180ms; }
+}
+@keyframes o-grow { from { transform: scaleX(0); } }
+@keyframes o-fade { from { opacity: 0; } }
+@keyframes o-draw { to { stroke-dashoffset: 0; } }
+@keyframes o-rise { from { opacity: 0; transform: translateY(10px); } }
+
+/* Tooltip */
+.o-tip { position: absolute; z-index: 5; pointer-events: none; min-width: 150px; max-width: 260px; padding: 9px 11px; background: var(--o-paper); border: 1px solid var(--o-ink); box-shadow: 0 6px 18px rgba(0, 0, 0, .08); font-family: var(--o-label); font-size: 13.5px; line-height: 1.4; color: var(--o-ink); opacity: 0; transition: opacity .12s ease; }
+.o-tip.show { opacity: 1; }
+.o-tip b { display: block; font-weight: 600; margin-bottom: 3px; }
+.o-tip .row { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; }
+.o-tip .row span:first-child { color: var(--o-ink-3); display: inline-flex; align-items: center; gap: 6px; }
+.o-tip .sw { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+/* Numbers behind each exhibit */
+.o-table { margin-top: 12px; }
+.o-table summary { cursor: pointer; font-family: var(--o-label); font-size: 13.5px; color: var(--o-ink-2); width: max-content; list-style: none; }
+.o-table summary::-webkit-details-marker { display: none; }
+.o-table summary::before { content: '+'; display: inline-block; width: 16px; color: var(--o-ink-3); }
+.o-table[open] summary::before { content: '\2212'; }
+.o-table .scroll { overflow-x: auto; margin-top: 8px; }
+.o-table table, .o-tbl { width: 100%; border-collapse: collapse; font-family: var(--o-label); font-size: 14px; font-variant-numeric: tabular-nums; }
+.o-table th, .o-table td, .o-tbl th, .o-tbl td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--o-rule); white-space: nowrap; }
+.o-table th:first-child, .o-table td:first-child, .o-tbl th:first-child, .o-tbl td:first-child { text-align: left; padding-left: 0; }
+.o-table thead th, .o-tbl thead th { color: var(--o-ink-3); font-weight: 500; border-bottom: 1px solid var(--o-ink); }
+.o-tbl td.good { color: var(--viz-up-ink); font-weight: 600; }
+.o-tbl td.bad { color: var(--viz-down-ink); font-weight: 600; }
+.o-tbl caption { caption-side: top; text-align: left; font-family: var(--o-label); font-size: 13px; color: var(--o-ink-3); padding-bottom: 6px; }
+
+/* Key figures strip */
+.o-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--o-rule-2); border-bottom: 1px solid var(--o-rule-2); margin-top: 36px; }
+.o-fig { padding: 16px 18px 16px 0; }
+.o-fig + .o-fig { border-left: 1px solid var(--o-rule); padding-left: 18px; }
+.o-fig strong { display: block; font-family: var(--o-display); font-weight: 400; font-size: clamp(38px, 4vw, 52px); line-height: 1; letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
+.o-fig span { display: block; margin-top: 8px; font-family: var(--o-label); font-size: 13.5px; line-height: 1.4; color: var(--o-ink-2); }
+
+/* Sections still to come */
+.o-pending { margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px dashed var(--o-rule-2); }
+.o-pending div { padding: 16px 18px 0 0; }
+.o-pending div + div { padding-left: 18px; border-left: 1px solid var(--o-rule); }
+.o-pending h4 { margin: 0; font-family: var(--o-label); font-size: 14.5px; font-weight: 600; color: var(--o-ink); }
+.o-pending p { margin: 6px 0 0; font-family: var(--o-label); font-size: 14px; line-height: 1.45; color: var(--o-ink-3); }
+
+/* Downloads */
+.o-downloads { list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid var(--o-ink); }
+.o-downloads li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--o-rule); align-items: baseline; }
+.o-downloads b { font-family: var(--o-text); font-size: 17px; font-weight: 600; }
+.o-downloads span { display: block; font-family: var(--o-label); font-size: 14px; color: var(--o-ink-3); margin-top: 2px; }
+.o-downloads a { font-family: var(--o-label); font-size: 14px; color: var(--o-ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+.page-outlook27 .site-footer { border-top: 1px solid var(--o-ink); }
+
+/* Phone and tablet */
+@media (max-width: 1020px) {
+  .o-layout { grid-template-columns: minmax(0, 1fr); }
+  .o-rail { position: static; }
+  .o-rail nav { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+  .o-with-note, .o-grid-3-1 { grid-template-columns: minmax(0, 1fr); }
+  .o-note { margin-top: 8px; }
+}
+@media (max-width: 760px) {
+  .page-outlook27 .o-tbl { font-size: 13px; }
+  .page-outlook27 .o-tbl th, .page-outlook27 .o-tbl td { padding: 6px 6px; }
+  .page-outlook27 .o-tbl tbody > tr > :first-child { white-space: normal; min-width: 96px; }
+  .o-opener-top { grid-template-columns: minmax(0, 1fr); }
+  .o-section-head { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .o-num { font-size: 44px; }
+  .o-grid-2, .o-pending { grid-template-columns: minmax(0, 1fr); }
+  .o-pending div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--o-rule); }
+  .o-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .o-fig:nth-child(3) { border-left: 0; padding-left: 0; }
+  .o-fig:nth-child(n + 3) { border-top: 1px solid var(--o-rule); }
+  .o-prose p { font-size: 17px; }
+}
+
+/* Forced colours and print keep the ranges readable */
+@media (forced-colors: active) {
+  .o-chart .rng-bar, .o-chart .rng-core { fill: CanvasText; opacity: .35; }
+  .o-chart .rng-med { stroke: Highlight; }
+}
+@media print {
+  .o-rail, .o-draft, .masthead { display: none; }
+  .o-layout { grid-template-columns: 1fr; }
+  .o-table { display: block; }
+}
+
+/* Light text on a dark ground reads heavier, so the reading weight steps down */
+html[data-theme="dark"] .page-outlook27 .o-prose p { font-weight: 360; }
+html[data-theme="dark"] .page-outlook27 .o-deck,
+html[data-theme="dark"] .page-outlook27 .o-standfirst { font-weight: 320; }
