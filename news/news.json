@@ -1,6 +1,398 @@
 {
- "updated": "2026-12-07T01:55:00.868Z",
+ "updated": "2026-12-07T11:40:49.915Z",
  "items": [
+  {
+   "title": "Sudah Ada Danantara, BUMN Kok Masih Minta Suntikan APBN?",
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8787516/sudah-ada-danantara-bumn-kok-masih-minta-suntikan-apbn",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T11:30:02.000Z"
+  },
+  {
+   "title": "Explainer-How the new energy permitting law will reshape environmental litigation",
+   "url": "https://www.investing.com/news/commodities-news/explainerhow-the-new-energy-permitting-law-will-reshape-environmental-litigation-5070446",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-07T11:18:22.000Z"
+  },
+  {
+   "title": "UK Power Grid Issues Fresh Warning as Wind Generation Slumps",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/UK-Power-Grid-Issues-Fresh-Warning-as-Wind-Generation-Slumps.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-07T11:00:00.000Z"
+  },
+  {
+   "title": "Oil rises 1% as tanker attacks add to supply concerns",
+   "url": "https://www.investing.com/news/commodities-news/oil-slips-for-third-session-on-concerns-about-rising-supplies-us-economy-5069824",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-07T10:48:56.000Z"
+  },
+  {
+   "title": "Suahasil Usulkan Tambahan PMN Rp11,47 Triliun, Rp3,05 Triliun Buat Mobil Nasional",
+   "url": "https://economy.okezone.com/read/2026/12/07/320/3258477/suahasil-usulkan-tambahan-pmn-rp11-47-triliun-rp3-05-triliun-buat-mobil-nasional",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T10:38:44.000Z"
+  },
+  {
+   "title": "BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week",
+   "url": "https://cointelegraph.com/markets/btc-price-rebounds-low-three-things-know-bitcoin-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-07T10:36:57.000Z"
+  },
+  {
+   "title": "UK regulators set mid-2028 target for tokenized securities rules as digital gilt nears",
+   "url": "https://www.coindesk.com/policy/2026/12/07/uk-regulators-set-mid-2028-target-for-tokenized-securities-rules-as-digital-gilt-nears",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-07T10:09:20.000Z"
+  },
+  {
+   "title": "UK targets near-final tokenized securities framework by mid-2028",
+   "url": "https://cointelegraph.com/news/uk-plans-tokenized-securities-framework-mid-2028?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-07T10:08:30.000Z"
+  },
+  {
+   "title": "Suahasil Minta Restu DPR Suntik KAI-Bulog Rp 11,47 Triliun",
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8787356/suahasil-minta-restu-dpr-suntik-kai-bulog-rp-11-47-triliun",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T10:00:15.000Z"
+  },
+  {
+   "title": "IHSG ditutup melemah seiring pasar antisipasi kenaikan bunga The Fed",
+   "url": "https://www.antaranews.com/berita/5904287/ihsg-ditutup-melemah-seiring-pasar-antisipasi-kenaikan-bunga-the-fed",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T09:55:31.000Z"
+  },
+  {
+   "title": "Fed and Bank of Canada rate decisions, U.S. inflation data: Crypto Week Ahead",
+   "url": "https://www.coindesk.com/markets/2026/12/07/fed-and-bank-of-canada-rate-decisions-u-s-inflation-data-crypto-week-ahead",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-07T09:53:15.000Z"
+  },
+  {
+   "title": "Tanker Attacks Beyond Hormuz Threaten Gulf Oil Export Recovery",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Attacks-Beyond-Hormuz-Threaten-Gulf-Oil-Export-Recovery.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-07T09:45:00.000Z"
+  },
+  {
+   "title": "486 Saham Turun, IHSG Ditutup Melemah 0,97% ke Level 5.357",
+   "url": "https://economy.okezone.com/read/2026/12/07/278/3258459/486-saham-turun-ihsg-ditutup-melemah-0-97-ke-level-5-357",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T09:39:41.000Z"
+  },
+  {
+   "title": "In This Economy, Anggaran Wisata Kelas Menengah Kalahkan Dana Darurat",
+   "url": "https://ekonomi.republika.co.id/berita/tpo4xs423/in-this-economy-anggaran-wisata-kelas-menengah-kalahkan-dana-darurat",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-07T09:27:28.000Z"
+  },
+  {
+   "title": "Cadangan Devisa Indonesia Naik, Rupiah Menguat Tinggalkan Level Rp 18.400",
+   "url": "https://ekonomi.republika.co.id/berita/tpo44f423/cadangan-devisa-indonesia-naik-rupiah-menguat-tinggalkan-level-rp-18400",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-07T09:09:51.000Z"
+  },
+  {
+   "title": "Bos BI Sebut Rupiah Masih Undervalued, Ini Alasannya",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8787211/bos-bi-sebut-rupiah-masih-undervalued-ini-alasannya",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T09:01:44.000Z"
+  },
+  {
+   "title": "Perdagangan Indonesia-China Tembus 170,54 Miliar Dolar AS, Hong Kong Tawarkan Jalur Ekspansi Bisnis",
+   "url": "https://ekonomi.republika.co.id/berita/tpo32q370/perdagangan-indonesiachina-tembus-17054-miliar-dolar-as-hong-kong-tawarkan-jalur-ekspansi-bisnis",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-07T08:47:14.000Z"
+  },
+  {
+   "title": "Bitcoin ETF assets plunge 21% in a week amid quantum, AI scare",
+   "url": "https://cointelegraph.com/markets/bitcoin-etf-assets-56-billion-quantum-fears?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-07T08:40:22.000Z"
+  },
+  {
+   "title": "Cyberattack Forces LG Energy Solution to Halt Battery Production Worldwide",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Cyberattack-Forces-LG-Energy-Solution-to-Halt-Battery-Production-Worldwide.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-07T08:30:00.000Z"
+  },
+  {
+   "title": "Badan Pengadaan Belanja Negara Dinilai Berisiko Tambah Beban APBN",
+   "url": "https://ekonomi.republika.co.id/berita/tpo1zi423/badan-pengadaan-belanja-negara-dinilai-berisiko-tambah-beban-apbn",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-07T08:23:42.000Z"
+  },
+  {
+   "title": "Eight killed in attack at Barrick’s Reko Diq site in Pakistan",
+   "url": "https://www.mining-technology.com/news/eight-killed-barricks-reko-diq-pakistan/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-07T08:12:39.000Z"
+  },
+  {
+   "title": "Critical Metals completes Tanbreez pilot plant installation",
+   "url": "https://www.mining-technology.com/news/critical-metals-tanbreez-pilot-plant-installation/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-07T08:12:30.000Z"
+  },
+  {
+   "title": "Pertumbuhan Uang Primer BI Melambat Jadi 4,3% pada November 2026",
+   "url": "https://economy.okezone.com/read/2026/12/07/320/3258428/pertumbuhan-uang-primer-bi-melambat-jadi-4-3-pada-november-2026",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T08:05:02.000Z"
+  },
+  {
+   "title": "China’s Offshore Wind Power Capacity Smashes Through 50 GW Milestone",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Chinas-Offshore-Wind-Power-Capacity-Smashes-Through-50-GW-Milestone.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-07T07:15:00.000Z"
+  },
+  {
+   "title": "Nggak Cuma Kirim Uang, Sekarang Bisa Kirim Emas Lewat DANA!",
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8786848/nggak-cuma-kirim-uang-sekarang-bisa-kirim-emas-lewat-dana",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T06:34:30.000Z"
+  },
+  {
+   "title": "IHSG Turun 0,76% ke Level 5.300 Siang Ini",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8786806/ihsg-turun-0-76-ke-level-5-300-siang-ini",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T06:17:13.000Z"
+  },
+  {
+   "title": "Peluang Pasar Modal RI Bertahan di Emerging Market MSCI Diprediksi 60%",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8786799/peluang-pasar-modal-ri-bertahan-di-emerging-market-msci-diprediksi-60",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T06:12:16.000Z"
+  },
+  {
+   "title": "Belanja Negara Makin Besar, APBN Sudah Tekor Rp 464,7 Triliun",
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8786790/belanja-negara-makin-besar-apbn-sudah-tekor-rp-464-7-triliun",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T06:06:36.000Z"
+  },
+  {
+   "title": "BN254 explained: What Ethereum’s warning means for crypto",
+   "url": "https://cointelegraph.com/news/bn254-explained-what-ethereums-warning-means-for-crypto?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-07T06:00:11.000Z"
+  },
+  {
+   "title": "Oil Prices Edge Higher as Fresh Tanker Attacks Rattle Markets",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Edge-Higher-as-Fresh-Tanker-Attacks-Rattle-Markets.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-07T05:40:36.000Z"
+  },
+  {
+   "title": "Bitcoin jumps 2% after steepest weekly slide since Three Arrows' collapse",
+   "url": "https://www.coindesk.com/markets/2026/12/07/bitcoin-jumps-2-after-steepest-weekly-slide-since-three-arrows-collapse",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-07T05:27:16.000Z"
+  },
+  {
+   "title": "Perdagangan Saham di Bursa AS Kini 23 Jam dalam Sehari!",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8786728/perdagangan-saham-di-bursa-as-kini-23-jam-dalam-sehari",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T05:17:47.000Z"
+  },
+  {
+   "title": "U.K.'s third-largest lender, Lloyds Bank, joins the FCA’s crypto asset register",
+   "url": "https://www.coindesk.com/business/2026/12/07/u-k-highstreet-lender-lloyds-bank-joins-the-fca-s-crypto-asset-register",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-07T05:15:43.000Z"
+  },
+  {
+   "title": "Oil prices rise after two-day decline as Gulf tensions persist",
+   "url": "https://www.investing.com/news/commodities-news/oil-prices-steady-after-twoday-decline-as-gulf-tensions-persist-5069814",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-07T05:13:55.000Z"
+  },
+  {
+   "title": "Gold prices retreat as investors weigh Fed tightening outlook",
+   "url": "https://www.investing.com/news/commodities-news/gold-rises-for-fourth-day-as-traders-reassess-fed-rate-outlook-ahead-of-meeting-5069815",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-07T05:06:30.000Z"
+  },
+  {
+   "title": "XRP Ledger tests quantum-safe security without restarting its network",
+   "url": "https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-07T05:02:08.000Z"
+  },
+  {
+   "title": "US farm bill text released, calls for food-aid program renewal",
+   "url": "https://www.investing.com/news/commodities-news/us-farm-bill-text-released-calls-for-foodaid-program-renewal-5069921",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-07T04:55:11.000Z"
+  },
+  {
+   "title": "Google, OpenAI and Anthropic reportedly froze AI encryption research at the NSA's request",
+   "url": "https://www.coindesk.com/tech/2026/12/07/google-openai-and-anthropic-reportedly-froze-ai-encryption-research-at-the-nsa-s-request",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-07T04:54:08.000Z"
+  },
+  {
+   "title": "Setelah Penantian 15 Tahun, Kenya Mulai Jualan 'Emas Hitam'",
+   "url": "https://finance.detik.com/energi/d-8786653/setelah-penantian-15-tahun-kenya-mulai-jualan-emas-hitam",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T04:50:50.000Z"
+  },
+  {
+   "title": "Binance moves 248,600 bitcoin, worth $11 billion, to new wallets after AI warnings",
+   "url": "https://www.coindesk.com/markets/2026/12/07/binance-moves-248-600-bitcoin-worth-usd11-billion-to-new-wallets-after-ai-warnings",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-07T04:39:32.000Z"
+  },
+  {
+   "title": "US lawmakers agree on farm bill text, urge legislation to be advanced by year-end",
+   "url": "https://www.investing.com/news/commodities-news/us-lawmakers-agree-on-farm-bill-text-urge-legislation-to-be-advanced-by-yearend-5069874",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-07T03:42:21.000Z"
+  },
+  {
+   "title": "Daftar Saham HSC Tambah Lagi, Langsung Didepak dari Hitungan IHSG",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8786541/daftar-saham-hsc-tambah-lagi-langsung-didepak-dari-hitungan-ihsg",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T03:40:33.000Z"
+  },
+  {
+   "title": "Cadangan Devisa RI Naik Jadi US$ 147,9 Miliar",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8786531/cadangan-devisa-ri-naik-jadi-us-147-9-miliar",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T03:34:54.000Z"
+  },
+  {
+   "title": "BEI: Tujuh perusahaan antre gelar IPO di pasar modal per 4 Desember",
+   "url": "https://www.antaranews.com/berita/5903131/bei-tujuh-perusahaan-antre-gelar-ipo-di-pasar-modal-per-4-desember",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T03:09:41.000Z"
+  },
+  {
+   "title": "IHSG melemah seiring ekspektasi kenaikan suku bunga The Fed pekan ini",
+   "url": "https://www.antaranews.com/berita/5903119/ihsg-melemah-seiring-ekspektasi-kenaikan-suku-bunga-the-fed-pekan-ini",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T02:48:42.000Z"
+  },
+  {
+   "title": "Daftar Harga BBM Hari Ini Senin 7 Desember 2026, Ada yang Naik?",
+   "url": "https://economy.okezone.com/read/2026/12/07/320/3258356/daftar-harga-bbm-hari-ini-senin-7-desember-2026-ada-yang-naik",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T02:35:35.000Z"
+  },
+  {
+   "title": "Dolar AS Masih Betah di Rp 18.400",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8786453/dolar-as-masih-betah-di-rp-18-400",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T02:32:12.000Z"
+  },
+  {
+   "title": "Harga Emas Antam Naik Lagi!",
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8786450/harga-emas-antam-naik-lagi",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T02:28:34.000Z"
+  },
+  {
+   "title": "Tekuk Dolar AS, Rupiah Menguat ke Rp18.394 per USD",
+   "url": "https://economy.okezone.com/read/2026/12/07/278/3258354/tekuk-dolar-as-rupiah-menguat-ke-rp18-394-per-usd",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T02:24:39.000Z"
+  },
+  {
+   "title": "Awal Pekan, IHSG Kurang Darah",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8786446/awal-pekan-ihsg-kurang-darah",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T02:19:52.000Z"
+  },
+  {
+   "title": "IHSG Senin dibuka menguat 1,64 poin ke posisi 5.412",
+   "url": "https://www.antaranews.com/berita/5903055/ihsg-senin-dibuka-menguat-164-poin-ke-posisi-5412",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T02:08:22.000Z"
+  },
+  {
+   "title": "TPIA Siapkan Capex Rp 11 Triliun, TEBE Ekspansi Pelabuhan, dan CFIN Bagikan Dividen Interim",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8786419/tpia-siapkan-capex-rp-11-triliun-tebe-ekspansi-pelabuhan-dan-cfin-bagikan-dividen-interim",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-07T01:54:50.000Z"
+  },
   {
    "title": "IHSG Berpeluang Tembus 5.600, Cermati Saham Berikut",
    "url": "https://economy.okezone.com/read/2026/12/07/278/3258349/ihsg-berpeluang-tembus-5-600-cermati-saham-berikut",
@@ -26,13 +418,6 @@
    "time": "2026-12-07T01:09:27.000Z"
   },
   {
-   "title": "Oil slips for third session on concerns about rising supplies, US economy",
-   "url": "https://www.investing.com/news/commodities-news/oil-slips-for-third-session-on-concerns-about-rising-supplies-us-economy-5069824",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-07T01:01:23.000Z"
-  },
-  {
    "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
    "url": "https://cointelegraph.com/news/nsa-mulls-restrictions-on-ai-powered-cryptography-research-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "Cointelegraph",
@@ -45,20 +430,6 @@
    "source": "CNBC",
    "topic": "Markets",
    "time": "2026-12-07T00:52:54.000Z"
-  },
-  {
-   "title": "Gold rises for fourth day as traders reassess Fed rate outlook ahead of meeting",
-   "url": "https://www.investing.com/news/commodities-news/gold-rises-for-fourth-day-as-traders-reassess-fed-rate-outlook-ahead-of-meeting-5069815",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-07T00:45:03.000Z"
-  },
-  {
-   "title": "Oil prices steady after two-day decline as Gulf tensions persist",
-   "url": "https://www.investing.com/news/commodities-news/oil-prices-steady-after-twoday-decline-as-gulf-tensions-persist-5069814",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-07T00:35:09.000Z"
   },
   {
    "title": "IHSG Berpeluang Tembus 5.600, Investor Perlu Waspadai Tekanan Asing",
@@ -161,12 +532,28 @@
    "time": "2026-12-06T14:00:00.000Z"
   },
   {
+   "title": "BRI 23 Tahun di Pasar Modal, Dirut: Terus Perkuat Fundamental Bisnis",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8786149/bri-23-tahun-di-pasar-modal-dirut-terus-perkuat-fundamental-bisnis",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-06T13:56:10.000Z"
+  },
+  {
    "title": "Reformasi pasar modal dan taruhan status \"emerging market\"",
    "url": "https://www.antaranews.com/berita/5902559/reformasi-pasar-modal-dan-taruhan-status-emerging-market",
    "source": "Antara",
    "topic": "Markets",
    "lang": "id",
    "time": "2026-12-06T12:21:33.000Z"
+  },
+  {
+   "title": "Langgar Aturan Pasar Modal, 5 Emiten Didenda OJK",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8785989/langgar-aturan-pasar-modal-5-emiten-didenda-ojk",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-06T11:38:08.000Z"
   },
   {
    "title": "Meta has cut 1.5M teen accounts following Australia social media ban: Reuters",
@@ -182,6 +569,14 @@
    "topic": "Markets",
    "lang": "id",
    "time": "2026-12-06T09:10:33.000Z"
+  },
+  {
+   "title": "Prabowo: Tiap Minggu Kita Temukan Kekayaan Baru, Cadangan Emas-Tanah Jarang",
+   "url": "https://finance.detik.com/energi/d-8785728/prabowo-tiap-minggu-kita-temukan-kekayaan-baru-cadangan-emas-tanah-jarang",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-06T08:45:48.000Z"
   },
   {
    "title": "Komisi XI: OJK Perlu Evaluasi Menyeluruh Industri Pindar",
@@ -221,6 +616,14 @@
    "topic": "Markets",
    "lang": "id",
    "time": "2026-12-06T06:52:35.000Z"
+  },
+  {
+   "title": "Harga Bitcoin Anjlok, Ini Biang Keroknya",
+   "url": "https://finance.detik.com/fintech/d-8785356/harga-bitcoin-anjlok-ini-biang-keroknya",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-06T04:30:20.000Z"
   },
   {
    "title": "Sepekan Perdagangan, Nilai Transaksi Harian BEI Tumbuh 23,3 Persen",
@@ -1377,395 +1780,6 @@
    "topic": "Markets",
    "lang": "id",
    "time": "2026-12-04T04:07:50.000Z"
-  },
-  {
-   "title": "Berjibun Akal-akalan Rokok Ilegal, Negara Sampai Rugi Rp 226 Miliar",
-   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8782714/berjibun-akal-akalan-rokok-ilegal-negara-sampai-rugi-rp-226-miliar",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-04T04:02:34.000Z"
-  },
-  {
-   "title": "PLN Tawarkan 22 Proyek PLTS dan BESS Senilai 5,2 Miliar Dolar AS di NAF 2026",
-   "url": "https://ekonomi.republika.co.id/berita/tpi2u7522/pln-tawarkan-22-proyek-plts-dan-bess-senilai-52-miliar-dolar-as-di-naf-2026",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-04T02:56:31.000Z"
-  },
-  {
-   "title": "Danantara Bidik Investasi 30 Miliar Dolar AS di NAF 2026, Hilirisasi Mineral Jadi Modal Indonesia",
-   "url": "https://ekonomi.republika.co.id/berita/tpi2re522/danantara-bidik-investasi-30-miliar-dolar-as-di-naf-2026-hilirisasi-mineral-jadi-modal-indonesia",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-04T02:54:50.000Z"
-  },
-  {
-   "title": "IHSG menguat dibayangi yield obligasi AS dan ekspektasi hawkish Fed",
-   "url": "https://www.antaranews.com/berita/5898007/ihsg-menguat-dibayangi-yield-obligasi-as-dan-ekspektasi-hawkish-fed",
-   "source": "Antara",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-04T02:53:59.000Z"
-  },
-  {
-   "title": "Harga Buyback Emas Antam Meroket Rp 53.000!",
-   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8782608/harga-buyback-emas-antam-meroket-rp-53-000",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-04T02:40:02.000Z"
-  },
-  {
-   "title": "Harga Emas Antam Meroket Jadi Rp2.525.000, Buyback Naik Rp53 Ribu",
-   "url": "https://economy.okezone.com/read/2026/12/04/320/3257870/harga-emas-antam-meroket-jadi-rp2-525-000-buyback-naik-rp53-ribu",
-   "source": "Okezone",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-04T02:35:04.000Z"
-  },
-  {
-   "title": "Dolar AS Melemah Tipis ke Rp 18.412",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8782583/dolar-as-melemah-tipis-ke-rp-18-412",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-04T02:22:08.000Z"
-  },
-  {
-   "title": "IHSG Dibuka Menguat ke 5.429 Jelang Akhir Pekan",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8782570/ihsg-dibuka-menguat-ke-5-429-jelang-akhir-pekan",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-04T02:15:02.000Z"
-  },
-  {
-   "title": "IHSG Jumat dibuka menguat 11,60 poin ke posisi 5.424",
-   "url": "https://www.antaranews.com/berita/5897967/ihsg-jumat-dibuka-menguat-1160-poin-ke-posisi-5424",
-   "source": "Antara",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-04T02:09:55.000Z"
-  },
-  {
-   "title": "Tesla dan SpaceX Milik Elon Musk Mau Merger",
-   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8782563/tesla-dan-spacex-milik-elon-musk-mau-merger",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-04T02:08:26.000Z"
-  },
-  {
-   "title": "Bos The Fed Beri Sinyal Naikkan Suku Bunga, Trump Minta Dipangkas",
-   "url": "https://finance.detik.com/moneter/d-8782555/bos-the-fed-beri-sinyal-naikkan-suku-bunga-trump-minta-dipangkas",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-04T02:03:24.000Z"
-  },
-  {
-   "title": "BI Bantah Rupiah Tembus Rp18.800 per Dolar AS, Masih di Kisaran Rp18.400",
-   "url": "https://economy.okezone.com/read/2026/12/04/320/3257864/bi-bantah-rupiah-tembus-rp18-800-per-dolar-as-masih-di-kisaran-rp18-400",
-   "source": "Okezone",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-04T01:58:39.000Z"
-  },
-  {
-   "title": "Sentimen Global Tekan Pasar Kripto, Bitcoin Turun 24,7 Persen pada November",
-   "url": "https://ekonomi.republika.co.id/berita/tphzen416/sentimen-global-tekan-pasar-kripto-bitcoin-turun-247-persen-pada-november",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-04T01:42:23.000Z"
-  },
-  {
-   "title": "SGRO dan AALI Umumkan Aksi Korporasi, BEI Atur Ambang Keluar Daftar HSC",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8782509/sgro-dan-aali-umumkan-aksi-korporasi-bei-atur-ambang-keluar-daftar-hsc",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-04T01:29:59.000Z"
-  },
-  {
-   "title": "Dolar AS Sempat Tembus Rp 18.800 di Google",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8782508/dolar-as-sempat-tembus-rp-18-800-di-google",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-04T01:26:31.000Z"
-  },
-  {
-   "title": "Indeks Global Depak Saham HSC RI",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8782423/indeks-global-depak-saham-hsc-ri",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-04T01:00:00.000Z"
-  },
-  {
-   "title": "OPEC+ Is Fighting Over Market Share Before the Glut Even Arrives",
-   "url": "https://oilprice.com/Energy/Crude-Oil/OPEC-Is-Fighting-Over-Market-Share-Before-the-Glut-Even-Arrives.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-04T01:00:00.000Z"
-  },
-  {
-   "title": "Trump signs law making data centers pay their own grid costs",
-   "url": "https://cointelegraph.com/news/trump-signs-law-making-data-centers-pay-their-own-grid-costs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-04T00:37:19.000Z"
-  },
-  {
-   "title": "Status Standalone Masih Bayangi Bursa Saham RI",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8782109/status-standalone-masih-bayangi-bursa-saham-ri",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-04T00:00:00.000Z"
-  },
-  {
-   "title": "The Permian's Next Oil Boom Lies Deeper",
-   "url": "https://oilprice.com/Energy/Crude-Oil/The-Permians-Next-Oil-Boom-Lies-Deeper.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-04T00:00:00.000Z"
-  },
-  {
-   "title": "5 Kota Pintar Rp920 Triliun yang Dibangun Prabowo Maret 2027",
-   "url": "https://economy.okezone.com/read/2026/12/03/470/3257772/5-kota-pintar-rp920-triliun-yang-dibangun-prabowo-maret-2027",
-   "source": "Okezone",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-03T23:02:05.000Z"
-  },
-  {
-   "title": "Britain Moves to Ban New North Sea Oil Licenses",
-   "url": "https://oilprice.com/Energy/Energy-General/Britain-Moves-to-Ban-New-North-Sea-Oil-Licenses.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-03T23:00:00.000Z"
-  },
-  {
-   "title": "Oil prices dip around 2%, taking a breather after strong start to December",
-   "url": "https://www.investing.com/news/commodities-news/oil-extends-threeday-rally-as-hormuz-clashes-intensify-supply-concerns-mount-5063010",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-03T22:45:24.000Z"
-  },
-  {
-   "title": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
-   "url": "https://cointelegraph.com/magazine/metaplanet-expands-to-us-and-plunges-15-nvidias-chinese-chips-asia-express?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-03T22:27:13.000Z"
-  },
-  {
-   "title": "Upbit parent co-founder tenders resignation over regulatory hurdles",
-   "url": "https://cointelegraph.com/news/upbit-parent-cofounder-tenders-resignation-regulatory-hurdles?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-03T22:10:02.000Z"
-  },
-  {
-   "title": "Why Europe's New Energy Security Plan May Not Survive the Next Crisis",
-   "url": "https://oilprice.com/Energy/Energy-General/Why-Europes-New-Energy-Security-Plan-May-Not-Survive-the-Next-Crisis.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-03T22:00:00.000Z"
-  },
-  {
-   "title": "STRK jumps over 40% as Starknet unveils quantum-resistant L1 plans, adds Nikita Bier",
-   "url": "https://cointelegraph.com/news/strk-jumps-starknet-quantum-resistant-l1-nikita-bier?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-03T21:58:24.000Z"
-  },
-  {
-   "title": "Gold rises 2%, extending its bid after kicking off December on a negative note",
-   "url": "https://www.investing.com/news/commodities-news/gold-holds-modest-gains-as-softer-us-jobs-data-temper-fed-tightening-concerns-5063087",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-03T21:56:33.000Z"
-  },
-  {
-   "title": "Bitcoin Core developers promise quantum fix proposals by end of January 2027",
-   "url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-core-developers-promise-quantum-fix-proposals-by-end-january-2027",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-03T21:42:27.000Z"
-  },
-  {
-   "title": "The big November jobs report will be released Friday. Here's what to expect",
-   "url": "https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html",
-   "source": "CNBC",
-   "topic": "Macro",
-   "time": "2026-12-03T21:28:10.000Z"
-  },
-  {
-   "title": "Coinbase declares ‘Code Red’ as quantum fears could reshape crypto investing",
-   "url": "https://cointelegraph.com/news/coinbase-declares-code-red-speed-up-quantum-security-upgrades?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-03T21:09:19.000Z"
-  },
-  {
-   "title": "AI’s Thirst for Water Is Becoming a Threat to Its Expansion",
-   "url": "https://oilprice.com/Energy/Energy-General/AIs-Thirst-for-Water-Is-Becoming-a-Threat-to-Its-Expansion.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-03T21:00:00.000Z"
-  },
-  {
-   "title": "Oil settles $2 per barrel lower as market weighs mounting supply and Gulf tanker attacks",
-   "url": "https://www.investing.com/news/commodities-news/oil-rises-for-a-third-day-as-gulf-shipping-attacks-increase-supply-worries-5063084",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-03T20:42:34.000Z"
-  },
-  {
-   "title": "From induction to workforce readiness: the evolution of LAAMP",
-   "url": "https://www.mining-technology.com/features/from-induction-to-workforce-readiness-the-evolution-of-laamp/",
-   "source": "Mining Technology",
-   "topic": "Commodities",
-   "time": "2026-12-03T20:42:31.000Z"
-  },
-  {
-   "title": "Nvidia CEO tells Senate he believes company’s chips are being smuggled to China",
-   "url": "https://cointelegraph.com/news/nvidia-ceo-tells-senate-companys-chips-smuggled-china?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-03T20:19:09.000Z"
-  },
-  {
-   "title": "ICE canola futures drop ahead of Canada crop report",
-   "url": "https://www.investing.com/news/commodities-news/ice-canola-futures-drop-ahead-of-canada-crop-report-93CH-5065307",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-03T20:05:23.000Z"
-  },
-  {
-   "title": "Gold jumps almost 3% as bitcoin slides on latest encryption panic",
-   "url": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html",
-   "source": "CNBC",
-   "topic": "Markets",
-   "time": "2026-12-03T20:04:53.000Z"
-  },
-  {
-   "title": "Renewables Really Do Lower Electricity Prices. The Bill Is Hiding It",
-   "url": "https://oilprice.com/Alternative-Energy/Solar-Energy/Renewables-Really-Do-Lower-Electricity-Prices-The-Bill-Is-Hiding-It.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-03T20:00:00.000Z"
-  },
-  {
-   "title": "Regulator wants to rein in prediction markets' incentive programs, marketing practices",
-   "url": "https://www.cnbc.com/2026/12/03/cftc-prediction-markets-incentives-marketing.html",
-   "source": "CNBC",
-   "topic": "Markets",
-   "time": "2026-12-03T19:08:31.000Z"
-  },
-  {
-   "title": "Trump Expands U.S. Influence in the Caucasus With Landmark Deals",
-   "url": "https://oilprice.com/Geopolitics/Asia/Trump-Expands-US-Influence-in-the-Caucasus-With-Landmark-Deals.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-03T19:00:00.000Z"
-  },
-  {
-   "title": "Crypto stocks plunge as cybersecurity shares rally on AI security fears",
-   "url": "https://cointelegraph.com/news/crypto-stocks-plunge-cybersecurity-shares-rally-ai-security-fears?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-03T18:49:01.000Z"
-  },
-  {
-   "title": "Dangote Eyes Third Megarefinery as European Refiners Retreat",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Dangote-Eyes-Third-Megarefinery-as-European-Refiners-Retreat.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-03T18:31:53.000Z"
-  },
-  {
-   "title": "Czech Refiner Takes Its Tax Battle to Brussels",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Czech-Refiner-Takes-Its-Tax-Battle-to-Brussels.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-03T18:30:00.000Z"
-  },
-  {
-   "title": "CFTC proposes new protections for retail investors as it embraces prediction markets",
-   "url": "https://www.coindesk.com/policy/2026/12/03/cftc-proposes-new-protections-for-retail-investors-as-it-embraces-prediction-markets",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-03T18:27:37.000Z"
-  },
-  {
-   "title": "Trump Media reveals Bitcoin loan terms as sell-off pressures collateral",
-   "url": "https://cointelegraph.com/news/trump-media-reveals-bitcoin-backed-loan-terms-as-btc-plunges-12?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-03T18:06:57.000Z"
-  },
-  {
-   "title": "Energy Industry Faces a Costly Encryption Reset After NSA's AI Warning",
-   "url": "https://oilprice.com/Energy/Energy-General/Energy-Industry-Faces-a-Costly-Encryption-Reset-After-NSAs-AI-Warning.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-03T18:00:00.000Z"
-  },
-  {
-   "title": "BP Sets Aside $6.1 Billion for Deepwater Horizon",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/BP-Sets-Aside-61-Billion-for-Deepwater-Horizon.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-03T17:30:00.000Z"
-  },
-  {
-   "title": "Who gets paid when stablecoins reach Jamaica?",
-   "url": "https://cointelegraph.com/news/who-gets-paid-when-stablecoins-reach-jamaica?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-03T17:21:49.000Z"
-  },
-  {
-   "title": "Bitcoin slid on a cryptography warning that never said which systems were at risk",
-   "url": "https://www.coindesk.com/business/2026/12/03/bitcoin-slid-on-a-cryptography-warning-that-never-said-which-systems-were-at-risk",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-03T17:03:38.000Z"
-  },
-  {
-   "title": "Why U.S. Gasoline Prices Have Plunged by Nearly $1 Per Gallon",
-   "url": "https://oilprice.com/Energy/Energy-General/Why-US-Gasoline-Prices-Have-Plunged-by-Nearly-1-Per-Gallon.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-03T17:00:00.000Z"
-  },
-  {
-   "title": "Bitcoin bounces 8% from $50.7K low as analyst lays out key support levels",
-   "url": "https://cointelegraph.com/markets/bitcoin-bounces-50k-analyst-lays-out-key-support-levels?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-03T16:54:43.000Z"
-  },
-  {
-   "title": "Resourcing Tomorrow: existing mines carry copper supply to 2030",
-   "url": "https://www.mining-technology.com/analysis/resourcing-tomorrow-existing-mines-carry-copper-supply-to-2030/",
-   "source": "Mining Technology",
-   "topic": "Commodities",
-   "time": "2026-12-03T16:35:07.000Z"
-  },
-  {
-   "title": "Egypt Taps Baker Hughes to Lift Output at 100 Aging Wells",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Egypt-Taps-Baker-Hughes-to-Lift-Output-at-100-Aging-Wells.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-03T16:30:00.000Z"
   }
  ]
 }
