@@ -15,11 +15,8 @@ Already done on the branch:
 Do next, in this order:
 1. Check whether the owner has put IDX history files (monthly statistics or Fact Books) under `C:\Users\user\OneDrive\Documents\Equity Research\` or Downloads. Never download IDX files by CLI.
 2. Collect what is still missing, from primary sources, and add it to the freeze script or the facts file:
-   - APBN 2027 macro assumptions from the budget law or Nota Keuangan (search summaries gave growth 6.0%, inflation 2.5%, SBN about 6.9%, rupiah about Rp17,500, not yet checked)
-   - BPS GDP (or SEKI tables 7_x), JISDOR daily if needed
-   - SIA monthly semiconductor sales
-   - BSSN and OJK for Indonesian cyber figures
-   - LME, World Gold Council, INSG and ICSG for commodity balances
+   - Done on 7 and 8 December (see prep notes 2.3): APBN 2027 macro assumptions, BPS GDP, SIA monthly sales, INSG nickel, WGC gold, OJK IASC. 105 facts verified.
+   - Still missing: ICSG copper release (icsg.org refused connections), a BSSN document for 2025 traffic anomalies, the IASC reported loss total, JISDOR daily if the SEKI monthly series is not enough
 3. Build the models with standard documented methods only, each script in `scripts/`:
    - bootstrap of S&P return distributions conditioned on CAPE and the 10-year yield
    - CAPE regression on forward returns

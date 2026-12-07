@@ -38,6 +38,68 @@
    "title": "Kemenkeu press release SP-172/KLI/2026, Pemerintah Apresiasi DPR Atas Disahkannya RUU APBN Tahun 2027 Menjadi Undang-Undang",
    "url": "https://media.kemenkeu.go.id/getmedia/3dcba971-f2cb-4bbc-9dd8-615726bb6283/sp-172?ext=.pdf",
    "published": "2026-09-29"
+  },
+  "kemenkeu-mediakeuangan-apbn2027": {
+   "title": "Media Keuangan (Kemenkeu), APBN 2027 Disahkan, Ini Kesepakatan DPR RI dan Pemerintah atas Postur RAPBN 2027",
+   "url": "https://mediakeuangan.kemenkeu.go.id/article/show/apbn-2027-disahkan-ini-kesepakatan-dpr-ri-dan-pemerintah-atas-postur-rapbn-2027",
+   "published": "2026-10-01",
+   "retrieved": "2026-12-07",
+   "note": "Kemenkeu official magazine. Macro assumptions as set in the APBN 2027 law. The law text and Nota Keuangan were not read."
+  },
+  "bps-gdp-q3-2026": {
+   "title": "BPS Berita Resmi Statistik, Ekonomi Indonesia Triwulan III-2026 Tumbuh 5,47 Persen (Y-on-Y)",
+   "url": "https://www.bps.go.id/id/pressrelease/2026/11/05/169700/ekonomi-indonesia-triwulan-iii-2026-tumbuh-5-47-persen--y-on-y-.html",
+   "published": "2026-11-05",
+   "retrieved": "2026-12-07"
+  },
+  "bps-gdp-q2-2026": {
+   "title": "BPS Berita Resmi Statistik, Ekonomi Indonesia Triwulan II-2026 Tumbuh 5,29 Persen (Y-on-Y)",
+   "url": "https://www.bps.go.id/id/pressrelease/2026/08/05/169699/ekonomi-indonesia-triwulan-ii-2026-tumbuh-5-29-persen--y-on-y-.html",
+   "published": "2026-08-05",
+   "retrieved": "2026-12-07"
+  },
+  "bps-gdp-q1-2026": {
+   "title": "BPS Berita Resmi Statistik, Ekonomi Indonesia Triwulan I-2026 Tumbuh 5,61 Persen (Y-on-Y)",
+   "url": "https://www.bps.go.id/id/pressrelease/2026/05/05/169698/ekonomi-indonesia-triwulan-i-2026-tumbuh-5-61-persen--y-on-y-.html",
+   "published": "2026-05-05",
+   "retrieved": "2026-12-07"
+  },
+  "bps-gdp-2025": {
+   "title": "BPS Berita Resmi Statistik, Ekonomi Indonesia Tahun 2025 Tumbuh 5,11 Persen",
+   "url": "https://www.bps.go.id/id/pressrelease/2026/02/05/169697/ekonomi-indonesia-tahun-2025-tumbuh-5-11-persen.html",
+   "published": "2026-02-05",
+   "retrieved": "2026-12-07"
+  },
+  "sia-oct-2026": {
+   "title": "SIA, Global Semiconductor Sales Increase 5.9% Month-to-Month in October",
+   "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/",
+   "published": "2026-12-04",
+   "retrieved": "2026-12-07",
+   "note": "Monthly sales are WSTS three-month moving averages."
+  },
+  "sia-q3-2026": {
+   "title": "SIA, Global Semiconductor Sales Increase 24.1% from Q2 2026 to Q3 2026",
+   "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-24-1-from-q2-2026-to-q3-2026/",
+   "published": "2026-11-03",
+   "retrieved": "2026-12-07"
+  },
+  "insg-oct-2026": {
+   "title": "INSG press release, INSG October 2026 Meetings",
+   "url": "https://insg.org/wp-content/uploads/2026/10/pressrel_INSG-Press-Release-October_2026md92nd71j.pdf",
+   "published": "2026-10-13",
+   "retrieved": "2026-12-07"
+  },
+  "wgc-gdt-q3-2026": {
+   "title": "World Gold Council, Gold Demand Trends Q3 2026",
+   "url": "https://www.gold.org/sites/default/files/downloads/2026-11/Gold-Demand-Trends-Q3-2026.pdf",
+   "published": "2026-11 (PDF created 2026-11-02)",
+   "retrieved": "2026-12-07"
+  },
+  "ojk-iasc-2026-12-03": {
+   "title": "OJK siaran pers, OJK Perkuat Kerja Sama Internasional Anti-Scam Hadapi Ancaman Penipuan Daring Global",
+   "url": "https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/OJK-Perkuat-Kerja-Sama-Internasional-Anti-Scam-Hadapi-Ancaman-Penipuan-Daring-Global.aspx",
+   "published": "2026-12-03",
+   "retrieved": "2026-12-08"
   }
  },
  "facts": [
@@ -549,9 +611,461 @@
    "statement": "Transfers to regions.",
    "source": "kemenkeu-sp172",
    "check": "Transfer ke Daerah dialokasikan sebesar Rp735,0 triliun"
+  },
+  {
+   "key": "apbn2027.assume.growth",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": 6.0,
+   "unit": "% y/y",
+   "statement": "Economic growth assumed in the APBN 2027.",
+   "check": "Selain pertumbuhan ekonomi 6 persen"
+  },
+  {
+   "key": "apbn2027.assume.inflation",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": 2.5,
+   "unit": "% y/y",
+   "statement": "Inflation assumed in the APBN 2027.",
+   "check": "pemerintah menargetkan inflasi 2,5 persen"
+  },
+  {
+   "key": "apbn2027.assume.sbn10y",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": 6.9,
+   "unit": "%",
+   "statement": "Ten-year government bond yield assumed in the APBN 2027.",
+   "check": "tingkat suku bunga SBN 10 tahun 6,9 persen"
+  },
+  {
+   "key": "apbn2027.assume.usdidr",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": 17500,
+   "unit": "IDR per USD",
+   "statement": "Rupiah exchange rate assumed in the APBN 2027.",
+   "check": "nilai tukar Rp17.500 per dolar AS"
+  },
+  {
+   "key": "apbn2027.assume.icp",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": 75,
+   "unit": "USD per barrel",
+   "statement": "Indonesian crude price (ICP) assumed in the APBN 2027.",
+   "check": "ICP 75 dolar AS per barel"
+  },
+  {
+   "key": "apbn2027.assume.oilLifting",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": 612500,
+   "unit": "barrels per day",
+   "statement": "Oil lifting target.",
+   "check": "Lifting minyak ditargetkan 612.500 barel per hari"
+  },
+  {
+   "key": "apbn2027.assume.gasLifting",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": 954000,
+   "unit": "barrels of oil equivalent per day",
+   "statement": "Gas lifting target.",
+   "check": "lifting gas 954.000 barel setara minyak per hari"
+  },
+  {
+   "key": "apbn2027.target.poverty",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": null,
+   "unit": "%",
+   "statement": "Poverty rate target range.",
+   "check": "kemiskinan ditargetkan berada pada kisaran 6,0–6,5 persen",
+   "range": [
+    6.0,
+    6.5
+   ]
+  },
+  {
+   "key": "apbn2027.target.unemployment",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": null,
+   "unit": "%",
+   "statement": "Open unemployment rate target range.",
+   "check": "tingkat pengangguran terbuka 4,30–4,87 persen",
+   "range": [
+    4.3,
+    4.87
+   ]
+  },
+  {
+   "key": "bps.gdp.q3_2026.yoy",
+   "source": "bps-gdp-q3-2026",
+   "period": "2026 Q3",
+   "value": 5.47,
+   "unit": "% y/y",
+   "statement": "Real GDP growth, Q3 2026 against Q3 2025.",
+   "check": "tumbuh sebesar 5,47 persen dibanding triwulan III-2025"
+  },
+  {
+   "key": "bps.gdp.q3_2026.qoq",
+   "source": "bps-gdp-q3-2026",
+   "period": "2026 Q3",
+   "value": 1.59,
+   "unit": "% q/q",
+   "statement": "Real GDP growth, Q3 2026 against Q2 2026, not seasonally adjusted.",
+   "check": "tumbuh sebesar 1,59 persen dibanding triwulan II-2026"
+  },
+  {
+   "key": "bps.gdp.q1q3_2026.ctc",
+   "source": "bps-gdp-q3-2026",
+   "period": "2026 Q1 to Q3",
+   "value": 5.45,
+   "unit": "% c-to-c",
+   "statement": "Real GDP growth for the first three quarters of 2026 against the same period of 2025.",
+   "check": "mengalami pertumbuhan sebesar 5,45 persen"
+  },
+  {
+   "key": "bps.gdp.q3_2026.nominal",
+   "source": "bps-gdp-q3-2026",
+   "period": "2026 Q3",
+   "value": 6741.0,
+   "unit": "IDR trillion",
+   "statement": "GDP at current prices, Q3 2026.",
+   "check": "atas dasar harga berlaku mencapai Rp6.741,0 triliun"
+  },
+  {
+   "key": "bps.gdp.q3_2026.real",
+   "source": "bps-gdp-q3-2026",
+   "period": "2026 Q3",
+   "value": 3633.2,
+   "unit": "IDR trillion, 2010 prices",
+   "statement": "GDP at constant 2010 prices, Q3 2026.",
+   "check": "atas dasar harga konstan 2010 mencapai Rp3.633,2 triliun"
+  },
+  {
+   "key": "bps.gdp.q2_2026.yoy",
+   "source": "bps-gdp-q2-2026",
+   "period": "2026 Q2",
+   "value": 5.29,
+   "unit": "% y/y",
+   "statement": "Real GDP growth, Q2 2026 against Q2 2025.",
+   "check": "tumbuh sebesar 5,29 persen dibanding triwulan II-2025"
+  },
+  {
+   "key": "bps.gdp.q1_2026.yoy",
+   "source": "bps-gdp-q1-2026",
+   "period": "2026 Q1",
+   "value": 5.61,
+   "unit": "% y/y",
+   "statement": "Real GDP growth, Q1 2026 against Q1 2025.",
+   "check": "mengalami pertumbuhan sebesar 5,61 persen"
+  },
+  {
+   "key": "bps.gdp.2025.growth",
+   "source": "bps-gdp-2025",
+   "period": "2025",
+   "value": 5.11,
+   "unit": "% y/y",
+   "statement": "Real GDP growth for 2025.",
+   "check": "Ekonomi Indonesia tahun 2025 tumbuh sebesar 5,11 persen"
+  },
+  {
+   "key": "bps.gdp.2025.nominal",
+   "source": "bps-gdp-2025",
+   "period": "2025",
+   "value": 23821.1,
+   "unit": "IDR trillion",
+   "statement": "GDP at current prices for 2025.",
+   "check": "atas dasar harga berlaku mencapai Rp23.821,1 triliun"
+  },
+  {
+   "key": "bps.gdp.2025.perCapitaUsd",
+   "source": "bps-gdp-2025",
+   "period": "2025",
+   "value": 5083.4,
+   "unit": "USD",
+   "statement": "GDP per capita for 2025.",
+   "check": "USD 5.083,4"
+  },
+  {
+   "key": "bps.gdp.q4_2025.yoy",
+   "source": "bps-gdp-2025",
+   "period": "2025 Q4",
+   "value": 5.39,
+   "unit": "% y/y",
+   "statement": "Real GDP growth, Q4 2025 against Q4 2024.",
+   "check": "mengalami pertumbuhan sebesar 5,39 persen"
+  },
+  {
+   "key": "sia.sales.2026_10",
+   "source": "sia-oct-2026",
+   "period": "2026-10",
+   "value": 182.7,
+   "unit": "USD billion, 3-month moving average",
+   "statement": "World semiconductor sales in October 2026.",
+   "check": "$182.7 billion during the month of October 2026"
+  },
+  {
+   "key": "sia.sales.2026_10.yoy",
+   "source": "sia-oct-2026",
+   "period": "2026-10",
+   "value": 149.9,
+   "unit": "% y/y",
+   "statement": "Growth on October 2025 ($73.1bn).",
+   "check": "149.9% more than the October 2025 total of $73.1 billion"
+  },
+  {
+   "key": "sia.sales.2026_10.mom",
+   "source": "sia-oct-2026",
+   "period": "2026-10",
+   "value": 5.9,
+   "unit": "% m/m",
+   "statement": "Growth on September 2026 ($172.6bn).",
+   "check": "an increase of 5.9% compared to the September 2026 total of $172.6 billion"
+  },
+  {
+   "key": "sia.sales.2026_10.americasYoy",
+   "source": "sia-oct-2026",
+   "period": "2026-10",
+   "value": 209.6,
+   "unit": "% y/y",
+   "statement": "Americas sales growth.",
+   "check": "Americas (209.6%)"
+  },
+  {
+   "key": "sia.sales.2026_10.chinaYoy",
+   "source": "sia-oct-2026",
+   "period": "2026-10",
+   "value": 115.1,
+   "unit": "% y/y",
+   "statement": "China sales growth.",
+   "check": "China (115.1%)"
+  },
+  {
+   "key": "sia.sales.2026_10.chinaMom",
+   "source": "sia-oct-2026",
+   "period": "2026-10",
+   "value": -1.3,
+   "unit": "% m/m",
+   "statement": "China was the only region to fall on the month.",
+   "check": "decreased in China (-1.3%)"
+  },
+  {
+   "key": "sia.sales.2026_09",
+   "source": "sia-q3-2026",
+   "period": "2026-09",
+   "value": 172.6,
+   "unit": "USD billion, 3-month moving average",
+   "statement": "World semiconductor sales in September 2026.",
+   "check": "Global sales were $172.6 billion during the month of September 2026"
+  },
+  {
+   "key": "sia.sales.2026_q3",
+   "source": "sia-q3-2026",
+   "period": "2026 Q3",
+   "value": 517.7,
+   "unit": "USD billion",
+   "statement": "World semiconductor sales in Q3 2026, up 24.1% on Q2.",
+   "check": "$517.7 billion during the third quarter of 2026, an increase of 24.1%"
+  },
+  {
+   "key": "insg.production.2026",
+   "source": "insg-oct-2026",
+   "period": "2026 forecast",
+   "value": 3.868,
+   "unit": "Mt",
+   "statement": "World primary nickel production forecast for 2026.",
+   "check": "forecast to reach 3.868Mt in 2026 and 4.071Mt in 2027"
+  },
+  {
+   "key": "insg.production.2027",
+   "source": "insg-oct-2026",
+   "period": "2027 forecast",
+   "value": 4.071,
+   "unit": "Mt",
+   "statement": "World primary nickel production forecast for 2027.",
+   "check": "forecast to reach 3.868Mt in 2026 and 4.071Mt in 2027"
+  },
+  {
+   "key": "insg.usage.2026",
+   "source": "insg-oct-2026",
+   "period": "2026 forecast",
+   "value": 3.849,
+   "unit": "Mt",
+   "statement": "World primary nickel usage forecast for 2026.",
+   "check": "increase to 3.849Mt in 2026 and to 4.002Mt in 2027"
+  },
+  {
+   "key": "insg.usage.2027",
+   "source": "insg-oct-2026",
+   "period": "2027 forecast",
+   "value": 4.002,
+   "unit": "Mt",
+   "statement": "World primary nickel usage forecast for 2027.",
+   "check": "increase to 3.849Mt in 2026 and to 4.002Mt in 2027"
+  },
+  {
+   "key": "insg.balance.2025",
+   "source": "insg-oct-2026",
+   "period": "2025",
+   "value": 299,
+   "unit": "kt surplus",
+   "statement": "Implicit nickel market surplus in 2025.",
+   "check": "surpluses of 116kt in 2024, 299kt in 2025, 19kt in 2026, and 70kt in 2027"
+  },
+  {
+   "key": "insg.balance.2026",
+   "source": "insg-oct-2026",
+   "period": "2026 forecast",
+   "value": 19,
+   "unit": "kt surplus",
+   "statement": "Implicit nickel market surplus forecast for 2026.",
+   "check": "surpluses of 116kt in 2024, 299kt in 2025, 19kt in 2026, and 70kt in 2027"
+  },
+  {
+   "key": "insg.balance.2027",
+   "source": "insg-oct-2026",
+   "period": "2027 forecast",
+   "value": 70,
+   "unit": "kt surplus",
+   "statement": "Implicit nickel market surplus forecast for 2027. INSG flags uncertainty over Indonesian output.",
+   "check": "surpluses of 116kt in 2024, 299kt in 2025, 19kt in 2026, and 70kt in 2027"
+  },
+  {
+   "key": "wgc.demand.q3_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q3",
+   "value": 1369,
+   "unit": "tonnes",
+   "statement": "Total gold demand including OTC, down 1% y/y.",
+   "check": "was 1% lower y/y at 1,369t"
+  },
+  {
+   "key": "wgc.demand.ytd_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q1 to Q3",
+   "value": 3881,
+   "unit": "tonnes",
+   "statement": "Year-to-date demand, level with the 2025 record of 3,884t.",
+   "check": "demand of 3,881t virtually matches the 2025 record (3,884t)"
+  },
+  {
+   "key": "wgc.centralBanks.q3_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q3",
+   "value": 321,
+   "unit": "tonnes",
+   "statement": "Net central bank buying.",
+   "check": "Central bank buying jumped to 321t in Q3"
+  },
+  {
+   "key": "wgc.centralBanks.ytd_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q1 to Q3",
+   "value": 675,
+   "unit": "tonnes",
+   "statement": "Year-to-date central bank buying, up 6% y/y.",
+   "check": "lifting y-t-d demand to 675t (+6% y/y)"
+  },
+  {
+   "key": "wgc.etf.q3_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q3",
+   "value": 211,
+   "unit": "tonnes",
+   "statement": "Gold ETF inflows after Q2 outflows.",
+   "check": "adding 211t in Q3"
+  },
+  {
+   "key": "wgc.jewellery.q3_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q3",
+   "value": 313,
+   "unit": "tonnes",
+   "statement": "Jewellery demand, down 17% y/y, the weakest third quarter in the series.",
+   "check": "Jewellery demand fell 17% y/y to 313t"
+  },
+  {
+   "key": "wgc.mine.q3_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q3",
+   "value": 1071,
+   "unit": "tonnes",
+   "statement": "Mine production, a third-quarter record.",
+   "check": "Gold mine production was up 3% y/y to 1,071t"
+  },
+  {
+   "key": "wgc.price.q3_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q3",
+   "value": 4262,
+   "unit": "USD per oz",
+   "statement": "Average LBMA PM gold price, up 23% y/y.",
+   "check": "averaged US$4,262/oz in Q3"
+  },
+  {
+   "key": "ojk.iasc.reports",
+   "source": "ojk-iasc-2026-12-03",
+   "period": "2024-11-22 to 2026-11-30",
+   "value": 780706,
+   "unit": "reports",
+   "statement": "Scam reports received by the Indonesia Anti-Scam Centre since it opened.",
+   "check": "IASC telah menerima 780.706 laporan"
+  },
+  {
+   "key": "ojk.iasc.accountsBlocked",
+   "source": "ojk-iasc-2026-12-03",
+   "period": "2024-11-22 to 2026-11-30",
+   "value": 792397,
+   "unit": "accounts",
+   "statement": "Accounts blocked through the IASC.",
+   "check": "pemblokiran 792.397 rekening"
+  },
+  {
+   "key": "ojk.iasc.fundsFrozen",
+   "source": "ojk-iasc-2026-12-03",
+   "period": "2024-11-22 to 2026-11-30",
+   "value": 950.98,
+   "unit": "IDR billion",
+   "statement": "Funds frozen through the IASC.",
+   "check": "membekukan dana sekitar Rp950,98 miliar"
+  },
+  {
+   "key": "ojk.iasc.fundsReturned",
+   "source": "ojk-iasc-2026-12-03",
+   "period": "2024-11-22 to 2026-11-30",
+   "value": 210.89,
+   "unit": "IDR billion",
+   "statement": "Funds returned to victims.",
+   "check": "pengembalian dana kepada korban sebesar Rp210,89 miliar"
+  },
+  {
+   "key": "gasa.indonesia.losses",
+   "source": "ojk-iasc-2026-12-03",
+   "period": "past year, 2026 survey",
+   "value": 100,
+   "unit": "IDR trillion, more than",
+   "statement": "GASA State of Scams Report Indonesia 2026, quoted by OJK: losses of more than Rp100tn, 80% met or suffered a scam. A survey estimate, not reported losses.",
+   "check": "dengan total kerugian lebih dari Rp100 triliun"
+  },
+  {
+   "key": "gasa.global.losses",
+   "source": "ojk-iasc-2026-12-03",
+   "period": "per year, 2026 survey",
+   "value": 358,
+   "unit": "USD billion",
+   "statement": "GASA Global State of Scams 2026, quoted by OJK. A survey estimate.",
+   "check": "358 miliar dolar AS per tahun"
   }
  ],
  "notVerified": [
-  "APBN 2027 macro assumptions (growth 6.0%, inflation 2.5%, 10-year SBN about 6.9%, rupiah about Rp17,500) came from search summaries of Kemenkeu and DPR pages. SP-172 does not print them. Read them from the budget law or the Nota Keuangan before use."
+  "ICSG copper balance (October 2026: refined surplus of about 104kt in 2026 and 368kt in 2027) is known only from news reports. icsg.org refused connections on 7-8 December 2026, from the command line and from Chrome. Not used until the ICSG release itself is read.",
+  "BSSN traffic anomaly counts for 2025 (about 5.2bn to 5.5bn in news reports) are not from a BSSN document. The Lanskap Keamanan Siber page and PDF could not be found on bssn.go.id. Not used.",
+  "Total scam losses reported to the IASC (Rp9.1tn by January 2026, Rp9.3tn by May 2026 in news reports) were not in the OJK release that was read.",
+  "APBN 2027 macro assumptions were read from Media Keuangan, the Kemenkeu magazine, not from the law text or the Nota Keuangan."
  ]
 }

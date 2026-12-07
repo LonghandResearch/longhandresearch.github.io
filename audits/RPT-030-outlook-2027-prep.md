@@ -129,7 +129,27 @@ Checks run:
 - APBN 2027 figures from search summaries matched SP-172 exactly: revenue Rp3,435.1tn, spending Rp4,106.3tn, financing Rp671.2tn, deficit 2.40% of GDP.
 - The WSTS page carried a newer release than the one first read. The Autumn 2026 table replaced the Q2 calculation.
 
-Not verified yet: the APBN 2027 macro assumptions (growth 6.0%, inflation 2.5%, 10-year SBN about 6.9%, rupiah about Rp17,500). SP-172 does not print them. Read them from the budget law or the Nota Keuangan.
+The APBN 2027 macro assumptions are now verified, see 2.3.
+
+### 2.3 Facts added on 7 and 8 December (49, now 105 in all)
+
+| Source | Published | What was taken |
+| --- | --- | --- |
+| Media Keuangan (Kemenkeu), APBN 2027 Disahkan | 1 October 2026 | Macro assumptions: growth 6%, inflation 2.5%, 10-year SBN 6.9%, Rp17,500 per USD, ICP $75, oil lifting 612,500 bpd, gas lifting 954,000 boepd. Poverty and unemployment target ranges |
+| BPS Berita Resmi Statistik, GDP Q3, Q2, Q1 2026 and full year 2025 | 5 Nov, 5 Aug, 5 May, 5 Feb 2026 | Q3 2026 +5.47% y/y (+1.59% q/q, 5.45% for Q1 to Q3), Q2 +5.29%, Q1 +5.61%, 2025 +5.11%, Q4 2025 +5.39%, nominal and real levels, 2025 GDP per capita $5,083.4 |
+| SIA monthly sales, October and Q3 2026 | 4 Dec, 3 Nov 2026 | October $182.7bn (+149.9% y/y, +5.9% m/m, China −1.3% m/m), September $172.6bn, Q3 $517.7bn. Three-month moving averages |
+| INSG October 2026 meetings | 13 October 2026 | Primary nickel production 3.868Mt (2026) and 4.071Mt (2027), usage 3.849Mt and 4.002Mt, surpluses of 299kt (2025), 19kt (2026) and 70kt (2027) |
+| WGC Gold Demand Trends Q3 2026 | November 2026 | Demand 1,369t, central banks 321t (675t year to date), ETFs +211t, jewellery 313t, mine output 1,071t, LBMA average $4,262/oz |
+| OJK siaran pers on anti-scam cooperation | 3 December 2026 | IASC to 30 November 2026: 780,706 reports, 792,397 accounts blocked, Rp950.98bn frozen, Rp210.89bn returned. GASA survey estimates quoted by OJK (more than Rp100tn in Indonesia, $358bn a year worldwide), labelled as survey estimates |
+
+Checks run: the verify script now covers all 105 facts and found every one in its saved source. A planted wrong value (322t for 321t central bank buying) made it fail. A second pass confirmed each typed value appears in its `check` text. The verify script now decodes all HTML entities.
+
+Not obtained from a primary source, so not in the facts file:
+- ICSG copper balance. News reports give a refined surplus of about 104kt in 2026 and 368kt in 2027 (October 2026 forecast), but icsg.org refused every connection on 7 and 8 December, from the command line and from Chrome.
+- BSSN traffic anomalies for 2025. News reports give 5.2bn to 5.5bn, but no BSSN document could be found. The old Lanskap Keamanan Siber PDF links on bssn.go.id return 404.
+- Total scam losses reported to the IASC. News reports give Rp9.1tn (January 2026) and Rp9.3tn (May 2026). The OJK release read does not print a loss total.
+- LME stocks and prices. Not attempted. LME history sits behind a login. The World Bank Pink Sheet in the series file covers metal prices.
+- APBN 2027: read from Kemenkeu's own magazine, not the law text or the Nota Keuangan.
 
 ## 3. Data still to collect
 

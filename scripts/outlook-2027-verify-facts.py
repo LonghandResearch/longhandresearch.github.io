@@ -6,7 +6,7 @@ extracts the text of each raw file and fails if any check string is missing.
 Usage:
   python -I scripts/outlook-2027-verify-facts.py <raw reports dir> outlook-2027/data/facts-2026-12-07.json
 """
-import json, re, sys
+import html, json, re, sys
 from pathlib import Path
 
 FILES = {
@@ -17,6 +17,16 @@ FILES = {
     'ifr-service-2026': 'ifr_global-sales-of-professional-service-robots-surge-24-percent.html',
     'fbi-ic3-2025': 'ic3_2025.pdf',
     'kemenkeu-sp172': 'kemenkeu_sp172_apbn2027.pdf',
+    'kemenkeu-mediakeuangan-apbn2027': 'mediakeuangan_apbn2027.html',
+    'bps-gdp-q3-2026': 'bps_169700.html',
+    'bps-gdp-q2-2026': 'bps_169699.html',
+    'bps-gdp-q1-2026': 'bps_169698.html',
+    'bps-gdp-2025': 'bps_169697.html',
+    'sia-oct-2026': 'sia_oct_2026.html',
+    'sia-q3-2026': 'sia_q3_2026.html',
+    'insg-oct-2026': 'insg_press_oct2026.pdf',
+    'wgc-gdt-q3-2026': 'wgc_gdt_q3_2026.pdf',
+    'ojk-iasc-2026-12-03': 'ojk_antiscam_intl.html',
 }
 
 def text_of(path):
@@ -28,7 +38,7 @@ def text_of(path):
         raw = path.read_bytes().decode('utf-8', 'replace')
         raw = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', raw, flags=re.S)
         raw = re.sub(r'<[^>]+>', ' ', raw)
-        raw = raw.replace('&nbsp;', ' ').replace('&mdash;', '-').replace('&amp;', '&')
+        raw = html.unescape(raw.replace('&nbsp;', ' ').replace('&mdash;', '-'))
     return ' '.join(raw.split())
 
 def main(raw_dir, facts_path):
