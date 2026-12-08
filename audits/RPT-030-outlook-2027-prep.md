@@ -628,3 +628,49 @@ the S&P 500 and yields after 3 December, and the December STEO.
 Not verified by either reader: Shiller CAPE 38.33 (needs the ie_data.xls download), IHSG closes for
 24 to 26 November and 1 to 4 December (IDX returned HTTP 429 to both readers), LQ45 and IDX30 end of
 2016 closes, the count of 81 removals (sourced to the weekly edition's IDX notice only).
+
+## 13. Section 09: judgement, the bad year and the prediction log (8 December 2026)
+
+Model: `scripts/outlook-2027-scenarios.py` writes `outlook-2027/data/models/scenarios.json`. It reads only
+frozen files (series file and five model files, sha256 recorded in `inputs`). A second run gave the same
+file byte for byte (sha256 a60ad9d9...).
+
+Method, all standard and documented in the script:
+- Conditional forecast from the transmission VAR (same data, sample and BIC lag as
+  `outlook-2027-var-transmission.py`) by Gaussian conditioning of the summed twelve month forecast errors on
+  the Nasdaq's twelve month change (Doan, Litterman and Sims 1984, Waggoner and Zha 1999). No drift, as on
+  the range board.
+- Out of sample test of that twelve month translation: 107 overlapping windows, origins December 2016 to
+  October 2025, VAR refitted at each origin. Against no change, out of sample R² was −24.9% for the IHSG
+  and −30.5% for the rupiah (Clark and West t 0.65 and −0.22, Newey and West over 11 lags). It also lost to
+  the historical mean. Cross check: the least squares slope of overlapping twelve month changes since 2010
+  is 0.076 for the IHSG, against the VAR's implied 0.274. The model therefore does not set twelve month
+  scenarios for Jakarta.
+- Bad case: each market's own 10th and 5th percentile (90th and 95th for the rupiah) from the board's
+  past year volatility ranges (garch-ranges.json). No threshold was chosen by hand.
+- History against the bad case: Nasdaq calendar years from the frozen December closes (1972 to 2025), 6 of
+  54 worse than the board's 1 in 20 (1973, 1974, 2000, 2002, 2008, 2022). IHSG calendar years from
+  idx-history.json (1988 to 2025), 4 of 38 (1991, 1997, 2000, 2008). The IHSG range test in
+  garch-ranges.json shows mean forecast volatility 13.3% against realised 15.6% (90 origins from 2018-06).
+- Replays: 2008 (outside the VAR sample) and 2022 (inside it). Nasdaq year ends from the frozen series,
+  IHSG returns from IDX via idx-history.json.
+- Calls: probabilities read from recession-probit, sp-bootstrap and garch-ranges, plus the five board ranges
+  at 80%. Scored with the Brier score (Brier 1950) as each resolves.
+
+Correction made with this section: section 01 and Exhibit 6 said the transmission model turns US scenarios
+into Jakarta ones. That rested on the one month test only. The twelve month test above failed, so both now
+say the model describes the reaction within a month and not where Jakarta ends the year. Key figure 3 now
+says the 0.27 is the move a year after a one month shock. Exhibit 6 is retitled.
+
+Judgement roll up: Table 2 lists every model's read for 2027 from the files. Only the yield curve passed its
+test and leans (against a recession). The rest did not earn a say. The roll up is neutral on both markets
+with low confidence. The one directional view kept is the budget oil price from section 07.
+
+Checks: trace 180 claims, 0 untraced numbers (19 board values drawn by page.js). New assertions cover "about
+twice as often", "a quarter below", "far more than the model", the 2022 rise, the sign of both twelve month
+R² values and the five range calls at 80%. Copy lint clean on the page and scenarios.json. check-site
+passed, 179 tests passed, `node --check` on page.js and the trace script, JSON parse, `git diff --check`.
+Preview at 1280 px and 375 px: no page overflow, 16 charts, no console errors, no label overlaps in Exhibit
+14 at 339 px. The wide tables scroll inside their box on a phone.
+
+Not yet done: an independent read of section 09 by the fact checker.

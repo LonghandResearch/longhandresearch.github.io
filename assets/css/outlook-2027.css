@@ -289,3 +289,23 @@ html[data-theme="dark"] .page-outlook27 .o-standfirst { font-weight: 320; }
 /* Indonesia installment: heat map values sit on tinted cells, so they take the full ink */
 .o-chart text.heat-val { fill: var(--o-ink); font-weight: 600; font-size: 12px; }
 .o-chart text.halo { paint-order: stroke; stroke: var(--o-paper); stroke-width: 4px; stroke-linejoin: round; }
+
+/* Section 09: the judgement strip and the sentence tables */
+.o-verdict { display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; gap: 24px; margin-top: 22px; padding: 16px 0; border-top: 2px solid var(--o-ink); border-bottom: 1px solid var(--o-rule-2); }
+.o-verdict span { display: block; font-family: var(--o-label); font-size: 13px; color: var(--o-ink-3); }
+.o-verdict b { display: block; margin-top: 4px; font-family: var(--o-display); font-weight: 600; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; color: var(--o-ink); }
+.o-verdict div:last-child b { color: var(--o-call); }
+.o-tbl:is(.o-reads-t, .o-calls-t, .o-bad-t) :is(th, td) { white-space: normal; text-align: left; vertical-align: top; line-height: 1.4; }
+.o-tbl.o-reads-t td:nth-child(2) { min-width: 15em; }
+.o-tbl.o-reads-t td:nth-child(3) { min-width: 14em; }
+.o-tbl.o-reads-t td:last-child { min-width: 8em; font-weight: 600; }
+.o-tbl.o-reads-t tr.lean td:last-child { color: var(--o-call); }
+.o-tbl.o-reads-t tr.sum :is(th, td) { border-top: 1px solid var(--o-ink); font-weight: 600; }
+.o-tbl.o-bad-t :is(td):nth-child(n + 2):nth-child(-n + 6) { text-align: right; white-space: nowrap; }
+.o-tbl.o-calls-t td:nth-child(2) { text-align: right; white-space: nowrap; font-weight: 600; }
+.o-tbl.o-calls-t th[scope="row"] { font-weight: 500; min-width: 18em; }
+@media (max-width: 760px) {
+  .o-verdict { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .o-verdict div:last-child { grid-column: 1 / -1; }
+  .o-tbl:is(.o-reads-t, .o-calls-t, .o-bad-t) { font-size: 12.5px; }
+}

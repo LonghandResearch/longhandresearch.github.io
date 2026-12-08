@@ -223,6 +223,42 @@ const pair = (yr) => gm.pairs.find((x) => x[0] === yr);
 claim(fix(Math.abs(pair(1998)[1]), 2) + '%', 'GDP 1998'); claim(fix(Math.abs(pair(1998)[2]), 2) + '%', 'IHSG 1998');
 claim(fix(pair(1999)[1], 2) + '%', 'GDP 1999'); claim(fix(pair(1999)[2], 2) + '%', 'IHSG 1999');
 
+// Scenarios and calls (scenarios.json)
+const scn = M('scenarios');
+const badc = Object.fromEntries(scn.badCase.map((b) => [b.key, b]));
+claim(fix(Math.abs(badc['fred.SP500'].oneIn10Pct), 1) + '%', 'S&P 500 1 in 10 fall');
+claim(fix(Math.abs(badc['fred.NASDAQCOM'].oneIn10Pct), 1) + '%', 'Nasdaq 1 in 10 fall');
+claim(fix(badc.usdidr.oneIn10Pct, 1) + '%', 'rupiah 1 in 10 weakening');
+claim(fix(Math.abs(badc['fred.NASDAQCOM'].oneIn20Pct), 1) + '%', 'Nasdaq 1 in 20 fall');
+claim(fix(Math.abs(badc.ihsg.oneIn20Pct), 1) + '%', 'IHSG 1 in 20 fall');
+if (Math.abs(Math.abs(badc.ihsg.oneIn10Pct) - 25) > 0.5) throw new Error('"a quarter below" no longer holds');
+const hny = scn.history.nasdaq, hiy = scn.history.ihsg;
+claim(`${hny.worseThanOneIn20.length} of the ${hny.n} calendar years`, 'Nasdaq years worse than its 1 in 20');
+claim(`calendar years from ${hny.years[0]} to ${hny.years[1]}`, 'Nasdaq years counted');
+claim(`in ${hiy.worseThanOneIn20.length} of ${hiy.n} years`, 'IHSG years worse than its 1 in 20');
+claim(`years since ${hiy.years[0]}`, 'IHSG years counted');
+claim(`in ${hiy.worseThanOneIn20.slice(0, -1).join(', ')} and ${hiy.worseThanOneIn20.at(-1)}`, 'IHSG years worse than its 1 in 20, listed');
+for (const h of [hny, hiy]) { const r = h.worseThanOneIn20.length / h.n / 0.05; if (r < 1.6 || r > 2.6) throw new Error('"about twice as often" no longer holds'); }
+const vtt = scn.history.ihsgVolTest;
+claim(fix(vtt.meanForecastVolHist, 1) + '%', 'IHSG past year volatility, mean forecast');
+claim(fix(vtt.meanRealisedVol, 1) + '%', 'IHSG realised volatility, mean');
+claim(`on average since ${vtt.first.slice(0, 4)}`, 'IHSG volatility test start');
+if (!(vtt.meanForecastVolHist < vtt.meanRealisedVol)) throw new Error('volatility claim');
+const soo = scn.outOfSample;
+claim(`${soo.n} overlapping`, 'twelve month translation test windows');
+if (!(soo.ihsg.oosR2_vsNoChange < 0 && soo.usdidr.oosR2_vsNoChange < 0)) throw new Error('translation claim');
+claim(fix(-soo.ihsg.oosR2_vsNoChange * 100, 1) + '%', 'translation, IHSG squared error excess');
+claim(fix(-soo.usdidr.oosR2_vsNoChange * 100, 1) + '%', 'translation, rupiah squared error excess');
+const rpy = Object.fromEntries(scn.replays.map((r) => [r.year, r]));
+claim(fix(Math.abs(rpy[2008].nasdaqPct), 2) + '%', 'Nasdaq 2008');
+claim(fix(rpy[2008].ihsgModelPct, 1) + '%', 'model IHSG 2008');
+if (!(rpy[2008].ihsgActualPct < rpy[2008].ihsgModelBandPct[0])) throw new Error('"far more than the model" no longer holds');
+claim(fix(Math.abs(rpy[2022].nasdaqPct), 2) + '%', 'Nasdaq 2022');
+claim(fix(rpy[2022].ihsgActualPct, 2) + '%', 'IHSG 2022');
+if (!(rpy[2022].ihsgActualPct > 0)) throw new Error('IHSG 2022 rose');
+claim('Saying 50% every time scores 0.25', 'Brier score of a constant 50% forecast, 0.5 squared');
+if (scn.calls.filter((c) => c.range).length !== 5 || !scn.calls.filter((c) => c.range).every((c) => c.probability === 0.8)) throw new Error('five range calls at four in five');
+
 // Facts file size
 claim(String(facts.length), 'facts count');
 
@@ -243,7 +279,7 @@ let rest = text
   .replace(/\b\d{1,2}(?: and \d{1,2})? (January|February|March|April|May|June|July|August|September|October|November|December|Sep|Oct|Nov|Dec)\b/g, ' ')
   .replace(/\b(18|19|20)\d{2}\b/g, ' ')
   .replace(/\b(10th|25th|75th|90th)\b/g, ' ')
-  .replace(/S&P 500|LQ45|IDX30|above 50%|GARCH\(1,1\)|\bR²|10 year minus 3 month|Table 1|Exhibit \d+|Section 0\d|90% range|for each 1%|Below 1 means|beyond 2 in size|Beyond 2 in size|four to twelve weeks|three year|ten year|twelve month| = 100|Growth of 100|45 most liquid/g, ' ');
+  .replace(/S&P 500|LQ45|IDX30|above 50%|GARCH\(1,1\)|\bR²|10 year minus 3 month|Table \d+|Exhibit \d+|[Ss]ection 0\d|1 in 10|1 in 20|counted as 1 if the event happened and 0 if it did not|90% range|for each 1%|Below 1 means|beyond 2 in size|Beyond 2 in size|four to twelve weeks|three year|ten year|twelve month| = 100|Growth of 100|45 most liquid/g, ' ');
 for (const c of [...claims].sort((a, b) => b.text.length - a.text.length)) rest = rest.replace(whole(c.text), ' ');
 const stray = rest.match(/[−+]?\$?\d[\d,]*(\.\d+)?%?/g) || [];
 

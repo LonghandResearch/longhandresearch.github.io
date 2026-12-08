@@ -5,7 +5,7 @@
   const C = window.OutlookCharts;
   const { el, text, num, pct, signed, linear, logScale, ticks, extent, path, bar, tooltip, row, mount, svgIn, table, xAxis, yAxis } = C;
   const BASE = 'outlook-2027/data/models/';
-  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history', 'growth-market'];
+  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history', 'growth-market', 'scenarios'];
   const css = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
   const q = (sel) => document.querySelector(sel);
   const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -110,7 +110,7 @@
     const figs = [
       [pct(p.probability, 1), `Chance the US is in recession in ${monthName(p.targetMonth)}, from the yield curve. The New York Fed's own model gave ${pct(p.nyfedPublishedForTarget, 1)}.`],
       [pct(b.probLoss, 1), 'Chance the S&P 500 is lower in twelve months, drawn from its own history.'],
-      [num(v.ihsg, 2), 'Typical IHSG move for each 1% move in the Nasdaq over a year, in the same direction.'],
+      [num(v.ihsg, 2), 'Typical IHSG move for each 1% shock to the Nasdaq, a year after the shock, in the same direction.'],
       [num(o.rmsePctEIA / 100, 3), 'Root mean square log error of an EIA Brent forecast one year out. Assuming no change scored about the same.'],
     ];
     container.replaceChildren(...figs.map(([n, t]) => { const d = document.createElement('div'); d.className = 'o-fig'; d.innerHTML = `<strong>${n}</strong><span>${t}</span>`; return d; }));
@@ -695,6 +695,88 @@
   }
 
   /* ---------- Rail ---------- */
+  /* ---------- Scenarios and calls ---------- */
+  // A plain table drawn into a container, for tables whose cells are sentences
+  function ledger(container, head, rows, cls) {
+    const t = document.createElement('table');
+    t.className = 'o-tbl ' + (cls || '');
+    const tr = t.createTHead().insertRow();
+    head.forEach((h) => { const c = document.createElement('th'); c.scope = 'col'; c.textContent = h; tr.appendChild(c); });
+    const tb = t.createTBody();
+    rows.forEach((r) => {
+      const row = tb.insertRow();
+      if (r.cls) row.className = r.cls;
+      r.cells.forEach((v, i) => { const c = i === 0 ? document.createElement('th') : row.insertCell(); if (i === 0) { c.scope = 'row'; row.appendChild(c); } c.textContent = v; });
+    });
+    container.replaceChildren(t);
+  }
+
+  function drawReads(container, model) {
+    const r = model.reads;
+    const sgn = (v) => signed(v * 100, 1, '%');
+    ledger(container, ['Model', 'What it says for 2027', 'Did it earn a say?', 'Lean'], [
+      { cells: ['Valuation, CAPE', `A CAPE of ${num(r.cape.cape, 1)} points to poor real returns over the next decade.`, `No. A year out it lost to the historical mean, out of sample R² ${sgn(r.cape.oosR2_1y)}.`, 'None for 2027'] },
+      { cells: ['S&P 500 history', `A ${pct(r.bootstrap.probLoss, 1)} chance the index is lower in a year, ${pct(r.bootstrap.probLossCape, 1)} using only months with a similar CAPE.`, `No. The valuation version scored ${sgn(r.bootstrap.crpsSkillCape)} against all of history.`, 'None'] },
+      { cells: ['Yield curve', `A ${pct(r.probit.probability, 1)} chance of a US recession in ${monthName(r.probit.targetMonth)}. The New York Fed gave ${pct(r.probit.nyfed, 1)}.`, `Yes, by ${pct(r.probit.brierSkill, 1)} over the base rate.`, 'Against a recession, weakly'], cls: 'lean' },
+      { cells: ['EIA oil forecast', `Brent averages $${num(r.oil.eia2027, 1)} in 2027, against $${num(r.oil.noChange, 2)} with no change.`, `No. Its squared error a year out was ${pct(1 - r.oil.msleRatio12, 1)} smaller, too little to tell from chance.`, 'None on the price'] },
+      { cells: ['IHSG year after year', 'A bad year has not told you about the next one.', `No. Rank correlation ${num(r.ihsgSerial.rho, 2)} over ${r.ihsgSerial.n} pairs of years.`, 'None'] },
+      { cells: ['Growth and the IHSG', 'Faster growth has not meant a better year for the index.', `No, even with the year's growth known in advance. Rank correlation ${num(r.growth.rho, 2)}.`, 'None'] },
+      { cells: ['Sector momentum', 'Buy the six months\u2019 best sectors and sell the worst.', `Not quite. Its t statistic is ${num(r.momentum.longShortT, 2)}, short of 1.96.`, 'None'] },
+      { cells: ['Wall Street to Jakarta', 'Jakarta and the rupiah follow Wall Street within the month.', `Within the month, yes, t ${num(r.link.sameMonthT, 2)}. Over twelve months, no, R² ${sgn(r.link.twelveMonthR2)} against no change.`, 'None for the year'] },
+      { cells: ['All of them', 'One weak lean, and no model that sets a direction for either market.', '', 'Neutral, low confidence'], cls: 'sum' },
+    ], 'o-reads-t');
+  }
+
+  function drawBadCase(container, model) {
+    const h = model.history;
+    const hist = { 'fred.NASDAQCOM': h.nasdaq, ihsg: h.ihsg };
+    const fmt = (k, v) => (k === 'usdidr' ? num(v, 0) : num(v, 0));
+    ledger(container, ['Market', 'Latest', '1 in 10', 'Change', '1 in 20', 'Change', 'Years worse than the 1 in 20'], model.badCase.map((b) => {
+      const y = hist[b.key];
+      const label = b.key === 'usdidr' ? 'Rupiah per dollar' : b.key === 'ihsg' ? 'IHSG' : b.label;
+      const yrs = y ? `${y.worseThanOneIn20.length} of ${y.n}, worst ${y.worstYear} at ${signed(y.worstPct, 2, '%')}` : 'Not counted';
+      return { cells: [label, num(b.last, b.key === 'usdidr' ? 0 : 2), fmt(b.key, b.oneIn10), signed(b.oneIn10Pct, 1, '%'), fmt(b.key, b.oneIn20), signed(b.oneIn20Pct, 1, '%'), yrs] };
+    }), 'o-bad-t');
+  }
+
+  function drawReplay(container, model) {
+    const reps = model.replays;
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const lab = sm ? 46 : 70, T = 30, groupH = 88, h = T + reps.length * groupH + 10;
+      const svg = svgIn(container, w, h, 'Nasdaq and IHSG calendar returns in 2008 and 2022, with the model translation');
+      const g = el('g', {}, svg);
+      const vals = reps.flatMap((r) => [r.nasdaqPct, r.ihsgActualPct, ...r.ihsgModelBandPct]);
+      const x = linear(Math.min(-60, ...vals), Math.max(20, ...vals), lab, w - (sm ? 46 : 64));
+      ticks(x.domain[0], x.domain[1], sm ? 4 : 7).forEach((v) => {
+        el('line', { x1: x(v), x2: x(v), y1: T - 6, y2: h - 6, class: v === 0 ? 'rng-zero' : 'rng-track' }, g);
+        text(g, x(v), T - 12, v === 0 ? '0' : signed(v, 0, '%'), { 'text-anchor': 'middle' });
+      });
+      reps.forEach((r, i) => {
+        const y0 = T + i * groupH;
+        text(g, 0, y0 + 30, String(r.year), { class: 'strong' });
+        const yb1 = y0 + 8, yb2 = y0 + 34;
+        bar(g, x(0), x(r.nasdaqPct), yb1, 16, { fill: css('--viz-1') });
+        text(g, x(r.nasdaqPct) + (r.nasdaqPct < 0 ? -6 : 6), yb1 + 12, signed(r.nasdaqPct, 2, '%'), { class: 'mid', 'text-anchor': r.nasdaqPct < 0 ? 'end' : 'start' });
+        // model band for the IHSG under the actual bar
+        el('rect', { x: x(r.ihsgModelBandPct[0]), width: x(r.ihsgModelBandPct[1]) - x(r.ihsgModelBandPct[0]), y: yb2 - 4, height: 24, rx: 3, fill: css('--o-band') }, g);
+        el('line', { x1: x(r.ihsgModelPct), x2: x(r.ihsgModelPct), y1: yb2 - 6, y2: yb2 + 22, stroke: css('--o-ink-3'), 'stroke-width': 2 }, g);
+        bar(g, x(0), x(r.ihsgActualPct), yb2, 16, { fill: css('--viz-3') });
+        text(g, x(r.ihsgActualPct) + (r.ihsgActualPct < 0 ? -6 : 6), yb2 + 12, signed(r.ihsgActualPct, 2, '%'), { class: 'mid', 'text-anchor': r.ihsgActualPct < 0 ? 'end' : 'start' });
+        text(g, x(r.ihsgModelPct), yb2 + 36, `model ${signed(r.ihsgModelPct, 1, '%')}`, { 'text-anchor': 'middle', class: 'mid' });
+      });
+    });
+  }
+
+  function drawCalls(container, model) {
+    const p = (v) => pct(v, Math.round(v * 1000) % 100 === 0 ? 0 : 1);
+    const lv = (c, v) => (c.unit === 'dollars' ? `$${num(v, 1)}` : num(v, 0));
+    ledger(container, ['Call', 'Probability', 'Resolves'], model.calls.map((c) => {
+      const call = c.range ? `${c.call.replace(/ (ends|lands) inside its range/, ' $1 between')} ${lv(c, c.range[0])} and ${lv(c, c.range[1])}` : c.call.replace(/(\d{4})-(\d{2})/, (m) => monthName(m)).replace(/at or below (\d+)/, (m, n) => `at or below ${num(Number(n), 0)}`);
+      return { cells: [call, p(c.probability), c.resolves.replace(/(\d{4})-(\d{2})/, (m) => monthName(m))] };
+    }), 'o-calls-t');
+  }
+
   function rail() {
     const links = [...document.querySelectorAll('.o-rail a[href^="#"]:not(.o-data-link)')];
     const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
@@ -742,6 +824,10 @@
         () => drawMomentum(at('momentum'), m['idx-history']),
         () => drawOilPath(at('oilPath'), m['oil-forecast-test']),
         () => drawOilRatio(at('oilRatio'), m['oil-forecast-test']),
+        () => drawReads(at('reads'), m.scenarios),
+        () => drawBadCase(at('badCase'), m.scenarios),
+        () => drawReplay(at('replay'), m.scenarios),
+        () => drawCalls(at('calls'), m.scenarios),
       ];
       steps.forEach((s) => { try { s(); } catch (e) { console.error(e); } });
     }).catch(fail);
