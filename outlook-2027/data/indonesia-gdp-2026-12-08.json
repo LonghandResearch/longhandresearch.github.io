@@ -326,6 +326,41 @@
     "worldBank": 5.108
    }
   ],
-  "longhandOfficeQuarterlyAgainstBps": "All three quarters equal the BPS release pages."
+  "longhandOfficeQuarterlyAgainstBps": "All three quarters equal the BPS release pages.",
+  "worldBankAgainstBpsSeries2010": {
+   "url": "https://www.bps.go.id/id/statistics-table/2/MTA0IzI=/laju-pertumbuhan-pdb-seri-2010.html",
+   "years": "2011 to 2025",
+   "result": "every year equal to two decimals",
+   "bps": {
+    "2011": 6.17,
+    "2012": 6.03,
+    "2013": 5.56,
+    "2014": 5.01,
+    "2015": 4.88,
+    "2016": 5.03,
+    "2017": 5.07,
+    "2018": 5.17,
+    "2019": 5.02,
+    "2020": -2.07,
+    "2021": 3.7,
+    "2022": 5.31,
+    "2023": 5.05,
+    "2024": 5.03,
+    "2025": 5.11
+   }
+  },
+  "worldBankAgainstBps1993Levels": {
+   "url": "https://www.bps.go.id/id/statistics-table/2/MTYzMiMy/-seri-1993--2--pdb-atas-dasar-harga-konstan-menurut-pengeluaran.html",
+   "levels": {
+    "1997": 433245.9,
+    "1998": 376374.9,
+    "1999": 379352.5
+   },
+   "growthPct": {
+    "1998": -13.127,
+    "1999": 0.791
+   }
+  },
+  "notChecked": "World Bank figures for 1961 to 1997 and 2000 to 2010 were not compared with BPS."
  }
 }

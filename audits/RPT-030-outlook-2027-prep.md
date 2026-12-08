@@ -509,5 +509,24 @@ the trace script and the freeze script, JSON parse of both new files, check-site
 passed. Preview: desktop light and dark and a 375px phone, no horizontal overflow, no overlapping
 chart text in Exhibit 8, no console errors.
 
-Not checked: the World Bank figures for 1961 to 2021 and for 2023 were not compared with BPS year by
-year. Only 2022, 2024 and 2025 were. No second reader has reviewed the figures.
+Second pass the same day, after the owner asked for a check:
+
+- Recomputed the test from the raw files with a fresh script (IHSG returns rebuilt from the year end
+  levels, GDP read straight from the Longhand Office file). Same n, Spearman, Pearson and pairs.
+- Longhand Office's WDI copy against the live World Bank API (`api.worldbank.org`, last updated
+  11 November 2026): all 65 years identical.
+- BPS table "[Seri 2010] Laju Pertumbuhan PDB Seri 2010", c-to-c annual, read for every year 2011 to
+  2025: all 15 equal the World Bank figures to two decimals. The same table for 2026 shows Q1 to Q3
+  5.61, 5.29, 5.47 and January to September 5.45.
+- BPS table "[Seri 1993] PDB Atas Dasar Harga Konstan Menurut Pengeluaran": 1997 433,245.9, 1998
+  376,374.9, 1999 379,352.5 billion rupiah. Growth from these levels is −13.127% for 1998 and 0.791%
+  for 1999, equal to the World Bank figures the prose cites.
+- These BPS values are now in `scripts/outlook-2027-freeze-gdp.mjs`, which stops if any of them
+  disagrees with the World Bank series.
+- Two sentences were tightened. "Faster than any full year since 2013" could be read as including
+  2013, which grew 5.56%, faster than 2026. It now says no full year after 2013 grew that fast. "Every
+  quarter of 2026" became "each of the three quarters reported so far", since Q4 is not out.
+
+Not checked: World Bank figures for 1961 to 1997 and 2000 to 2010 against BPS. The test uses 1988 to
+2025, so 1988 to 1997 and 2000 to 2010 rest on the World Bank alone. No second reader has reviewed the
+figures; this pass was done by the same agent.

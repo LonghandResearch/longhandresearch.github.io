@@ -195,8 +195,8 @@ claim(`favours ${list(mm.signalNow.top)}, and is short ${list(mm.signalNow.botto
 // Growth against the IHSG (growth-market.json)
 const gm = M('growth-market'), gy = gm.y2026, gs = gm.sameYear;
 claim(fix(gy.gdpJanToSepPct, 2) + '%', 'growth January to September 2026');
-if (gy.lastFullYearFaster !== 2013) throw new Error('"faster than any full year since 2013" no longer holds');
-if (!gy.quarterly.every((r) => r.yoyPct > 5)) throw new Error('"every quarter grew more than 5%" no longer holds');
+if (gy.lastFullYearFaster !== 2013) throw new Error('"No full year after 2013 grew that fast" no longer holds');
+if (gy.quarterly.length !== 3 || !gy.quarterly.every((r) => r.yoyPct > 5)) throw new Error('"each of the three quarters grew more than 5%" no longer holds');
 for (const r of gy.quarterly) claim(fix(r.yoyPct, 2) + '%', `growth ${r.period}`);
 claim('5%', 'every quarter above 5%');
 claim(String(gs.n), 'years in the growth test');

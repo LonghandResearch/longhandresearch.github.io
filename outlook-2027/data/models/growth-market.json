@@ -3,7 +3,7 @@
  "inputs": {
   "gdp": {
    "file": "outlook-2027/data/indonesia-gdp-2026-12-08.json",
-   "sha256": "68b2d5176107479e92dd9d661967fddef6cf03968d4f7d6a7725144ad4dfe6a0"
+   "sha256": "0cd01e9d69c88d49cde0b8da87004ac99ce87a35a90b86e9dba66674b4c994df"
   },
   "ihsg": {
    "file": "outlook-2027/data/models/idx-history.json",
