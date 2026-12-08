@@ -380,8 +380,8 @@ Recycle Bin.
   the cell's grey (#f2f2f2) and are treated as missing.
 - The October 2026 cell is blank on every sheet. October comes from page 3's month to date change,
   which agrees with the September and October closes printed beside it.
-- Coverage: IHSG, LQ45 and IDX30 January 2017 to October 2026, 118 months. The eleven sectors
-  August 2018 to October 2026, 99 months.
+- Coverage from the sheets: IHSG, LQ45 and IDX30 January 2017 to October 2026, 118 months. The eleven
+  sectors August 2018 to October 2026, 99 months. November is added below.
 - Checks, all passed: every full calendar year compounds to the printed calendar return within 0.1
   points. January to September 2026 compounds to the September close over the December 2025 close
   within 0.05 points, and January to October to the printed year to date change. The JCI and LQ45
@@ -394,6 +394,15 @@ Recycle Bin.
   maps.
 - Not used: the December 2023 sheets carry their heat map as an image. They would add LQ45 for 2014
   and 2015 only.
+- November 2026 is on no fact sheet yet. On the owner's instruction (8 December) it comes from our
+  weekly data, for November alone: the 30 November close in weekly/idx-day-2026-11-30.json (IDX Daily
+  Statistics ds_261130, sha a81b17cc) over the fact sheet's 30 October close, for all 14 indices.
+  Before that the script checks every fact sheet October return against page 18 of IDX's October
+  monthly statistics (ms_equity_2610, kept in weekly/idx-monthly-2026-10.json): all 14 agree to the
+  printed two decimals. The IHSG and LQ45 October closes agree with its page 1 (5,057.050 and 515.166).
+  The November IHSG return, 6.67%, equals monthPct in weekly/markets-2026-11.json. Coverage is now
+  119 months for IHSG, LQ45 and IDX30 and 100 for the sectors. IHSG dropped 81 stocks on 2 November.
+  IDX links the index across that change, so the close to close figure is the published index return.
 
 Other useful tables found while reading the files, not yet extracted:
 - 2023 quarterly book, page 258: Indonesia Stock Exchange activity 1987 to 2023, with the year-end

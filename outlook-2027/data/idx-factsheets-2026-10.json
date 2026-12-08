@@ -2,6 +2,25 @@
  "source": "IDX index fact sheets, October 2026 editions, from idx.co.id Data Pasar, Laporan Statistik, Fact Sheet Indeks. Downloaded by the owner in Chrome on 8 December 2026.",
  "method": "Read from each PDF text layer by position. See scripts/outlook-2027-idx-factsheets.py.",
  "units": "monthlyReturnPct and calendarReturnPct are percent price returns. closes are index levels.",
+ "november2026": {
+  "month": "2026-11",
+  "method": "November alone: the 30 November close over the 30 October close, rounded to two decimals like the fact sheets.",
+  "closesFile": "weekly/idx-day-2026-11-30.json",
+  "closesFrom": {
+   "file": "ds_261130.pdf",
+   "sha256": "a81b17cca529e9da6709b908e46c89cf61b8ac014d27355342fe47f945744dfc"
+  },
+  "octoberCheckedAgainst": {
+   "file": "weekly/idx-monthly-2026-10.json",
+   "from": "ms_equity_2610.pdf",
+   "sha256": "39da625f6aa296f613bbc5cc38c52cee9ea9c88a93c43fdb111e31aff2dd911e",
+   "pages": [
+    1,
+    18
+   ]
+  },
+  "note": "IHSG dropped 81 stocks on 2 November 2026 (weekly/hsc-2026-10-30.json). IDX links the index across the change, so the close to close return is the published index return."
+ },
  "indices": {
   "composite": {
    "file": "fs-composite-2026-10.pdf",
@@ -125,13 +144,15 @@
     "2026-07": 10.51,
     "2026-08": 4.64,
     "2026-09": -6.96,
-    "2026-10": -16.7
+    "2026-10": -16.7,
+    "2026-11": 6.67
    },
    "octoberSource": "page 3 month to date",
    "closes": {
     "2025-12": 8646.938,
     "2026-09": 6071.138,
-    "2026-10": 5057.05
+    "2026-10": 5057.05,
+    "2026-11": 5394.297
    },
    "ytd2026Pct": -41.52,
    "calendarReturnPct": {
@@ -236,8 +257,13 @@
     "janToOct2026": {
      "compounded": -41.512,
      "printedYtd": -41.52
+    },
+    "october2026AgainstMonthlyStatistics": {
+     "factSheet": -16.7,
+     "page18": -16.7
     }
-   }
+   },
+   "novemberSource": "30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close"
   },
   "lq45": {
    "file": "fs-lq45-2026-10.pdf",
@@ -361,13 +387,15 @@
     "2026-07": 12.32,
     "2026-08": 3.63,
     "2026-09": -6.62,
-    "2026-10": -14.31
+    "2026-10": -14.31,
+    "2026-11": 9.18
    },
    "octoberSource": "page 3 month to date",
    "closes": {
     "2025-12": 846.572,
     "2026-09": 601.18,
-    "2026-10": 515.166
+    "2026-10": 515.166,
+    "2026-11": 562.463
    },
    "ytd2026Pct": -39.15,
    "calendarReturnPct": {
@@ -472,8 +500,13 @@
     "janToOct2026": {
      "compounded": -39.147,
      "printedYtd": -39.15
+    },
+    "october2026AgainstMonthlyStatistics": {
+     "factSheet": -14.31,
+     "page18": -14.31
     }
-   }
+   },
+   "novemberSource": "30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close"
   },
   "idx30": {
    "file": "fs-idx30-2026-10.pdf",
@@ -597,13 +630,15 @@
     "2026-07": 11.3,
     "2026-08": 3.03,
     "2026-09": -7.62,
-    "2026-10": -12.95
+    "2026-10": -12.95,
+    "2026-11": 9.86
    },
    "octoberSource": "page 3 month to date",
    "closes": {
     "2025-12": 437.244,
     "2026-09": 332.907,
-    "2026-10": 289.802
+    "2026-10": 289.802,
+    "2026-11": 318.369
    },
    "ytd2026Pct": -33.72,
    "calendarReturnPct": {
@@ -708,8 +743,13 @@
     "janToOct2026": {
      "compounded": -33.72,
      "printedYtd": -33.72
+    },
+    "october2026AgainstMonthlyStatistics": {
+     "factSheet": -12.95,
+     "page18": -12.95
     }
-   }
+   },
+   "novemberSource": "30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close"
   },
   "idxenergy": {
    "file": "fs-idxenergy-2026-10.pdf",
@@ -814,13 +854,15 @@
     "2026-07": 15.31,
     "2026-08": 9.86,
     "2026-09": -5.24,
-    "2026-10": -21.67
+    "2026-10": -21.67,
+    "2026-11": 2.47
    },
    "octoberSource": "page 3 month to date",
    "closes": {
     "2025-12": 4453.352,
     "2026-09": 3091.213,
-    "2026-10": 2421.481
+    "2026-10": 2421.481,
+    "2026-11": 2481.397
    },
    "ytd2026Pct": -45.63,
    "calendarReturnPct": {
@@ -910,8 +952,13 @@
     "janToOct2026": {
      "compounded": -45.62,
      "printedYtd": -45.63
+    },
+    "october2026AgainstMonthlyStatistics": {
+     "factSheet": -21.67,
+     "page18": -21.67
     }
-   }
+   },
+   "novemberSource": "30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close"
   },
   "idxbasic": {
    "file": "fs-idxbasic-2026-10.pdf",
@@ -1016,13 +1063,15 @@
     "2026-07": 19.33,
     "2026-08": 10.12,
     "2026-09": -8.97,
-    "2026-10": -23.9
+    "2026-10": -23.9,
+    "2026-11": -1.33
    },
    "octoberSource": "page 3 month to date",
    "closes": {
     "2025-12": 2058.134,
     "2026-09": 1668.011,
-    "2026-10": 1269.403
+    "2026-10": 1269.403,
+    "2026-11": 1252.474
    },
    "ytd2026Pct": -38.32,
    "calendarReturnPct": {
@@ -1112,8 +1161,13 @@
     "janToOct2026": {
      "compounded": -38.314,
      "printedYtd": -38.32
+    },
+    "october2026AgainstMonthlyStatistics": {
+     "factSheet": -23.9,
+     "page18": -23.9
     }
-   }
+   },
+   "novemberSource": "30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close"
   },
   "idxindust": {
    "file": "fs-idxindust-2026-10.pdf",
@@ -1218,13 +1272,15 @@
     "2026-07": 13.5,
     "2026-08": -0.29,
     "2026-09": 1.54,
-    "2026-10": -22.91
+    "2026-10": -22.91,
+    "2026-11": 5.32
    },
    "octoberSource": "page 3 month to date",
    "closes": {
     "2025-12": 2155.076,
     "2026-09": 1631.974,
-    "2026-10": 1258.043
+    "2026-10": 1258.043,
+    "2026-11": 1324.982
    },
    "ytd2026Pct": -41.62,
    "calendarReturnPct": {
@@ -1314,8 +1370,13 @@
     "janToOct2026": {
      "compounded": -41.619,
      "printedYtd": -41.62
+    },
+    "october2026AgainstMonthlyStatistics": {
+     "factSheet": -22.91,
+     "page18": -22.91
     }
-   }
+   },
+   "novemberSource": "30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close"
   },
   "idxnoncyc": {
    "file": "fs-idxnoncyc-2026-10.pdf",
@@ -1420,13 +1481,15 @@
     "2026-07": 7.1,
     "2026-08": 3.44,
     "2026-09": -5.44,
-    "2026-10": -11.82
+    "2026-10": -11.82,
+    "2026-11": 5.09
    },
    "octoberSource": "page 3 month to date",
    "closes": {
     "2025-12": 799.782,
     "2026-09": 674.643,
-    "2026-10": 594.884
+    "2026-10": 594.884,
+    "2026-11": 625.165
    },
    "ytd2026Pct": -25.62,
    "calendarReturnPct": {
@@ -1516,8 +1579,13 @@
     "janToOct2026": {
      "compounded": -25.61,
      "printedYtd": -25.62
+    },
+    "october2026AgainstMonthlyStatistics": {
+     "factSheet": -11.82,
+     "page18": -11.82
     }
-   }
+   },
+   "novemberSource": "30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close"
   },
   "idxcyclic": {
    "file": "fs-idxcyclic-2026-10.pdf",
@@ -1622,13 +1690,15 @@
     "2026-07": 11.39,
     "2026-08": 3.28,
     "2026-09": -6.55,
-    "2026-10": -19.31
+    "2026-10": -19.31,
+    "2026-11": 0.96
    },
    "octoberSource": "page 3 month to date",
    "closes": {
     "2025-12": 1226.364,
     "2026-09": 903.112,
-    "2026-10": 728.72
+    "2026-10": 728.72,
+    "2026-11": 735.708
    },
    "ytd2026Pct": -40.58,
    "calendarReturnPct": {
@@ -1718,8 +1788,13 @@
     "janToOct2026": {
      "compounded": -40.57,
      "printedYtd": -40.58
+    },
+    "october2026AgainstMonthlyStatistics": {
+     "factSheet": -19.31,
+     "page18": -19.31
     }
-   }
+   },
+   "novemberSource": "30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close"
   },
   "idxhealth": {
    "file": "fs-idxhealth-2026-10.pdf",
@@ -1824,13 +1899,15 @@
     "2026-07": 3.11,
     "2026-08": 4.6,
     "2026-09": -5.79,
-    "2026-10": -9.69
+    "2026-10": -9.69,
+    "2026-11": -0.13
    },
    "octoberSource": "page 3 month to date",
    "closes": {
     "2025-12": 2064.273,
     "2026-09": 1424.485,
-    "2026-10": 1286.518
+    "2026-10": 1286.518,
+    "2026-11": 1284.834
    },
    "ytd2026Pct": -37.68,
    "calendarReturnPct": {
@@ -1920,8 +1997,13 @@
     "janToOct2026": {
      "compounded": -37.67,
      "printedYtd": -37.68
+    },
+    "october2026AgainstMonthlyStatistics": {
+     "factSheet": -9.69,
+     "page18": -9.69
     }
-   }
+   },
+   "novemberSource": "30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close"
   },
   "idxfinance": {
    "file": "fs-idxfinance-2026-10.pdf",
@@ -2026,13 +2108,15 @@
     "2026-07": 5.52,
     "2026-08": 2.17,
     "2026-09": -5.07,
-    "2026-10": -8.41
+    "2026-10": -8.41,
+    "2026-11": 6.53
    },
    "octoberSource": "page 3 month to date",
    "closes": {
     "2025-12": 1550.067,
     "2026-09": 1308.237,
-    "2026-10": 1198.174
+    "2026-10": 1198.174,
+    "2026-11": 1276.457
    },
    "ytd2026Pct": -22.7,
    "calendarReturnPct": {
@@ -2122,8 +2206,13 @@
     "janToOct2026": {
      "compounded": -22.692,
      "printedYtd": -22.7
+    },
+    "october2026AgainstMonthlyStatistics": {
+     "factSheet": -8.41,
+     "page18": -8.41
     }
-   }
+   },
+   "novemberSource": "30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close"
   },
   "idxpropert": {
    "file": "fs-idxpropert-2026-10.pdf",
@@ -2228,13 +2317,15 @@
     "2026-07": 11.18,
     "2026-08": 6.29,
     "2026-09": -10.55,
-    "2026-10": -9.66
+    "2026-10": -9.66,
+    "2026-11": -1.39
    },
    "octoberSource": "page 3 month to date",
    "closes": {
     "2025-12": 1172.939,
     "2026-09": 742.083,
-    "2026-10": 670.421
+    "2026-10": 670.421,
+    "2026-11": 661.087
    },
    "ytd2026Pct": -42.84,
    "calendarReturnPct": {
@@ -2324,8 +2415,13 @@
     "janToOct2026": {
      "compounded": -42.851,
      "printedYtd": -42.84
+    },
+    "october2026AgainstMonthlyStatistics": {
+     "factSheet": -9.66,
+     "page18": -9.66
     }
-   }
+   },
+   "novemberSource": "30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close"
   },
   "idxtechno": {
    "file": "fs-idxtechno-2026-10.pdf",
@@ -2430,13 +2526,15 @@
     "2026-07": 11.79,
     "2026-08": -2.18,
     "2026-09": -14.14,
-    "2026-10": -19.0
+    "2026-10": -19.0,
+    "2026-11": -10.81
    },
    "octoberSource": "page 3 month to date",
    "closes": {
     "2025-12": 9528.777,
     "2026-09": 5870.14,
-    "2026-10": 4754.721
+    "2026-10": 4754.721,
+    "2026-11": 4240.966
    },
    "ytd2026Pct": -50.1,
    "calendarReturnPct": {
@@ -2526,8 +2624,13 @@
     "janToOct2026": {
      "compounded": -50.101,
      "printedYtd": -50.1
+    },
+    "october2026AgainstMonthlyStatistics": {
+     "factSheet": -19.0,
+     "page18": -19.0
     }
-   }
+   },
+   "novemberSource": "30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close"
   },
   "idxinfra": {
    "file": "fs-idxinfra-2026-10.pdf",
@@ -2632,13 +2735,15 @@
     "2026-07": 5.65,
     "2026-08": 8.09,
     "2026-09": -11.04,
-    "2026-10": -26.02
+    "2026-10": -26.02,
+    "2026-11": -0.61
    },
    "octoberSource": "page 3 month to date",
    "closes": {
     "2025-12": 2671.1,
     "2026-09": 1709.483,
-    "2026-10": 1264.693
+    "2026-10": 1264.693,
+    "2026-11": 1256.983
    },
    "ytd2026Pct": -52.65,
    "calendarReturnPct": {
@@ -2728,8 +2833,13 @@
     "janToOct2026": {
      "compounded": -52.648,
      "printedYtd": -52.65
+    },
+    "october2026AgainstMonthlyStatistics": {
+     "factSheet": -26.02,
+     "page18": -26.02
     }
-   }
+   },
+   "novemberSource": "30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close"
   },
   "idxtrans": {
    "file": "fs-idxtrans-2026-10.pdf",
@@ -2834,13 +2944,15 @@
     "2026-07": 2.44,
     "2026-08": 8.57,
     "2026-09": -2.45,
-    "2026-10": -13.09
+    "2026-10": -13.09,
+    "2026-11": 0.52
    },
    "octoberSource": "page 3 month to date",
    "closes": {
     "2025-12": 1966.081,
     "2026-09": 1734.293,
-    "2026-10": 1507.217
+    "2026-10": 1507.217,
+    "2026-11": 1515.017
    },
    "ytd2026Pct": -23.34,
    "calendarReturnPct": {
@@ -2930,8 +3042,13 @@
     "janToOct2026": {
      "compounded": -23.332,
      "printedYtd": -23.34
+    },
+    "october2026AgainstMonthlyStatistics": {
+     "factSheet": -13.09,
+     "page18": -13.09
     }
-   }
+   },
+   "novemberSource": "30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close"
   }
  }
 }

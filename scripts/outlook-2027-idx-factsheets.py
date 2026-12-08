@@ -21,6 +21,12 @@ month-to-date change. Every number is checked before it is written:
   3. the JCI row on every sheet against the composite sheet, and the LQ45 row against the LQ45 sheet.
 The script stops if any check fails.
 
+November 2026 is not on any fact sheet yet. It is added for November alone, from the closes our weekly
+edition already read: IDX Daily Statistics for 30 November (weekly/idx-day-2026-11-30.json) over the
+fact sheet's 30 October close. Before that, every fact sheet October return is checked against page 18
+of IDX's October monthly statistics, and the IHSG and LQ45 October closes against its page 1
+(weekly/idx-monthly-2026-10.json).
+
 Usage: python scripts/outlook-2027-idx-factsheets.py "C:/Users/user/Downloads/For outlook 2027"
 """
 import hashlib
@@ -33,6 +39,16 @@ import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'outlook-2027' / 'data' / 'idx-factsheets-2026-10.json'
+DAY_NOV30 = ROOT / 'weekly' / 'idx-day-2026-11-30.json'
+MONTHLY_OCT = ROOT / 'weekly' / 'idx-monthly-2026-10.json'
+# Names on page 18 of IDX's October monthly statistics, as weekly/idx-monthly-2026-10.json keeps them
+OCT_PAGE18 = {'composite': ('featured', 'IHSG'), 'lq45': ('featured', 'LQ45'), 'idx30': ('featured', 'IDX30'),
+              'idxenergy': ('sectors', 'Energy'), 'idxbasic': ('sectors', 'Basic materials'),
+              'idxindust': ('sectors', 'Industrials'), 'idxnoncyc': ('sectors', 'Consumer non-cyclicals'),
+              'idxcyclic': ('sectors', 'Consumer cyclicals'), 'idxhealth': ('sectors', 'Healthcare'),
+              'idxfinance': ('sectors', 'Financials'), 'idxpropert': ('sectors', 'Property'),
+              'idxtechno': ('sectors', 'Technology'), 'idxinfra': ('sectors', 'Infrastructure'),
+              'idxtrans': ('sectors', 'Transport and logistics')}
 CODES = ['composite', 'lq45', 'idx30', 'idxenergy', 'idxbasic', 'idxindust', 'idxnoncyc', 'idxcyclic',
          'idxhealth', 'idxfinance', 'idxpropert', 'idxtechno', 'idxinfra', 'idxtrans']
 MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
@@ -187,6 +203,47 @@ def read(folder, code):
     }, problems
 
 
+def add_november(out):
+    """November 2026 alone: the 30 November close from our weekly data over the 30 October close."""
+    problems = []
+    mon = json.loads(MONTHLY_OCT.read_text(encoding='utf-8'))
+    day = json.loads(DAY_NOV30.read_text(encoding='utf-8'))
+    assert day['date'] == '2026-11-30', day['date']
+    p18 = mon['indexPerformance1M']
+    ts = mon['tradingSummary']
+    for code, (group, name) in OCT_PAGE18.items():
+        mine = out[code]['monthlyReturnPct']['2026-10']
+        theirs = p18[group][name]
+        if abs(mine - theirs) > 0.011:
+            problems.append(f'{code}: Oct 2026 fact sheet {mine} vs October monthly statistics page 18 {theirs}')
+    for code, key in (('composite', 'ihsg'), ('lq45', 'lq45')):
+        if abs(out[code]['closes']['2026-10'] - ts[key]['oct2026']) > 0.0005:
+            problems.append(f"{code}: Oct close {out[code]['closes']['2026-10']} vs monthly statistics page 1 {ts[key]['oct2026']}")
+    for code, r in out.items():
+        close = day['index']['COMPOSITE' if code == 'composite' else code.upper()]['close']
+        ret = (close / r['closes']['2026-10'] - 1) * 100
+        r['monthlyReturnPct']['2026-11'] = round(ret, 2)
+        r['closes']['2026-11'] = close
+        r['novemberSource'] = '30 November close from weekly/idx-day-2026-11-30.json over the fact sheet 30 October close'
+        r['checks']['october2026AgainstMonthlyStatistics'] = {
+            'factSheet': r['monthlyReturnPct']['2026-10'], 'page18': p18[OCT_PAGE18[code][0]][OCT_PAGE18[code][1]]}
+    # Our November markets file already printed the IHSG month from IDX's own closes
+    mk = json.loads((ROOT / 'weekly' / 'markets-2026-11.json').read_text(encoding='utf-8'))
+    ihsg = next(m for m in mk['markets'] if m['index'] == 'IHSG')
+    if abs(out['composite']['monthlyReturnPct']['2026-11'] - ihsg['monthPct']) > 0.005:
+        problems.append(f"composite: Nov 2026 {out['composite']['monthlyReturnPct']['2026-11']} vs markets-2026-11 {ihsg['monthPct']}")
+    src = day['sources']['dailyStatistics']
+    return {
+        'month': '2026-11',
+        'method': 'November alone: the 30 November close over the 30 October close, rounded to two decimals like the fact sheets.',
+        'closesFile': 'weekly/idx-day-2026-11-30.json',
+        'closesFrom': {'file': src['file'], 'sha256': src['sha256']},
+        'octoberCheckedAgainst': {'file': 'weekly/idx-monthly-2026-10.json', 'from': mon['sourceFile']['file'],
+                                  'sha256': mon['sourceFile']['sha256'], 'pages': [1, 18]},
+        'note': 'IHSG dropped 81 stocks on 2 November 2026 (weekly/hsc-2026-10-30.json). IDX links the index across the change, so the close to close return is the published index return.',
+    }, problems
+
+
 def main():
     folder = Path(sys.argv[1])
     out, problems = {}, []
@@ -205,6 +262,8 @@ def main():
             for yr, v in row.items():
                 if v is not None and yr in ref and ref[yr] is not None and abs(v - ref[yr]) > 0.05:
                     problems.append(f'{code}: {label} {yr} {v} vs own sheet {ref[yr]}')
+    nov, p = add_november(out)
+    problems += p
     if problems:
         print('\n'.join(problems))
         sys.exit(1)
@@ -212,12 +271,13 @@ def main():
         'source': 'IDX index fact sheets, October 2026 editions, from idx.co.id Data Pasar, Laporan Statistik, Fact Sheet Indeks. Downloaded by the owner in Chrome on 8 December 2026.',
         'method': 'Read from each PDF text layer by position. See scripts/outlook-2027-idx-factsheets.py.',
         'units': 'monthlyReturnPct and calendarReturnPct are percent price returns. closes are index levels.',
+        'november2026': nov,
         'indices': out,
     }, indent=1), encoding='utf-8', newline='\n')
     print(f'wrote {OUT}')
     for code, r in out.items():
         s = r['monthlyReturnPct']
-        print(f"{code:11s} {next(iter(s))} to {list(s)[-1]}  n={len(s)}  years checked={len(r['checks']['calendarYears'])}  Oct from {r['octoberSource']}")
+        print(f"{code:11s} {next(iter(s))} to {list(s)[-1]}  n={len(s)}  years checked={len(r['checks']['calendarYears'])}  Oct from {r['octoberSource']}  Nov {s['2026-11']:+.2f}")
 
 
 if __name__ == '__main__':
