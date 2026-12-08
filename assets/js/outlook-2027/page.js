@@ -756,7 +756,7 @@
     }), 'o-bad-t');
   }
 
-  // Exhibit 14: how far each market's 1 in 10 and 1 in 20 year reaches, against its worst calendar year.
+  // Exhibit 17: how far each market's 1 in 10 and 1 in 20 year reaches, against its worst calendar year.
   // Every bad move is drawn leftward by its size. Labels keep the true sign, so the rupiah reads as a rise.
   function drawBadReach(container, model) {
     const h = model.history;
@@ -775,7 +775,7 @@
         el('line', { x1: x(v), x2: x(v), y1: T - 6, y2: h2 - 4, class: v === 0 ? 'rng-zero' : 'rng-track' }, g);
         text(g, x(v), T - 12, v === 0 ? '0' : `${num(v, 0)}%`, { 'text-anchor': 'middle' });
       });
-      text(g, right, 10, 'Size of the bad move', { 'text-anchor': 'end', class: 'mid' });
+      text(g, right, 14, 'Size of the bad move', { 'text-anchor': 'end', class: 'mid' });
       rows.forEach((r, i) => {
         const yc = T + i * rowH + 20;
         text(g, 0, yc + 4, name[r.key] || r.label, { class: 'strong' });
@@ -832,6 +832,170 @@
     }), 'o-calls-t');
   }
 
+  /* ---------- AI and technology ---------- */
+  // Read from outlook-2027/data/ai-cyber-2026-12-08.json, which page.js fetches on its own.
+  const AI_FILE = 'outlook-2027/data/ai-cyber-2026-12-08.json';
+  const bnLab = (m, d = 1) => '$' + num(m / 1000, d) + 'bn';
+  const qName = (q) => `Q${Math.ceil(Number(q.slice(5, 7)) / 3)} ${q.slice(0, 4)}`;
+
+  // Exhibit 14: stacked quarterly columns, one segment a company, in the fixed categorical order.
+  function drawCapex(container, ai) {
+    const f = ai.hyperscalerCapexFilings;
+    const cos = [['MSFT', 'Microsoft', '--viz-1'], ['GOOGL', 'Alphabet', '--viz-2'], ['AMZN', 'Amazon', '--viz-3'], ['META', 'Meta', '--viz-4']];
+    const qs = f.quarters.map((q, i) => { const v = cos.map(([k]) => f[k][i]); return { q, v, t: v.reduce((a, b) => a + b, 0) }; });
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const colors = cos.map((c) => css(c[2])), paper = css('--o-paper');
+      const h = Math.round(Math.min(380, Math.max(270, w * 0.44)));
+      const L = 52, R = sm ? 14 : 92, T = 30, B = 30;
+      const svg = svgIn(container, w, h, 'Quarterly capital spending of Microsoft, Alphabet, Amazon and Meta, 2021 to 2026');
+      const g = el('g', {}, svg);
+      const top = Math.max(...qs.map((d) => d.t)) / 1000;
+      const y = linear(0, Math.ceil(top / 50) * 50, h - B, T);
+      yAxis(g, y, ticks(0, y.domain[1], 5), L, w - R, (v) => (v === 0 ? '0' : '$' + num(v, 0) + 'bn'));
+      const step = (w - L - R) / qs.length, bw = Math.min(24, step - 3);
+      const xc = (i) => L + i * step + step / 2;
+      qs.forEach((d, i) => {
+        const x0 = xc(i) - bw / 2;
+        let acc = 0;
+        d.v.forEach((v, k) => {
+          const y0 = y(acc / 1000), y1 = y((acc + v) / 1000);
+          // a 2px paper gap between segments, and the rounded data end on the top one
+          const gap = y0 - y1 > 3 ? 1 : 0;
+          if (k === d.v.length - 1) bar(g, x0, bw, y0 - gap, y1, { fill: colors[k] }, false);
+          else el('rect', { x: x0, y: y1 + gap, width: bw, height: Math.max(0, y0 - y1 - 2 * gap), fill: colors[k], class: 'mark' }, g);
+          acc += v;
+        });
+        if (d.q.endsWith('-03') && (!sm || Number(d.q.slice(0, 4)) % 2 === 1)) text(g, x0, h - B + 18, d.q.slice(0, 4), { class: '' });
+      });
+      // The latest quarter and the same quarter a year before carry their totals
+      const n = qs.length, last = qs[n - 1], prev = qs[n - 5];
+      text(g, sm ? xc(n - 1) + bw / 2 : xc(n - 1), y(last.t / 1000) - 8, bnLab(last.t), { 'text-anchor': sm ? 'end' : 'middle', class: 'strong halo' });
+      text(g, xc(n - 5), y(prev.t / 1000) - 8, bnLab(prev.t), { 'text-anchor': 'middle', class: 'mid halo' });
+      if (!sm) {
+        // company names beside the last column, nudged apart so they never overlap
+        let acc = 0;
+        const ends = last.v.map((v, k) => { const yy = y((acc + v / 2) / 1000); acc += v; return { k, y: yy }; }).sort((a, b) => a.y - b.y);
+        for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 16) ends[k].y = ends[k - 1].y + 16;
+        ends.forEach((e) => text(g, xc(n - 1) + bw / 2 + 8, e.y + 4, cos[e.k][1], { class: 'mid' }));
+      }
+      const ring = el('rect', { y: T, height: h - T - B, width: step, class: 'cross-band', fill: css('--o-shade'), visibility: 'hidden' }, g);
+      g.insertBefore(ring, g.firstChild);
+      const hit = el('rect', { x: L, y: T, width: w - L - R, height: h - T - B, class: 'hit' }, g);
+      hit.addEventListener('pointermove', (e) => {
+        const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * (w / b.width);
+        const i = Math.max(0, Math.min(n - 1, Math.floor((px - L) / step)));
+        const d = qs[i];
+        ring.setAttribute('x', L + i * step); ring.setAttribute('visibility', 'visible');
+        const cb = container.getBoundingClientRect();
+        tip.show(`<b>${qName(d.q)}</b>${cos.map((c, k) => row(c[1], bnLab(d.v[k]), colors[k])).reverse().join('')}${row('Four together', bnLab(d.t))}`, e.clientX - cb.left, e.clientY - cb.top);
+      });
+      hit.addEventListener('pointerleave', () => { tip.hide(); ring.setAttribute('visibility', 'hidden'); });
+    });
+    table(q('[data-table="capex"]'), ['Quarter', ...cos.map((c) => c[1]), 'Four together'],
+      qs.map((d) => [qName(d.q), ...d.v.map((v) => num(v, 0)), num(d.t, 0)]),
+      'Millions of dollars, cash paid for property and equipment.');
+  }
+
+  // Exhibit 15: one horizontal bar a year. Years WSTS splits by product carry memory, logic and the rest.
+  function drawChips(container, ai) {
+    const s = ai.semiconductors, t = s.table;
+    const rest = ['micro', 'analog', 'discretes', 'optoelectronics', 'sensors'];
+    const rows = Object.entries(s.worldByYear).map(([yr, v]) => ({ yr, total: v }))
+      .concat(t.years.map((yr, i) => ({ yr: String(yr), fc: t.status[i] === 'forecast', total: t.total[i], seg: [t.memory[i], t.logic[i], rest.reduce((a, k) => a + t[k][i], 0)] })));
+    const segName = ['Memory', 'Logic', 'Everything else'];
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const colors = [css('--viz-3'), css('--viz-1'), css('--viz-4')], old = css('--o-rule-2');
+      const lab = sm ? 98 : 124, R = sm ? 62 : 84, T = 26, rowH = sm ? 34 : 36, bh = 18;
+      const h = T + rows.length * rowH + 6;
+      const svg = svgIn(container, w, h, 'World semiconductor sales from 2021, with the WSTS forecast for 2026 and 2027 split into memory, logic and the rest');
+      const g = el('g', {}, svg);
+      const x = linear(0, Math.ceil(Math.max(...rows.map((r) => r.total)) / 500000) * 500000, lab, w - R);
+      ticks(0, x.domain[1], sm ? 3 : 6).forEach((v) => {
+        el('line', { x1: x(v), x2: x(v), y1: T - 6, y2: h - 4, class: v === 0 ? 'rng-zero' : 'rng-track' }, g);
+        text(g, x(v), T - 12, v === 0 ? '0' : '$' + num(v / 1000, 0) + 'bn', { 'text-anchor': 'middle' });
+      });
+      rows.forEach((r, i) => {
+        const yc = T + i * rowH + rowH / 2, by = yc - bh / 2;
+        text(g, 0, yc + 4, r.yr, { class: r.seg ? 'strong' : 'mid' });
+        if (r.fc) text(g, sm ? 36 : 42, yc + 4, 'forecast', { class: 'mid' });
+        if (!r.seg) {
+          bar(g, x(0), x(r.total), by, bh, { fill: old });
+        } else {
+          let acc = 0;
+          r.seg.forEach((v, k) => {
+            const a = x(acc), b = x(acc + v);
+            if (k === r.seg.length - 1) bar(g, a + 1, b, by, bh, { fill: colors[k] });
+            else el('rect', { x: a + (k ? 1 : 0), y: by, width: Math.max(0, b - a - (k ? 2 : 1)), height: bh, fill: colors[k], class: 'mark' }, g);
+            acc += v;
+          });
+        }
+        text(g, x(r.total) + 6, yc + 4, bnLab(r.total, r.seg ? 1 : 0), { class: r.seg ? 'strong' : 'mid' });
+        const hit = el('rect', { x: 0, y: yc - rowH / 2, width: w, height: rowH, class: 'hit' }, g);
+        const html = `<b>${r.yr}${r.fc ? ', forecast' : ''}</b>${r.seg ? r.seg.map((v, k) => row(segName[k], `${bnLab(v)} (${pct(v / r.total, 1)})`, colors[k])).join('') : ''}${row('World', bnLab(r.total, r.seg ? 1 : 0))}`;
+        hit.addEventListener('pointermove', (e) => { const cb = container.getBoundingClientRect(); tip.show(html, e.clientX - cb.left, e.clientY - cb.top); });
+        hit.addEventListener('pointerleave', tip.hide);
+      });
+    });
+    const segRows = ['memory', 'logic', ...rest].map((k) => [k === 'optoelectronics' ? 'Optoelectronics' : k[0].toUpperCase() + k.slice(1), ...t[k].map((v) => num(v, 0))]);
+    table(q('[data-table="chips"]'), ['Product', ...t.years.map((yr, i) => (t.status[i] === 'forecast' ? `${yr} forecast` : String(yr)))],
+      segRows.concat([['World', ...t.total.map((v) => num(v, 0))]]),
+      `Millions of dollars. Earlier world totals, billions: ${Object.entries(s.worldByYear).map(([yr, v]) => `${yr} ${num(v / 1000, 0)}`).join(', ')}.`);
+  }
+
+  // Exhibit 16: a step area, one step a quarter, so each count reads as a level for its quarter.
+  function drawFlaws(container, ai) {
+    const c = ai.cyber.cveRecords;
+    const pts = Object.entries(c.quarters).flatMap(([yr, qs]) => qs.map((v, k) => ({ yr, k, v, name: `Q${k + 1} ${yr}` })));
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const h = Math.round(Math.min(330, Math.max(230, w * 0.36)));
+      const L = 52, R = sm ? 14 : 24, T = 24, B = 30;
+      const svg = svgIn(container, w, h, 'CVE records published each quarter from 2019 to the third quarter of 2026');
+      const g = el('g', {}, svg);
+      const y = linear(0, Math.ceil(Math.max(...pts.map((p) => p.v)) / 10000) * 10000, h - B, T);
+      yAxis(g, y, ticks(0, y.domain[1], 4), L, w - R, (v) => num(v, 0));
+      const step = (w - L - R) / pts.length, x = (i) => L + i * step;
+      let d = `M${x(0)},${y(0)}`;
+      pts.forEach((p, i) => { d += `V${y(p.v).toFixed(1)}H${x(i + 1).toFixed(1)}`; });
+      el('path', { d: d + `V${y(0)}Z`, fill: css('--o-band'), class: 'mark' }, g);
+      el('path', { d: d.replace(/^M[^V]*V/, `M${x(0)},`), fill: 'none', stroke: css('--viz-3'), 'stroke-width': 2, class: 'line' }, g);
+      pts.forEach((p, i) => { if (p.k === 0 && (!sm || Number(p.yr) % 2 === 1)) text(g, x(i), h - B + 18, p.yr); });
+      const n = pts.length, last = pts[n - 1], prev = pts[n - 5];
+      text(g, x(n) , y(last.v) - 8, num(last.v, 0), { 'text-anchor': 'end', class: 'strong halo' });
+      text(g, x(n - 4.5), y(prev.v) - 8, num(prev.v, 0), { 'text-anchor': 'middle', class: 'mid halo' });
+      const band = el('rect', { y: T, height: h - T - B, width: step, fill: css('--o-shade'), visibility: 'hidden' }, g);
+      g.insertBefore(band, g.firstChild);
+      const hit = el('rect', { x: L, y: T, width: w - L - R, height: h - T - B, class: 'hit' }, g);
+      hit.addEventListener('pointermove', (e) => {
+        const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * (w / b.width);
+        const i = Math.max(0, Math.min(n - 1, Math.floor((px - L) / step)));
+        band.setAttribute('x', x(i)); band.setAttribute('visibility', 'visible');
+        const cb = container.getBoundingClientRect();
+        const p = pts[i], yearAgo = pts[i - 4];
+        tip.show(`<b>${p.name}</b>${row('CVE records published', num(p.v, 0), css('--viz-3'))}${yearAgo ? row('A year earlier', num(yearAgo.v, 0)) : ''}`, e.clientX - cb.left, e.clientY - cb.top);
+      });
+      hit.addEventListener('pointerleave', () => { tip.hide(); band.setAttribute('visibility', 'hidden'); });
+    });
+    table(q('[data-table="flaws"]'), ['Year', 'Q1', 'Q2', 'Q3', 'Q4', 'Year'],
+      Object.entries(c.quarters).map(([yr, qs]) => [yr, ...[0, 1, 2, 3].map((k) => (qs[k] === undefined ? '' : num(qs[k], 0))), qs.length === 4 ? num(qs.reduce((a, b) => a + b, 0), 0) : `${num(qs.reduce((a, b) => a + b, 0), 0)} to Q3`]),
+      'CVE records published, as the CVE Program counted them on 8 December 2026.');
+  }
+
+  function loadAi() {
+    fetch(AI_FILE, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('ai-cyber ' + r.status); return r.json(); }).then((ai) => {
+      const at = (k) => q(`[data-exhibit="${k}"]`);
+      [() => drawCapex(at('capex'), ai), () => drawChips(at('chips'), ai), () => drawFlaws(at('flaws'), ai)].forEach((s) => { try { s(); } catch (e) { console.error(e); } });
+    }).catch((err) => {
+      ['capex', 'chips', 'flaws'].forEach((k) => { const n = q(`[data-exhibit="${k}"] .loading`); if (n) n.textContent = 'The exhibit could not load. The data file is listed under Method and data.'; });
+      console.error(err);
+    });
+  }
+
   function rail() {
     const links = [...document.querySelectorAll('.o-rail a[href^="#"]:not(.o-data-link)')];
     const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
@@ -854,6 +1018,7 @@
   }
   function start() {
     rail();
+    loadAi();
     load().then((m) => {
       const at = (k) => q(`[data-exhibit="${k}"]`);
       const steps = [

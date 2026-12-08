@@ -1,6 +1,6 @@
 {
  "readOn": "2026-12-08",
- "readHow": "Each page was read in the owner's Chrome on 8 December 2026. Nothing was downloaded. Chart images were read from the screen and every value was recomputed against its stated growth rate where one was given.",
+ "readHow": "Each page was read in the owner's Chrome on 8 December 2026. Chart images were read from the screen and every value was recomputed against its stated growth rate where one was given. The four EDGAR companyconcept files were then downloaded with the owner's say-so, and scripts/outlook-2027-freeze-ai.py rebuilds every capex quarter from them.",
  "dataCentreElectricity": {
   "source": "IEA, Key Questions on Energy and AI (April 2026), executive summary",
   "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
@@ -12,12 +12,22 @@
   "growth2025Pct": 17,
   "aiFocusedGrowth2025Pct": 50,
   "aiFocused2025To2030": "tripling",
-  "earlierEstimate": {"source": "IEA, Energy and AI (April 2025), Energy demand from AI", "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai", "twh2024": 415, "shareOfGlobalElectricity2024Pct": 1.5, "growthPerYearLastFiveYearsPct": 12, "southeastAsia": "more than double by 2030"},
-  "chartSeriesNotRead": "The 2020 to 2035 series sits behind the chart's download button. It needs the owner's permission to download."
+  "earlierEstimate": {
+   "source": "IEA, Energy and AI (April 2025), Energy demand from AI",
+   "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai",
+   "twh2024": 415,
+   "shareOfGlobalElectricity2024Pct": 1.5,
+   "growthPerYearLastFiveYearsPct": 12,
+   "southeastAsia": "more than double by 2030"
+  },
+  "chartSeries": "Not published. Both IEA chart pages (electricity consumption by data centres 2020 to 2035, and capital expenditures by hyperscalers) say the data from the chart is not available for download, checked 8 December 2026. Only the figures printed in the report text are used."
  },
  "hyperscalerCapexIea": {
   "source": "IEA, Key Questions on Energy and AI (April 2026), executive summary, and IEA, Powering Artificial Intelligence (October 2026), executive summary",
-  "urls": ["https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary", "https://www.iea.org/reports/powering-artificial-intelligence/executive-summary"],
+  "urls": [
+   "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+   "https://www.iea.org/reports/powering-artificial-intelligence/executive-summary"
+  ],
   "capex2025": "more than USD 400 billion, largest technology companies",
   "capex2026Change": "expected to jump by another 75%",
   "capex2026": "more than USD 700 billion, hyperscalers (October 2026 report)",
@@ -29,68 +39,384 @@
  },
  "hyperscalerCapexFilings": {
   "source": "SEC EDGAR XBRL companyconcept API, latest 10-Q or 10-K value for each period. Quarters derived as year to date minus the previous year to date within the same fiscal year.",
-  "concepts": {"MSFT": "PaymentsToAcquirePropertyPlantAndEquipment", "GOOGL": "PaymentsToAcquirePropertyPlantAndEquipment", "AMZN": "PaymentsToAcquireProductiveAssets", "META": "PaymentsToAcquirePropertyPlantAndEquipment"},
+  "concepts": {
+   "MSFT": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "GOOGL": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "AMZN": "PaymentsToAcquireProductiveAssets",
+   "META": "PaymentsToAcquirePropertyPlantAndEquipment"
+  },
   "unit": "USD million, cash paid for property and equipment, finance leases excluded",
   "note": "Oracle is left out because its fiscal quarters end in February, May, August and November. Checks against the companies' own annual totals: Amazon 2024 82,999, Alphabet 2024 52,535, Meta 2025 69,691 (the 10-K value).",
-  "quarters": ["2021-03", "2021-06", "2021-09", "2021-12", "2022-03", "2022-06", "2022-09", "2022-12", "2023-03", "2023-06", "2023-09", "2023-12", "2024-03", "2024-06", "2024-09", "2024-12", "2025-03", "2025-06", "2025-09", "2025-12", "2026-03", "2026-06", "2026-09"],
-  "MSFT": [5089, 6452, 5810, 5865, 5340, 6871, 6283, 6274, 6607, 8943, 9917, 9735, 10952, 13873, 14923, 15804, 16745, 17079, 19394, 29876, 30876, 35802, 39367],
-  "GOOGL": [5942, 5496, 6819, 6383, 9786, 6828, 7276, 7595, 6289, 6888, 8055, 11019, 12012, 13186, 13061, 14276, 17197, 22446, 23953, 27851, 35674, 44924, 51355],
-  "AMZN": [12082, 14288, 15748, 18935, 14951, 15724, 16378, 16592, 14207, 11455, 12479, 14588, 14925, 17620, 22620, 27834, 25019, 32183, 35095, 39522, 44203, 54208, 77259],
-  "META": [4303, 4641, 4346, 5400, 5441, 7572, 9375, 8798, 6823, 6134, 6496, 7592, 6400, 8173, 8258, 14425, 12941, 16538, 18829, 21383, 18997, 30116, 33942],
-  "toRebuild": "A freeze script that refetches these values from EDGAR comes with the exhibit. Refetching needs the owner's say-so, because it downloads the companyconcept files."
+  "quarters": [
+   "2021-03",
+   "2021-06",
+   "2021-09",
+   "2021-12",
+   "2022-03",
+   "2022-06",
+   "2022-09",
+   "2022-12",
+   "2023-03",
+   "2023-06",
+   "2023-09",
+   "2023-12",
+   "2024-03",
+   "2024-06",
+   "2024-09",
+   "2024-12",
+   "2025-03",
+   "2025-06",
+   "2025-09",
+   "2025-12",
+   "2026-03",
+   "2026-06",
+   "2026-09"
+  ],
+  "MSFT": [
+   5089,
+   6452,
+   5810,
+   5865,
+   5340,
+   6871,
+   6283,
+   6274,
+   6607,
+   8943,
+   9917,
+   9735,
+   10952,
+   13873,
+   14923,
+   15804,
+   16745,
+   17079,
+   19394,
+   29876,
+   30876,
+   35802,
+   39367
+  ],
+  "GOOGL": [
+   5942,
+   5496,
+   6819,
+   6383,
+   9786,
+   6828,
+   7276,
+   7595,
+   6289,
+   6888,
+   8055,
+   11019,
+   12012,
+   13186,
+   13061,
+   14276,
+   17197,
+   22446,
+   23953,
+   27851,
+   35674,
+   44924,
+   51355
+  ],
+  "AMZN": [
+   12082,
+   14288,
+   15748,
+   18935,
+   14951,
+   15724,
+   16378,
+   16592,
+   14207,
+   11455,
+   12479,
+   14588,
+   14925,
+   17620,
+   22620,
+   27834,
+   25019,
+   32183,
+   35095,
+   39522,
+   44203,
+   54208,
+   77259
+  ],
+  "META": [
+   4303,
+   4641,
+   4346,
+   5400,
+   5441,
+   7572,
+   9375,
+   8798,
+   6823,
+   6134,
+   6496,
+   7592,
+   6400,
+   8173,
+   8258,
+   14425,
+   12941,
+   16538,
+   18829,
+   21383,
+   18997,
+   30116,
+   33942
+  ],
+  "rebuild": "python -I scripts/outlook-2027-freeze-ai.py <folder with MSFT.json, GOOGL.json, AMZN.json, META.json>. On 8 December 2026 all 92 quarters matched the filings.",
+  "fourCompanyByYear": {
+   "2021": 127599,
+   "2022": 151084,
+   "2023": 147227,
+   "2024": 228342,
+   "2025": 376051,
+   "2026": 496723
+  },
+  "fourCompanyByYearNote": "2026 holds three quarters, to September."
  },
  "semiconductors": {
   "source": "WSTS, Autumn 2026 forecast, released 1 December 2026",
   "url": "https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027",
   "unit": "USD million",
-  "worldByYear": {"2021": 556000, "2022": 574000, "2023": 527000, "2024": 631000},
+  "worldByYear": {
+   "2021": 556000,
+   "2022": 574000,
+   "2023": 527000,
+   "2024": 631000
+  },
   "worldByYearNote": "2021 to 2024 are read from the release chart, which prints them in whole billions",
   "table": {
-   "years": [2025, 2026, 2027],
-   "status": ["actual", "forecast", "forecast"],
-   "total": [795640, 1803240, 2598558],
-   "totalGrowthPct": [26.2, 126.6, 44.1],
-   "memory": [230042, 1023261, 1534825],
-   "memoryGrowthPct": [39.0, 344.8, 50.0],
-   "logic": [299547, 464472, 690697],
-   "logicGrowthPct": [38.8, 55.1, 48.7],
-   "micro": [84867, 107388, 142568],
-   "analog": [86519, 103757, 116326],
-   "discretes": [30728, 35645, 39648],
-   "optoelectronics": [43042, 47699, 51986],
-   "sensors": [20894, 21018, 22509],
-   "americas": [256476, 666497, 991006],
-   "europe": [54694, 101195, 136859],
-   "japan": [44723, 68721, 95892],
-   "asiaPacific": [439747, 966828, 1374801]
+   "years": [
+    2025,
+    2026,
+    2027
+   ],
+   "status": [
+    "actual",
+    "forecast",
+    "forecast"
+   ],
+   "total": [
+    795640,
+    1803240,
+    2598558
+   ],
+   "totalGrowthPct": [
+    26.2,
+    126.6,
+    44.1
+   ],
+   "memory": [
+    230042,
+    1023261,
+    1534825
+   ],
+   "memoryGrowthPct": [
+    39.0,
+    344.8,
+    50.0
+   ],
+   "logic": [
+    299547,
+    464472,
+    690697
+   ],
+   "logicGrowthPct": [
+    38.8,
+    55.1,
+    48.7
+   ],
+   "micro": [
+    84867,
+    107388,
+    142568
+   ],
+   "analog": [
+    86519,
+    103757,
+    116326
+   ],
+   "discretes": [
+    30728,
+    35645,
+    39648
+   ],
+   "optoelectronics": [
+    43042,
+    47699,
+    51986
+   ],
+   "sensors": [
+    20894,
+    21018,
+    22509
+   ],
+   "americas": [
+    256476,
+    666497,
+    991006
+   ],
+   "europe": [
+    54694,
+    101195,
+    136859
+   ],
+   "japan": [
+    44723,
+    68721,
+    95892
+   ],
+   "asiaPacific": [
+    439747,
+    966828,
+    1374801
+   ]
   },
-  "firstHalf2026": {"source": "WSTS, Q2 2026 release", "url": "https://www.wsts.org/76/Recent-News-Release", "usdBillion": 702, "growthPct": 102, "memoryGrowthPct": 305, "logicGrowthPct": 45}
+  "firstHalf2026": {
+   "source": "WSTS, Q2 2026 release",
+   "url": "https://www.wsts.org/76/Recent-News-Release",
+   "usdBillion": 702,
+   "growthPct": 102,
+   "memoryGrowthPct": 305,
+   "logicGrowthPct": 45
+  },
+  "springRevisionUsdBillion": 292,
+  "springRevisionNote": "Upward revision of the 2026 forecast against the Spring 2026 forecast, about USD 292 billion or 37 percentage points of growth, after strong results in the first three quarters (release text).",
+  "memoryDriver2026": "Revenue growth in the first three quarters of 2026 reflected both strong demand for high-bandwidth and high-capacity memory, particularly for AI infrastructure, and significant increases in average selling prices (release text).",
+  "logicDriver2026": "Supported by continued investment in AI accelerators, data center infrastructure and advanced computing platforms (release text)."
  },
  "cyber": {
   "cisaKev": {
    "source": "CISA Known Exploited Vulnerabilities catalog, JSON feed, released 2026-12-07",
    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
    "total": 1815,
-   "addedByYear": {"2021": 311, "2022": 555, "2023": 187, "2024": 186, "2025": 245, "2026": 331},
+   "addedByYear": {
+    "2021": 311,
+    "2022": 555,
+    "2023": 187,
+    "2024": 186,
+    "2025": 245,
+    "2026": 331
+   },
    "addedByYearNote": "2026 runs to 7 December. 2021 and 2022 include the catalogue's initial load, so they are not comparable with later years.",
-   "knownRansomwareUseByYearAdded": {"2021": 84, "2022": 132, "2023": 43, "2024": 44, "2025": 31, "2026": 28},
+   "knownRansomwareUseByYearAdded": {
+    "2021": 84,
+    "2022": 132,
+    "2023": 43,
+    "2024": 44,
+    "2025": 31,
+    "2026": 28
+   },
    "knownRansomwareNote": "CISA marks ransomware use as it learns of it, so recent years are undercounted. Not used as a trend.",
-   "topVendors2026": {"Microsoft": 43, "Cisco": 22, "Google": 10, "Apple": 10, "Linux": 9, "Fortinet": 9, "Ivanti": 8, "Adobe": 7}
+   "topVendors2026": {
+    "Microsoft": 43,
+    "Cisco": 22,
+    "Google": 10,
+    "Apple": 10,
+    "Linux": 9,
+    "Fortinet": 9,
+    "Ivanti": 8,
+    "Adobe": 7
+   }
   },
   "cveRecords": {
    "source": "CVE Program, Metrics, Published CVE Records by quarter",
    "url": "https://www.cve.org/about/Metrics",
-   "byYear": {"2019": 17308, "2020": 18375, "2021": 20161, "2022": 25059, "2023": 28961, "2024": 40077, "2025": 48244},
-   "2026": {"q1": 15154, "q2": 20696, "q3": 36962, "q4": "TBD", "totalSoFar": 72812},
-   "2025Quarters": {"q1": 12009, "q2": 11701, "q3": 11738, "q4": 12796},
+   "byYear": {
+    "2019": 17308,
+    "2020": 18375,
+    "2021": 20161,
+    "2022": 25059,
+    "2023": 28961,
+    "2024": 40077,
+    "2025": 48244
+   },
+   "2026": {
+    "q1": 15154,
+    "q2": 20696,
+    "q3": 36962,
+    "q4": "TBD",
+    "totalSoFar": 72812
+   },
+   "2025Quarters": {
+    "q1": 12009,
+    "q2": 11701,
+    "q3": 11738,
+    "q4": 12796
+   },
    "reservedIds2026": 105782,
-   "note": "A quarter is a snapshot taken after it ends and is recalculated during the year. The cause of the 2026 jump is not stated on the page."
+   "note": "A quarter is a snapshot taken after it ends and is recalculated during the year. The cause of the 2026 jump is not stated on the page.",
+   "quarters": {
+    "2019": [
+     3245,
+     4091,
+     5150,
+     4822
+    ],
+    "2020": [
+     4807,
+     5011,
+     4170,
+     4387
+    ],
+    "2021": [
+     4415,
+     5005,
+     5541,
+     5200
+    ],
+    "2022": [
+     6015,
+     6365,
+     6448,
+     6231
+    ],
+    "2023": [
+     7015,
+     7134,
+     6936,
+     7876
+    ],
+    "2024": [
+     8697,
+     11716,
+     8591,
+     11073
+    ],
+    "2025": [
+     12009,
+     11701,
+     11738,
+     12796
+    ],
+    "2026": [
+     15154,
+     20696,
+     36962
+    ]
+   }
   },
   "fbiIc3": {
    "source": "FBI Internet Crime Complaint Center, 2025 IC3 Annual Report, page 4",
    "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
    "complaints2025": 1008597,
-   "lossesUsdBillion": {"2020": 4.2, "2021": 6.9, "2022": 10.3, "2023": 12.5, "2024": 16.6, "2025": 20.877},
+   "lossesUsdBillion": {
+    "2020": 4.2,
+    "2021": 6.9,
+    "2022": 10.3,
+    "2023": 12.5,
+    "2024": 16.6,
+    "2025": 20.877
+   },
    "largestComponent2025": "investment-related fraud, then business email compromise and tech support scams (page 3)"
   },
   "indonesia": {

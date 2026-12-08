@@ -274,6 +274,66 @@ claim('Saying 50% every time scores 0.25', 'Brier score of a constant 50% foreca
 if (scn.calls.filter((c) => c.range).length !== 5 || !scn.calls.filter((c) => c.range).every((c) => c.probability === 0.8)) throw new Error('five range calls at four in five');
 
 // Facts file size
+// AI and technology (outlook-2027/data/ai-cyber-2026-12-08.json)
+const ai = read('outlook-2027/data/ai-cyber-2026-12-08.json');
+const hc = ai.hyperscalerCapexFilings, COS = ['MSFT', 'GOOGL', 'AMZN', 'META'];
+const qTot = (qq) => { const i = hc.quarters.indexOf(qq); if (i < 0) throw new Error('no quarter ' + qq); return COS.reduce((s, k) => s + hc[k][i], 0); };
+const yTot = (y) => hc.quarters.reduce((s, qq, i) => (qq.startsWith(y) ? s + COS.reduce((a, k) => a + hc[k][i], 0) : s), 0);
+const bn1 = (mUsd) => fix(mUsd / 1000, 1);
+for (const y of Object.keys(hc.fourCompanyByYear)) if (yTot(y) !== hc.fourCompanyByYear[y]) throw new Error('capex year total ' + y);
+claim(bn1(qTot('2026-09')), 'four-company capex, Q3 2026');
+claim(bn1(qTot('2025-09')), 'four-company capex, Q3 2025');
+if (!(qTot('2026-09') > 2 * qTot('2025-09'))) throw new Error('"more than twice" a year earlier no longer holds');
+claim(bn1(yTot('2026')), 'four-company capex, first nine months of 2026');
+claim(fix((yTot('2026') / yTot('2025') - 1) * 100, 0) + '%', 'nine months of 2026 against all of 2025');
+claim(bn1(qTot('2021-03')), 'four-company capex, Q1 2021');
+const ieaBn = (str) => { const mm = str.match(/USD ([\d,]+) billion/); if (!mm) throw new Error('IEA capex text'); return mm[1]; };
+claim(ieaBn(ai.hyperscalerCapexIea.capex2025), 'IEA capex 2025, report text');
+claim(ieaBn(ai.hyperscalerCapexIea.capex2026), 'IEA hyperscaler capex 2026, report text');
+// Chips (WSTS Autumn 2026)
+const wt = ai.semiconductors.table;
+const segSum = (i) => ['memory', 'logic', 'micro', 'analog', 'discretes', 'optoelectronics', 'sensors'].reduce((s, k) => s + wt[k][i], 0);
+wt.total.forEach((v, i) => { if (Math.abs(segSum(i) - v) > 3) throw new Error('WSTS products do not add up in ' + wt.years[i]); });
+[1, 2].forEach((i) => { if (Math.abs((wt.total[i] / wt.total[i - 1] - 1) * 100 - wt.totalGrowthPct[i]) > 0.05) throw new Error('WSTS growth rate ' + wt.years[i]); });
+claim(fix(wt.total[1] / 1e6, 2), 'WSTS 2026 forecast, trillions');
+claim(fix(wt.totalGrowthPct[1], 1) + '%', 'WSTS 2026 growth');
+claim(fix(wt.total[2] / 1e6, 2), 'WSTS 2027 forecast, trillions');
+claim(fix(wt.totalGrowthPct[2], 1) + '%', 'WSTS 2027 growth');
+const rise = wt.total[2] - wt.total[0], memRise = wt.memory[2] - wt.memory[0], logRise = wt.logic[2] - wt.logic[0];
+claim(bn1(rise), 'chip sales added 2025 to 2027');
+claim(bn1(memRise), 'memory added 2025 to 2027');
+claim(pct(memRise / rise, 1), 'memory share of the rise');
+claim(bn1(logRise), 'logic added 2025 to 2027');
+claim(bn1(rise - memRise - logRise), 'everything else added 2025 to 2027');
+claim(String(ai.semiconductors.springRevisionUsdBillion), 'WSTS revision to the 2026 forecast since spring');
+// Power (IEA)
+const dc = ai.dataCentreElectricity;
+claim(String(dc.twh2025), 'data centre TWh 2025');
+claim(dc.growth2025Pct + '%', 'data centre growth 2025');
+claim(dc.aiFocusedGrowth2025Pct + '%', 'AI data centre growth 2025');
+claim(String(dc.twh2030BaseCase), 'data centre TWh 2030');
+if (!(dc.twh2030BaseCase / dc.twh2025 > 1.9 && dc.twh2030BaseCase / dc.twh2025 < 2)) throw new Error('"nearly doubles" no longer holds');
+claim(dc.shareOfGlobalElectricity2030.replace('around ', ''), 'share of world electricity 2030');
+claim(String(dc.earlierEstimate.twh2024), 'data centre TWh 2024');
+claim(dc.earlierEstimate.shareOfGlobalElectricity2024Pct + '%', 'share of world electricity 2024');
+// Cyber
+const cv = ai.cyber.cveRecords, kev = ai.cyber.cisaKev.addedByYear, ic3 = ai.cyber.fbiIc3;
+claim(fix(cv.quarters['2026'][2], 0), 'CVE records Q3 2026');
+claim(fix(cv.quarters['2025'][2], 0), 'CVE records Q3 2025');
+claim(fix(cv.quarters['2026'][2] / cv.quarters['2025'][2], 1), 'CVE Q3 2026 over Q3 2025');
+if (!(cv.quarters['2026'][2] / cv.quarters['2025'][2] >= 3)) throw new Error('"tripled" no longer holds');
+const cve26 = cv.quarters['2026'].reduce((a, b) => a + b, 0);
+if (cve26 !== cv['2026'].totalSoFar) throw new Error('CVE 2026 total');
+claim(fix(cve26, 0), 'CVE records 2026 to Q3');
+claim(fix((cve26 / cv.byYear['2025'] - 1) * 100, 0) + '%', 'CVE 2026 to Q3 over all of 2025');
+claim(String(kev['2026']), 'KEV added 2026');
+claim(String(kev['2025']), 'KEV added 2025');
+claim(fix((kev['2026'] / kev['2025'] - 1) * 100, 0) + '%', 'KEV rise');
+claim(fix(ic3.lossesUsdBillion['2025'], 1), 'IC3 losses 2025');
+claim(fix(ic3.complaints2025, 0), 'IC3 complaints 2025');
+claim(fix(ic3.lossesUsdBillion['2020'], 1), 'IC3 losses 2020');
+{ const r = ic3.lossesUsdBillion['2025'] / ic3.lossesUsdBillion['2020']; if (!(r > 4.5 && r < 5.5)) throw new Error('"about five times" no longer holds'); }
+claim(ai.cyber.indonesia.ruuKks.fact.match(/(\d+)%/)[1] + '%', 'RUU KKS share of the problem list done');
 claim(String(facts.length), 'facts count');
 
 // ---------- page text ----------
@@ -293,6 +353,7 @@ let rest = text
   .replace(/\b\d{1,2}(?: and \d{1,2})? (January|February|March|April|May|June|July|August|September|October|November|December|Sep|Oct|Nov|Dec)\b/g, ' ')
   .replace(/\b(18|19|20)\d{2}\b/g, ' ')
   .replace(/\b(10th|25th|75th|90th)\b/g, ' ')
+  .replace(/\bQ[1-4]\b|\b10-[QK]\b/g, ' ')
   .replace(/S&P 500|LQ45|IDX30|above 50%|GARCH\(1,1\)|\bR²|10 year minus 3 month|Table \d+|Exhibit \d+|[Ss]ection 0\d|1 in 10|1 in 20|counted as 1 if the event happened and 0 if it did not|90% range|for each 1%|Below 1 means|beyond 2 in size|Beyond 2 in size|four to twelve weeks|three year|ten year|twelve month| = 100|Growth of 100|45 most liquid/g, ' ');
 for (const c of [...claims].sort((a, b) => b.text.length - a.text.length)) rest = rest.replace(whole(c.text), ' ');
 const stray = rest.match(/[−+]?\$?\d[\d,]*(\.\d+)?%?/g) || [];

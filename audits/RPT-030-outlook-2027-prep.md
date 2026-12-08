@@ -779,3 +779,42 @@ The owner asked for these sources to be read in their Chrome. Nothing was downlo
   complaints.
 - BSSN. The RUU KKS working committee had finished 28% of its problem list by 7 December 2026. BSSN's
   yearly landscape report was not found, so the page has no Indonesian cyber incident figures yet.
+
+## 17. Section 08, AI and technology (8 December 2026)
+
+The owner said to download what the section needs. What was fetched and what it showed:
+
+- SEC EDGAR companyconcept files for Microsoft, Alphabet, Amazon and Meta, fetched by curl with a generic
+  User-Agent into a scratch folder of their own. `scripts/outlook-2027-freeze-ai.py` (run with `python -I`)
+  rebuilds every quarter as year to date minus the previous year to date inside the same fiscal year, with the
+  latest filed value for each period. All 92 quarters matched the frozen arrays. Four-company totals by year
+  are now in the data file and checked by the trace script.
+- IEA chart series. Both chart pages (data centre electricity 2020 to 2035, hyperscaler capex) say the data
+  from the chart is not available for download. Only the PNG is offered. So the IEA figures on the page are the
+  ones printed in the report text, and the data file says so.
+- Census construction spending was not used. Company filings are the primary record of what was paid.
+- CVE quarterly counts 2019 to 2025 added from the CVE Program metrics page read earlier. Each year's quarters
+  add up to its published total, and the data edit script stops if one does not.
+- WSTS release page re-read on 8 December. Two statements now in the data file and used in the copy: memory's
+  2026 growth reflected AI demand and significant increases in average selling prices, and the 2026 forecast
+  was raised by about USD 292 billion against spring after strong results in the first three quarters.
+
+Copy and argument:
+
+- Stance: the AI money is real cash, and the 2027 chip forecast leans on memory prices. Memory supplies 72.4%
+  of the rise in chip sales from 2025 to 2027 in the WSTS forecast. We do not lean on the 2027 number. The
+  change-of-mind trigger is a cut to 2027 memory in the WSTS spring forecast, a judgement and not a fitted
+  threshold.
+- Cyber: published CVE records in Q3 2026 were 3.1 times Q3 2025. The CVE page gives no cause, and the copy
+  says so without guessing. Known exploited flaws added by CISA rose 35% (2026 to 7 December against all of
+  2025), far slower than the record count.
+- No Indonesian power or incident figure is shown, because none from a primary source was found. The RUU KKS
+  status is from BSSN's own news page.
+- Exhibits 14 to 16 are new. The bad year exhibits are now 17 and 18, and both prose references were updated.
+- Every number in the new copy is a claim in `scripts/outlook-2027-trace-copy.mjs` (36 new claims, with checks
+  for "more than twice", "tripled", "nearly doubles" and "about five times"). The run ends with 0 untraced
+  numbers. Lint is clean, the site check passes, and 179 tests pass.
+- Preview at 841 px and 375 px: no clipped or colliding labels in the new exhibits, no horizontal scroll, no
+  console errors. The tooltips were checked against the data file.
+
+Not done: no independent figure review of section 08 yet. The fact checker should read it before any PR.
