@@ -769,8 +769,9 @@ The owner asked for these sources to be read in their Chrome. Nothing was downlo
   against the companies' annual totals: Amazon 2024 82,999, Alphabet 2024 52,535, Meta 2025 69,691.
 - WSTS, Autumn 2026 forecast (1 December 2026). The world chip market was 795,640 million in 2025, and the
   forecast is 1,803,240 million for 2026 (+126.6%) and 2,598,558 million for 2027 (+44.1%). Memory grows
-  344.8% in 2026. The figures were read from the release's table image. Growth rates and the segment total
-  recompute exactly. The regional total is 1 million off, which is WSTS's own rounding.
+  344.8% in 2026. The figures were read from the release's table image. Growth rates recompute exactly. The products
+  and the regions each add up to within 1 million of the total, which is WSTS's own rounding (corrected after
+  the section 08 review, see section 18).
 - CISA KEV feed (7 December 2026). 1,815 entries, 331 added in 2026 so far. Ransomware flags lag, so they
   are not used as a trend.
 - CVE Program metrics. 48,244 CVE records were published in 2025, and 72,812 in the first three quarters of
@@ -817,4 +818,54 @@ Copy and argument:
 - Preview at 841 px and 375 px: no clipped or colliding labels in the new exhibits, no horizontal scroll, no
   console errors. The tooltips were checked against the data file.
 
-Not done: no independent figure review of section 08 yet. The fact checker should read it before any PR.
+Reviewed afterwards by a subagent with no writing context. See section 18.
+
+## 18. Independent read of section 08 and the fixes (8 December 2026)
+
+Reviewer: the longhand-fact-checker subagent, which had no writing context. This is not a Codex review. It
+re-fetched the EDGAR files, the WSTS release, three IEA pages, the CVE metrics page, the CISA KEV feed
+(catalog 2026.12.07), the IC3 2025 report and the BSSN news item. Every number on the page matched its source.
+That covers 39 numbers in the copy, all 92 capex quarters, the WSTS cells and the CVE quarters. The findings
+were about claims and wording. Each one was checked again before it was applied.
+
+Mistakes in the first draft, stated plainly:
+
+- The capex footnote said Oracle's quarters end a month later than the others. They end a month earlier
+  (February, May, August and November).
+- The copy explained the gap with the IEA's "more than $400 billion" by saying the IEA counts more companies.
+  The IEA does not list its companies, so that explanation was unsupported. It now says the IEA does not list
+  them or say whether leased equipment is included.
+- The KEV comparison set 2026 to 7 December against all of 2025 and called it a 35% rise. Counted from the
+  feed over the same dates, it is 331 against 229, a rise of 45%. The copy now uses the like-for-like figures
+  and compares them with the 105% rise in CVE records over the first three quarters. Exploited flaws grew at
+  less than half that pace, and the trace script checks this.
+- The Exhibit 16 title said flaws tripled in a year. That holds only for Q3. Over nine months records more
+  than doubled, and the title now says that. The subhead "flaws are found faster than they are used" implied
+  a cause the CVE page does not give, so it now describes the counts only.
+
+Wording made closer to the sources:
+
+- The IEA's high bandwidth memory shortage is now dated to its April report and limited to that part of the
+  market.
+- The 50% growth is now electricity use by AI data centres, and the IEA's case is now its central projection.
+- IC3 figures are now losses reported to the FBI's Internet Crime Complaint Center, not losses reported by
+  victims.
+- The RUU KKS committee had finished discussing 28% of the problem list. The draft said "settled".
+- The footnote now says the quarters are calendar quarters. The CVE table's last column is now "Full year".
+
+Data file:
+
+- The EDGAR companyconcept URLs were added.
+- Meta's 2022 restatement is now noted. The full year went from 31,431 to 31,186 in the 10-K filed
+  30 January 2025, and the nine months were never restated. So Q4 2022 takes the whole difference, 8,798
+  against 9,043 as first reported. This was checked in the downloaded file. No prose figure changes.
+- The KEV feed URL, the catalog version and the same-date counts were added.
+- The WSTS first-half block was removed. Its link now shows the newest release, a permanent link could not be
+  found (wsts.org would not load in the browser pane), and the page does not use it.
+- The RUU KKS wording was changed to match the page.
+
+Checks after the fixes: the trace script has 221 claims and 0 untraced numbers, the freeze script still
+matches all 92 quarters, lint is clean, the site check passes and 179 tests pass. The preview shows no
+clipped labels, no horizontal scroll and no console errors.
+
+Not checked by the reviewer: the IEA report dates, and a BSSN item from 8 December that may update the 28%.

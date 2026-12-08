@@ -981,7 +981,7 @@
       });
       hit.addEventListener('pointerleave', () => { tip.hide(); band.setAttribute('visibility', 'hidden'); });
     });
-    table(q('[data-table="flaws"]'), ['Year', 'Q1', 'Q2', 'Q3', 'Q4', 'Year'],
+    table(q('[data-table="flaws"]'), ['Year', 'Q1', 'Q2', 'Q3', 'Q4', 'Full year'],
       Object.entries(c.quarters).map(([yr, qs]) => [yr, ...[0, 1, 2, 3].map((k) => (qs[k] === undefined ? '' : num(qs[k], 0))), qs.length === 4 ? num(qs.reduce((a, b) => a + b, 0), 0) : `${num(qs.reduce((a, b) => a + b, 0), 0)} to Q3`]),
       'CVE records published, as the CVE Program counted them on 8 December 2026.');
   }

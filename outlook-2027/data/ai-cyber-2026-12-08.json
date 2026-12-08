@@ -181,7 +181,14 @@
    "2025": 376051,
    "2026": 496723
   },
-  "fourCompanyByYearNote": "2026 holds three quarters, to September."
+  "fourCompanyByYearNote": "2026 holds three quarters, to September.",
+  "urls": {
+   "MSFT": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+   "GOOGL": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+   "AMZN": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/PaymentsToAcquireProductiveAssets.json",
+   "META": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json"
+  },
+  "restatements": "Meta restated its 2022 full year from 31,431 to 31,186 in the 10-K filed 30 January 2025, while its 2022 nine months (22,388) was never restated. Taking the latest filed value puts the whole difference in Q4 2022, 8,798 against 9,043 as first reported. No other company or year is affected."
  },
  "semiconductors": {
   "source": "WSTS, Autumn 2026 forecast, released 1 December 2026",
@@ -281,14 +288,6 @@
     1374801
    ]
   },
-  "firstHalf2026": {
-   "source": "WSTS, Q2 2026 release",
-   "url": "https://www.wsts.org/76/Recent-News-Release",
-   "usdBillion": 702,
-   "growthPct": 102,
-   "memoryGrowthPct": 305,
-   "logicGrowthPct": 45
-  },
   "springRevisionUsdBillion": 292,
   "springRevisionNote": "Upward revision of the 2026 forecast against the Spring 2026 forecast, about USD 292 billion or 37 percentage points of growth, after strong results in the first three quarters (release text).",
   "memoryDriver2026": "Revenue growth in the first three quarters of 2026 reflected both strong demand for high-bandwidth and high-capacity memory, particularly for AI infrastructure, and significant increases in average selling prices (release text).",
@@ -326,7 +325,14 @@
     "Fortinet": 9,
     "Ivanti": 8,
     "Adobe": 7
-   }
+   },
+   "feedUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+   "catalogVersion": "2026.12.07",
+   "addedTo7December": {
+    "2025": 229,
+    "2026": 331
+   },
+   "addedTo7DecemberNote": "Entries with dateAdded from 1 January to 7 December of each year, counted from the feed."
   },
   "cveRecords": {
    "source": "CVE Program, Metrics, Published CVE Records by quarter",
@@ -423,7 +429,7 @@
    "ruuKks": {
     "source": "BSSN news, 7 December 2026",
     "url": "https://www.bssn.go.id/panja-ruu-kks-lanjutkan-pembahasan-28-persen-dim-berhasil-diselesaikan/",
-    "fact": "The DPR Komisi I working committee and the government had finished 28% of the problem list (DIM) on the cyber security and resilience bill (RUU KKS)."
+    "fact": "The DPR Komisi I working committee and the government had finished discussing 28% of the problem list (DIM) on the cyber security and resilience bill (RUU KKS)."
    },
    "notFound": "BSSN's yearly cyber landscape report (traffic anomalies, incidents) was not on its publications page. It still needs a primary source before Indonesia's own cyber figures go on the page."
   }
