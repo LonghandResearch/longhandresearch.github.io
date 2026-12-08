@@ -42,7 +42,7 @@ So the range was too low. The market recovered more than the planning case allow
 
 The owner wants the mistakes admitted as they are, with no section promising fixes.
 
-- We were cautious for eight weeks running while the market alternated up and down, so we missed every rebound: +4.90% after the 16 October crash, +5.82% in the week to 13 November and +3.73% in the week to 27 November.
+- Eight of nine directional calls were cautious, six of them in a row (16 October to 20 November; corrected on 8 December from "eight weeks running", since the 9 October call was positive), while the market alternated up and down, so we missed every rebound: +4.90% after the 16 October crash, +5.82% in the week to 13 November and +3.73% in the week to 27 November.
 - Our only positive call, on 9 October, came the week before IHSG fell 14.91%.
 - Our 16 October range of 4,437 to 5,185 was too low. The market spent 23 of 35 sessions above it.
 - We moved to neutral only on 27 November.
@@ -294,3 +294,31 @@ placeholders. No cover yet: the cover is to be discussed with the owner first.
 Checked: copy lint clean, `node --check` on both scripts, `check-site.mjs` passes, 179 tests pass,
 no console errors, desktop dark and light, phone width (375 px) with no horizontal scroll, hover
 tooltips. Not checked: a real phone, print, or a screen reader.
+
+## 6. Copy installment, 8 December
+
+The draft text was rewritten with a stance, following `writing-anti-ai` and the house rules. Every number in
+the page text is traced by `scripts/outlook-2027-trace-copy.mjs`: 104 claims computed from the model files,
+the scorecard script, the weekly editions and the facts file, plus checks on the sentences that carry no
+single number (for example "clearly so for all four US indices" needs every one day Diebold and Mariano
+statistic at or beyond 2). It fails if any number on the page is not traced. Board and chart values are drawn
+by `page.js` from the same files, so they do not appear in the page text.
+
+Stance taken:
+- No directional call on Wall Street for 2027. The valuation signal is read as a poor decade, not a 2027 fall.
+- The 2027 budget's oil price (ICP $75) is too low. It sits at the very bottom of the no change band and in
+  the lower part of the EIA band. The page says plainly that ICP is not Brent, and names what would prove the
+  view wrong: Brent's monthly average falling onto the EIA path in the first half of 2027.
+- The board now centres Brent on no change ($95.66, band $72.4 to $128.1) instead of the EIA path, because the
+  EIA did not beat no change. The EIA path stays in Exhibit 7.
+- New Table 1 grades the weekly calls and states the mistakes without promising fixes.
+
+Draft claims found wrong and corrected while tracing:
+- "Indices and the rupiah use the past year of volatility, which beat GARCH at twelve months." No series gave
+  a clear result at twelve months either way. The text now says the board uses the simpler of two equals.
+- "At the twelve month horizon only two did better than a plain rule." Only the yield curve did, by 3.1%.
+- Exhibit 4's title said GARCH wins over a month. Only the two Nasdaq indices show a clear result there.
+- "Cautious for eight weeks running" in section 1 (see the correction there).
+
+Still not written: Indonesia, AI and technology, the other commodities, sectors, scenarios and the prediction
+log, and the grading of theme reports and initiations. The FOMC of 9 December is not in the data yet.

@@ -37,9 +37,10 @@
     const base = b.latestCompleteMonthActual;
     rows.push({
       label: 'Brent, 2027 average', sub: `$${num(base, 2)} in ${monthLong(b.latestCompleteMonth)}`, digits: 1, last: base,
-      lo: b.band10to90_fromPastAvgErrors[0] / base - 1, med: b.eia2027Average / base - 1, hi: b.band10to90_fromPastAvgErrors[1] / base - 1,
-      levels: [b.band10to90_fromPastAvgErrors[0], b.eia2027Average, b.band10to90_fromPastAvgErrors[1]],
-      method: `EIA path from the ${b.release} outlook, band from EIA's past errors`, prefix: '$',
+      // Centred on no change, the rule the EIA's own forecasts did not beat. The EIA path is in Exhibit 7.
+      lo: b.noChangeBand10to90_fromPastNoChangeErrors[0] / base - 1, med: 0, hi: b.noChangeBand10to90_fromPastNoChangeErrors[1] / base - 1,
+      levels: [b.noChangeBand10to90_fromPastNoChangeErrors[0], base, b.noChangeBand10to90_fromPastNoChangeErrors[1]],
+      method: `No change from ${monthLong(b.latestCompleteMonth)}, band from that rule's past errors`, prefix: '$',
     });
     return rows;
   }

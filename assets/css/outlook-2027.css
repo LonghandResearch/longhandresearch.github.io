@@ -250,3 +250,14 @@ html[data-theme="dark"] .page-outlook27 .o-standfirst { font-weight: 320; }
 .page-outlook27 .o-chart .rng-bar { fill: color-mix(in srgb, var(--viz-3) 16%, var(--o-band)); }
 @media print { .page-outlook27 .o-exhibit .o-chart, .page-outlook27 .o-board .o-chart { background-image: none; } .page-outlook27 .o-chart * { filter: none !important; } }
 @media (forced-colors: active) { .page-outlook27 .o-chart * { filter: none !important; } .page-outlook27 .o-chart { background-image: none !important; } }
+
+/* Table 1, the weekly ledger: words read from the left, numbers stay right aligned */
+.page-outlook27 .o-ledger :is(th, td):nth-child(2), .page-outlook27 .o-ledger :is(th, td):nth-child(5) { text-align: left; }
+.page-outlook27 .o-ledger tbody th { font-weight: 500; }
+@media (max-width: 760px) {
+  .page-outlook27 .o-ledger { font-size: 12.5px; }
+  .page-outlook27 .o-ledger :is(th, td) { padding: 6px 4px; }
+  .page-outlook27 .o-ledger :is(td, th):nth-child(2) { white-space: normal; min-width: 62px; }
+  .page-outlook27 .o-ledger :is(td, th):nth-child(5) { white-space: normal; min-width: 58px; }
+  .page-outlook27 .o-ledger thead th { white-space: normal; }
+}
