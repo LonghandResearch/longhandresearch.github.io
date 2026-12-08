@@ -753,3 +753,29 @@ text clipped in a chart, no console errors.
 Still not checked independently: IHSG year ends against IDX directly (IDX returned 429), JISDOR 18,392
 against BI directly, CAPE 38.3, the New York Fed 12.4%, the EIA $86.0 and Brent $95.66. These are carried
 over from earlier sections.
+
+## 16. AI and cyber sources, read in the owner's Chrome (8 December 2026)
+
+The owner asked for these sources to be read in their Chrome. Nothing was downloaded. Every figure is in
+`outlook-2027/data/ai-cyber-2026-12-08.json` with its URL. None of it is on the page yet.
+
+- IEA, Key Questions on Energy and AI (April 2026). Data centres used 485 TWh in 2025, up 17%. AI focused
+  data centres grew 50%. The base case is 950 TWh in 2030. The largest technology companies spent more than
+  USD 400 billion on capex in 2025, and a further 75% rise is expected in 2026. IEA, Powering Artificial
+  Intelligence (October 2026): hyperscalers will spend more than USD 700 billion in 2026. The chart series
+  behind the download button were not read.
+- SEC EDGAR XBRL. Quarterly cash capex for Microsoft, Alphabet, Amazon and Meta, Q1 2021 to Q3 2026. The
+  four together spent 376,051 million in 2025 and 496,723 million in the first nine months of 2026. Checks
+  against the companies' annual totals: Amazon 2024 82,999, Alphabet 2024 52,535, Meta 2025 69,691.
+- WSTS, Autumn 2026 forecast (1 December 2026). The world chip market was 795,640 million in 2025, and the
+  forecast is 1,803,240 million for 2026 (+126.6%) and 2,598,558 million for 2027 (+44.1%). Memory grows
+  344.8% in 2026. The figures were read from the release's table image. Growth rates and the segment total
+  recompute exactly. The regional total is 1 million off, which is WSTS's own rounding.
+- CISA KEV feed (7 December 2026). 1,815 entries, 331 added in 2026 so far. Ransomware flags lag, so they
+  are not used as a trend.
+- CVE Program metrics. 48,244 CVE records were published in 2025, and 72,812 in the first three quarters of
+  2026, with 36,962 in Q3. The page does not give the cause.
+- FBI IC3 2025 Annual Report, page 4. Reported losses were USD 20.877 billion in 2025, on 1,008,597
+  complaints.
+- BSSN. The RUU KKS working committee had finished 28% of its problem list by 7 December 2026. BSSN's
+  yearly landscape report was not found, so the page has no Indonesian cyber incident figures yet.
