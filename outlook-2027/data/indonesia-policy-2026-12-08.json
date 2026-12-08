@@ -1,0 +1,279 @@
+{
+ "readOn": "2026-12-08",
+ "readHow": "Each page was opened in the built-in browser on 8 December 2026 and read on screen. No cookie banner was accepted. Statements are paraphrased from the Indonesian, not quoted. scripts/outlook-2027-freeze-policy.py checks the consumer price figures against the SEKI index in series-2026-12-07.json and builds the model file. The four meetings from January to April 2025 were added after the independent review.",
+ "biRate": {
+  "source": "Bank Indonesia, BI-Rate table",
+  "url": "https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx",
+  "unit": "% a year, rate set at each Board of Governors meeting",
+  "before": {
+   "rate": 6.0,
+   "date": "2024-12-18",
+   "note": "Set on 18 December 2024, per the BI-Rate table."
+  },
+  "decisions": [
+   [
+    "2025-01-15",
+    5.75
+   ],
+   [
+    "2025-02-19",
+    5.75
+   ],
+   [
+    "2025-03-19",
+    5.75
+   ],
+   [
+    "2025-04-23",
+    5.75
+   ],
+   [
+    "2025-05-21",
+    5.5
+   ],
+   [
+    "2025-06-18",
+    5.5
+   ],
+   [
+    "2025-07-16",
+    5.25
+   ],
+   [
+    "2025-08-20",
+    5.0
+   ],
+   [
+    "2025-09-17",
+    4.75
+   ],
+   [
+    "2025-10-22",
+    4.75
+   ],
+   [
+    "2025-11-19",
+    4.75
+   ],
+   [
+    "2025-12-17",
+    4.75
+   ],
+   [
+    "2026-01-21",
+    4.75
+   ],
+   [
+    "2026-02-19",
+    4.75
+   ],
+   [
+    "2026-03-17",
+    4.75
+   ],
+   [
+    "2026-04-22",
+    4.75
+   ],
+   [
+    "2026-05-20",
+    5.25
+   ],
+   [
+    "2026-06-09",
+    5.5
+   ],
+   [
+    "2026-06-18",
+    5.75
+   ],
+   [
+    "2026-07-22",
+    5.75
+   ],
+   [
+    "2026-08-19",
+    5.75
+   ],
+   [
+    "2026-09-23",
+    5.75
+   ],
+   [
+    "2026-10-21",
+    5.75
+   ],
+   [
+    "2026-11-18",
+    6.0
+   ]
+  ],
+  "note": "9 June 2026 was a weekly board meeting (RDG Mingguan), which BI holds every Tuesday, between the monthly meetings. It is the only meeting listed here that is not a monthly one. The next monthly meeting falls after the read date."
+ },
+ "hikeReasons": [
+  {
+   "date": "2026-05-20",
+   "change": 50,
+   "rate": 5.25,
+   "release": "No.28/107/DKom",
+   "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2810726.aspx",
+   "reason": "To strengthen the stability of the rupiah against high global turbulence from the war in the Middle East, and as a pre-emptive step to keep inflation in 2026 and 2027 within the 2.5% plus or minus 1% target.",
+   "rupiah": {
+    "date": "2026-05-19",
+    "level": 17700,
+    "changePct": 2.2,
+    "against": "end of April 2026",
+    "direction": "weaker"
+   },
+   "cpiPrinted": {
+    "month": "2026-04",
+    "yoy": 2.42
+   }
+  },
+  {
+   "date": "2026-06-09",
+   "change": 25,
+   "rate": 5.5,
+   "release": "No.28/119/DKom",
+   "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2811926.aspx",
+   "reason": "A weekly board meeting, between the monthly ones. Since the May meeting the rupiah had been weaker than expected, because of continued global turbulence, high domestic demand for foreign currency and outflows of foreign portfolio investment. The rise also aimed to lift yields to draw foreign portfolio money back."
+  },
+  {
+   "date": "2026-06-18",
+   "change": 25,
+   "rate": 5.75,
+   "release": "No.28/126/DKom",
+   "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2812626.aspx",
+   "reason": "To strengthen the stability of the rupiah amid still high global uncertainty, and as a pre-emptive step to keep inflation in 2026 and 2027 within target.",
+   "rupiah": {
+    "date": "2026-06-17",
+    "level": 17730,
+    "changePct": 0.76,
+    "against": "end of May 2026",
+    "direction": "stronger"
+   },
+   "cpiPrinted": {
+    "month": "2026-05",
+    "yoy": 3.08
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "change": 25,
+   "rate": 6.0,
+   "release": "No.28/254/DKom",
+   "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
+   "reason": "To strengthen the stability of the rupiah against rising global uncertainty, and as a pre-emptive step to keep inflation in 2026 and 2027 within the 2.5% plus or minus 1% target.",
+   "rupiah": {
+    "date": "2026-11-17",
+    "level": 18245,
+    "changePct": 0.66,
+    "against": "end of October 2026",
+    "direction": "weaker"
+   },
+   "cpiPrinted": {
+    "month": "2026-10",
+    "yoy": 3.23
+   },
+   "alsoSays": "Foreign investors took 0.9 billion dollars out of Indonesian shares in the fourth quarter to 16 November, while total portfolio flows were 4.80 billion dollars in. Reserves were 146.8 billion dollars at the end of October."
+  }
+ ],
+ "inflationTarget": {
+  "centre": 2.5,
+  "low": 1.5,
+  "high": 3.5,
+  "source": "The 2.5% plus or minus 1% target is set by the government. Each BI release above says so, and BI aims for it."
+ },
+ "cpiYoy": {
+  "source": "BPS, Berita Resmi Statistik on consumer price inflation, one release a month",
+  "listUrl": "https://www.bps.go.id/id/pressrelease?keyword=inflasi",
+  "unit": "% year on year",
+  "rows": [
+   [
+    "2025-09",
+    2.65
+   ],
+   [
+    "2025-10",
+    2.86
+   ],
+   [
+    "2025-11",
+    2.72
+   ],
+   [
+    "2025-12",
+    2.92
+   ],
+   [
+    "2026-01",
+    3.55
+   ],
+   [
+    "2026-02",
+    4.76
+   ],
+   [
+    "2026-03",
+    3.48
+   ],
+   [
+    "2026-04",
+    2.42
+   ],
+   [
+    "2026-05",
+    3.08
+   ],
+   [
+    "2026-06",
+    3.34
+   ],
+   [
+    "2026-07",
+    2.88
+   ],
+   [
+    "2026-08",
+    3.19
+   ],
+   [
+    "2026-09",
+    3.28
+   ],
+   [
+    "2026-10",
+    3.23
+   ],
+   [
+    "2026-11",
+    3.01
+   ]
+  ],
+  "latestUrl": "https://www.bps.go.id/id/pressrelease/2026/12/01/170382/inflasi-year-on-year--y-on-y--pada-november-2026-sebesar-3-01-persen-.html",
+  "note": "Read from the release titles in the BPS list. The months before September 2025 come from the SEKI index, and every overlapping month matches."
+ },
+ "sbn10yPress": {
+  "status": "press, one outlet used and named on the page. A single day against a yearly assumption. Not drawn in any exhibit.",
+  "reports": [
+   {
+    "outlet": "Kontan",
+    "published": "2026-11-05",
+    "value": 7.72,
+    "asOf": "2026-11-04",
+    "url": "https://investasi.kontan.co.id/news/permintaan-obligasi-menguat-yield-sun-10-tahun-bertahan-di-772",
+    "used": true
+   },
+   {
+    "outlet": "Bisnis",
+    "published": "2026-11-13",
+    "value": 7.59,
+    "asOf": "not stated, reported around the 13 November APBN KiTa briefing",
+    "url": "https://market.bisnis.com/read/20261113/92/2021245/yield-melonjak-kemenkeu-beri-bocoran-rencana-penerbitan-sbn-di-sisa-2026",
+    "used": false,
+    "notUsedBecause": "Bisnis is not on the house list of outlets, and the article gives no as-of date."
+   }
+  ],
+  "note": "No primary daily series for the 10-year yield was found. FRED has no OECD long-term rate for Indonesia."
+ }
+}

@@ -869,3 +869,98 @@ matches all 92 quarters, lint is clean, the site check passes and 179 tests pass
 clipped labels, no horizontal scroll and no console errors.
 
 Not checked by the reviewer: the IEA report dates, and a BSSN item from 8 December that may update the 28%.
+
+## 19. Section 05 budget, BI and the rupiah, and the Indonesian parts of section 08 (8 December 2026)
+
+Items left open in section 18, now checked:
+
+- IEA report dates, read on iea.org: Energy and AI, 10 April 2025. Key Questions on Energy and AI, 16 April
+  2026. Powering AI, 14 October 2026. The page's April dating of the memory shortage holds.
+- The BSSN item of 8 December does not change the RUU KKS figure. The page keeps 28%.
+
+Sources read on 8 December 2026 in the built-in browser. No cookie banner was accepted.
+
+- Bank Indonesia's BI-Rate table, every meeting from 15 January 2025 to 18 November 2026. The four meetings
+  from January to April 2025 were missed in the first draft and added after the review (section 20).
+- BI press releases No.28/107/DKom (20 May 2026), No.28/119/DKom (9 June 2026, a weekly board meeting),
+  No.28/126/DKom (18 June 2026) and No.28/254/DKom (18 November 2026), for the stated reasons. Each says the
+  rise is to steady the rupiah and a pre-emptive step for inflation in 2026 and 2027. The May and June releases
+  tie the turmoil to the war in the Middle East. The 9 June release adds that the rupiah had been weaker than
+  expected, with foreign portfolio outflows.
+- BPS inflation release titles, September 2025 to November 2026 (November 2026: 3.01%, released 1 December).
+- Press, for the 10-year yield only: Kontan, 5 November 2026 (7.72% on 4 November) and Bisnis, 13 November
+  2026 (7.59%). No primary daily series was found, and FRED has no OECD long-term rate for Indonesia. After
+  the review the page names Kontan only (section 20). The yield is not drawn.
+- OJK, BSSN and IFR figures in section 08 were already in the facts file with their checks, read earlier.
+
+Method:
+
+- scripts/outlook-2027-freeze-policy.py builds outlook-2027/data/models/indonesia-policy.json from the new
+  hand-read file outlook-2027/data/indonesia-policy-2026-12-08.json, the SEKI series, the facts file, the range
+  board and the oil model.
+- Inflation is the SEKI consumer price index on twelve months earlier. It matches all 15 BPS figures read, to
+  the second decimal. The window starts in January 2025 so that no change crosses the 2024 base change.
+- The rupiah is SEKI's month-end middle rate, with November 2026 from JISDOR as on the range board. BI's
+  release sentences imply month-end levels that match SEKI within 0.03% for April and October 2026. The
+  June release implies 17,866 for the end of May against SEKI's 17,789, a gap of 0.43%. The release probably
+  quotes a different market rate. The gap is kept in the model file and the page uses SEKI.
+- "About one time in five" is the board's own lognormal range, centred on 18,392 with a twelve-month
+  volatility of 6.01%. The probability of 17,500 or stronger in November 2027 is 20.4%. The page says the
+  budget figure is a yearly average and the board's is a month end.
+- The exhibits after Exhibit 9 were renumbered by two. The prose references were renumbered with them.
+
+The trace script now has 258 claims and 0 untraced numbers. Lint is clean, the site check passes, 179 tests
+pass, and the preview at desktop and phone width shows no clipped or colliding labels, no horizontal scroll
+and no console errors.
+
+Not verified: the 2027 budget assumptions still come from Media Keuangan, not the law text. The 10-year
+yield is press only.
+
+## 20. Independent read of the section 05 policy part and the fixes (8 December 2026)
+
+A fresh Claude subagent with no part in the writing reviewed sections 05 and 08 against the primary pages. It
+was not Codex. It checked 61 of the 66 new prose figures at source, reran the freeze script (same output,
+all input hashes match) and the trace script, and found the exhibit renumbering correct. Its verdict was pass
+with fixes. Every finding below was applied. The January 2025 cut was re-read on the BI-Rate table before
+it went in.
+
+Mistakes, stated plainly:
+
+- The BI-Rate history started at 21 May 2025 and missed the cut of 15 January 2025, from 6.00% to 5.75%,
+  inside the exhibit's own window. The page said BI cut four times by 100 basis points. It cut five times by
+  125 basis points, the same size as the rises since, and the step line now starts at 6.00%.
+- The robots sub-heading said robots are "mostly in factories". The IFR counts far more consumer robots, so
+  that was wrong. It now says factory robots are mostly in China, which is what the IFR figures show.
+- The BI paragraph called the rupiah's bad case a 1 in 20 year. Section 09 builds its bad case on the 1 in 10.
+  The sentence now just points to section 09.
+- "Growth is the furthest from the record" did not name a yardstick, and against the latest readings it is
+  not true, since inflation is about as far off. The sentence now says growth has the least history behind
+  it, and the Exhibit 10 title now names forecasts for 2027 as the yardstick.
+- The 9 June meeting was called an extra meeting. BI holds a weekly board meeting every Tuesday. The page now
+  calls it a weekly board meeting between the monthly ones, and the holds are "seven monthly meetings".
+
+Sources and wording:
+
+- The 10-year yield now cites Kontan only, as one day's reading (7.72% on 4 November) against a yearly
+  assumption. Bisnis is not on the house list of outlets and gave no as-of date, so its 7.59% is kept in the
+  data file as not used.
+- The oil sentence and the Exhibit 10 footnote now say the budget's price is the ICP and the readings are
+  Brent, so the comparison is rough. The footnote now lists the EIA as a source of readings.
+- The inflation target is now the government's, which BI aims for, as every BI release says.
+- The Exhibit 11 footnote now says changes to November mix SEKI's middle rate and JISDOR.
+- Inflation below the band in early 2025 is now mentioned, down to −0.09% in February 2025.
+- The OJK sentence now says the frozen and returned amounts are separate items, and that Rp9 trillion is the
+  latest loss total we found in an OJK release, not the last one OJK published.
+- The humanoid comparison now says what is counted: industrial robots installed for each full-size humanoid
+  sold.
+
+Checks after the fixes: the trace script has 258 claims and 0 untraced numbers, with new checks for five
+cuts, the January to September span, equal cuts and rises, and the early 2025 months below the band. The
+freeze script reproduces the model. Lint is clean, the site check passes, 179 tests pass, and the preview at
+desktop and phone width shows no clipped or colliding labels, no horizontal scroll and no console errors.
+
+Not verified: the EIA's $86.0 was not re-read in the November STEO by the reviewer. SEKI month-end levels were
+not re-read on SEKI by the reviewer. CPI for January, February and June 2025 rests on the SEKI index, because
+those BPS release titles were not in the pages read. The budget law text and Nota Keuangan were not opened,
+so whether the 2.5% inflation assumption is a yearly average or a year-end figure is not confirmed. OJK
+releases for January to April, June and July 2026 were not searched for a newer loss total.

@@ -1,0 +1,500 @@
+{
+ "model": "The 2027 budget assumptions against the record, and Bank Indonesia policy in 2025 and 2026",
+ "inputs": {
+  "policy": {
+   "file": "outlook-2027/data/indonesia-policy-2026-12-08.json",
+   "sha256": "7dd5806fbdce09c3cb877aaf37f362ef11922985e04aa43a5128c1c8651ff0c4"
+  },
+  "series": {
+   "file": "outlook-2027/data/series-2026-12-07.json",
+   "sha256": "0aebf22fcaa2b5a654b9e3c27677e64ae65a2d787c48a44623f09b35a73a9789"
+  },
+  "facts": {
+   "file": "outlook-2027/data/facts-2026-12-07.json",
+   "sha256": "38875a579fb821a528d72027ffee157eb306c501462b65804c551232f669c64b"
+  },
+  "garch": {
+   "file": "outlook-2027/data/models/garch-ranges.json",
+   "sha256": "7f673a39413dc7746a8d0fe991a150de2c4fd7e712b6f97fac24050603c989b2"
+  },
+  "oil": {
+   "file": "outlook-2027/data/models/oil-forecast-test.json",
+   "sha256": "a810fe12b39dc9b74a8592e6d0983737c705922e4b8e4a544d8dd00e475c68b2"
+  },
+  "gdp": {
+   "file": "outlook-2027/data/indonesia-gdp-2026-12-08.json",
+   "sha256": "bfdc5de6522f335eff16b07d11c4861bc2ee72f22c5dddccc2efa0b909e62e5e"
+  }
+ },
+ "method": "Monthly rows from 2025-01 to 2026-11. Inflation is the change in the SEKI consumer price index on twelve months earlier, checked against every BPS release read. The rupiah is SEKI's end of month middle rate, with November 2026 from JISDOR as on the range board. The BI-Rate is the rate in force at the end of each month. The chance that the rupiah ends November 2027 at or stronger than the budget figure uses the board's own lognormal range.",
+ "window": [
+  "2025-01",
+  "2026-11"
+ ],
+ "rows": [
+  {
+   "month": "2025-01",
+   "cpiYoy": 0.76,
+   "rupiah": 16259.0,
+   "rupiahSource": "SEKI",
+   "biRate": 5.75
+  },
+  {
+   "month": "2025-02",
+   "cpiYoy": -0.09,
+   "rupiah": 16431.0,
+   "rupiahSource": "SEKI",
+   "biRate": 5.75
+  },
+  {
+   "month": "2025-03",
+   "cpiYoy": 1.03,
+   "rupiah": 16588.0,
+   "rupiahSource": "SEKI",
+   "biRate": 5.75
+  },
+  {
+   "month": "2025-04",
+   "cpiYoy": 1.95,
+   "rupiah": 16787.0,
+   "rupiahSource": "SEKI",
+   "biRate": 5.75
+  },
+  {
+   "month": "2025-05",
+   "cpiYoy": 1.6,
+   "rupiah": 16255.0,
+   "rupiahSource": "SEKI",
+   "biRate": 5.5
+  },
+  {
+   "month": "2025-06",
+   "cpiYoy": 1.87,
+   "rupiah": 16233.0,
+   "rupiahSource": "SEKI",
+   "biRate": 5.5
+  },
+  {
+   "month": "2025-07",
+   "cpiYoy": 2.37,
+   "rupiah": 16387.01,
+   "rupiahSource": "SEKI",
+   "biRate": 5.25
+  },
+  {
+   "month": "2025-08",
+   "cpiYoy": 2.31,
+   "rupiah": 16356.0,
+   "rupiahSource": "SEKI",
+   "biRate": 5.0
+  },
+  {
+   "month": "2025-09",
+   "cpiYoy": 2.65,
+   "rupiah": 16680.0,
+   "rupiahSource": "SEKI",
+   "biRate": 4.75
+  },
+  {
+   "month": "2025-10",
+   "cpiYoy": 2.86,
+   "rupiah": 16640.0,
+   "rupiahSource": "SEKI",
+   "biRate": 4.75
+  },
+  {
+   "month": "2025-11",
+   "cpiYoy": 2.72,
+   "rupiah": 16644.0,
+   "rupiahSource": "SEKI",
+   "biRate": 4.75
+  },
+  {
+   "month": "2025-12",
+   "cpiYoy": 2.92,
+   "rupiah": 16782.0,
+   "rupiahSource": "SEKI",
+   "biRate": 4.75
+  },
+  {
+   "month": "2026-01",
+   "cpiYoy": 3.55,
+   "rupiah": 16786.0,
+   "rupiahSource": "SEKI",
+   "biRate": 4.75
+  },
+  {
+   "month": "2026-02",
+   "cpiYoy": 4.76,
+   "rupiah": 16758.0,
+   "rupiahSource": "SEKI",
+   "biRate": 4.75
+  },
+  {
+   "month": "2026-03",
+   "cpiYoy": 3.48,
+   "rupiah": 16993.0,
+   "rupiahSource": "SEKI",
+   "biRate": 4.75
+  },
+  {
+   "month": "2026-04",
+   "cpiYoy": 2.42,
+   "rupiah": 17324.0,
+   "rupiahSource": "SEKI",
+   "biRate": 4.75
+  },
+  {
+   "month": "2026-05",
+   "cpiYoy": 3.08,
+   "rupiah": 17789.0,
+   "rupiahSource": "SEKI",
+   "biRate": 5.25
+  },
+  {
+   "month": "2026-06",
+   "cpiYoy": 3.34,
+   "rupiah": 17856.0,
+   "rupiahSource": "SEKI",
+   "biRate": 5.75
+  },
+  {
+   "month": "2026-07",
+   "cpiYoy": 2.88,
+   "rupiah": 18078.0,
+   "rupiahSource": "SEKI",
+   "biRate": 5.75
+  },
+  {
+   "month": "2026-08",
+   "cpiYoy": 3.19,
+   "rupiah": 17703.0,
+   "rupiahSource": "SEKI",
+   "biRate": 5.75
+  },
+  {
+   "month": "2026-09",
+   "cpiYoy": 3.28,
+   "rupiah": 17998.0,
+   "rupiahSource": "SEKI",
+   "biRate": 5.75
+  },
+  {
+   "month": "2026-10",
+   "cpiYoy": 3.23,
+   "rupiah": 18128.0,
+   "rupiahSource": "SEKI",
+   "biRate": 5.75
+  },
+  {
+   "month": "2026-11",
+   "cpiYoy": 3.01,
+   "rupiah": 18392.0,
+   "rupiahSource": "JISDOR, as on the range board",
+   "biRate": 6.0
+  }
+ ],
+ "cpiCheckedAgainstBps": [
+  "2025-09",
+  "2025-10",
+  "2025-11",
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "rupiahCheckedAgainstReleases": [
+  {
+   "release": "2026-05-20",
+   "month": "2026-04",
+   "impliedByRelease": 17319,
+   "seki": 17324.0,
+   "gapPct": -0.03
+  },
+  {
+   "release": "2026-06-18",
+   "month": "2026-05",
+   "impliedByRelease": 17866,
+   "seki": 17789.0,
+   "gapPct": 0.43
+  },
+  {
+   "release": "2026-11-18",
+   "month": "2026-10",
+   "impliedByRelease": 18125,
+   "seki": 18128.0,
+   "gapPct": -0.01
+  }
+ ],
+ "decisions": [
+  {
+   "date": "2025-01-15",
+   "rate": 5.75,
+   "changeBp": -25
+  },
+  {
+   "date": "2025-02-19",
+   "rate": 5.75,
+   "changeBp": 0
+  },
+  {
+   "date": "2025-03-19",
+   "rate": 5.75,
+   "changeBp": 0
+  },
+  {
+   "date": "2025-04-23",
+   "rate": 5.75,
+   "changeBp": 0
+  },
+  {
+   "date": "2025-05-21",
+   "rate": 5.5,
+   "changeBp": -25
+  },
+  {
+   "date": "2025-06-18",
+   "rate": 5.5,
+   "changeBp": 0
+  },
+  {
+   "date": "2025-07-16",
+   "rate": 5.25,
+   "changeBp": -25
+  },
+  {
+   "date": "2025-08-20",
+   "rate": 5.0,
+   "changeBp": -25
+  },
+  {
+   "date": "2025-09-17",
+   "rate": 4.75,
+   "changeBp": -25
+  },
+  {
+   "date": "2025-10-22",
+   "rate": 4.75,
+   "changeBp": 0
+  },
+  {
+   "date": "2025-11-19",
+   "rate": 4.75,
+   "changeBp": 0
+  },
+  {
+   "date": "2025-12-17",
+   "rate": 4.75,
+   "changeBp": 0
+  },
+  {
+   "date": "2026-01-21",
+   "rate": 4.75,
+   "changeBp": 0
+  },
+  {
+   "date": "2026-02-19",
+   "rate": 4.75,
+   "changeBp": 0
+  },
+  {
+   "date": "2026-03-17",
+   "rate": 4.75,
+   "changeBp": 0
+  },
+  {
+   "date": "2026-04-22",
+   "rate": 4.75,
+   "changeBp": 0
+  },
+  {
+   "date": "2026-05-20",
+   "rate": 5.25,
+   "changeBp": 50
+  },
+  {
+   "date": "2026-06-09",
+   "rate": 5.5,
+   "changeBp": 25
+  },
+  {
+   "date": "2026-06-18",
+   "rate": 5.75,
+   "changeBp": 25
+  },
+  {
+   "date": "2026-07-22",
+   "rate": 5.75,
+   "changeBp": 0
+  },
+  {
+   "date": "2026-08-19",
+   "rate": 5.75,
+   "changeBp": 0
+  },
+  {
+   "date": "2026-09-23",
+   "rate": 5.75,
+   "changeBp": 0
+  },
+  {
+   "date": "2026-10-21",
+   "rate": 5.75,
+   "changeBp": 0
+  },
+  {
+   "date": "2026-11-18",
+   "rate": 6.0,
+   "changeBp": 25
+  }
+ ],
+ "summary": {
+  "cutsBp": -125,
+  "cutCount": 5,
+  "firstCut": "2025-01-15",
+  "lastCut": "2025-09-17",
+  "lowRate": 4.75,
+  "holdsAtLow": 7,
+  "hikesBp": 125,
+  "hikeCount": 4,
+  "firstHike": "2026-05-20",
+  "lastHike": "2026-11-18",
+  "rateNow": 6.0,
+  "rupiahYearAgo": 16644.0,
+  "rupiahNow": 18392.0,
+  "rupiahChangeYearPct": 10.5,
+  "rupiahBeforeFirstHike": 17324.0,
+  "rupiahSinceFirstHikePct": 6.16,
+  "monthsAboveTarget": [
+   "2026-01",
+   "2026-02"
+  ],
+  "monthsBelowTarget": [
+   "2025-01",
+   "2025-02",
+   "2025-03"
+  ],
+  "cpiPeak": "2026-02"
+ },
+ "target": {
+  "centre": 2.5,
+  "low": 1.5,
+  "high": 3.5,
+  "source": "The 2.5% plus or minus 1% target is set by the government. Each BI release above says so, and BI aims for it."
+ },
+ "hikeReasons": [
+  {
+   "date": "2026-05-20",
+   "change": 50,
+   "rate": 5.25,
+   "reason": "To strengthen the stability of the rupiah against high global turbulence from the war in the Middle East, and as a pre-emptive step to keep inflation in 2026 and 2027 within the 2.5% plus or minus 1% target.",
+   "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2810726.aspx"
+  },
+  {
+   "date": "2026-06-09",
+   "change": 25,
+   "rate": 5.5,
+   "reason": "A weekly board meeting, between the monthly ones. Since the May meeting the rupiah had been weaker than expected, because of continued global turbulence, high domestic demand for foreign currency and outflows of foreign portfolio investment. The rise also aimed to lift yields to draw foreign portfolio money back.",
+   "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2811926.aspx"
+  },
+  {
+   "date": "2026-06-18",
+   "change": 25,
+   "rate": 5.75,
+   "reason": "To strengthen the stability of the rupiah amid still high global uncertainty, and as a pre-emptive step to keep inflation in 2026 and 2027 within target.",
+   "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2812626.aspx"
+  },
+  {
+   "date": "2026-11-18",
+   "change": 25,
+   "rate": 6.0,
+   "reason": "To strengthen the stability of the rupiah against rising global uncertainty, and as a pre-emptive step to keep inflation in 2026 and 2027 within the 2.5% plus or minus 1% target.",
+   "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx"
+  }
+ ],
+ "assumptions": [
+  {
+   "key": "growth",
+   "label": "Growth",
+   "unit": "%",
+   "budget": 6.0,
+   "latest": 5.45,
+   "latestLabel": "January to September 2026, BPS",
+   "other": 5.1,
+   "otherLabel": "IMF for 2027, October",
+   "band": null,
+   "note": "Last full year at 6% or more: 2012, 6.03%."
+  },
+  {
+   "key": "inflation",
+   "label": "Inflation",
+   "unit": "%",
+   "budget": 2.5,
+   "latest": 3.01,
+   "latestLabel": "November 2026 on a year earlier, BPS",
+   "other": 2.76,
+   "otherLabel": "IMF for 2027, average, October",
+   "band": [
+    1.5,
+    3.5
+   ],
+   "bandLabel": "Inflation target, set by the government",
+   "bandShort": "inflation target"
+  },
+  {
+   "key": "rupiah",
+   "label": "Rupiah per dollar",
+   "unit": "",
+   "budget": 17500,
+   "latest": 18392.0,
+   "latestLabel": "End of November 2026, JISDOR",
+   "other": null,
+   "otherLabel": null,
+   "note": "No published forecast for the rupiah is used. The board is centred on no change.",
+   "band": [
+    17028,
+    19865
+   ],
+   "bandLabel": "Our board, November 2027, 1 in 10 to 9 in 10",
+   "bandShort": "our board, Nov 2027",
+   "probBudgetOrStronger": 0.204
+  },
+  {
+   "key": "oil",
+   "label": "Oil, dollars a barrel",
+   "unit": "$",
+   "budget": 75,
+   "latest": 95.66,
+   "latestLabel": "Brent, November 2026 average",
+   "other": 86.0,
+   "otherLabel": "EIA Brent for 2027, November",
+   "band": [
+    72.37,
+    128.13
+   ],
+   "bandLabel": "Brent 2027 average, no change, 1 in 10 to 9 in 10",
+   "bandShort": "Brent 2027, no change",
+   "note": "The budget prices ICP, Indonesian crude. The readings and the band are Brent, so the comparison is rough."
+  }
+ ],
+ "budget2027": {
+  "deficitPctGdp": 2.4,
+  "sbn10y": 6.9,
+  "sbn10yPress": [
+   {
+    "outlet": "Kontan",
+    "value": 7.72,
+    "asOf": "2026-11-04",
+    "url": "https://investasi.kontan.co.id/news/permintaan-obligasi-menguat-yield-sun-10-tahun-bertahan-di-772"
+   }
+  ]
+ }
+}

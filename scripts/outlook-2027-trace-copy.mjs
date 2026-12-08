@@ -341,6 +341,65 @@ claim(fix(ic3.complaints2025, 0), 'IC3 complaints 2025');
 claim(fix(ic3.lossesUsdBillion['2020'], 1), 'IC3 losses 2020');
 { const r = ic3.lossesUsdBillion['2025'] / ic3.lossesUsdBillion['2020']; if (!(r > 4.5 && r < 5.5)) throw new Error('"about five times" no longer holds'); }
 claim(ai.cyber.indonesia.ruuKks.fact.match(/(\d+)%/)[1] + '%', 'RUU KKS share of the problem list done');
+// Indonesian fraud and traffic counts, and robots (facts file)
+const stmt = (key) => facts.find((x) => x.key === key).statement;
+const inStmt = (key, t, why) => { if (!stmt(key).includes(t)) throw new Error(`${key}: statement lacks ${t}`); claim(t.replace(/^(up |rose )/, ''), why); };
+claim(fix(fact('ojk.iasc.reports'), 0), 'IASC reports to 30 November 2026');
+claim(fix(fact('ojk.iasc.accountsBlocked'), 0), 'IASC accounts blocked');
+claim('Rp' + fix(fact('ojk.iasc.fundsFrozen'), 2), 'IASC funds frozen');
+claim('Rp' + fix(fact('ojk.iasc.fundsReturned'), 2), 'IASC funds returned');
+claim('Rp' + fix(fact('ojk.iasc.reportedLosses_2025_12_23'), 0), 'IASC reported losses to 23 December 2025');
+claim(fix(fact('bssn.anomalies.2025_janNov'), 1), 'BSSN anomalies, billions');
+inStmt('bssn.anomalies.2025_janNov', '94%', 'BSSN malware share');
+inStmt('bssn.anomalies.2025_janNov', '10%', 'BSSN coverage');
+claim(fix(fact('ifr.installations2025'), 0), 'IFR installations');
+inStmt('ifr.installations2025', 'up 11%', 'IFR installations growth');
+if (fact('ifr.industrialStock2025') !== 5000000) throw new Error('IFR stock');
+claim('5 million', 'IFR operational stock');
+claim(fix(fact('ifr.chinaInstallations2025'), 0), 'IFR China');
+inStmt('ifr.chinaInstallations2025', '59%', 'IFR China share');
+inStmt('ifr.professionalService2025', 'rose 24%', 'IFR service growth');
+claim(fix(fact('ifr.professionalService2025'), 0), 'IFR service units');
+if (!stmt('ifr.logistics2025').includes('47%')) throw new Error('"almost half" needs the 47% share');
+claim(fix(fact('ifr.humanoids2025'), 0), 'IFR humanoids');
+{ const r = fact('ifr.installations2025') / fact('ifr.humanoids2025'); if (!(r > 80)) throw new Error('"more than 80 to one" no longer holds'); claim('80', 'factory robots to humanoids, at least'); }
+
+// Budget, BI and the rupiah (indonesia-policy.json, built by outlook-2027-freeze-policy.py)
+const ip = M('indonesia-policy'), ips = ip.summary;
+const asm = (k) => ip.assumptions.find((a) => a.key === k);
+const pc2 = (v) => (Number.isInteger(v) ? String(v) : fix(v, 1)) + '%';
+if (asm('growth').budget !== fact('apbn2027.assume.growth') || asm('inflation').budget !== fact('apbn2027.assume.inflation')) throw new Error('budget assumptions');
+claim(pc2(fact('apbn2027.assume.growth')), 'budget growth');
+claim(pc2(fact('apbn2027.assume.inflation')), 'budget inflation');
+claim(fix(fact('apbn2027.assume.usdidr'), 0), 'budget rupiah');
+claim(pc2(fact('apbn2027.assume.sbn10y')), 'budget 10-year yield');
+claim(fix(fact('apbn2027.deficitPctGdp'), 2) + '%', 'budget deficit');
+claim(fix(asm('growth').other, 2) + '%', 'IMF growth 2027');
+claim(fix(asm('inflation').other, 2) + '%', 'IMF inflation 2027');
+claim(fix(asm('inflation').latest, 2) + '%', 'inflation November 2026');
+claim(fix(ip.target.high, 1) + '%', 'BI target ceiling');
+claim(fix(ip.target.low, 1) + '%', 'BI target floor');
+for (const r of ip.budget2027.sbn10yPress) claim(fix(r.value, 2) + '%', `10-year yield, ${r.outlet}`);
+claim(String(-ips.cutsBp), 'BI cuts in basis points');
+claim(String(ips.hikesBp), 'BI rises in basis points');
+claim(fix(ips.lowRate, 2) + '%', 'BI-Rate low');
+claim(fix(ips.rateNow, 2) + '%', 'BI-Rate now');
+if (ips.cutCount !== 5 || ips.hikeCount !== 4) throw new Error('"cut five times" or "raised four times" no longer holds');
+if (ips.firstCut !== '2025-01-15' || ips.lastCut !== '2025-09-17') throw new Error('"between January and September 2025"');
+if (-ips.cutsBp !== ips.hikesBp) throw new Error('"also by 125 basis points" no longer holds');
+if (ips.monthsBelowTarget.join() !== '2025-01,2025-02,2025-03') throw new Error('"In early 2025 it ran below the band"');
+claim(fix(Math.min(...ip.rows.map((r) => r.cpiYoy)), 2) + '%', 'inflation low, February 2025');
+if (ip.rows.find((r) => r.month === '2025-02').cpiYoy !== Math.min(...ip.rows.map((r) => r.cpiYoy))) throw new Error('low is not February 2025');
+if (ips.holdsAtLow !== 7) throw new Error('"seven meetings" no longer holds');
+claim(fix(ips.rupiahBeforeFirstHike, 0), 'rupiah end April 2026');
+claim(fix(ips.rupiahSinceFirstHikePct, 2) + '%', 'rupiah since the first rise');
+claim(fix(ips.rupiahChangeYearPct, 2) + '%', 'rupiah over the year to November');
+const peakRow = ip.rows.find((r) => r.month === ips.cpiPeak);
+claim(fix(peakRow.cpiYoy, 2) + '%', 'inflation peak');
+if (ips.monthsAboveTarget.join() !== '2026-01,2026-02') throw new Error('"only in January and February 2026" no longer holds');
+{ const lastAtOrBelow = ip.rows.filter((r) => r.rupiah <= fact('apbn2027.assume.usdidr')).pop(); if (lastAtOrBelow.month !== '2026-04') throw new Error('"not since April" no longer holds'); }
+{ const pr = asm('rupiah').probBudgetOrStronger; if (!(pr > 0.17 && pr < 0.23)) throw new Error('"about one time in five" no longer holds'); }
+{ const gdp = read('outlook-2027/data/indonesia-gdp-2026-12-08.json').annual.rows; const last6 = gdp.filter(([, v]) => v >= 6).pop()[0]; if (last6 !== 2012) throw new Error('"last full year at 6% or more was 2012"'); }
 claim(String(facts.length), 'facts count');
 
 // ---------- page text ----------
@@ -361,7 +420,7 @@ let rest = text
   .replace(/\b(18|19|20)\d{2}\b/g, ' ')
   .replace(/\b(10th|25th|75th|90th)\b/g, ' ')
   .replace(/\bQ[1-4]\b|\b10-[QK]\b/g, ' ')
-  .replace(/S&P 500|LQ45|IDX30|above 50%|GARCH\(1,1\)|\bR²|10 year minus 3 month|Table \d+|Exhibit \d+|[Ss]ection 0\d|1 in 10|1 in 20|counted as 1 if the event happened and 0 if it did not|90% range|for each 1%|Below 1 means|beyond 2 in size|Beyond 2 in size|four to twelve weeks|three year|ten year|twelve month| = 100|Growth of 100|45 most liquid/g, ' ');
+  .replace(/S&P 500|LQ45|IDX30|above 50%|GARCH\(1,1\)|\bR²|10 year minus 3 month|10-year|Table \d+|Exhibit \d+|[Ss]ection 0\d|1 in 10|1 in 20|counted as 1 if the event happened and 0 if it did not|90% range|for each 1%|Below 1 means|beyond 2 in size|Beyond 2 in size|four to twelve weeks|three year|ten year|twelve month| = 100|Growth of 100|45 most liquid/g, ' ');
 for (const c of [...claims].sort((a, b) => b.text.length - a.text.length)) rest = rest.replace(whole(c.text), ' ');
 const stray = rest.match(/[−+]?\$?\d[\d,]*(\.\d+)?%?/g) || [];
 

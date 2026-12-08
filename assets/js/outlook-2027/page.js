@@ -5,7 +5,7 @@
   const C = window.OutlookCharts;
   const { el, text, num, pct, signed, linear, logScale, ticks, extent, path, bar, tooltip, row, mount, svgIn, table, xAxis, yAxis } = C;
   const BASE = 'outlook-2027/data/models/';
-  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history', 'growth-market', 'scenarios'];
+  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history', 'growth-market', 'indonesia-policy', 'scenarios'];
   const css = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
   const q = (sel) => document.querySelector(sel);
   const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -37,7 +37,7 @@
     const base = b.latestCompleteMonthActual;
     rows.push({
       label: 'Brent, 2027 average', sub: `$${num(base, 2)} in ${monthLong(b.latestCompleteMonth)}`, digits: 1, last: base,
-      // Centred on no change, the rule the EIA's own forecasts did not beat. The EIA path is in Exhibit 7.
+      // Centred on no change, the rule the EIA's own forecasts did not beat. The EIA path is in Exhibit 12.
       lo: b.noChangeBand10to90_fromPastNoChangeErrors[0] / base - 1, med: 0, hi: b.noChangeBand10to90_fromPastNoChangeErrors[1] / base - 1,
       levels: [b.noChangeBand10to90_fromPastNoChangeErrors[0], base, b.noChangeBand10to90_fromPastNoChangeErrors[1]],
       method: `No change from ${monthLong(b.latestCompleteMonth)}, band from that rule's past errors`, prefix: '$',
@@ -756,7 +756,7 @@
     }), 'o-bad-t');
   }
 
-  // Exhibit 17: how far each market's 1 in 10 and 1 in 20 year reaches, against its worst calendar year.
+  // Exhibit 19: how far each market's 1 in 10 and 1 in 20 year reaches, against its worst calendar year.
   // Every bad move is drawn leftward by its size. Labels keep the true sign, so the rupiah reads as a rise.
   function drawBadReach(container, model) {
     const h = model.history;
@@ -834,11 +834,145 @@
 
   /* ---------- AI and technology ---------- */
   // Read from outlook-2027/data/ai-cyber-2026-12-08.json, which page.js fetches on its own.
+  /* ---------- The 2027 budget and Bank Indonesia ---------- */
+  const fmtAssume = (a, v, firm) => {
+    if (v === null || v === undefined) return '';
+    if (a.key === 'rupiah') return num(v, 0);
+    if (a.key === 'oil') return '$' + num(v, Number.isInteger(v) ? 0 : 2);
+    return num(v, firm ? 1 : 2) + '%';
+  };
+
+  // Exhibit 10: one row an assumption, each on its own scale, so no row borrows another's units.
+  function drawAssumptions(container, model) {
+    const rows = model.assumptions;
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const lab = sm ? 0 : 170, R = sm ? 14 : 22, L = sm ? 14 : lab + 16;
+      const rowH = sm ? 92 : 70, head = sm ? 34 : 0, T = 6;
+      const h = T + rows.length * rowH + 4;
+      const svg = svgIn(container, w, h, 'The 2027 budget assumptions against the latest reading, a forecast and a range');
+      const g = el('g', {}, svg);
+      const c2 = css('--viz-2'), c3 = css('--viz-3'), ink = css('--o-ink');
+      rows.forEach((a, i) => {
+        const top = T + i * rowH, base = top + head + (sm ? 30 : 32);
+        const vals = [a.budget, a.latest, a.other].concat(a.band || []).filter((v) => v !== null && v !== undefined);
+        const [d0, d1] = extent(vals, 0.14);
+        const x = linear(d0, d1, L, w - R);
+        if (i > 0) el('line', { x1: sm ? 0 : 0, x2: w, y1: top, y2: top, class: 'ref', 'stroke-opacity': 0.25 }, g);
+        text(g, sm ? L : 0, sm ? top + 18 : base - 4, a.label, { class: 'strong' });
+        if (a.band) text(g, sm ? L : 0, sm ? top + 34 : base + 13, `Band: ${a.bandShort}`, { class: 'mid', 'font-size': '11.5' });
+        el('line', { x1: L, x2: w - R, y1: base, y2: base, class: 'grid-line', stroke: css('--o-rule-2'), 'stroke-width': 1 }, g);
+        if (a.band) el('rect', { x: x(a.band[0]), y: base - 8, width: x(a.band[1]) - x(a.band[0]), height: 16, rx: 4, fill: css('--o-band'), class: 'mark' }, g);
+        const bx = x(a.budget);
+        el('path', { d: `M${bx},${base - 8}L${bx + 8},${base}L${bx},${base + 8}L${bx - 8},${base}Z`, fill: c2, class: 'dotring' }, g);
+        if (a.other !== null) el('circle', { cx: x(a.other), cy: base, r: 5.5, fill: c3, class: 'dotring' }, g);
+        el('circle', { cx: x(a.latest), cy: base, r: 6, fill: ink, class: 'dotring' }, g);
+        // Value labels: the budget above the line, the readings below, pushed apart where they would touch.
+        text(g, bx, base - 14, fmtAssume(a, a.budget, true), { 'text-anchor': 'middle', class: 'strong halo' });
+        const below = [[a.latest, 'strong'], [a.other, 'mid']].filter(([v]) => v !== null).map(([v, cls]) => ({ v, cls, x: x(v), s: fmtAssume(a, v) })).sort((p, q2) => p.x - q2.x);
+        const wd = (s) => s.length * 7 + 8;
+        for (let k = 1; k < below.length; k++) {
+          const gap = (wd(below[k - 1].s) + wd(below[k].s)) / 2;
+          if (below[k].x - below[k - 1].x < gap) { const mid = (below[k].x + below[k - 1].x) / 2; below[k - 1].x = mid - gap / 2; below[k].x = mid + gap / 2; }
+        }
+        below.forEach((b) => { const cx = Math.max(L + wd(b.s) / 2, Math.min(w - R - wd(b.s) / 2, b.x)); text(g, cx, base + 24, b.s, { 'text-anchor': 'middle', class: b.cls + ' halo' }); });
+        const hit = el('rect', { x: 0, y: top, width: w, height: rowH, class: 'hit' }, g);
+        hit.addEventListener('pointermove', (e) => {
+          const cb = container.getBoundingClientRect();
+          tip.show(`<b>${a.label}</b>${row('2027 budget', fmtAssume(a, a.budget, true), c2)}${row(a.latestLabel, fmtAssume(a, a.latest), ink)}${a.other !== null ? row(a.otherLabel, fmtAssume(a, a.other), c3) : ''}${a.band ? row(a.bandLabel, `${fmtAssume(a, a.band[0])} to ${fmtAssume(a, a.band[1])}`) : ''}${a.note ? `<p>${a.note}</p>` : ''}`, e.clientX - cb.left, e.clientY - cb.top);
+        });
+        hit.addEventListener('pointerleave', () => tip.hide());
+      });
+    });
+    table(q('[data-table="assumptions"]'), ['Assumption', '2027 budget', 'Latest reading', 'Forecast for 2027', 'Band'],
+      rows.map((a) => [a.label, fmtAssume(a, a.budget, true), `${fmtAssume(a, a.latest)}, ${a.latestLabel}`, a.other !== null ? `${fmtAssume(a, a.other)}, ${a.otherLabel}` : '', a.band ? `${fmtAssume(a, a.band[0])} to ${fmtAssume(a, a.band[1])}, ${a.bandLabel}` : '']),
+      `Rupiah: the board puts November 2027 at 17,500 or stronger with a probability of ${num(rows.find((a) => a.key === 'rupiah').probBudgetOrStronger * 100, 0)}%.`);
+  }
+
+  // Exhibit 11: three panels on one time line, one measure each, so no panel needs a second scale.
+  function drawPolicy(container, model) {
+    const rows = model.rows, dec = model.decisions, tg = model.target;
+    const t0 = monthIndex(model.window[0]), t1 = monthIndex(model.window[1]) + 1;
+    const dayPos = (iso) => { const [y, m, d] = iso.split('-').map(Number); return y * 12 + (m - 1) + (d - 1) / new Date(Date.UTC(y, m, 0)).getUTCDate(); };
+    const endPos = (p) => monthIndex(p) + 1;
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const L = 52, R = sm ? 16 : 70, gap = 34, ph = sm ? 104 : 116, T = 26, B = 26;
+      const h = T + 3 * ph + 2 * gap + B;
+      const svg = svgIn(container, w, h, 'BI-Rate, the rupiah and inflation, January 2025 to November 2026');
+      const g = el('g', {}, svg);
+      const x = linear(t0, t1, L, w - R);
+      const tops = [T, T + ph + gap, T + 2 * (ph + gap)];
+      const years = [];
+      for (let t = t0; t <= t1; t++) if (t % 6 === 0 && (!sm || t % 12 === 0)) years.push(t);
+      const grid = el('g', { class: 'grid' }, g);
+      years.forEach((t) => el('line', { x1: x(t), x2: x(t), y1: T - 8, y2: h - B }, grid));
+      years.forEach((t) => text(g, x(t), h - 8, `${t % 12 === 0 ? 'Jan' : 'Jul'} ${Math.floor(t / 12)}`, { 'text-anchor': 'middle' }));
+      const panel = (k, title, lo, hi, n, fmt) => {
+        const y = linear(lo, hi, tops[k] + ph, tops[k]);
+        yAxis(g, y, ticks(lo, hi, n), L, w - R, fmt);
+        text(g, L - 44, tops[k] - 12, title, { class: 'mid' });
+        return y;
+      };
+      // Policy rate: a step that moves on the meeting day
+      const yr = panel(0, 'BI-Rate, %', 4.5, 6.25, 4, (v) => num(v, 2));
+      // Start at the rate in force before the first meeting in the window
+      let cur = dec[0].rate - dec[0].changeBp / 100;
+      let d = `M${x(t0)},${yr(cur)}`;
+      dec.forEach((s) => { const px = x(dayPos(s.date)); d += `H${px.toFixed(1)}V${yr(s.rate).toFixed(1)}`; cur = s.rate; });
+      d += `H${x(t1)}`;
+      el('path', { d, fill: 'none', stroke: css('--viz-1'), 'stroke-width': 2, class: 'line' }, g);
+      text(g, x(t1) + (sm ? -4 : 6), yr(cur) + (sm ? -8 : 4), num(cur, 2) + '%', { 'text-anchor': sm ? 'end' : 'start', class: 'strong halo' });
+      const lowS = dec.find((s) => s.rate === model.summary.lowRate);
+      text(g, x(dayPos(lowS.date)) + 6, yr(lowS.rate) + 16, num(lowS.rate, 2) + '%', { class: 'mid halo' });
+      // Rupiah at month end, with the budget's figure as a reference
+      const rv = rows.map((r) => r.rupiah);
+      const budgetIdr = model.assumptions.find((a) => a.key === 'rupiah').budget;
+      const [rl, rh] = extent(rv.concat(budgetIdr), 0.08);
+      const yi = panel(1, 'Rupiah per dollar, month end, up means weaker', Math.floor(rl / 500) * 500, Math.ceil(rh / 500) * 500, 4, (v) => num(v, 0));
+      el('line', { x1: L, x2: w - R, y1: yi(budgetIdr), y2: yi(budgetIdr), class: 'ref', 'stroke-dasharray': '4 4' }, g);
+      text(g, L + 6, yi(budgetIdr) - 6, `2027 budget, ${num(budgetIdr, 0)}`, { class: 'mid halo' });
+      el('path', { d: path(rows.map((r) => [x(endPos(r.month)), yi(r.rupiah)])), fill: 'none', stroke: css('--viz-3'), 'stroke-width': 2, class: 'line' }, g);
+      const lastR = rows[rows.length - 1];
+      el('circle', { cx: x(t1), cy: yi(lastR.rupiah), r: 4.5, fill: css('--viz-3'), class: 'dotring' }, g);
+      text(g, x(t1) + (sm ? -8 : 8), yi(lastR.rupiah) + (sm ? -10 : 4), num(lastR.rupiah, 0), { 'text-anchor': sm ? 'end' : 'start', class: 'strong halo' });
+      // Inflation with the target band
+      const cv = rows.map((r) => r.cpiYoy);
+      const yc = panel(2, 'Consumer prices, % on a year earlier', Math.min(-0.5, Math.floor(Math.min(...cv))), Math.ceil(Math.max(...cv, tg.high)), 4, (v) => num(v, 0));
+      el('rect', { x: L, y: yc(tg.high), width: w - L - R, height: yc(tg.low) - yc(tg.high), fill: css('--o-band'), class: 'mark' }, g);
+      text(g, L + 6, yc(tg.high) + 14, `Inflation target, ${num(tg.low, 1)} to ${num(tg.high, 1)}`, { class: 'mid halo' });
+      el('line', { x1: L, x2: w - R, y1: yc(0), y2: yc(0), class: 'rng-zero' }, g);
+      el('path', { d: path(rows.map((r) => [x(endPos(r.month) - 0.5), yc(r.cpiYoy)])), fill: 'none', stroke: css('--viz-2'), 'stroke-width': 2, class: 'line' }, g);
+      const peak = rows.find((r) => r.month === model.summary.cpiPeak);
+      text(g, x(endPos(peak.month) - 0.5), yc(peak.cpiYoy) - 9, num(peak.cpiYoy, 2) + '%', { 'text-anchor': 'middle', class: 'strong halo' });
+      text(g, x(t1 - 0.5) + (sm ? -4 : 8), yc(lastR.cpiYoy) + (sm ? -10 : 4), num(lastR.cpiYoy, 2) + '%', { 'text-anchor': sm ? 'end' : 'start', class: 'strong halo' });
+      // Hover: one month across all three panels
+      const band = el('rect', { y: T - 8, height: h - B - T + 8, fill: css('--o-shade'), visibility: 'hidden' }, g);
+      g.insertBefore(band, g.firstChild);
+      const hit = el('rect', { x: L, y: T - 8, width: w - L - R, height: h - B - T + 8, class: 'hit' }, g);
+      hit.addEventListener('pointermove', (e) => {
+        const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * (w / b.width);
+        const i = Math.max(0, Math.min(rows.length - 1, Math.floor(x.invert(px) - t0)));
+        const r = rows[i];
+        band.setAttribute('x', x(t0 + i)); band.setAttribute('width', x(t0 + i + 1) - x(t0 + i)); band.setAttribute('visibility', 'visible');
+        const moves = dec.filter((s) => s.date.slice(0, 7) === r.month && s.changeBp !== 0).map((s) => row(`Decision ${fmtDate(s.date)}`, `${signed(s.changeBp, 0, '')} bp to ${num(s.rate, 2)}%`)).join('');
+        const cb = container.getBoundingClientRect();
+        tip.show(`<b>${monthName(r.month)}</b>${row('BI-Rate at month end', num(r.biRate, 2) + '%', css('--viz-1'))}${row('Rupiah per dollar, month end', num(r.rupiah, 0), css('--viz-3'))}${row('Inflation on a year earlier', num(r.cpiYoy, 2) + '%', css('--viz-2'))}${moves}`, e.clientX - cb.left, e.clientY - cb.top);
+      });
+      hit.addEventListener('pointerleave', () => { tip.hide(); band.setAttribute('visibility', 'hidden'); });
+    });
+    table(q('[data-table="policy"]'), ['Month', 'BI-Rate at month end', 'Rupiah per dollar, month end', 'Inflation on a year earlier'],
+      rows.map((r) => [monthName(r.month), num(r.biRate, 2) + '%', num(r.rupiah, 0), num(r.cpiYoy, 2) + '%']),
+      'Meetings that changed the rate: ' + dec.filter((s) => s.changeBp !== 0).map((s) => `${fmtDate(s.date)} ${s.date.slice(0, 4)}, ${signed(s.changeBp, 0, '')} bp to ${num(s.rate, 2)}%`).join(', ') + '.');
+  }
+
   const AI_FILE = 'outlook-2027/data/ai-cyber-2026-12-08.json';
   const bnLab = (m, d = 1) => '$' + num(m / 1000, d) + 'bn';
   const qName = (q) => `Q${Math.ceil(Number(q.slice(5, 7)) / 3)} ${q.slice(0, 4)}`;
 
-  // Exhibit 14: stacked quarterly columns, one segment a company, in the fixed categorical order.
+  // Exhibit 16: stacked quarterly columns, one segment a company, in the fixed categorical order.
   function drawCapex(container, ai) {
     const f = ai.hyperscalerCapexFilings;
     const cos = [['MSFT', 'Microsoft', '--viz-1'], ['GOOGL', 'Alphabet', '--viz-2'], ['AMZN', 'Amazon', '--viz-3'], ['META', 'Meta', '--viz-4']];
@@ -898,7 +1032,7 @@
       'Millions of dollars, cash paid for property and equipment.');
   }
 
-  // Exhibit 15: one horizontal bar a year. Years WSTS splits by product carry memory, logic and the rest.
+  // Exhibit 17: one horizontal bar a year. Years WSTS splits by product carry memory, logic and the rest.
   function drawChips(container, ai) {
     const s = ai.semiconductors, t = s.table;
     const rest = ['micro', 'analog', 'discretes', 'optoelectronics', 'sensors'];
@@ -946,7 +1080,7 @@
       `Millions of dollars. Earlier world totals, billions: ${Object.entries(s.worldByYear).map(([yr, v]) => `${yr} ${num(v / 1000, 0)}`).join(', ')}.`);
   }
 
-  // Exhibit 16: a step area, one step a quarter, so each count reads as a level for its quarter.
+  // Exhibit 18: a step area, one step a quarter, so each count reads as a level for its quarter.
   function drawFlaws(container, ai) {
     const c = ai.cyber.cveRecords;
     const pts = Object.entries(c.quarters).flatMap(([yr, qs]) => qs.map((v, k) => ({ yr, k, v, name: `Q${k + 1} ${yr}` })));
@@ -1040,6 +1174,8 @@
         () => drawIhsgYears(at('ihsgYears'), m['idx-history']),
         () => drawGrowthMarket(at('growthMarket'), m['growth-market']),
         () => drawLargeCaps(at('largeCaps'), m['idx-history']),
+        () => drawAssumptions(at('assumptions'), m['indonesia-policy']),
+        () => drawPolicy(at('policy'), m['indonesia-policy']),
         () => drawSectorHeat(at('sectorHeat'), m['idx-history']),
         () => drawMomentum(at('momentum'), m['idx-history']),
         () => drawOilPath(at('oilPath'), m['oil-forecast-test']),
