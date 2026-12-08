@@ -52,7 +52,7 @@ def build(equity_key='fred.NASDAQCOM'):
         'us10y': L.series('fred.DGS10'),
         'usEq': L.series(equity_key),
         'dollar': L.series('fred.DTWEXBGS'),
-        'usdidr': L.series('bi.usdidr'),
+        'usdidr': L.usdidr_monthly()[0],
         'ihsg': ihsg,
     })
     df = pd.DataFrame({
@@ -187,7 +187,7 @@ def main():
     out = {
         'model': 'Wall Street to Jakarta transmission VAR',
         'method': 'Sims (1980) VAR on monthly changes, BIC lag length, Cholesky ordering US 10-year yield, US equities, broad dollar, rupiah, IHSG. Cumulative orthogonalised impulse responses with 90% Monte Carlo bands, 12-month variance decomposition, Granger tests. Recursive out-of-sample tests from January 2017 against the historical mean (Clark and West 2007).',
-        'data': ['fred.DGS10', 'fred.NASDAQCOM', 'fred.SP500', 'fred.DTWEXBGS', 'bi.usdidr', 'bi.ihsg plus weekly edition closes'],
+        'data': ['fred.DGS10', 'fred.NASDAQCOM', 'fred.SP500', 'fred.DTWEXBGS', 'bi.usdidr plus JISDOR for November 2026', 'bi.ihsg plus weekly edition closes'],
         'units': 'Changes in percent (log points times 100), yield change in percentage points, monthly.',
         'ihsgExtendedWith': ext,
         'main': main_res,

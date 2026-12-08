@@ -16,9 +16,9 @@ body.page-outlook27 {
   --o-call: #8e2a1b;
   --o-band: color-mix(in srgb, var(--viz-3) 16%, transparent);
   --o-shade: color-mix(in srgb, var(--o-ink) 7%, transparent);
-  --o-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-  --o-text: 'Literata', 'Iowan Old Style', Georgia, serif;
-  --o-label: 'IBM Plex Sans Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --o-display: 'Besley', 'Clarendon', 'Iowan Old Style', Georgia, serif;
+  --o-text: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+  --o-label: 'Archivo', 'Franklin Gothic', 'Helvetica Neue', Arial, sans-serif;
   --o-wrap: 1240px;
   --o-gutter: clamp(18px, 4vw, 44px);
   --bg: var(--o-paper);
@@ -46,7 +46,7 @@ html[data-theme="dark"] body.page-outlook27.grove-chrome.v2-page { --bg: #111418
 .page-outlook27 main { font-family: var(--o-text); font-optical-sizing: auto; }
 .page-outlook27 .o-wrap { max-width: var(--o-wrap); margin-inline: auto; padding-inline: var(--o-gutter); }
 .page-outlook27 .o-label,
-.page-outlook27 .o-kicker { font-family: var(--o-label); font-weight: 500; font-size: 12.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--o-ink-3); font-variant-numeric: tabular-nums; }
+.page-outlook27 .o-kicker { font-family: var(--o-label); font-weight: 600; font-size: 13.5px; letter-spacing: 0; color: var(--o-ink-2); font-variant-numeric: tabular-nums; }
 
 /* Draft notice: visible until the copy installment replaces the draft text */
 .o-draft { border-bottom: 1px solid var(--o-rule); background: var(--o-panel); }
@@ -56,8 +56,8 @@ html[data-theme="dark"] body.page-outlook27.grove-chrome.v2-page { --bg: #111418
 /* Opener */
 .o-opener { padding: clamp(40px, 7vw, 96px) 0 0; }
 .o-opener-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
-.o-title { font-family: var(--o-display); font-weight: 400; font-size: clamp(64px, 11vw, 168px); line-height: .86; letter-spacing: -.02em; margin: 18px 0 0; }
-.o-title em { font-style: italic; color: var(--o-ink-2); }
+.o-title { font-family: var(--o-display); font-weight: 600; font-size: clamp(54px, 8.2vw, 118px); line-height: .92; letter-spacing: -.025em; margin: 18px 0 0; }
+.o-title em { font-style: normal; font-weight: 400; color: inherit; }
 .o-deck { font-size: clamp(19px, 1.9vw, 23px); line-height: 1.45; color: var(--o-ink-2); margin: 0 0 6px; max-width: 30em; font-weight: 350; }
 .o-meta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--o-ink); }
 .o-meta span { font-family: var(--o-label); font-size: 13.5px; color: var(--o-ink-2); }
@@ -81,10 +81,10 @@ html[data-theme="dark"] body.page-outlook27.grove-chrome.v2-page { --bg: #111418
 
 /* Sections */
 .o-section { padding: 0 0 clamp(64px, 9vw, 120px); scroll-margin-top: 84px; }
-.o-section-head { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 20px; border-top: 1px solid var(--o-ink); padding-top: 18px; }
-.o-num { font-family: var(--o-display); font-size: 64px; line-height: .8; color: var(--o-ink); font-variant-numeric: lining-nums; }
-.o-section h2 { font-family: var(--o-display); font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -.012em; margin: 8px 0 0; max-width: 17em; }
-.o-section h2 em { font-style: italic; color: var(--o-ink-2); }
+.o-section-head { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 12px; border-top: 2px solid var(--o-ink); padding-top: 14px; }
+.o-num { font-family: var(--o-label); font-weight: 700; font-size: 13.5px; line-height: 1.5; padding-top: 1px; color: var(--o-ink); font-variant-numeric: tabular-nums; }
+.o-section h2 { font-family: var(--o-display); font-weight: 600; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -.015em; margin: 6px 0 0; max-width: 19em; }
+.o-section h2 em { font-style: normal; color: inherit; }
 .o-section .o-standfirst { font-size: clamp(18px, 1.6vw, 20.5px); line-height: 1.5; color: var(--o-ink-2); margin: 18px 0 0; max-width: 36em; font-weight: 350; }
 .o-sub { font-family: var(--o-text); font-size: 22px; font-weight: 600; letter-spacing: -.01em; margin: 52px 0 0; max-width: 32em; }
 
@@ -182,7 +182,7 @@ html[data-theme="dark"] body.page-outlook27.grove-chrome.v2-page { --bg: #111418
 .o-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--o-rule-2); border-bottom: 1px solid var(--o-rule-2); margin-top: 36px; }
 .o-fig { padding: 16px 18px 16px 0; }
 .o-fig + .o-fig { border-left: 1px solid var(--o-rule); padding-left: 18px; }
-.o-fig strong { display: block; font-family: var(--o-display); font-weight: 400; font-size: clamp(38px, 4vw, 52px); line-height: 1; letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
+.o-fig strong { display: block; font-family: var(--o-display); font-weight: 500; font-size: clamp(32px, 3.2vw, 42px); line-height: 1; letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
 .o-fig span { display: block; margin-top: 8px; font-family: var(--o-label); font-size: 13.5px; line-height: 1.4; color: var(--o-ink-2); }
 
 /* Sections still to come */
@@ -214,8 +214,8 @@ html[data-theme="dark"] body.page-outlook27.grove-chrome.v2-page { --bg: #111418
   .page-outlook27 .o-tbl th, .page-outlook27 .o-tbl td { padding: 6px 6px; }
   .page-outlook27 .o-tbl tbody > tr > :first-child { white-space: normal; min-width: 96px; }
   .o-opener-top { grid-template-columns: minmax(0, 1fr); }
-  .o-section-head { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .o-num { font-size: 44px; }
+  .o-section-head { grid-template-columns: max-content minmax(0, 1fr); gap: 0 10px; }
+  .o-num { font-size: 13.5px; }
   .o-grid-2, .o-pending { grid-template-columns: minmax(0, 1fr); }
   .o-pending div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--o-rule); }
   .o-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -261,3 +261,27 @@ html[data-theme="dark"] .page-outlook27 .o-standfirst { font-weight: 320; }
   .page-outlook27 .o-ledger :is(td, th):nth-child(5) { white-space: normal; min-width: 58px; }
   .page-outlook27 .o-ledger thead th { white-space: normal; }
 }
+
+/* Archivo is set semi-condensed for labels, tables and chart text, as in a newspaper chart.
+   The serifs have no width axis, so this only touches Archivo. */
+.page-outlook27 { font-stretch: 87.5%; }
+
+/* Fewer lines, 8 December. The owner found the long rules tiring. Only what carries meaning stays: a short
+   bar opening each section, the header rule of a table, the zero line and axis grid inside charts.
+   Everything else is spacing. */
+.page-outlook27 :is(.o-meta, .o-board, .o-exhibit, .o-figures, .o-pending, .o-downloads, .o-draft) { border: 0; }
+.page-outlook27 :is(.o-rail a, .o-downloads li, .o-fig + .o-fig, .o-pending div + div) { border: 0; }
+.page-outlook27 .site-footer { border-top: 0; }
+.page-outlook27 .o-section-head { border-top: 0; position: relative; padding-top: 22px; }
+.page-outlook27 .o-section-head::before { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 3px; border-radius: 2px; background: var(--o-ink); }
+.page-outlook27 .o-note { border-top: 0; position: relative; padding-top: 14px; }
+.page-outlook27 .o-note::before { content: ""; position: absolute; left: 0; top: 0; width: 28px; height: 3px; border-radius: 2px; background: var(--o-call); }
+.page-outlook27 :is(.o-table, .o-tbl) :is(td, tbody th) { border-bottom: 0; }
+.page-outlook27 .o-exhibit { margin-top: 56px; padding-top: 0; }
+.page-outlook27 .o-figures { gap: 24px; padding: 6px 0; }
+.page-outlook27 .o-fig + .o-fig { padding-left: 0; }
+.page-outlook27 .o-pending { gap: 24px; }
+.page-outlook27 .o-pending div + div { padding-left: 0; }
+.page-outlook27 .o-rail a { padding: 5px 0; }
+.page-outlook27 { --o-crayon-grid: color-mix(in srgb, var(--o-ink) 3.5%, transparent); }
+@media (max-width: 760px) { .page-outlook27 :is(.o-fig:nth-child(n + 3), .o-pending div + div) { border-top: 0; } }

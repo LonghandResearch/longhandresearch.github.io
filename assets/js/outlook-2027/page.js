@@ -57,11 +57,13 @@
       const all = rows.flatMap((r) => [r.lo, r.hi]);
       const [lo0, hi0] = extent(all, 0.06);
       const lo = Math.min(lo0, -0.05), hi = Math.max(hi0, 0.05);
-      const x = linear(lo, hi, labelW + 8, w - valW - (sm ? 0 : 20));
+      // On a phone the 10th and 90th percent labels sit beside the bar ends, so leave room for them
+      const x = linear(lo, hi, labelW + (sm ? 40 : 8), w - valW - (sm ? 40 : 20));
       const tv = ticks(lo, hi, sm ? 4 : 8);
       const g = el('g', {}, svg);
       tv.forEach((v) => {
-        el('line', { x1: x(v), x2: x(v), y1: top - 6, y2: h - 8, class: v === 0 ? 'rng-zero' : 'rng-track' }, g);
+        // Only the zero line runs down the board. The squared paper gives the other steps.
+        if (v === 0) el('line', { x1: x(v), x2: x(v), y1: top - 6, y2: h - 8, class: 'rng-zero' }, g);
         text(g, x(v), top - 12, v === 0 ? '0' : signed(v * 100, 0, '%'), { 'text-anchor': 'middle', class: v === 0 ? 'strong' : '' });
       });
       if (!sm) {
@@ -70,7 +72,6 @@
       rows.forEach((r, i) => {
         const y0 = top + i * rowH;
         const gr = el('g', { class: 'rng-row', style: `--i:${i}` }, g);
-        el('line', { x1: 0, x2: w, y1: y0 + rowH, y2: y0 + rowH, class: 'rng-track' }, gr);
         const by = sm ? y0 + 40 : y0 + rowH / 2 - 7, bh = 14;
         if (sm) {
           text(gr, 0, y0 + 18, r.label, { class: 'rng-label' });
@@ -108,7 +109,7 @@
     const v = m['var-transmission'].main.passThrough12m, o = m['oil-forecast-test'].results.brent.byHorizon['12'];
     const figs = [
       [pct(p.probability, 1), `Chance of a US recession by ${monthName(p.targetMonth)} from the yield curve. The New York Fed's own model says ${pct(p.nyfedPublishedForTarget, 1)}.`],
-      [pct(b.probLoss, 0), 'Chance the S&P 500 is lower in twelve months, drawn from its own history.'],
+      [pct(b.probLoss, 1), 'Chance the S&P 500 is lower in twelve months, drawn from its own history.'],
       [num(v.ihsg, 2), 'Typical IHSG move for each 1% move in the Nasdaq over a year, in the same direction.'],
       [num(o.rmsePctEIA, 1) + '%', 'Typical error of an EIA Brent forecast one year out. Assuming no change did as well.'],
     ];
@@ -439,7 +440,6 @@
         const yy = T + i * rowH + rowH / 2 + (sm ? 8 : 0);
         if (sm) text(g, 0, yy - 13, names[k], { class: 'mid' });
         else text(g, 0, yy + 4, names[k], { class: 'mid' });
-        el('line', { x1: lab, x2: w - 20, y1: yy, y2: yy, class: 'rng-track' }, g);
         series.forEach(([n, bh, c]) => {
           const v = bh[k];
           const dot = el('circle', { cx: x(v.msleRatio_eiaOverNoChange), cy: yy, r: 5.5, fill: c, class: 'dotring' }, g);

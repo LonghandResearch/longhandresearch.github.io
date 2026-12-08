@@ -75,12 +75,16 @@ A chart book read in ranges. The Outlook is its own page, not a weekly edition, 
 in `assets/css/outlook-2027.css` (scoped under `.page-outlook27`) and its charts in
 `assets/js/outlook-2027/charts.js` (a small SVG kit with no dependencies) and `page.js`.
 
-- Cool white paper (`#f7f7f4`, dark `#111418`), one ink and hairline rules. Oxblood (`--o-call`) is
-  kept for Longhand's own call and nothing else.
+- Cool white paper (`#f7f7f4`, dark `#111418`) and one ink. Oxblood (`--o-call`) is kept for
+  Longhand's own call and nothing else.
+- Few lines. The owner found long rules tiring (8 December), so sections open with a short ink bar,
+  notes with a short oxblood bar, tables keep only the header rule and the board keeps only its zero
+  line. Spacing does the rest.
 - Every forecast is a bar from the 10th to the 90th percentile with a notch at the median. The
   opener's board puts the four US indices, the IHSG, the rupiah and Brent on one percent scale.
-- Type: Instrument Serif for display, Literata for text, IBM Plex Sans Condensed for labels and
-  numbers. None of them is used elsewhere on the site.
+- Type: Besley for display, Source Serif 4 for text, Archivo at 87.5% width for labels and
+  numbers. Chosen on 8 December after the owner rejected the first set as AI-looking. Headlines are
+  upright with no italic accent word, and kickers are plain sentence case, not tracked capitals.
 - Layout: a numbered rail of ten sections beside the text, exhibits numbered in order, each with a
   "Show the numbers" table and a link to its model file.
 - Charts read the frozen model files in `outlook-2027/data/models/`, redraw when their width changes

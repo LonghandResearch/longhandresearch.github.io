@@ -322,3 +322,43 @@ Draft claims found wrong and corrected while tracing:
 
 Still not written: Indonesia, AI and technology, the other commodities, sectors, scenarios and the prediction
 log, and the grading of theme reports and initiations. The FOMC of 9 December is not in the data yet.
+
+## 7. Type, fewer lines and a data audit, 8 December
+
+The owner asked for better type with nothing generic, then for a check of data that was still wrong,
+better narrative and fewer long lines.
+
+- Type: Besley, Source Serif 4 and Archivo replace Fraunces and Geist. Italic accent words, tracked
+  capital kickers and large section numerals were removed.
+- Lines: every full-width rule went except table header rules and chart axes. Sections and notes open
+  with short bars. The board lost its row separators and all tick lines except zero. The squared paper
+  behind charts went from 5% to 3.5% ink.
+- A hidden tooltip parked at its last position widened the page. `tooltip().hide()` now resets it.
+
+Data audit:
+
+- The board's rupiah started from end October (18,128) while the IHSG started from end November. BI's
+  SEKI table stops at October. November's month end is now JISDOR on 30 November, 18,392, read from
+  BI's JISDOR page on 6 December (`weekly/world-2026-12-04.json`). The IDX daily statistics print the
+  same BI rate for that day (`weekly/market-2026-12-04.json`), and `usdidr_monthly()` asserts the two
+  agree. The rupiah range is now 17,028 to 19,865, median 18,392. The GARCH and VAR models were rerun.
+  The VAR sample still ends in October 2026 because its US series end there, so its results did not
+  change.
+- Not resolved: SEKI's October value (18,128) matches the IDX daily BI rate for 29 October, not
+  30 October (18,138). The 0.06% gap does not move any figure on the page. Worth a look when SEKI
+  publishes November.
+- The GARCH simulation was not reproducible. The `random_state` argument did not seed the simulation, so the
+  Student t draws came from an unseeded generator and the simulated percentiles moved on every run.
+  The model is now built with a seeded `StudentsT`, and two reruns give identical files. The simulated
+  GARCH ranges are not shown on the page (the board uses past year variance), so no published figure
+  changed. The page's claim that a rerun gives the same answer is now true.
+- The S&P 500 starts on 3 December because FRED had no 4 December value at the freeze. The board foot
+  now says so. The 4 December close in the weekly data came from Yahoo and is not used.
+- The key figures panel showed 34% and 35.5% while the prose said 34.3% and about 35%. The panel now
+  shows 34.3% and the prose gives both year-ahead misses, 35.5% for the EIA and 35.8% for no change.
+- The scorecard said we missed every rebound. Two small up weeks (+0.94% and +1.35%) were not listed,
+  so it now says all three big rebounds.
+
+Checks: copy trace 105 claims, 0 untraced numbers. Copy lint clean. `node --check`, `check-site` and 179
+tests pass. Desktop light and dark and a 375 px phone checked in the browser, no horizontal scroll and
+no console errors.

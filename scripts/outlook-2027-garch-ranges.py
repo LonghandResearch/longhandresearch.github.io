@@ -26,6 +26,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 from arch import arch_model
+from arch.univariate import GARCH, StudentsT, ZeroMean
 
 import outlook2027_lib as L
 
@@ -35,7 +36,11 @@ SIMS = 4000
 
 
 def fit(r):
-    return arch_model(r, mean='Zero', vol='GARCH', p=1, q=1, dist='t', rescale=False).fit(disp='off')
+    # The same model as arch_model(mean='Zero', vol='GARCH', dist='t'), built by hand so the Student t
+    # draws used in the simulated ranges come from a seeded generator. With an unseeded distribution
+    # the simulated percentiles moved a little on every run (found 8 December 2026).
+    am = ZeroMean(r, volatility=GARCH(p=1, q=1), distribution=StudentsT(seed=np.random.default_rng(SEED)), rescale=False)
+    return am.fit(disp='off')
 
 
 def range_forecast(res, last_level, horizon):
@@ -154,9 +159,9 @@ def main():
 
     # Monthly IHSG and rupiah
     ihsg, ext = L.ihsg_monthly()
-    usdidr = L.series('bi.usdidr')
+    usdidr, uext = L.usdidr_monthly()
     for key, label, s, extra in (('ihsg', 'IHSG (Jakarta Composite)', ihsg, {'extendedWith': ext}),
-                                 ('usdidr', 'Rupiah per US dollar (BI middle rate)', usdidr, {})):
+                                 ('usdidr', 'Rupiah per US dollar (BI middle rate)', usdidr, {'extendedWith': uext})):
         r = 100 * np.log(s).diff().dropna()
         res = fit(r)
         p = res.params
@@ -175,7 +180,7 @@ def main():
     out = {
         'model': 'GARCH(1,1) volatility ranges',
         'method': 'Bollerslev (1986) GARCH(1,1), zero mean, Student t errors, simulated 12-month return distribution. Out-of-sample QLIKE and MSE against rolling historical variance (Patton 2011), Diebold-Mariano t with Newey-West errors.',
-        'data': ['daily fred.SP500, fred.NASDAQCOM, fred.NASDAQ100, fred.DJIA', 'bi.ihsg plus weekly edition closes', 'bi.usdidr'],
+        'data': ['daily fred.SP500, fred.NASDAQCOM, fred.NASDAQ100, fred.DJIA', 'bi.ihsg plus weekly edition closes', 'bi.usdidr plus JISDOR for November 2026'],
         'results': results,
         'decision': 'Use GARCH for the one-month read only. For 12-month ranges use next12mHistVariance: in the horizon tests GARCH was no better than the past-year variance over 252 days on the long Nasdaq samples and worse on the ten-year S&P 500 and Dow samples, where it overstated 12-month volatility.',
         'note': 'Ranges describe volatility only. The mean is set to zero, so the median is close to the last level by construction and carries no view on direction. Monthly fits rest on about 200 observations, so their parameters are rough.',

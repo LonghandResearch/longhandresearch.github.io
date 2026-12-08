@@ -111,7 +111,8 @@
         if (top < 0) top = y + 16;
         tip.style.left = left + 'px'; tip.style.top = top + 'px';
       },
-      hide() { tip.classList.remove('show'); },
+      // A hidden tip still counts towards page width, so park it in the chart's corner
+      hide() { tip.classList.remove('show'); tip.style.left = '0px'; tip.style.top = '0px'; },
     };
   }
   function row(label, value, color) {

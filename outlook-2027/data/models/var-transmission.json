@@ -6,7 +6,7 @@
   "fred.NASDAQCOM",
   "fred.SP500",
   "fred.DTWEXBGS",
-  "bi.usdidr",
+  "bi.usdidr plus JISDOR for November 2026",
   "bi.ihsg plus weekly edition closes"
  ],
  "units": "Changes in percent (log points times 100), yield change in percentage points, monthly.",

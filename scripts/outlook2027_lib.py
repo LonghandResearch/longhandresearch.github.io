@@ -126,3 +126,23 @@ def ihsg_monthly():
     sep, _ = weekly_close('2026-09-30')
     assert abs(sep - series('bi.ihsg').loc['2026-09']) < 0.01
     return s.sort_index(), ext
+
+def usdidr_monthly():
+    """BI SEKI month-end rupiah per dollar, extended to November 2026 with BI's JISDOR.
+
+    The SEKI table ends in October 2026. November's month end is JISDOR on 30 November
+    as read from BI's JISDOR page on 6 December (weekly/world-2026-12-04.json). The IDX
+    daily statistics for that day print the same BI rate (weekly/market-2026-12-04.json),
+    so the two sources agree. JISDOR has been BI's reference middle rate since 2013.
+    """
+    s = series('bi.usdidr')
+    world = json.loads((ROOT / 'weekly' / 'world-2026-12-04.json').read_text(encoding='utf-8'))
+    jisdor = dict(world['jisdor']['rows'])
+    market = json.loads((ROOT / 'weekly' / 'market-2026-12-04.json').read_text(encoding='utf-8'))
+    idx = {d['date']: d['biUsdIdr'] for d in market['daily']}
+    nov = jisdor['2026-11-30']
+    assert idx['2026-11-30'] == nov
+    s.loc[pd.Period('2026-11', 'M')] = float(nov)
+    ext = {'2026-11': {'date': '2026-11-30', 'value': nov, 'file': 'weekly/world-2026-12-04.json',
+                       'check': 'weekly/market-2026-12-04.json'}}
+    return s.sort_index(), ext
