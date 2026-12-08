@@ -674,3 +674,29 @@ Preview at 1280 px and 375 px: no page overflow, 16 charts, no console errors, n
 14 at 339 px. The wide tables scroll inside their box on a phone.
 
 Not yet done: an independent read of section 09 by the fact checker.
+
+## 14. Story order and new visuals (8 December 2026)
+
+The page now reads in this order: 01 Our judgement, 02 Our scorecard, 03 Wall Street, 04 Wall Street to
+Jakarta, 05 Indonesia, 06 Oil and the budget, 07 Sectors, 08 AI and technology, 09 The bad year, 10 Calls,
+11 Method and data. The verdict moved to the top and merged with the brief, so the judgement is no longer
+repeated near the end. Oil now sits next to Indonesia, where the budget price is discussed. The bad year
+and the calls are now two separate sections. Section references in the prose follow the new numbers.
+
+Visuals:
+- The model reads at the top are drawn as an evidence board of eight cards. Each card is stamped with
+  whether its model beat a simple rule out of sample. The board uses the same strings and the same
+  scenarios.json fields as the old Table 1, so no figure changed. The scorecard is now Table 1 and the
+  prediction log Table 2.
+- Exhibit 14 replaces the bad case table with a chart. It shows each market's 1 in 10 and 1 in 20 outcome
+  from `badCase` and the worst calendar year from `history`, with the Nasdaq at −40.5% in 2008 and the
+  IHSG at −50.6% in 2008. The S&P 500 and the rupiah have no worst year marked, for the reasons in the
+  footnote. The full table stays under "Show the numbers". The replay is now Exhibit 15.
+- Exhibit 5's left margin is wider, so the axis labels no longer clip at 375 px.
+
+Checks: trace exits 0 (180 claims, 0 untraced numbers), copy lint clean, check-site passed, 179 tests
+passed, `node --check` on page.js, `git diff --check`. Preview at 375 px: no page overflow, 17 charts, no
+text clipped in any chart, no label overlaps in Exhibit 14.
+
+Not yet done: the fact checker's read of section 09 is still running. Its line numbers refer to the layout
+in commit 2449bdd.

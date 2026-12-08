@@ -309,3 +309,22 @@ html[data-theme="dark"] .page-outlook27 .o-standfirst { font-weight: 320; }
   .o-verdict div:last-child { grid-column: 1 / -1; }
   .o-tbl:is(.o-reads-t, .o-calls-t, .o-bad-t) { font-size: 12.5px; }
 }
+
+/* The evidence board */
+.o-jury { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--o-rule); border: 1px solid var(--o-rule); }
+.o-jury li { background: var(--o-paper); padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 13em; }
+.o-jury .stamp { align-self: flex-start; font-family: var(--o-label); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--o-ink-3); border: 1px solid var(--o-rule-2); border-radius: 2px; padding: 2px 6px; }
+.o-jury h4 { margin: 4px 0 0; font-family: var(--o-display); font-weight: 600; font-size: 18px; line-height: 1.2; color: var(--o-ink-2); }
+.o-jury p { margin: 0; font-family: var(--o-text); font-size: 14.5px; line-height: 1.45; color: var(--o-ink-2); }
+.o-jury p.test { font-family: var(--o-label); font-size: 13px; color: var(--o-ink-3); }
+.o-jury p.lean { margin-top: auto; padding-top: 8px; border-top: 1px dotted var(--o-rule-2); font-family: var(--o-label); font-size: 13px; font-weight: 600; color: var(--o-ink-2); }
+.o-jury li.say { background: color-mix(in srgb, var(--o-call) 7%, var(--o-paper)); box-shadow: inset 0 3px 0 var(--o-call); }
+.o-jury li.say h4 { color: var(--o-ink); }
+.o-jury li.say .stamp { color: var(--o-call); border-color: var(--o-call); font-weight: 600; }
+.o-jury li.say p.lean { color: var(--o-call); }
+.o-jury li.sum { grid-column: span 4; min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; background: var(--o-panel); }
+.o-jury li.sum .stamp { border-color: var(--o-ink); color: var(--o-ink); }
+.o-jury li.sum h4 { margin: 0; font-size: 22px; color: var(--o-call); }
+.o-jury li.sum p.read { flex: 1 1 22em; }
+@media (max-width: 1100px) { .o-jury { grid-template-columns: repeat(2, minmax(0, 1fr)); } .o-jury li.sum { grid-column: span 2; } }
+@media (max-width: 560px) { .o-jury { grid-template-columns: 1fr; } .o-jury li { min-height: 0; } .o-jury li.sum { grid-column: auto; } }

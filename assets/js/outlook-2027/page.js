@@ -321,7 +321,7 @@
     const tip = tooltip(container);
     mount(container, (w) => {
       const h = Math.round(Math.min(280, Math.max(210, w * 0.55)));
-      const L = 40, R = 64, T = 34, B = 30;
+      const L = 50, R = 64, T = 34, B = 30;
       const svg = svgIn(container, w, h, label);
       const ys = extent(p.concat(lo, hi, [0]), 0.12);
       const x = linear(0, 12, L, w - R), y = linear(ys[0], ys[1], h - B, T);
@@ -711,20 +711,37 @@
     container.replaceChildren(t);
   }
 
+  // The evidence board: one card per model, stamped with whether it beat a simple rule out of sample.
+  // The cards stand in for a table so the opening reads as a verdict, not a ledger.
   function drawReads(container, model) {
     const r = model.reads;
     const sgn = (v) => signed(v * 100, 1, '%');
-    ledger(container, ['Model', 'What it says for 2027', 'Did it earn a say?', 'Lean'], [
-      { cells: ['Valuation, CAPE', `A CAPE of ${num(r.cape.cape, 1)} points to poor real returns over the next decade.`, `No. A year out it lost to the historical mean, out of sample R² ${sgn(r.cape.oosR2_1y)}.`, 'None for 2027'] },
-      { cells: ['S&P 500 history', `A ${pct(r.bootstrap.probLoss, 1)} chance the index is lower in a year, ${pct(r.bootstrap.probLossCape, 1)} using only months with a similar CAPE.`, `No. The valuation version scored ${sgn(r.bootstrap.crpsSkillCape)} against all of history.`, 'None'] },
-      { cells: ['Yield curve', `A ${pct(r.probit.probability, 1)} chance of a US recession in ${monthName(r.probit.targetMonth)}. The New York Fed gave ${pct(r.probit.nyfed, 1)}.`, `Yes, by ${pct(r.probit.brierSkill, 1)} over the base rate.`, 'Against a recession, weakly'], cls: 'lean' },
-      { cells: ['EIA oil forecast', `Brent averages $${num(r.oil.eia2027, 1)} in 2027, against $${num(r.oil.noChange, 2)} with no change.`, `No. Its squared error a year out was ${pct(1 - r.oil.msleRatio12, 1)} smaller, too little to tell from chance.`, 'None on the price'] },
-      { cells: ['IHSG year after year', 'A bad year has not told you about the next one.', `No. Rank correlation ${num(r.ihsgSerial.rho, 2)} over ${r.ihsgSerial.n} pairs of years.`, 'None'] },
-      { cells: ['Growth and the IHSG', 'Faster growth has not meant a better year for the index.', `No, even with the year's growth known in advance. Rank correlation ${num(r.growth.rho, 2)}.`, 'None'] },
-      { cells: ['Sector momentum', 'Buy the six months\u2019 best sectors and sell the worst.', `Not quite. Its t statistic is ${num(r.momentum.longShortT, 2)}, short of 1.96.`, 'None'] },
-      { cells: ['Wall Street to Jakarta', 'Jakarta and the rupiah follow Wall Street within the month.', `Within the month, yes, t ${num(r.link.sameMonthT, 2)}. Over twelve months, no, R² ${sgn(r.link.twelveMonthR2)} against no change.`, 'None for the year'] },
-      { cells: ['All of them', 'One weak lean, and no model that sets a direction for either market.', '', 'Neutral, low confidence'], cls: 'sum' },
-    ], 'o-reads-t');
+    const cards = [
+      { name: 'Valuation, CAPE', read: `A CAPE of ${num(r.cape.cape, 1)} points to poor real returns over the next decade.`, test: `A year out it lost to the historical mean, out of sample R² ${sgn(r.cape.oosR2_1y)}.`, lean: 'None for 2027' },
+      { name: 'S&P 500 history', read: `A ${pct(r.bootstrap.probLoss, 1)} chance the index is lower in a year, ${pct(r.bootstrap.probLossCape, 1)} using only months with a similar CAPE.`, test: `The valuation version scored ${sgn(r.bootstrap.crpsSkillCape)} against all of history.`, lean: 'None' },
+      { name: 'Yield curve', say: true, read: `A ${pct(r.probit.probability, 1)} chance of a US recession in ${monthName(r.probit.targetMonth)}. The New York Fed gave ${pct(r.probit.nyfed, 1)}.`, test: `It beat the base rate by ${pct(r.probit.brierSkill, 1)}.`, lean: 'Against a recession, weakly' },
+      { name: 'EIA oil forecast', read: `Brent averages $${num(r.oil.eia2027, 1)} in 2027, against $${num(r.oil.noChange, 2)} with no change.`, test: `Its squared error a year out was ${pct(1 - r.oil.msleRatio12, 1)} smaller, too little to tell from chance.`, lean: 'None on the price' },
+      { name: 'IHSG year after year', read: 'A bad year has not told you about the next one.', test: `Rank correlation ${num(r.ihsgSerial.rho, 2)} over ${r.ihsgSerial.n} pairs of years.`, lean: 'None' },
+      { name: 'Growth and the IHSG', read: 'Faster growth has not meant a better year for the index.', test: `Even with the year's growth known in advance, rank correlation ${num(r.growth.rho, 2)}.`, lean: 'None' },
+      { name: 'Sector momentum', near: true, read: 'Buy the six months’ best sectors and sell the worst.', test: `Its t statistic is ${num(r.momentum.longShortT, 2)}, short of 1.96.`, lean: 'None' },
+      { name: 'Wall Street to Jakarta', read: 'Jakarta and the rupiah follow Wall Street within the month.', test: `Within the month, t ${num(r.link.sameMonthT, 2)}. Over twelve months, R² ${sgn(r.link.twelveMonthR2)} against no change.`, lean: 'None for the year' },
+    ];
+    const add = (parent, tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; parent.appendChild(e); return e; };
+    const ol = document.createElement('ol');
+    ol.className = 'o-jury';
+    cards.forEach((c) => {
+      const li = add(ol, 'li', c.say ? 'say' : '');
+      add(li, 'span', 'stamp', c.say ? 'Earned a say' : c.near ? 'Not quite' : 'No say');
+      add(li, 'h4', '', c.name);
+      add(li, 'p', 'read', c.read);
+      add(li, 'p', 'test', c.test);
+      add(li, 'p', 'lean', `Lean: ${c.lean}`);
+    });
+    const sum = add(ol, 'li', 'sum');
+    add(sum, 'span', 'stamp', 'All of them');
+    add(sum, 'h4', '', 'Neutral, low confidence');
+    add(sum, 'p', 'read', `${cards.filter((c) => c.say).length} of ${cards.length} models earned a say. One weak lean, and no model that sets a direction for either market.`);
+    container.replaceChildren(ol);
   }
 
   function drawBadCase(container, model) {
@@ -737,6 +754,44 @@
       const yrs = y ? `${y.worseThanOneIn20.length} of ${y.n}, worst ${y.worstYear} at ${signed(y.worstPct, 2, '%')}` : 'Not counted';
       return { cells: [label, num(b.last, b.key === 'usdidr' ? 0 : 2), fmt(b.key, b.oneIn10), signed(b.oneIn10Pct, 1, '%'), fmt(b.key, b.oneIn20), signed(b.oneIn20Pct, 1, '%'), yrs] };
     }), 'o-bad-t');
+  }
+
+  // Exhibit 14: how far each market's 1 in 10 and 1 in 20 year reaches, against its worst calendar year.
+  // Every bad move is drawn leftward by its size. Labels keep the true sign, so the rupiah reads as a rise.
+  function drawBadReach(container, model) {
+    const h = model.history;
+    const hist = { 'fred.NASDAQCOM': h.nasdaq, ihsg: h.ihsg };
+    const name = { 'fred.SP500': 'S&P 500', 'fred.NASDAQCOM': 'Nasdaq', ihsg: 'IHSG', usdidr: 'Rupiah' };
+    const rows = model.badCase.map((b) => ({ ...b, worst: hist[b.key] }));
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const lab = sm ? 62 : 104, T = 46, rowH = sm ? 66 : 60, h2 = T + rows.length * rowH + 4;
+      const svg = svgIn(container, w, h2, 'Size of a 1 in 10 and a 1 in 20 bad year for each market, with the worst calendar year on record');
+      const g = el('g', {}, svg);
+      const top = Math.max(...rows.map((r) => Math.max(Math.abs(r.oneIn20Pct), r.worst ? Math.abs(r.worst.worstPct) : 0)));
+      const right = w - (sm ? 10 : 24);
+      const x = linear(0, Math.ceil(top / 10) * 10, right, lab);
+      ticks(x.domain[0], x.domain[1], sm ? 3 : 6).forEach((v) => {
+        el('line', { x1: x(v), x2: x(v), y1: T - 6, y2: h2 - 4, class: v === 0 ? 'rng-zero' : 'rng-track' }, g);
+        text(g, x(v), T - 12, v === 0 ? '0' : `${num(v, 0)}%`, { 'text-anchor': 'middle' });
+      });
+      text(g, right, 10, 'Size of the bad move', { 'text-anchor': 'end', class: 'mid' });
+      rows.forEach((r, i) => {
+        const yc = T + i * rowH + 20;
+        text(g, 0, yc + 4, name[r.key] || r.label, { class: 'strong' });
+        const a10 = Math.abs(r.oneIn10Pct), a20 = Math.abs(r.oneIn20Pct);
+        el('rect', { x: x(a20), width: x(0) - x(a20), y: yc - 7, height: 14, rx: 4, fill: css('--o-band') }, g);
+        el('line', { x1: x(a20), x2: x(a20), y1: yc - 9, y2: yc + 9, stroke: css('--viz-3'), 'stroke-width': 2 }, g);
+        el('circle', { cx: x(a10), cy: yc, r: 5, fill: css('--viz-3'), stroke: css('--o-paper'), 'stroke-width': 2 }, g);
+        text(g, x(a10), yc - 12, signed(r.oneIn10Pct, 1, '%'), { 'text-anchor': 'middle', class: 'mid' });
+        text(g, x(a20), yc + 22, `${signed(r.oneIn20Pct, 1, '%')} at 1 in 20`, { 'text-anchor': sm ? 'end' : 'middle', class: 'mid' });
+        if (r.worst) {
+          const aw = Math.abs(r.worst.worstPct);
+          el('circle', { cx: x(aw), cy: yc, r: 5, fill: css('--o-call'), stroke: css('--o-paper'), 'stroke-width': 2 }, g);
+          text(g, x(aw), yc - 12, `${r.worst.worstYear} ${signed(r.worst.worstPct, 1, '%')}`, { 'text-anchor': 'middle', class: 'strong' });
+        }
+      });
+    });
   }
 
   function drawReplay(container, model) {
@@ -825,6 +880,7 @@
         () => drawOilPath(at('oilPath'), m['oil-forecast-test']),
         () => drawOilRatio(at('oilRatio'), m['oil-forecast-test']),
         () => drawReads(at('reads'), m.scenarios),
+        () => drawBadReach(at('badReach'), m.scenarios),
         () => drawBadCase(at('badCase'), m.scenarios),
         () => drawReplay(at('replay'), m.scenarios),
         () => drawCalls(at('calls'), m.scenarios),
