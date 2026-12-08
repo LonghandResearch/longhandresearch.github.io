@@ -86,7 +86,11 @@ def main():
                         'brierSkill': 1 - brier_model / brier_base,
                         'recessions': episodes,
                         'falseAlarmMonthsAbove50pct': int(len(false_alarms)),
-                        'falseAlarmSpan': [str(false_alarms.index.min()), str(false_alarms.index.max())] if len(false_alarms) else None},
+                        # Dated by the month of the spread reading. The chart is dated by the month the reading is about.
+                        'falseAlarmSpan': [str(false_alarms.index.min()), str(false_alarms.index.max())] if len(false_alarms) else None,
+                        'falseAlarmTargetSpan': [str(false_alarms.index.min() + H), str(false_alarms.index.max() + H)] if len(false_alarms) else None,
+                        'highest': {'readingMonth': str(oos['p'].idxmax()), 'targetMonth': str(oos['p'].idxmax() + H),
+                                    'probability': float(oos['p'].max())}},
         'current': {'spreadMonth': str(t_now), 'spread': x_now.iloc[-1], 'targetMonth': str(t_now + H),
                     'probability': p_now, 'nyfedPublishedForTarget': nyfed.get(t_now + H)},
     }

@@ -51,8 +51,19 @@ claim(pct(Math.min(...peaks), 0), 'lowest pre-recession peak');
 claim(pct(Math.max(...peaks), 0), 'highest pre-recession peak');
 if (Math.max(...peaks) >= 0.5) throw new Error('a recession crossed even odds');
 claim(String(po.falseAlarmMonthsAbove50pct), 'false alarm months');
-claim(monthYear(po.falseAlarmSpan[0]), 'false alarm start');
-claim(monthYear(po.falseAlarmSpan[1]), 'false alarm end');
+claim(monthYear(po.falseAlarmSpan[0]), 'false alarm readings start');
+claim(monthYear(po.falseAlarmSpan[1]), 'false alarm readings end');
+claim(monthYear(po.falseAlarmTargetSpan[0]), 'false alarm target start');
+claim(monthYear(po.falseAlarmTargetSpan[1]), 'false alarm target end');
+{
+  const [a, b] = po.falseAlarmTargetSpan.map((ym) => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7)));
+  claim(`17 of the ${b - a + 1} months`, 'false alarm months within the target span');
+  if (po.falseAlarmMonthsAbove50pct !== 17) throw new Error('17 false alarm months changed');
+}
+const hi = po.highest;
+if (hi.readingMonth !== '2023-05' || hi.targetMonth !== '2024-05') throw new Error('loudest reading moved');
+claim(pct(hi.probability, 0), 'loudest reading');
+claim(monthYear(pc.spreadMonth), 'probit reading month');
 claim(pct(pc.probability, 1), 'our probit now');
 claim(pct(pc.nyfedPublishedForTarget, 1), 'NY Fed published');
 claim(monthYear(pc.targetMonth), 'probit target month');
@@ -83,6 +94,8 @@ claim(fix(Math.abs(s.usdidr.impact), 2) + '%', 'rupiah impact');
 claim(fix(s.ihsg.cum12, 2) + '%', 'IHSG after a year');
 claim(fix(Math.abs(s.usdidr.cum12), 2) + '%', 'rupiah after a year');
 claim(fix(varm.main.passThrough12m.ihsg, 2) + '%', 'pass through');
+claim(fix(varm.sp500Robustness.passThrough12m.ihsg, 2) + '%', 'pass through on the S&P 500');
+if (varm.sp500Robustness.sample[0] !== '2017-01') throw new Error('S&P 500 VAR sample start');
 claim(pct(varm.main.fevd12m.ihsg.fromUSBlock, 1), 'FEVD IHSG');
 claim(pct(varm.main.fevd12m.usdidr.fromUSBlock, 1), 'FEVD rupiah');
 const rb = varm.rollingBeta36m.ihsg;
@@ -106,9 +119,13 @@ claim('$' + fix(lastPath[1], 0), 'EIA December 2027');
 claim(String(oil.results.brent.releases), 'Brent releases');
 claim(String(oil.results.wti.releases), 'WTI releases');
 const r12 = bh['12'];
-claim(r12.rmsePctEIA.toFixed(1) + '%', 'typical year ahead miss, EIA');
-claim(r12.rmsePctNoChange.toFixed(1) + '%', 'typical year ahead miss, no change');
+claim(fix(r12.rmsePctEIA / 100, 3), 'year ahead root mean square log error, EIA');
+claim(fix(r12.rmsePctNoChange / 100, 3), 'year ahead root mean square log error, no change');
+claim(fix((1 - r12.msleRatio_eiaOverNoChange) * 100, 1) + '%', 'EIA ahead of no change a year out');
 if (!(bh['1'].msleRatio_eiaOverNoChange < 1)) throw new Error('one month claim');
+if (!(Math.abs(bh['1'].msleRatio_eiaOverNoChange - 1 / 3) < 0.03)) throw new Error('"about a third of its squared error"');
+if (!(Math.abs(bh['1'].dmT_negativeFavoursEIA) < 1.96)) throw new Error('one month result is now significant');
+for (const h of ['3', '6']) if (!(bh[h].msleRatio_eiaOverNoChange > 1)) throw new Error(`EIA beat no change at ${h} months`);
 for (const h of ['3', '6', '12', 'Avg']) if (!(Math.abs(bh[h].dmT_negativeFavoursEIA) < 1.96)) throw new Error(`level claim ${h}`);
 const nc = bc.noChangeBand10to90_fromPastNoChangeErrors, eb = bc.band10to90_fromPastAvgErrors;
 for (const v of [...nc, ...eb]) claim('$' + fix(v, 1), 'Brent bands');
@@ -159,11 +176,12 @@ claim(String(iy.nextYearSpearman.n), 'pairs of years');
 claim(fix(iy.nextYearSpearman.rho, 2), 'year to next rank correlation');
 const lcs = ih.largeCaps.summary;
 claim(p2(lcs.composite.since2016EndPct), 'IHSG since end 2016');
-claim(p2(Math.abs(lcs.lq45.since2016EndPct)), 'LQ45 since end 2016');
-claim(p2(Math.abs(lcs.idx30.since2016EndPct)), 'IDX30 since end 2016');
+// The LQ45 and IDX30 have no end of 2016 close, so the page gives them to the nearest whole percent
+claim('about ' + fix(Math.abs(lcs.lq45.since2016EndPct), 0) + '%', 'LQ45 since end 2016');
+claim('about ' + fix(Math.abs(lcs.idx30.since2016EndPct), 0) + '%', 'IDX30 since end 2016');
 if (lcs.lq45.peakMonth !== lcs.idx30.peakMonth) throw new Error('large cap peaks differ');
 claim(monthYear(lcs.lq45.peakMonth), 'large cap peak');
-claim(p2(Math.abs(lcs.lq45.fromPeakToNovPct)), 'LQ45 from peak');
+claim('about ' + fix(Math.abs(lcs.lq45.fromPeakToNovPct), 0) + '%', 'LQ45 from peak');
 claim(monthYear(lcs.composite.peakMonth), 'IHSG peak');
 claim(p2(Math.abs(lcs.composite.peakToTroughPct)), 'IHSG peak to October');
 claim(String(read('weekly/hsc-2026-10-30.json').membership.tickers.length), 'stocks leaving the IHSG on 2 November');
@@ -222,7 +240,7 @@ const whole = (t) => new RegExp(`(?<![\\d.,])${esc(t)}(?![\\d]|[.,]\\d)`, 'g');
 const missing = claims.filter((c) => !whole(c.text).test(text));
 // Structural numbers: years, dates, section and exhibit numbers, percentile names, model names
 let rest = text
-  .replace(/\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December|Sep|Oct|Nov|Dec)\b/g, ' ')
+  .replace(/\b\d{1,2}(?: and \d{1,2})? (January|February|March|April|May|June|July|August|September|October|November|December|Sep|Oct|Nov|Dec)\b/g, ' ')
   .replace(/\b(18|19|20)\d{2}\b/g, ' ')
   .replace(/\b(10th|25th|75th|90th)\b/g, ' ')
   .replace(/S&P 500|LQ45|IDX30|above 50%|GARCH\(1,1\)|\bR²|10 year minus 3 month|Table 1|Exhibit \d+|Section 0\d|90% range|for each 1%|Below 1 means|beyond 2 in size|Beyond 2 in size|four to twelve weeks|three year|ten year|twelve month| = 100|Growth of 100|45 most liquid/g, ' ');

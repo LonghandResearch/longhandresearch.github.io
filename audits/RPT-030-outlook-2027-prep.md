@@ -548,3 +548,83 @@ claim in the trace found one other value with that shape, the bootstrap loss pro
 
 Not checked: World Bank figures for 1961 to 1987, which the test does not use. No second reader has
 reviewed the figures. All three passes were done by the same agent.
+
+## 11. Freshness check against the 7 December freeze, 8 December
+
+Each frozen source was opened again on 8 December 2026 to see whether a newer release exists.
+
+| Source | Frozen to | Latest on 8 Dec | Matters for the page |
+| --- | --- | --- | --- |
+| FRED SP500 | 3 Dec, 7,405.98 | 4 Dec 7,297.07, 7 Dec 7,222.54 | Yes. The board's S&P 500 start level and the bootstrap range start from 3 Dec |
+| FRED DGS10 | 3 Dec, 5.08 | 4 Dec 5.01 | Yes, board |
+| FRED DTWEXBGS | 27 Nov, 123.9881 | 4 Dec 124.5892 | Yes, board |
+| FRED VIXCLS, HY spread, DJIA, T10Y3M | 3 Dec | 4 or 7 Dec | Board only |
+| FRED Brent daily | 1 Dec, 98.28 | 1 Dec, unchanged | No |
+| FRED monthly macro (CPI, PCE, UNRATE, PAYEMS, GDPC1, target range) | Oct or Nov | unchanged | No |
+| NY Fed recession probability (allmonth.xls) | 2027-10, 12.4% | 2027-11, 15.7% (file hash changed, one new row) | Yes. Exhibit 3 and the sentence giving 12.4% |
+| EIA STEO | November 2026 | November 2026. December release due 8 Dec, not posted when checked | Yes once posted |
+| Bank Indonesia BI-Rate | SEKI to October, 5.75% | Raised to 6.00% on 18 November 2026 (BI-Rate page) | Not yet. The page does not use the BI rate. The BI section must start from 6.00% |
+| Kenneth French industries | September 2026 | September 2026 | No |
+| Shiller ie_data | December 2026 | not rechecked, already the current month | No |
+| Damodaran implied ERP | December 2026 | already the current month | No |
+| World Bank Pink Sheet | November 2026 | November 2026 is the latest month published | No |
+| IDX and JISDOR | end of November | by design | No |
+
+Decision: one refreeze after the FOMC meeting of 9 and 10 December and the December STEO, so the data
+is frozen once rather than twice. Until then the page states its as-of dates, and the 12.4% sentence
+names October 2027, the month that reading refers to. The refreeze reruns every model and the trace.
+
+## 12. Independent figure review, 8 December
+
+A fresh Claude subagent (longhand-fact-checker) with no writing context reviewed the page. It was not
+Codex. It recomputed all prose numbers from the data and model files and checked about 60 values
+against primary sources. It found no invented figure. Each of its findings was checked again here
+before anything was changed.
+
+Confirmed and fixed:
+
+- Rounding drift in the second decimal. Compounding the fact sheets' two-decimal monthly returns
+  gave IHSG +1.87% since end 2016 (true close ratio +1.84%), −41.51% from December 2025 to October
+  (true −41.52%, which IDX's October fact sheet also prints), Financials −17.64% and Technology
+  −55.50% in 2026 (closes give −17.65% and −55.49%), Energy +65.58% and Infrastructure +80.59% in 2025.
+  IDX's 2025 yearly statistics book, printed page 23, gives 65.60% and 80.62%, and 138.35% for
+  Technology. Fix: new frozen file `idx-yearly-statistics-2024-2025.json`
+  (`scripts/outlook-2027-freeze-idx-yearly.py`) with IDX's printed 2024 and 2025 calendar returns,
+  read from the text layer and checked against the page image. The model now takes 2024 and 2025
+  sector returns from that file, 2026 from the closes, and scales the IHSG path to its year end
+  closes. The LQ45 and IDX30 have no end of 2016 close in our inputs, so the page now gives their
+  long run figures to the nearest whole percent (about 36%, about 33%, about 49% below the peak).
+- The recession text mixed two datings. Exhibit 3 is dated by the month a reading is about. The 17
+  months above 50% were readings taken January 2023 to August 2024, about January 2024 to August
+  2025. The page said the former while the chart shows the latter. Both are now stated. "Loudest in
+  2023" is now "May 2023, at 71% for the following May". The model file records both spans and the
+  highest reading.
+- "A 9.4% chance of recession by October 2027" was wrong. The Estrella and Mishkin probit gives the
+  chance of being in recession in that month. Changed to "in October 2027", and "a US recession in
+  2027 is unlikely" to "both put the odds low". The New York Fed figure is now in the past tense,
+  since its November reading has replaced it (section 11).
+- Uneven standard on "beating a plain rule". The EIA's year ahead error ratio is 0.983, 1.7% better
+  than no change, not significant. The standfirst now says so beside the yield curve's 3.1%. The
+  one month EIA result is now described with its significance (DM t −1.56). "Six models" is now
+  eight. The 35.5% "typical miss" was a root mean square of log errors, now written as 0.355.
+- The 0.27 pass through is per 1% on the Nasdaq Composite. The page now says so and gives the S&P
+  500 figure, 0.45, from the shorter 2017 sample.
+- The ICP caveat now appears in section 01 as well as section 07.
+- "The IHSG kept rising until December 2025" is now "peaked in December 2025". "Eight years" is now
+  nine. "Came from outside the 45 most liquid stocks" is now stated as a clue, not a measurement.
+  "The large caps" is now "the LQ45".
+- "It was too low" for a four to twelve week range judged after seven weeks is now "so far".
+- "Fourth worst" in section 05 now says "so far". The fact checker notes that a 1.02% rise from 30
+  November makes 2026 the fifth worst. Recheck at year end.
+- The banner, the method standfirst, the opener and the footer now say data were frozen on 7 and 8
+  December, and that the scorecard comes from the weekly editions.
+- The deck and the note on the CAPE section said a model is used only if it beats a simple rule,
+  while the CAPE fit lost to the mean after 2000. They now say a model sets a forecast only if it
+  beats a simple rule, and the CAPE paragraph says it is a warning, not a forecast.
+
+Stale but correct at the freeze, held for the refreeze in section 11: the NY Fed November reading,
+the S&P 500 and yields after 3 December, and the December STEO.
+
+Not verified by either reader: Shiller CAPE 38.33 (needs the ie_data.xls download), IHSG closes for
+24 to 26 November and 1 to 4 December (IDX returned HTTP 429 to both readers), LQ45 and IDX30 end of
+2016 closes, the count of 81 removals (sourced to the weekly edition's IDX notice only).

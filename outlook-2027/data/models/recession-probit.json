@@ -56,7 +56,16 @@
   "falseAlarmSpan": [
    "2023-01",
    "2024-08"
-  ]
+  ],
+  "falseAlarmTargetSpan": [
+   "2024-01",
+   "2025-08"
+  ],
+  "highest": {
+   "readingMonth": "2023-05",
+   "targetMonth": "2024-05",
+   "probability": 0.7131967719087398
+  }
  },
  "current": {
   "spreadMonth": "2026-10",

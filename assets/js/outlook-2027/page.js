@@ -108,10 +108,10 @@
     const p = m['recession-probit'].current, b = m['sp-bootstrap'].forecastNext12m.unconditional;
     const v = m['var-transmission'].main.passThrough12m, o = m['oil-forecast-test'].results.brent.byHorizon['12'];
     const figs = [
-      [pct(p.probability, 1), `Chance of a US recession by ${monthName(p.targetMonth)} from the yield curve. The New York Fed's own model says ${pct(p.nyfedPublishedForTarget, 1)}.`],
+      [pct(p.probability, 1), `Chance the US is in recession in ${monthName(p.targetMonth)}, from the yield curve. The New York Fed's own model gave ${pct(p.nyfedPublishedForTarget, 1)}.`],
       [pct(b.probLoss, 1), 'Chance the S&P 500 is lower in twelve months, drawn from its own history.'],
       [num(v.ihsg, 2), 'Typical IHSG move for each 1% move in the Nasdaq over a year, in the same direction.'],
-      [num(o.rmsePctEIA, 1) + '%', 'Typical error of an EIA Brent forecast one year out. Assuming no change did as well.'],
+      [num(o.rmsePctEIA / 100, 3), 'Root mean square log error of an EIA Brent forecast one year out. Assuming no change scored about the same.'],
     ];
     container.replaceChildren(...figs.map(([n, t]) => { const d = document.createElement('div'); d.className = 'o-fig'; d.innerHTML = `<strong>${n}</strong><span>${t}</span>`; return d; }));
   }
@@ -290,7 +290,7 @@
     const o = model.outOfSample;
     table(q('[data-table="probit"]'), ['Recession began', 'Highest probability in the year before', 'Probability a year before'],
       o.recessions.map((r) => [monthName(r.firstRecessionMonth), pct(r.maxProbIn12mBeforeOrigin, 1), pct(r.probAtOrigin, 1)]),
-      `Out of sample ${monthName(o.start)} to ${monthName(o.end)}. Brier score ${num(o.brierModel, 4)} against ${num(o.brierBaseRate, 4)} for the base rate. ${o.falseAlarmMonthsAbove50pct} months above even odds with no recession, ${monthName(o.falseAlarmSpan[0])} to ${monthName(o.falseAlarmSpan[1])}.`);
+      `Out of sample ${monthName(o.start)} to ${monthName(o.end)}. Brier score ${num(o.brierModel, 4)} against ${num(o.brierBaseRate, 4)} for the base rate. ${o.falseAlarmMonthsAbove50pct} months above even odds with no recession, between ${monthName(o.falseAlarmTargetSpan[0])} and ${monthName(o.falseAlarmTargetSpan[1])}, from readings taken ${monthName(o.falseAlarmSpan[0])} to ${monthName(o.falseAlarmSpan[1])}.`);
   }
 
   /* ---------- GARCH test table ---------- */

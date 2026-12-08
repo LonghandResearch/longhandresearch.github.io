@@ -6,7 +6,13 @@ Inputs, all frozen in the repo:
 - outlook-2027/data/series-2026-12-07.json, bi.ihsg: BI SEKI month-end IHSG, for the 2024 year end and
   as a check on the book.
 - outlook-2027/data/idx-factsheets-2026-10.json: monthly price returns from the IDX fact sheets, with
-  November 2026 from the weekly closes.
+  November 2026 from the weekly closes, and the closes for December 2025 and September to November 2026.
+- outlook-2027/data/idx-yearly-statistics-2024-2025.json: IDX's own calendar returns for 2024 and 2025,
+  printed to two decimals in its yearly statistics books.
+
+Precision: compounding two-decimal monthly returns drifts in the second decimal (the IHSG's compounded
+path ends 2025 0.01% above the true close ratio). So every return that has a close or a printed IDX
+figure at both ends is taken from those, and only the rest is compounded.
 
 Parts
 1. Calendar-year IHSG price returns, 1988 to 2025, and 2026 to the end of November. Checks: the book's
@@ -15,8 +21,10 @@ Parts
    Whether a bad year tells you anything about the next one is measured with Spearman's rank
    correlation between each year's return and the next year's. No threshold for a "bad" year is
    chosen: the page names the years that fell further than 2026 has so far.
-2. IHSG, LQ45 and IDX30 from January 2017: monthly returns compounded into paths, with the peak, the
-   fall to October 2026 and November's rebound. The compounded IHSG path is checked against the closes.
+2. IHSG, LQ45 and IDX30 from January 2017: monthly returns compounded into paths to December 2025, then
+   the 2026 months that have closes set from the closes. The IHSG's figures since 2016 come from its
+   closes. The LQ45 and IDX30 have no end of 2016 close in the inputs, so their figures since 2016 carry
+   the compounding drift and the page rounds them to one decimal.
 3. Sector calendar returns 2019 to 2025 and 2026 to November. IDX launched the IDX-IC sector indices on
    25 January 2021 with a base date of 13 July 2018, so every sector month before February 2021 is
    IDX's own back calculation. The model file says so and the tests are repeated from February 2021.
@@ -43,6 +51,7 @@ import outlook2027_lib as L
 
 BOOK = L.ROOT / 'outlook-2027' / 'data' / 'idx-yearend-1987-2023.json'
 FS = L.ROOT / 'outlook-2027' / 'data' / 'idx-factsheets-2026-10.json'
+YS = L.ROOT / 'outlook-2027' / 'data' / 'idx-yearly-statistics-2024-2025.json'
 SECTORS = [('idxenergy', 'Energy'), ('idxbasic', 'Basic materials'), ('idxindust', 'Industrials'),
            ('idxnoncyc', 'Consumer non-cyclicals'), ('idxcyclic', 'Consumer cyclicals'), ('idxhealth', 'Healthcare'),
            ('idxfinance', 'Financials'), ('idxpropert', 'Property and real estate'), ('idxtechno', 'Technology'),
@@ -117,6 +126,8 @@ def summarise(df, lags_fn):
 def main():
     book = json.loads(BOOK.read_text(encoding='utf-8'))
     fs = json.loads(FS.read_text(encoding='utf-8'))
+    ys = json.loads(YS.read_text(encoding='utf-8'))
+    printed = {int(y): {k.lower(): r['oneYearPct'] for k, r in v['indices'].items()} for y, v in ys['years'].items()}
     seki = L.series('bi.ihsg')
     problems = []
 
@@ -138,10 +149,14 @@ def main():
     fs_checked = []
     for y in range(2017, 2026):
         if str(y) in jci_row or y in jci_row:
-            printed = jci_row.get(str(y), jci_row.get(y))
+            sheet = jci_row.get(str(y), jci_row.get(y))
             fs_checked.append(y)
-            if abs(rets[y] - printed) > 0.1:
-                problems.append(f'{y}: computed {rets[y]:.2f} vs fact sheet {printed}')
+            if abs(rets[y] - sheet) > 0.1:
+                problems.append(f'{y}: computed {rets[y]:.2f} vs fact sheet {sheet}')
+    # The year ends against IDX's printed calendar returns for 2024 and 2025
+    for y in (2024, 2025):
+        if abs(rets[y] - printed[y]['composite']) > 0.005:
+            problems.append(f'{y}: close to close {rets[y]:.3f} vs IDX yearly statistics {printed[y]["composite"]}')
     nov_close = comp['closes']['2026-11']
     ytd = (nov_close / ye[2025] - 1) * 100
     ranked = sorted(list(rets.items()) + [(2026, ytd)], key=lambda kv: kv[1])
@@ -157,8 +172,20 @@ def main():
     paths = (1 + H).cumprod() * 100
     base = pd.DataFrame([[100.0] * 3], columns=H.columns, index=pd.PeriodIndex(['2016-12'], freq='M'))
     paths = pd.concat([base, paths])
+    # 2026 months with closes: set from the closes over the December 2025 close
+    for c in H.columns:
+        closes = fs['indices'][c]['closes']
+        for m in ('2026-09', '2026-10', '2026-11'):
+            paths.loc[pd.Period(m, 'M'), c] = paths.loc[pd.Period('2025-12', 'M'), c] * closes[m] / closes['2025-12']
+        # Compounded 2025 against IDX's printed 2025 return, a check on the sheets
+        comp25 = (paths.loc[pd.Period('2025-12', 'M'), c] / paths.loc[pd.Period('2024-12', 'M'), c] - 1) * 100
+        if abs(comp25 - printed[2025][c]) > 0.1:
+            problems.append(f'{c} 2025: compounded {comp25:.2f} vs IDX {printed[2025][c]}')
+    # The IHSG has true closes at both ends, so its path is scaled to them: December 2016 from the book
+    paths['composite'] = paths['composite'] * (ye[2025] / ye[2016] * 100) / paths.loc[pd.Period('2025-12', 'M'), 'composite']
+    paths.loc[pd.Period('2016-12', 'M'), 'composite'] = 100.0
     # The compounded IHSG path against the closes: December 2016 from the book, the rest from the sheets
-    implied_oct = ye[2016] * paths.loc['2026-10', 'composite'] / 100
+    implied_oct = ye[2016] * float(np.prod(1 + H['composite'].loc[:'2026-10']))
     if abs(implied_oct / comp['closes']['2026-10'] - 1) > 0.002:
         problems.append(f"IHSG path implies {implied_oct:.2f} for October 2026, close {comp['closes']['2026-10']}")
     big = {}
@@ -180,8 +207,14 @@ def main():
     for c, _ in SECTORS:
         row = {}
         for y in range(2019, 2027):
-            part = R[c][R.index.year == y]
-            row[str(y)] = round(float(((1 + part).prod() - 1) * 100), 2)
+            if y in printed:
+                row[str(y)] = printed[y][c]
+            elif y == 2026:
+                cl = fs['indices'][c]['closes']
+                row[str(y)] = round((cl['2026-11'] / cl['2025-12'] - 1) * 100, 2)
+            else:
+                part = R[c][R.index.year == y]
+                row[str(y)] = round(float(((1 + part).prod() - 1) * 100), 2)
         cal[c] = row
         # The sheets print their own calendar row: compare 2019 to 2025
         own = fs['indices'][c]['calendarReturnPct'][c.upper()]
@@ -211,6 +244,7 @@ def main():
         'inputs': {
             'yearEnds': {'file': 'outlook-2027/data/idx-yearend-1987-2023.json', 'sha256': sha(BOOK), 'from': book['source']},
             'factSheets': {'file': 'outlook-2027/data/idx-factsheets-2026-10.json', 'sha256': sha(FS)},
+            'yearlyStatistics': {'file': 'outlook-2027/data/idx-yearly-statistics-2024-2025.json', 'sha256': sha(YS)},
             'seki': L.meta('bi.ihsg'),
         },
         'checks': {
@@ -234,6 +268,7 @@ def main():
                                for m, r in paths.iterrows()],
             'columns': ['month', 'IHSG', 'LQ45', 'IDX30'],
             'summary': big,
+            'note': 'Compounded monthly returns to December 2025, then September to November 2026 from the closes. The IHSG path is scaled to its true year end closes. The LQ45 and IDX30 have no end of 2016 close here, so their figures since 2016 can be off by a few hundredths of a point.',
         },
         'sectors': {
             'names': names,
@@ -241,6 +276,7 @@ def main():
             'calendarPct': cal, 'ihsgCalendarPct': ihsg_cal,
             'columns': [str(y) for y in range(2019, 2026)] + ['2026'],
             'note2026': 'January to November 2026.',
+            'calendarSource': '2024 and 2025 are the calendar returns IDX prints in its yearly statistics. 2026 is the 30 November close over the December 2025 close. 2019 to 2023 compound the monthly returns on the fact sheets.',
             'rank2025Against2026': {'spearmanRho': round(float(rho_s), 3), 'p': round(float(p_s), 3), 'n': len(r25),
                                     'note': 'One cross section of eleven sectors. A description of 2026, not a tested rule.'},
         },
