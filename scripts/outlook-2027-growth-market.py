@@ -58,9 +58,10 @@ def main():
         'pairs': [[k, round(g[k], 3), r[k]] for k in years],
         'sameYear': {
             'n': len(years), 'years': [years[0], years[-1]],
-            'spearmanRho': round(float(rho), 3), 'spearmanP': round(float(p), 3),
-            'pearsonR': round(float(pr), 3), 'pearsonP': round(float(pp), 3),
-            'pearsonWithout1988And1998': {'r': round(float(pr2), 3), 'p': round(float(pp2), 3), 'n': len(keep)},
+            # Four decimals, so the page can round once to two without rounding a rounded value
+            'spearmanRho': round(float(rho), 4), 'spearmanP': round(float(p), 4),
+            'pearsonR': round(float(pr), 4), 'pearsonP': round(float(pp), 4),
+            'pearsonWithout1988And1998': {'r': round(float(pr2), 4), 'p': round(float(pp2), 4), 'n': len(keep)},
         },
         'fastestGrowthYears': [{'year': k, 'gdpPct': round(g[k], 2), 'ihsgPct': r[k]} for k in top],
         'slowestGrowthYears': [{'year': k, 'gdpPct': round(g[k], 2), 'ihsgPct': r[k]} for k in bottom],

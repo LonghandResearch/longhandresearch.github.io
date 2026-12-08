@@ -3,7 +3,7 @@
  "inputs": {
   "gdp": {
    "file": "outlook-2027/data/indonesia-gdp-2026-12-08.json",
-   "sha256": "0cd01e9d69c88d49cde0b8da87004ac99ce87a35a90b86e9dba66674b4c994df"
+   "sha256": "bfdc5de6522f335eff16b07d11c4861bc2ee72f22c5dddccc2efa0b909e62e5e"
   },
   "ihsg": {
    "file": "outlook-2027/data/models/idx-history.json",
@@ -209,13 +209,13 @@
    1988,
    2025
   ],
-  "spearmanRho": 0.115,
-  "spearmanP": 0.493,
-  "pearsonR": 0.064,
-  "pearsonP": 0.704,
+  "spearmanRho": 0.1148,
+  "spearmanP": 0.4926,
+  "pearsonR": 0.0638,
+  "pearsonP": 0.7036,
   "pearsonWithout1988And1998": {
-   "r": -0.037,
-   "p": 0.832,
+   "r": -0.0366,
+   "p": 0.8324,
    "n": 36
   }
  },

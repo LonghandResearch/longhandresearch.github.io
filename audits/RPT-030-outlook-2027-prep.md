@@ -494,7 +494,7 @@ Longhand Office were not used.
 
 Test (`scripts/outlook-2027-growth-market.py`, `models/growth-market.json`): same year real GDP growth
 against the IHSG price return, 1988 to 2025, the perfect foresight comparison Ritter (2005) made across
-countries. n 38. Spearman 0.115 (p 0.49), Pearson 0.064 (p 0.70), Pearson without 1988 and 1998
+countries. n 38. Spearman 0.1148 (p 0.49), Pearson 0.064 (p 0.70), Pearson without 1988 and 1998
 −0.037. 1998: GDP −13.13%, IHSG −0.91%. 1999: GDP 0.79%, IHSG +70.06%. Growth for January to
 September 2026, 5.45%, is above every full year since 2013 (5.56%). Conclusion on the page: the IHSG
 range does not lean on a growth forecast.
@@ -527,6 +527,24 @@ Second pass the same day, after the owner asked for a check:
   2013, which grew 5.56%, faster than 2026. It now says no full year after 2013 grew that fast. "Every
   quarter of 2026" became "each of the three quarters reported so far", since Q4 is not out.
 
-Not checked: World Bank figures for 1961 to 1997 and 2000 to 2010 against BPS. The test uses 1988 to
-2025, so 1988 to 1997 and 2000 to 2010 rest on the World Bank alone. No second reader has reviewed the
-figures; this pass was done by the same agent.
+Third pass, 1988 to 2010, after the owner asked to close the gap:
+
+- BPS expenditure tables at constant prices, PRODUK DOMESTIK BRUTO row, read year by year on
+  bps.go.id: Seri 1983 for 1987 to 1993, Seri 1993 for 1993 to 2000, Seri 2000 quarterly (Jumlah
+  column) for 2000 to 2010. Growth computed within each base year.
+- 21 of 23 years equal the World Bank to two decimals. 1991 and 1992 differ: BPS 6.950 and 6.459, World
+  Bank 6.912 and 6.498. The two cancel, so only the World Bank's 1991 level differs, by 0.04%. The BPS
+  production side table for Seri 1983 is not online, so the cause was not found. The page keeps the
+  World Bank series, which it cites. With the BPS values the rank correlation would be 0.1168 instead of
+  0.1148. Either way it is close to zero and the conclusion does not change.
+- The freeze script now holds every BPS level read here and stops on any new difference, or if the
+  1991 and 1992 differences change.
+
+Mistake found and corrected in this pass: the page said the rank correlation was 0.12. The exact value
+is 0.1148, which is 0.11. The model file stored it rounded to 0.115 and the page rounded that again.
+The model file now keeps four decimals and the page says 0.11 in both places. A probe of every rounded
+claim in the trace found one other value with that shape, the bootstrap loss probability. It is exactly
+0.3425 (1,370 of 4,000 simulations), so 34.3% on the page is correct.
+
+Not checked: World Bank figures for 1961 to 1987, which the test does not use. No second reader has
+reviewed the figures. All three passes were done by the same agent.

@@ -349,18 +349,91 @@
     "2025": 5.11
    }
   },
-  "worldBankAgainstBps1993Levels": {
-   "url": "https://www.bps.go.id/id/statistics-table/2/MTYzMiMy/-seri-1993--2--pdb-atas-dasar-harga-konstan-menurut-pengeluaran.html",
-   "levels": {
-    "1997": 433245.9,
-    "1998": 376374.9,
-    "1999": 379352.5
-   },
+  "worldBankAgainstBpsLevels": {
+   "years": "1988 to 2010",
+   "result": "equal to two decimals in every year except 1991 and 1992",
+   "tables": [
+    {
+     "base": 1983,
+     "url": "https://www.bps.go.id/id/statistics-table/2/MTYzMCMy/-seri-1983-pdb-atas-dasar-harga-konstan-menurut-pengeluaran.html",
+     "levels": {
+      "1987": 94517.9,
+      "1988": 99981.4,
+      "1989": 107436.6,
+      "1990": 115217.3,
+      "1991": 123225.2,
+      "1992": 131184.8,
+      "1993": 139707.1
+     }
+    },
+    {
+     "base": 1993,
+     "url": "https://www.bps.go.id/id/statistics-table/2/MTYzMiMy/-seri-1993--2--pdb-atas-dasar-harga-konstan-menurut-pengeluaran.html",
+     "levels": {
+      "1993": 329775.8,
+      "1994": 354640.8,
+      "1995": 383792.3,
+      "1996": 413797.9,
+      "1997": 433245.9,
+      "1998": 376374.9,
+      "1999": 379352.5,
+      "2000": 398016.9
+     }
+    },
+    {
+     "base": 2000,
+     "url": "https://www.bps.go.id/id/statistics-table/2/MTYzNCMy/-seri-2000--2--pdb-triwulanan-atas-dasar-harga-konstan-menurut-pengeluaran.html",
+     "levels": {
+      "2000": 1389769.9,
+      "2001": 1440405.7,
+      "2002": 1505216.4,
+      "2003": 1577171.3,
+      "2004": 1656516.8,
+      "2005": 1750815.2,
+      "2006": 1847126.7,
+      "2007": 1964327.3,
+      "2008": 2082456.1,
+      "2009": 2178850.4,
+      "2010": 2314458.8
+     }
+    }
+   ],
    "growthPct": {
+    "1988": 5.78,
+    "1989": 7.457,
+    "1990": 7.242,
+    "1991": 6.95,
+    "1992": 6.459,
+    "1993": 6.496,
+    "1994": 7.54,
+    "1995": 8.22,
+    "1996": 7.818,
+    "1997": 4.7,
     "1998": -13.127,
-    "1999": 0.791
+    "1999": 0.791,
+    "2000": 4.92,
+    "2001": 3.643,
+    "2002": 4.499,
+    "2003": 4.78,
+    "2004": 5.031,
+    "2005": 5.693,
+    "2006": 5.501,
+    "2007": 6.345,
+    "2008": 6.014,
+    "2009": 4.629,
+    "2010": 6.224
+   },
+   "knownDifferences": {
+    "1991": {
+     "bps": 6.95,
+     "worldBank": 6.912
+    },
+    "1992": {
+     "bps": 6.459,
+     "worldBank": 6.498
+    }
    }
   },
-  "notChecked": "World Bank figures for 1961 to 1997 and 2000 to 2010 were not compared with BPS."
+  "notChecked": "World Bank figures for 1961 to 1987 were not compared with BPS. They are not used in the test."
  }
 }

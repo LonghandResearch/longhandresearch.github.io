@@ -37,12 +37,21 @@ const BPS = {
     url: 'https://www.bps.go.id/id/statistics-table/2/MTA0IzI=/laju-pertumbuhan-pdb-seri-2010.html',
     values: { 2011: 6.17, 2012: 6.03, 2013: 5.56, 2014: 5.01, 2015: 4.88, 2016: 5.03, 2017: 5.07, 2018: 5.17, 2019: 5.02, 2020: -2.07, 2021: 3.70, 2022: 5.31, 2023: 5.05, 2024: 5.03, 2025: 5.11 },
   },
-  // BPS table "[Seri 1993] 2. PDB Atas Dasar Harga Konstan Menurut Pengeluaran", PRODUK DOMESTIK BRUTO, billion rupiah
-  // at 1993 prices, read on 8 December 2026. Growth for 1998 and 1999 is computed from these levels.
-  series1993Levels: {
-    url: 'https://www.bps.go.id/id/statistics-table/2/MTYzMiMy/-seri-1993--2--pdb-atas-dasar-harga-konstan-menurut-pengeluaran.html',
-    values: { 1997: 433245.9, 1998: 376374.9, 1999: 379352.5 },
-  },
+  // Older BPS base years, PRODUK DOMESTIK BRUTO at constant prices, billion rupiah, read on 8 December 2026
+  // (tables last updated 15 July 2020). Growth is computed from these levels, each year within its own base.
+  levels: [
+    { base: 1983, url: 'https://www.bps.go.id/id/statistics-table/2/MTYzMCMy/-seri-1983-pdb-atas-dasar-harga-konstan-menurut-pengeluaran.html',
+      values: { 1987: 94517.9, 1988: 99981.4, 1989: 107436.6, 1990: 115217.3, 1991: 123225.2, 1992: 131184.8, 1993: 139707.1 } },
+    { base: 1993, url: 'https://www.bps.go.id/id/statistics-table/2/MTYzMiMy/-seri-1993--2--pdb-atas-dasar-harga-konstan-menurut-pengeluaran.html',
+      values: { 1993: 329775.8, 1994: 354640.8, 1995: 383792.3, 1996: 413797.9, 1997: 433245.9, 1998: 376374.9, 1999: 379352.5, 2000: 398016.9 } },
+    // Quarterly table, the Jumlah (full year) column
+    { base: 2000, url: 'https://www.bps.go.id/id/statistics-table/2/MTYzNCMy/-seri-2000--2--pdb-triwulanan-atas-dasar-harga-konstan-menurut-pengeluaran.html',
+      values: { 2000: 1389769.9, 2001: 1440405.7, 2002: 1505216.4, 2003: 1577171.3, 2004: 1656516.8, 2005: 1750815.2, 2006: 1847126.7, 2007: 1964327.3, 2008: 2082456.1, 2009: 2178850.4, 2010: 2314458.8 } },
+  ],
+  // The World Bank differs from the BPS expenditure table in these two years only. The two differences cancel
+  // (1990 to 1992 compounds to the same level), so the World Bank's 1991 level sits 0.04% below the table's.
+  // The run stops if either difference changes or a new one appears.
+  knownDifferences: { 1991: { bps: 6.950, worldBank: 6.912 }, 1992: { bps: 6.459, worldBank: 6.498 } },
   // The Q3 release also prints growth for January to September on the same months of 2025
   cumulativeToQ3: { value: 5.45, released: '2026-11-05', note: 'c-to-c, from the Q3 2026 release abstract' },
 };
@@ -69,11 +78,18 @@ for (const [y, v] of Object.entries(BPS.series2010.values)) {
   const w = annual.find((a) => a.year === Number(y));
   if (!w || Math.abs(w.value - v) > 0.005) problems.push(`WDI ${y} ${w && w.value} vs BPS series 2010 ${v}`);
 }
-const lv = BPS.series1993Levels.values;
-const growth1993 = { 1998: (lv[1998] / lv[1997] - 1) * 100, 1999: (lv[1999] / lv[1998] - 1) * 100 };
-for (const [y, v] of Object.entries(growth1993)) {
+const levelGrowth = {};
+for (const t of BPS.levels) {
+  const ys = Object.keys(t.values).map(Number).sort((a, b) => a - b);
+  for (const y of ys.slice(1)) levelGrowth[y] = { base: t.base, pct: (t.values[y] / t.values[y - 1] - 1) * 100 };
+}
+for (const [y, g] of Object.entries(levelGrowth)) {
   const w = annual.find((a) => a.year === Number(y));
-  if (!w || Math.abs(w.value - v) > 0.005) problems.push(`WDI ${y} ${w && w.value} vs BPS 1993 levels ${v.toFixed(3)}`);
+  const known = BPS.knownDifferences[y];
+  if (!w) { problems.push(`WDI has no ${y}`); continue; }
+  if (known) {
+    if (Math.abs(g.pct - known.bps) > 0.0005 || Math.abs(w.value - known.worldBank) > 0.0005) problems.push(`known difference for ${y} changed: BPS ${g.pct.toFixed(3)}, WDI ${w.value}`);
+  } else if (Math.abs(w.value - g.pct) > 0.005) problems.push(`WDI ${y} ${w.value} vs BPS ${g.base} levels ${g.pct.toFixed(3)}`);
 }
 if (annual[0].year !== 1961 || annual[annual.length - 1].year !== 2025 || annual.length !== 65) problems.push('WDI coverage changed');
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
@@ -100,9 +116,15 @@ const out = {
     worldBankAgainstBps: BPS.annual.map((b) => ({ ...b, worldBank: Number(annual.find((a) => a.year === b.year).value.toFixed(3)) })),
     longhandOfficeQuarterlyAgainstBps: 'All three quarters equal the BPS release pages.',
     worldBankAgainstBpsSeries2010: { url: BPS.series2010.url, years: '2011 to 2025', result: 'every year equal to two decimals', bps: BPS.series2010.values },
-    worldBankAgainstBps1993Levels: { url: BPS.series1993Levels.url, levels: lv, growthPct: { 1998: Number(growth1993[1998].toFixed(3)), 1999: Number(growth1993[1999].toFixed(3)) } },
-    notChecked: 'World Bank figures for 1961 to 1997 and 2000 to 2010 were not compared with BPS.',
+    worldBankAgainstBpsLevels: {
+      years: '1988 to 2010',
+      result: 'equal to two decimals in every year except 1991 and 1992',
+      tables: BPS.levels.map((t) => ({ base: t.base, url: t.url, levels: t.values })),
+      growthPct: Object.fromEntries(Object.entries(levelGrowth).map(([y, g]) => [y, Number(g.pct.toFixed(3))])),
+      knownDifferences: BPS.knownDifferences,
+    },
+    notChecked: 'World Bank figures for 1961 to 1987 were not compared with BPS. They are not used in the test.',
   },
 };
 writeFileSync(new URL('../outlook-2027/data/indonesia-gdp-2026-12-08.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
-console.log(`froze ${annual.length} annual rows (${annual[0].year} to ${annual[annual.length - 1].year}) and ${BPS.quarterly.length} quarters; WDI matches BPS for 1998, 1999 and 2011 to 2025, and the quarters match BPS`);
+console.log(`froze ${annual.length} annual rows (${annual[0].year} to ${annual[annual.length - 1].year}) and ${BPS.quarterly.length} quarters; WDI matches BPS for 1988 to 2025 except the two known differences in 1991 and 1992, and the quarters match BPS`);
