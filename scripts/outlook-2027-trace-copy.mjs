@@ -444,6 +444,7 @@ claim(fix((fact('insg.usage.2027') / fact('insg.usage.2026') - 1) * 100, 1) + '%
 if (!(nb.years['2027'] > nb.years['2026'] && cb.years['2027'] > cb.years['2026'])) throw new Error('"bigger surplus in 2027" no longer holds');
 claim(fix(cb.years['2026'] * 1000, 0), 'ICSG 2026 surplus');
 claim(fix(cb.aprilBalance2026 * 1000, 0), 'ICSG April 2026 surplus');
+claim(fix(-cb.oct2025Balance2026 * 1000, 0), 'ICSG October 2025 deficit for 2026, Reuters');
 claim(fix(cb.years['2027'] * 1000, 0), 'ICSG 2027 surplus');
 claim(fix(fact('icsg.refined.growth2027'), 1) + '%', 'ICSG refined growth 2027');
 claim(fix(fact('icsg.usage.growth2027'), 1) + '%', 'ICSG usage growth 2027');
@@ -513,6 +514,33 @@ claim(fix(cfn('coalAustralia').p90, 1), 'coal 2027 high');
   const msci = road.stops.find((s) => s.id === 'msci');
   if (!msci.quote.includes('by the end of June 2027') || !msci.source.includes('15 October 2026')) throw new Error('MSCI date');
   if (!html0.includes('MSCI says it will decide by the end of June 2027')) throw new Error('MSCI sentence changed');
+}
+
+// Adoption (btos-ai-2026-12-09.json, built by outlook-2027-freeze-btos.mjs). Firms are compared only within one
+// wording of the Census question. Adults from the frozen St. Louis Fed survey series.
+{
+  const bt = read('outlook-2027/data/btos-ai-2026-12-09.json');
+  const seg = (k) => bt.firms.segments.find((s) => s.key === k);
+  const goods = seg('goods'), fn = seg('functions'), si = seg('si');
+  if (goods.from !== '2023-09-11' || !goods.to.startsWith('2025-10') || fn.to.slice(0, 7) !== '2026-10' || si.from !== '2026-10-19') throw new Error('BTOS wording dates');
+  claim(fix(goods.first, 1) + '%', 'BTOS first wording, September 2023');
+  claim(fix(goods.last, 1) + '%', 'BTOS first wording, end of September 2025');
+  claim(fix(fn.first, 1) + '%', 'BTOS second wording, late November 2025');
+  claim(fix(fn.last, 1) + '%', 'BTOS second wording, early October 2026');
+  if (!bt.firms.periods.find((u) => u.wording === 'functions').start.startsWith('2025-11')) throw new Error('"late November 2025"');
+  claim(fix(bt.firms.latest.pct, 1) + '%', 'BTOS newest wording, second half of November 2026');
+  claim(fix(bt.firms.latest.nextSixMonthsPct, 1) + '%', 'BTOS expect to use AI in the next six months');
+  if (bt.firms.latest.start !== '2026-11-16') throw new Error('"second half of November"');
+  { const d = fn.last - fn.first; if (!(d > 6.5 && d < 7.5)) throw new Error('"about seven points in a year"'); }
+  if (!(bt.firms.latest.pct >= 22.5 && bt.firms.latest.pct < 27.5)) throw new Error('"one firm in four"');
+  const al = bt.people.all, wk = bt.people.work;
+  if (al[0][0] !== '2024-07' || al[al.length - 1][0] !== '2026-07' || wk[wk.length - 2][0] !== '2026-04') throw new Error('RPS months');
+  claim(fix(al[al.length - 1][1], 1) + '%', 'RPS adults July 2026');
+  claim(fix(al[0][1], 1) + '%', 'RPS adults July 2024');
+  claim(fix(wk[wk.length - 1][1], 1) + '%', 'RPS work July 2026');
+  claim(fix(wk[wk.length - 2][1], 1) + '%', 'RPS work April 2026');
+  if (!(al[al.length - 1][1] >= 55 && al[al.length - 1][1] < 65)) throw new Error('"six adults in ten"');
+  if (bt.tally.length !== 2) throw new Error('picture panels'); claim('100', 'Out of every 100, the grid size');
 }
 
 // ---------- page text ----------

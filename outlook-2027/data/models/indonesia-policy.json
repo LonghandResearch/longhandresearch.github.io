@@ -11,7 +11,7 @@
   },
   "facts": {
    "file": "outlook-2027/data/facts-2026-12-07.json",
-   "sha256": "38875a579fb821a528d72027ffee157eb306c501462b65804c551232f669c64b"
+   "sha256": "dba87f8745130c5c06c762005383b68b3a8fc9d2701825956dbc063ed61d689d"
   },
   "garch": {
    "file": "outlook-2027/data/models/garch-ranges.json",

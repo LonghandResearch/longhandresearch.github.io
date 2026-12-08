@@ -134,6 +134,13 @@
    "published": "2026-01-09",
    "retrieved": "2026-12-08",
    "note": "The last OJK release found that prints the total of losses reported to the IASC. The 2026 monthly releases (May, August, September, October) and the 3 December release do not."
+  },
+  "reuters-icsg-2025-10-27": {
+   "title": "Reuters, Column: Copper Study Group highlights impact of mine supply hits (Andy Home), as republished by MINING.COM",
+   "url": "https://www.mining.com/web/column-copper-study-group-highlights-impact-of-mine-supply-hits/",
+   "published": "2025-10-27",
+   "retrieved": "2026-12-09",
+   "note": "A single reputable outlet, named on the page. ICSG's own October 2025 release could not be opened because icsg.org refused connections."
   }
  },
  "facts": [
@@ -1166,6 +1173,24 @@
    "unit": "tonnes surplus",
    "statement": "Refined copper surplus, up from 96,000t in April. China demand is apparent, ignoring unreported stocks.",
    "check": "surplus of about 104,000 tonnes for 2026"
+  },
+  {
+   "key": "icsg.balance.2026.april",
+   "source": "icsg-oct-2026",
+   "period": "2026, as forecast in April 2026",
+   "value": 96000,
+   "unit": "tonnes surplus",
+   "statement": "ICSG's April 2026 forecast of the 2026 refined copper balance, as its October release restates it.",
+   "check": "slightly higher than the 96,000 tonnes anticipated at the Group’s April 2026 forecast"
+  },
+  {
+   "key": "icsg.balance.2026.oct2025",
+   "source": "reuters-icsg-2025-10-27",
+   "period": "2026, as forecast in October 2025",
+   "value": -150000,
+   "unit": "tonnes, minus means deficit",
+   "statement": "ICSG's October 2025 forecast of the 2026 refined copper balance, as Reuters reported it.",
+   "check": "metal production is projected to fall short by 150,000 metric tons"
   },
   {
    "key": "icsg.balance.2027",

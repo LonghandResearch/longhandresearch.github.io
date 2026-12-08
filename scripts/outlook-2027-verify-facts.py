@@ -28,6 +28,7 @@ FILES = {
     'wgc-gdt-q3-2026': 'wgc_gdt_q3_2026.pdf',
     'ojk-iasc-2026-12-03': 'ojk_antiscam_intl.html',
     'icsg-oct-2026': 'icsg_forecast_2026-10-14.pdf',
+    'reuters-icsg-2025-10-27': 'reuters_icsg_2025-10-27.txt',
     'bssn-2026-10-13': 'bssn_susec_2026-10-13.html',
     'bssn-2026-10-14': 'bssn_i40_2026-10-14.html',
     'ojk-rdkb-okt-2026': 'ojk_rdkb_okt2026.pdf',

@@ -205,9 +205,55 @@
     }
   }
 
+  // Out of every 100 (section 08). Each panel is a ten by ten grid of crayon dots. Solid dots are the earlier
+  // reading, hatched dots what was added since, open circles the rest. Counts are the survey shares rounded.
+  function drawTally(container, t) {
+    const small = container.clientWidth < 640;
+    container.innerHTML = '';
+    const id = 'ct' + Math.random().toString(36).slice(2, 7);
+    const panels = t.tally;
+    const PW = 600, PH = 720;
+    const W = small ? PW : PW * panels.length, H = small ? PH * panels.length : PH;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.label }, container);
+    defs(svg, id);
+    const d = svg.querySelector('defs');
+    const lab = (x, y, txt, anchor, size, cls) => {
+      const n = el('text', { x, y, 'text-anchor': anchor || 'start', style: `font-size:${size}px`, class: cls || 'cm-label' }, svg);
+      n.textContent = txt;
+      return n;
+    };
+    panels.forEach((p, k) => {
+      const ox = small ? 0 : k * PW, oy = small ? k * PH : 0;
+      const pat = el('pattern', { id: `${id}-h${k}`, patternUnits: 'userSpaceOnUse', width: 7, height: 7, patternTransform: 'rotate(-35)' }, d);
+      el('line', { x1: 0, y1: 3.5, x2: 7, y2: 3.5, stroke: p.colour, 'stroke-width': 3.2, 'stroke-linecap': 'round' }, pat);
+      const now = Math.round(p.now), then = p.then == null ? 0 : Math.round(p.then);
+      lab(ox + 100, oy + 70, `${now} in 100`, 'start', 58);
+      p.title.forEach((line, i) => lab(ox + 100, oy + 112 + i * 34, line, 'start', 30, 'cm-label cm-small'));
+      const gx = ox + 100, gy = oy + 112 + p.title.length * 34 + 10, S = 40;
+      for (let i = 0; i < 100; i++) {
+        const cx = gx + (i % 10) * S + S / 2, cy = gy + Math.floor(i / 10) * S + S / 2;
+        if (i < then) el('circle', { cx, cy, r: 15, fill: p.colour, filter: `url(#${id}-grain)` }, svg);
+        else if (i < now) el('circle', { cx, cy, r: 15, fill: `url(#${id}-h${k})`, filter: `url(#${id}-grain)` }, svg);
+        el('circle', { cx, cy, r: 15.5, fill: 'none', stroke: i < now ? 'var(--o-ink)' : 'var(--o-ink-3)', 'stroke-width': i < now ? 2 : 1.4, opacity: i < now ? 0.9 : 0.55, filter: `url(#${id}-line)` }, svg);
+      }
+      // key under the grid
+      const ky = gy + 10 * S + 44;
+      if (p.then != null) {
+        el('circle', { cx: gx + 14, cy: ky - 10, r: 12, fill: p.colour, filter: `url(#${id}-grain)` }, svg);
+        lab(gx + 36, ky, `${p.thenLabel}: ${then}`, 'start', 28, 'cm-label cm-small');
+        el('circle', { cx: gx + 14, cy: ky + 30, r: 12, fill: `url(#${id}-h${k})`, stroke: 'var(--o-ink)', 'stroke-width': 1.6, filter: `url(#${id}-grain)` }, svg);
+        lab(gx + 36, ky + 40, `${p.nowLabel}: ${now}`, 'start', 28, 'cm-label cm-small');
+      } else {
+        el('circle', { cx: gx + 14, cy: ky - 10, r: 12, fill: `url(#${id}-h${k})`, stroke: 'var(--o-ink)', 'stroke-width': 1.6, filter: `url(#${id}-grain)` }, svg);
+        lab(gx + 36, ky, `${p.nowLabel}: ${now}`, 'start', 28, 'cm-label cm-small');
+      }
+    });
+  }
+
   function start() {
     document.querySelectorAll('[data-crayon-map]').forEach((c) => load(c, c.dataset.crayonMap, draw));
     document.querySelectorAll('[data-crayon-road]').forEach((c) => load(c, c.dataset.crayonRoad, drawRoad));
+    document.querySelectorAll('[data-crayon-tally]').forEach((c) => load(c, c.dataset.crayonTally, drawTally));
   }
   function load(container, file, paint) {
     fetch(file, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('map ' + r.status); return r.json(); }).then((m) => {

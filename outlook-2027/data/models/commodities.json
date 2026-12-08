@@ -7,7 +7,7 @@
   },
   "facts": {
    "file": "outlook-2027/data/facts-2026-12-07.json",
-   "sha256": "38875a579fb821a528d72027ffee157eb306c501462b65804c551232f669c64b"
+   "sha256": "dba87f8745130c5c06c762005383b68b3a8fc9d2701825956dbc063ed61d689d"
   }
  },
  "method": "Monthly averages from the World Bank Pink Sheet, January 2021 to November 2026. Change on a year compares November 2026 with November 2025. Peaks and lows are monthly averages within 2026. The Australian coal price is a benchmark for seaborne thermal coal, not the price of Indonesian coal.",
@@ -1915,8 +1915,9 @@
     "2027": 368.0
    },
    "forecastFrom": "2026",
-   "aprilBalance2026": 96,
-   "note": "ICSG raised its 2026 surplus from about 96,000 tonnes in April. Chinese usage is apparent usage, which ignores unreported stocks."
+   "aprilBalance2026": 96.0,
+   "oct2025Balance2026": -150.0,
+   "note": "ICSG raised its 2026 surplus from about 96,000 tonnes in April. In October 2025 it had expected a 2026 deficit of 150,000 tonnes, as Reuters reported. Chinese usage is apparent usage, which ignores unreported stocks."
   }
  },
  "gold": {

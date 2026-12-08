@@ -1020,3 +1020,30 @@ The owner approved downloading two Natural Earth 1:50m files on 9 December 2026.
 `scripts/outlook-2027-build-map-us.mjs` now reads both with its own small shapefile reader. It keeps every lake that reaches the crop (69 named lakes, the Great Lakes among them) and the boundary lines whose ADM0_A3 is USA. The lakes sit on the coarser 1:110m country outline, so a shore can be a few map units off the coast line. State lines are clipped to the country outline when drawn. Every site centre was tested and none falls in a lake. Fairwater is about 2 map units from the Lake Michigan shore, which fits Mount Pleasant's distance from the lake. The map footer no longer says the outlines lack lakes and state borders.
 
 Still low resolution: the country outline itself stays at 1:110m.
+
+## 25. Copper context and the April balance (9 December 2026)
+
+Both P3 items from section 22 are done.
+
+- The April 2026 copper balance of 96,000 tonnes is now fact `icsg.balance.2026.april`. Its check is ICSG's own October 2026 sentence, "slightly higher than the 96,000 tonnes anticipated at the Group’s April 2026 forecast", found in the saved PDF. `freeze-commodities.py` reads it from the facts file instead of a typed number.
+- ICSG's October 2025 forecast. icsg.org still refused connections, and the Internet Archive was not used. The figure therefore rests on one reputable outlet, Reuters (Andy Home's column of 27 October 2025, read on its MINING.COM republication on 9 December 2026), and the page names Reuters. The column says ICSG then expected 2026 refined production to "fall short by 150,000 metric tons", against a 209,000 tonne surplus in April 2025. Fact `icsg.balance.2026.oct2025`, value −150,000. The excerpt checked by `verify-facts.py` is saved as `reuters_icsg_2025-10-27.txt` in the raw reports folder.
+- The copper paragraph now says that for the first part of the year in which copper rose 21.2%, ICSG still expected 2026 to run short, and that it turned to a surplus in April. The old sentence read as if the rise had come only under surplus forecasts.
+- The facts file grew to 121 facts. Its new SHA256 is recorded in `commodities.json` and `indonesia-policy.json`. Rerunning both freezes changed nothing else.
+
+## 26. Adoption in section 08 (9 December 2026)
+
+The pending Adoption card is replaced by a crayon picture, "Out of every 100", and three paragraphs.
+
+Firms. `scripts/outlook-2027-freeze-btos.mjs` fetches the Census Bureau's Business Trends and Outlook Survey from its public API (no key, generic User-Agent) and writes `outlook-2027/data/btos-ai-2026-12-09.json`. It keeps the national rows only (no state, sector, metro area or size class) for the 84 two week periods from 11 September 2023 to 29 November 2026, the range of the Census release updated 3 December 2026. BTOS is an experimental data product, and the page says so. Checks on the pull:
+
+- The same 81 national readings were pulled twice, once by Claude in the built-in browser and once by the script in Node. They match on every period.
+- The national rows are the rows with every stratum empty. They carry the smallest standard errors in each period, as a national estimate should. We did not compare them with Census's National.xlsx, which would need a file download.
+- Three periods from 6 October to 16 November 2025 have no data. The script lists them as missing.
+- The question was reworded twice. First wording, "in producing goods or services": 11 September 2023 to 5 October 2025, from 3.7% to 10.0%. Second wording, "in any of its business functions": first data 17 to 30 November 2025 at 17.3%, last 5 to 18 October 2026 at 24.6%. Third wording, from 19 October 2026, calls AI "Super Intelligence or SI (formerly referred to as Artificial Intelligence or AI)" and gives wider examples: 24.2%, 25.0% and 24.6%. The latest period also gives 28.3% expecting to use it in the next six months. The page never joins readings across a change of wording. The picture compares the first and last readings of the second wording.
+- The data rows of one period, 9 to 22 March 2026, print the first wording, while the API's question list for that period gives the second. Its 18.9% fits the second series, so the script takes each period's wording from the question list and records the mismatch.
+
+Adults. St. Louis Fed Real-Time Population Survey, from the series already frozen on 7 December: 44.6% of working-age adults used generative AI in July 2024 and 60.8% in July 2026. Use for work was 45.2% in April and 40.5% in July 2026. FRED gives no error margins for these readings, and the page says one fall is not yet a trend.
+
+Picture. `drawTally` in `crayon-map.js` draws two ten by ten grids. Shares are rounded to whole dots: 17 and 25 firms, 45 and 61 adults. Checked at desktop and phone width and in dark mode, with no clipped labels.
+
+Not done. We did not search for an official Indonesian survey of AI use by firms, so the page makes no claim about Indonesia here.

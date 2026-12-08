@@ -69,8 +69,9 @@ balances = {
                'note': 'The 2024 figure, 116, is printed in the same INSG sentence as the others (facts file check text).'},
     'copper': {'source': 'ICSG, October 2026 forecast', 'unit': 'thousand tonnes, refined copper, + means surplus',
                'years': {'2026': fact['icsg.balance.2026'] / 1000, '2027': fact['icsg.balance.2027'] / 1000},
-               'forecastFrom': '2026', 'aprilBalance2026': 96,
-               'note': 'ICSG raised its 2026 surplus from about 96,000 tonnes in April. Chinese usage is apparent usage, which ignores unreported stocks.'},
+               'forecastFrom': '2026', 'aprilBalance2026': fact['icsg.balance.2026.april'] / 1000,
+               'oct2025Balance2026': fact['icsg.balance.2026.oct2025'] / 1000,
+               'note': 'ICSG raised its 2026 surplus from about 96,000 tonnes in April. In October 2025 it had expected a 2026 deficit of 150,000 tonnes, as Reuters reported. Chinese usage is apparent usage, which ignores unreported stocks.'},
 }
 check = next(f['check'] for f in facts if f['key'] == 'insg.balance.2025')
 if '116kt in 2024' not in check:
