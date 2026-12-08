@@ -12,6 +12,9 @@ Checks:
 - Out of sample from January 1985: re-estimate each month on pairs whose outcome was
   already known (t' + 12 <= t), forecast month t + 12. Score with the Brier score
   against the base rate known at t (the share of recession months so far).
+- Is the Brier edge more than chance? Diebold and Mariano (1995) t statistic on the loss gap
+  (base - y)^2 - (p - y)^2, with a Newey and West (1987) variance over 11 lags for the 12 month horizon.
+  The oil forecast test on the page uses the same rule.
 
 Usage: python scripts/outlook-2027-recession-probit.py
 """
@@ -68,6 +71,24 @@ def main():
                          'probAtOrigin': oos.at[s, 'p']})
     false_alarms = oos[(oos['p'] > 0.5) & (oos['y'] == 0)]
 
+    # Diebold-Mariano on the Brier loss gap, Newey-West variance with H - 1 lags
+    d = ((oos['base'] - oos['y']) ** 2 - (oos['p'] - oos['y']) ** 2).to_numpy()
+    e = d - d.mean()
+    lr = e @ e / len(d)
+    for k in range(1, H):
+        lr += 2 * (1 - k / H) * (e[k:] @ e[:-k]) / len(d)
+    dm_t = d.mean() / np.sqrt(lr / len(d))
+
+    # Highest reading made in the 12 months before each recession began, dated by the month of the reading
+    r_all = rec.dropna()
+    rec_starts = r_all[(r_all == 1) & (r_all.shift(1, fill_value=0) == 0)].index
+    before = []
+    for s0 in rec_starts:
+        if s0 < OOS_START + H:
+            continue
+        win = oos.loc[s0 - 12:s0 - 1, 'p']
+        before.append({'firstRecessionMonth': str(s0), 'readingMonth': str(win.idxmax()), 'probability': float(win.max())})
+
     x_now = spread.dropna()
     t_now = x_now.index[-1]
     p_now = norm.cdf(a + b * x_now.iloc[-1])
@@ -84,7 +105,10 @@ def main():
         'outOfSample': {'start': str(oos.index[0]), 'end': str(oos.index[-1]), 'n': int(len(oos)),
                         'brierModel': brier_model, 'brierBaseRate': brier_base,
                         'brierSkill': 1 - brier_model / brier_base,
+                        'brierLossGapDmT': float(dm_t), 'dmNeweyWestLags': H - 1,
+                        'baseRateAtLastOrigin': float(oos['base'].iloc[-1]),
                         'recessions': episodes,
+                        'highestReadingIn12mBeforeRecession': before,
                         'falseAlarmMonthsAbove50pct': int(len(false_alarms)),
                         # Dated by the month of the spread reading. The chart is dated by the month the reading is about.
                         'falseAlarmSpan': [str(false_alarms.index.min()), str(false_alarms.index.max())] if len(false_alarms) else None,
@@ -106,7 +130,9 @@ def main():
     print('fit', round(a, 3), round(b, 3), 'pseudoR2', round(fit.prsquared, 3))
     print('vs NYFed mean gap', round(gap.mean(), 4), 'corr', round(out['checkAgainstNYFed']['correlation'], 4))
     print('OOS Brier', round(brier_model, 4), 'base', round(brier_base, 4), 'skill', round(1 - brier_model / brier_base, 3))
+    print('DM t', round(dm_t, 3), 'base rate now', round(oos['base'].iloc[-1], 4))
     print('episodes', episodes)
+    print('readings before', before)
     print('false alarms >50%', len(false_alarms), out['outOfSample']['falseAlarmSpan'])
     print('now', out['current'])
     print('wrote', path)

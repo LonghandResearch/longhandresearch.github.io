@@ -110,7 +110,7 @@
     const figs = [
       [pct(p.probability, 1), `Chance the US is in recession in ${monthName(p.targetMonth)}, from the yield curve. The New York Fed's own model gave ${pct(p.nyfedPublishedForTarget, 1)}.`],
       [pct(b.probLoss, 1), 'Chance the S&P 500 is lower in twelve months, drawn from its own history.'],
-      [num(v.ihsg, 2), 'Typical IHSG move for each 1% shock to the Nasdaq, a year after the shock, in the same direction.'],
+      [num(v.ihsg, 2), `IHSG move for each 1% the Nasdaq has moved, a year after a shock, inside the model. Real twelve month windows since 2010 show ${num(m.scenarios.reads.link.twelveMonthSlope, 2)}.`],
       [num(o.rmsePctEIA / 100, 3), 'Root mean square log error of an EIA Brent forecast one year out. Assuming no change scored about the same.'],
     ];
     container.replaceChildren(...figs.map(([n, t]) => { const d = document.createElement('div'); d.className = 'o-fig'; d.innerHTML = `<strong>${n}</strong><span>${t}</span>`; return d; }));
@@ -719,7 +719,7 @@
     const cards = [
       { name: 'Valuation, CAPE', read: `A CAPE of ${num(r.cape.cape, 1)} points to poor real returns over the next decade.`, test: `A year out it lost to the historical mean, out of sample R² ${sgn(r.cape.oosR2_1y)}.`, lean: 'None for 2027' },
       { name: 'S&P 500 history', read: `A ${pct(r.bootstrap.probLoss, 1)} chance the index is lower in a year, ${pct(r.bootstrap.probLossCape, 1)} using only months with a similar CAPE.`, test: `The valuation version scored ${sgn(r.bootstrap.crpsSkillCape)} against all of history.`, lean: 'None' },
-      { name: 'Yield curve', say: true, read: `A ${pct(r.probit.probability, 1)} chance of a US recession in ${monthName(r.probit.targetMonth)}. The New York Fed gave ${pct(r.probit.nyfed, 1)}.`, test: `It beat the base rate by ${pct(r.probit.brierSkill, 1)}.`, lean: 'Against a recession, weakly' },
+      { name: 'Yield curve', near: true, read: `A ${pct(r.probit.probability, 1)} chance of a US recession in ${monthName(r.probit.targetMonth)}, below the ${pct(r.probit.baseRate, 1)} base rate. The New York Fed gave ${pct(r.probit.nyfed, 1)}.`, test: `It beat the base rate by ${pct(r.probit.brierSkill, 1)}, too little to tell from chance, t ${num(r.probit.dmT, 2)}.`, lean: 'Against a recession, weakly, with no weight' },
       { name: 'EIA oil forecast', read: `Brent averages $${num(r.oil.eia2027, 1)} in 2027, against $${num(r.oil.noChange, 2)} with no change.`, test: `Its squared error a year out was ${pct(1 - r.oil.msleRatio12, 1)} smaller, too little to tell from chance.`, lean: 'None on the price' },
       { name: 'IHSG year after year', read: 'A bad year has not told you about the next one.', test: `Rank correlation ${num(r.ihsgSerial.rho, 2)} over ${r.ihsgSerial.n} pairs of years.`, lean: 'None' },
       { name: 'Growth and the IHSG', read: 'Faster growth has not meant a better year for the index.', test: `Even with the year's growth known in advance, rank correlation ${num(r.growth.rho, 2)}.`, lean: 'None' },
@@ -730,7 +730,7 @@
     const ol = document.createElement('ol');
     ol.className = 'o-jury';
     cards.forEach((c) => {
-      const li = add(ol, 'li', c.say ? 'say' : '');
+      const li = add(ol, 'li', c.say ? 'say' : c.near ? 'near' : '');
       add(li, 'span', 'stamp', c.say ? 'Earned a say' : c.near ? 'Not quite' : 'No say');
       add(li, 'h4', '', c.name);
       add(li, 'p', 'read', c.read);
@@ -740,7 +740,7 @@
     const sum = add(ol, 'li', 'sum');
     add(sum, 'span', 'stamp', 'All of them');
     add(sum, 'h4', '', 'Neutral, low confidence');
-    add(sum, 'p', 'read', `${cards.filter((c) => c.say).length} of ${cards.length} models earned a say. One weak lean, and no model that sets a direction for either market.`);
+    add(sum, 'p', 'read', 'None of the eight earned a say on which way 2027 goes. Two came close, and neither sets a direction for either market.');
     container.replaceChildren(ol);
   }
 
@@ -748,7 +748,7 @@
     const h = model.history;
     const hist = { 'fred.NASDAQCOM': h.nasdaq, ihsg: h.ihsg };
     const fmt = (k, v) => (k === 'usdidr' ? num(v, 0) : num(v, 0));
-    ledger(container, ['Market', 'Latest', '1 in 10', 'Change', '1 in 20', 'Change', 'Years worse than the 1 in 20'], model.badCase.map((b) => {
+    ledger(container, ['Market', 'Latest level', '1 in 10', 'Change', '1 in 20', 'Change', 'Years worse than the 1 in 20'], model.badCase.map((b) => {
       const y = hist[b.key];
       const label = b.key === 'usdidr' ? 'Rupiah per dollar' : b.key === 'ihsg' ? 'IHSG' : b.label;
       const yrs = y ? `${y.worseThanOneIn20.length} of ${y.n}, worst ${y.worstYear} at ${signed(y.worstPct, 2, '%')}` : 'Not counted';

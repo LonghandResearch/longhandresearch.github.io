@@ -8,7 +8,7 @@
   },
   "recession-probit.json": {
    "file": "outlook-2027/data/models/recession-probit.json",
-   "sha256": "631dd186cf94fab0a0db699cbdf407dc85081fe9217988694d145a515612e48e"
+   "sha256": "0f9a707cdbbb8946d7a955ea138bde24001b0dae270b08d442f85298d6736f6c"
   },
   "sp-bootstrap.json": {
    "file": "outlook-2027/data/models/sp-bootstrap.json",
@@ -281,7 +281,9 @@
    "probability": 0.09414458905181267,
    "targetMonth": "2027-10",
    "nyfed": 0.124158,
-   "brierSkill": 0.03098661871111663
+   "brierSkill": 0.03098661871111663,
+   "dmT": 0.20518618841885414,
+   "baseRate": 0.12010113780025285
   },
   "oil": {
    "eia2027": 86.0,
@@ -317,7 +319,8 @@
   "link": {
    "sameMonthR2": 0.06873243164406939,
    "sameMonthT": 2.6485578573298563,
-   "twelveMonthR2": -0.248790653011435
+   "twelveMonthR2": -0.248790653011435,
+   "twelveMonthSlope": 0.07582552733128638
   }
  },
  "replays": [
@@ -358,35 +361,28 @@
    "call": "The US is in recession in 2027-10, as the NBER dates it",
    "probability": 0.09414458905181267,
    "secondOpinion": 0.124158,
-   "resolves": "When the NBER has dated the cycle that includes 2027-10",
+   "resolves": "Yes once the NBER dates a recession that includes 2027-10. No if it has announced no such dates by 31 December 2028",
    "source": "recession-probit.json, current"
   },
   {
-   "id": "sp-lower",
-   "call": "The S&P 500 is lower in December 2027 than in December 2026, monthly averages",
-   "probability": 0.3425,
-   "resolves": "January 2028",
-   "source": "sp-bootstrap.json, forecastNext12m.unconditional.probLoss"
-  },
-  {
    "id": "sp-fall20",
-   "call": "The S&P 500 falls more than 20% over the same twelve months, monthly averages",
+   "call": "The S&P 500's December 2027 average is more than 20% below its December 2026 average",
    "probability": 0.061,
-   "resolves": "January 2028",
+   "resolves": "January 2028, on Shiller's monthly S&P 500 data",
    "source": "sp-bootstrap.json, forecastNext12m.unconditional.probFallOver20pct"
   },
   {
    "id": "nasdaq-bad",
    "call": "The Nasdaq Composite ends at or below 18361, its bad case",
    "probability": 0.1,
-   "resolves": "4 December 2027",
+   "resolves": "Last close on or before 4 December 2027",
    "source": "garch-ranges.json, Nasdaq 10th percentile"
   },
   {
    "id": "ihsg-fall10",
    "call": "The IHSG ends November 2027 at least 10% below 5,394.30",
    "probability": 0.3192652534952608,
-   "resolves": "End of November 2027",
+   "resolves": "IDX close on the last trading day of November 2027",
    "source": "garch-ranges.json, ihsg next12mHistVariance.probFall10pct"
   },
   {
@@ -400,7 +396,7 @@
    "digits": 0,
    "source": "garch-ranges.json, next12mHistVariance, 10th to 90th percentile",
    "id": "range-sp",
-   "resolves": "3 December 2027"
+   "resolves": "Last close on or before 3 December 2027"
   },
   {
    "call": "The Nasdaq Composite ends inside its range",
@@ -413,7 +409,7 @@
    "digits": 0,
    "source": "garch-ranges.json, next12mHistVariance, 10th to 90th percentile",
    "id": "range-nasdaq",
-   "resolves": "4 December 2027"
+   "resolves": "Last close on or before 4 December 2027"
   },
   {
    "call": "The IHSG ends inside its range",
@@ -426,7 +422,7 @@
    "digits": 0,
    "source": "garch-ranges.json, next12mHistVariance, 10th to 90th percentile",
    "id": "range-ihsg",
-   "resolves": "End of November 2027"
+   "resolves": "IDX close on the last trading day of November 2027"
   },
   {
    "call": "The rupiah per dollar ends inside its range",
@@ -439,7 +435,7 @@
    "digits": 0,
    "source": "garch-ranges.json, next12mHistVariance, 10th to 90th percentile",
    "id": "range-rupiah",
-   "resolves": "End of November 2027"
+   "resolves": "Bank Indonesia's JISDOR rate on the last business day of November 2027"
   },
   {
    "id": "range-brent",
@@ -451,9 +447,9 @@
    ],
    "unit": "dollars",
    "digits": 1,
-   "resolves": "January 2028",
+   "resolves": "January 2028, on the average of daily Brent spot prices (FRED DCOILBRENTEU)",
    "source": "oil-forecast-test.json, noChangeBand10to90_fromPastNoChangeErrors"
   }
  ],
- "note": "A scenario is a conditional range, not a forecast of the US path. The VAR spread comes from 2010 to 2026, so it is narrower than the board's past year spread for the IHSG."
+ "note": "A scenario is a conditional range, not a forecast of the US path. The VAR spread comes from 2010 to 2026, so it is narrower than the board's past year spread for the IHSG. The twelve month translation failed its out of sample test (outOfSample), so the page does not use the IHSG and rupiah scenarios. It uses each market's own board tails (badCase). No drift means the VAR's own twelve month mean is set aside, so these are not the full Waggoner and Zha conditional means."
 }

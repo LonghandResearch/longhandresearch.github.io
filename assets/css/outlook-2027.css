@@ -322,6 +322,8 @@ html[data-theme="dark"] .page-outlook27 .o-standfirst { font-weight: 320; }
 .o-jury li.say h4 { color: var(--o-ink); }
 .o-jury li.say .stamp { color: var(--o-call); border-color: var(--o-call); font-weight: 600; }
 .o-jury li.say p.lean { color: var(--o-call); }
+.o-jury li.near .stamp { color: var(--o-call); border-color: var(--o-call); border-style: dashed; }
+.o-jury li.near h4 { color: var(--o-ink); }
 .o-jury li.sum { grid-column: span 4; min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; background: var(--o-panel); }
 .o-jury li.sum .stamp { border-color: var(--o-ink); color: var(--o-ink); }
 .o-jury li.sum h4 { margin: 0; font-size: 22px; color: var(--o-call); }

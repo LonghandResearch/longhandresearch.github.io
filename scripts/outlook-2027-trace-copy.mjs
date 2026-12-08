@@ -46,10 +46,16 @@ if (!(boot.outOfSample.results.cape.crpsSkillVsUnconditional < 0 && boot.outOfSa
 // Probit
 const po = probit.outOfSample, pc = probit.current;
 claim(pct(po.brierSkill, 1), 'probit Brier skill');
-const peaks = po.recessions.map((r) => r.maxProbIn12mBeforeOrigin);
-claim(pct(Math.min(...peaks), 0), 'lowest pre-recession peak');
-claim(pct(Math.max(...peaks), 0), 'highest pre-recession peak');
+// Peaks dated by the month the reading was made, in the 12 months before each recession began
+const peaks = po.highestReadingIn12mBeforeRecession.map((r) => r.probability);
+claim(pct(Math.min(...peaks), 0), 'lowest reading before a recession');
+claim(pct(Math.max(...peaks), 0), 'highest reading before a recession');
 if (Math.max(...peaks) >= 0.5) throw new Error('a recession crossed even odds');
+if (po.recessions.some((r) => r.maxProbIn12mBeforeOrigin >= 0.5)) throw new Error('a recession crossed even odds by target month');
+claim(fix(po.brierLossGapDmT, 2), 'probit Diebold-Mariano t on the Brier gap');
+if (Math.abs(po.brierLossGapDmT) >= 1.96) throw new Error('"too little to tell from chance" no longer holds for the yield curve');
+claim(pct(po.baseRateAtLastOrigin, 1), 'probit base rate at the last origin');
+if (!(pc.probability < po.baseRateAtLastOrigin)) throw new Error('"below the base rate" no longer holds');
 claim(String(po.falseAlarmMonthsAbove50pct), 'false alarm months');
 claim(monthYear(po.falseAlarmSpan[0]), 'false alarm readings start');
 claim(monthYear(po.falseAlarmSpan[1]), 'false alarm readings end');
@@ -94,6 +100,7 @@ claim(fix(Math.abs(s.usdidr.impact), 2) + '%', 'rupiah impact');
 claim(fix(s.ihsg.cum12, 2) + '%', 'IHSG after a year');
 claim(fix(Math.abs(s.usdidr.cum12), 2) + '%', 'rupiah after a year');
 claim(fix(varm.main.passThrough12m.ihsg, 2) + '%', 'pass through');
+claim(fix(varm.main.passThrough12m.ihsg, 2), 'pass through, key figure');
 claim(fix(varm.sp500Robustness.passThrough12m.ihsg, 2) + '%', 'pass through on the S&P 500');
 if (varm.sp500Robustness.sample[0] !== '2017-01') throw new Error('S&P 500 VAR sample start');
 claim(pct(varm.main.fevd12m.ihsg.fromUSBlock, 1), 'FEVD IHSG');
@@ -226,6 +233,13 @@ claim(fix(pair(1999)[1], 2) + '%', 'GDP 1999'); claim(fix(pair(1999)[2], 2) + '%
 // Scenarios and calls (scenarios.json)
 const scn = M('scenarios');
 const badc = Object.fromEntries(scn.badCase.map((b) => [b.key, b]));
+claim(fix(scn.crossCheckOverlappingOLS.ihsg, 2) + '%', 'IHSG slope on the Nasdaq over overlapping twelve month windows');
+if (!(scn.crossCheckOverlappingOLS.ihsg < varm.main.passThrough12m.ihsg)) throw new Error('"a weaker story" no longer holds');
+// "The 1 in 10 broke at close to its stated rate": same years as the 1 in 20, and within 2 points of 10%
+for (const h of [scn.history.nasdaq, scn.history.ihsg]) {
+  if (h.worseThanOneIn10.join() !== h.worseThanOneIn20.join()) throw new Error('"every year that broke the 1 in 10 also broke the 1 in 20" no longer holds');
+  if (Math.abs(h.worseThanOneIn10.length / h.n - 0.1) > 0.02) throw new Error('"the 1 in 10 broke at close to its stated rate" no longer holds');
+}
 claim(fix(Math.abs(badc['fred.SP500'].oneIn10Pct), 1) + '%', 'S&P 500 1 in 10 fall');
 claim(fix(Math.abs(badc['fred.NASDAQCOM'].oneIn10Pct), 1) + '%', 'Nasdaq 1 in 10 fall');
 claim(fix(badc.usdidr.oneIn10Pct, 1) + '%', 'rupiah 1 in 10 weakening');

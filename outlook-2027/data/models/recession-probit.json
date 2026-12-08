@@ -30,6 +30,9 @@
   "brierModel": 0.07249380660293016,
   "brierBaseRate": 0.0748119768031544,
   "brierSkill": 0.03098661871111663,
+  "brierLossGapDmT": 0.20518618841885414,
+  "dmNeweyWestLags": 11,
+  "baseRateAtLastOrigin": 0.12010113780025285,
   "recessions": [
    {
     "firstRecessionMonth": "1990-08",
@@ -50,6 +53,28 @@
     "firstRecessionMonth": "2020-03",
     "maxProbIn12mBeforeOrigin": 0.2631311552569473,
     "probAtOrigin": 0.2631311552569473
+   }
+  ],
+  "highestReadingIn12mBeforeRecession": [
+   {
+    "firstRecessionMonth": "1990-08",
+    "readingMonth": "1989-11",
+    "probability": 0.2879287580146493
+   },
+   {
+    "firstRecessionMonth": "2001-04",
+    "readingMonth": "2000-12",
+    "probability": 0.4358865252099022
+   },
+   {
+    "firstRecessionMonth": "2008-01",
+    "readingMonth": "2007-03",
+    "probability": 0.4032016925452178
+   },
+   {
+    "firstRecessionMonth": "2020-03",
+    "readingMonth": "2019-08",
+    "probability": 0.37679746484812565
    }
   ],
   "falseAlarmMonthsAbove50pct": 17,

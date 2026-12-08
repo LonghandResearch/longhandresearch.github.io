@@ -212,7 +212,8 @@ def main():
         'bootstrap': {'probLoss': unc['probLoss'], 'probLossCape': boot['forecastNext12m']['cape']['probLoss'],
                       'crpsSkillCape': boot['outOfSample']['results']['cape']['crpsSkillVsUnconditional']},
         'probit': {'probability': probit['current']['probability'], 'targetMonth': probit['current']['targetMonth'],
-                   'nyfed': probit['current']['nyfedPublishedForTarget'], 'brierSkill': probit['outOfSample']['brierSkill']},
+                   'nyfed': probit['current']['nyfedPublishedForTarget'], 'brierSkill': probit['outOfSample']['brierSkill'],
+                   'dmT': probit['outOfSample']['brierLossGapDmT'], 'baseRate': probit['outOfSample']['baseRateAtLastOrigin']},
         'oil': {'eia2027': oil['results']['brent']['current']['eia2027Average'],
                 'noChange': oil['results']['brent']['current']['noChangeFromLatestMonth'],
                 'msleRatio12': oil12['msleRatio_eiaOverNoChange'], 'dmT12': oil12['dmT_negativeFavoursEIA']},
@@ -221,7 +222,7 @@ def main():
         'momentum': ih['momentum']['sixSix']['full'],
         'link': {'sameMonthR2': vt['outOfSample']['ihsg']['conditionalOnUSEquity']['oosR2_vsMean'],
                  'sameMonthT': vt['outOfSample']['ihsg']['conditionalOnUSEquity']['clarkWestT_vsMean'],
-                 'twelveMonthR2': test['ihsg']['oosR2_vsNoChange']},
+                 'twelveMonthR2': test['ihsg']['oosR2_vsNoChange'], 'twelveMonthSlope': ols_slope['ihsg']},
     }
 
     # Prediction log
@@ -234,27 +235,26 @@ def main():
     calls = [
         {'id': 'us-recession', 'call': f'The US is in recession in {cur["targetMonth"]}, as the NBER dates it',
          'probability': cur['probability'], 'secondOpinion': cur['nyfedPublishedForTarget'],
-         'resolves': 'When the NBER has dated the cycle that includes ' + cur['targetMonth'],
+         'resolves': 'Yes once the NBER dates a recession that includes ' + cur['targetMonth'] + '. No if it has announced no such dates by 31 December 2028',
          'source': 'recession-probit.json, current'},
-        {'id': 'sp-lower', 'call': 'The S&P 500 is lower in December 2027 than in December 2026, monthly averages',
-         'probability': unc['probLoss'], 'resolves': 'January 2028',
-         'source': 'sp-bootstrap.json, forecastNext12m.unconditional.probLoss'},
-        {'id': 'sp-fall20', 'call': 'The S&P 500 falls more than 20% over the same twelve months, monthly averages',
-         'probability': unc['probFallOver20pct'], 'resolves': 'January 2028',
+        # No call on the S&P 500 being lower: history's 34.3% carries its upward drift, while the board is centred
+        # on today's level, so the log would hold two answers to one question (fact check, 8 December 2026).
+        {'id': 'sp-fall20', 'call': 'The S&P 500\'s December 2027 average is more than 20% below its December 2026 average',
+         'probability': unc['probFallOver20pct'], 'resolves': 'January 2028, on Shiller\'s monthly S&P 500 data',
          'source': 'sp-bootstrap.json, forecastNext12m.unconditional.probFallOver20pct'},
         {'id': 'nasdaq-bad', 'call': f'The Nasdaq Composite ends at or below {nq["level"]["p10"]:.0f}, its bad case',
-         'probability': 0.1, 'resolves': '4 December 2027',
+         'probability': 0.1, 'resolves': 'Last close on or before 4 December 2027',
          'source': 'garch-ranges.json, Nasdaq 10th percentile'},
         {'id': 'ihsg-fall10', 'call': 'The IHSG ends November 2027 at least 10% below 5,394.30',
-         'probability': g['ihsg']['next12mHistVariance']['probFall10pct'], 'resolves': 'End of November 2027',
+         'probability': g['ihsg']['next12mHistVariance']['probFall10pct'], 'resolves': 'IDX close on the last trading day of November 2027',
          'source': 'garch-ranges.json, ihsg next12mHistVariance.probFall10pct'},
-        dict(board('fred.SP500', 'The S&P 500', 'index', 0), id='range-sp', resolves='3 December 2027'),
-        dict(board('fred.NASDAQCOM', 'The Nasdaq Composite', 'index', 0), id='range-nasdaq', resolves='4 December 2027'),
-        dict(board('ihsg', 'The IHSG', 'index', 0), id='range-ihsg', resolves='End of November 2027'),
-        dict(board('usdidr', 'The rupiah per dollar', 'rupiah', 0), id='range-rupiah', resolves='End of November 2027'),
+        dict(board('fred.SP500', 'The S&P 500', 'index', 0), id='range-sp', resolves='Last close on or before 3 December 2027'),
+        dict(board('fred.NASDAQCOM', 'The Nasdaq Composite', 'index', 0), id='range-nasdaq', resolves='Last close on or before 4 December 2027'),
+        dict(board('ihsg', 'The IHSG', 'index', 0), id='range-ihsg', resolves='IDX close on the last trading day of November 2027'),
+        dict(board('usdidr', 'The rupiah per dollar', 'rupiah', 0), id='range-rupiah', resolves='Bank Indonesia\'s JISDOR rate on the last business day of November 2027'),
         {'id': 'range-brent', 'call': 'Brent\'s 2027 average lands inside its range', 'probability': 0.8,
          'range': b['noChangeBand10to90_fromPastNoChangeErrors'], 'unit': 'dollars', 'digits': 1,
-         'resolves': 'January 2028', 'source': 'oil-forecast-test.json, noChangeBand10to90_fromPastNoChangeErrors'},
+         'resolves': 'January 2028, on the average of daily Brent spot prices (FRED DCOILBRENTEU)', 'source': 'oil-forecast-test.json, noChangeBand10to90_fromPastNoChangeErrors'},
     ]
 
     inputs = {f: {'file': f'outlook-2027/data/models/{f}', 'sha256': sha(L.OUT_DIR / f)}
@@ -280,7 +280,7 @@ def main():
         'reads': reads,
         'replays': replays,
         'calls': calls,
-        'note': 'A scenario is a conditional range, not a forecast of the US path. The VAR spread comes from 2010 to 2026, so it is narrower than the board\'s past year spread for the IHSG.',
+        'note': 'A scenario is a conditional range, not a forecast of the US path. The VAR spread comes from 2010 to 2026, so it is narrower than the board\'s past year spread for the IHSG. The twelve month translation failed its out of sample test (outOfSample), so the page does not use the IHSG and rupiah scenarios. It uses each market\'s own board tails (badCase). No drift means the VAR\'s own twelve month mean is set aside, so these are not the full Waggoner and Zha conditional means.',
     }
     path = L.write('scenarios', payload)
     print('wrote', path)

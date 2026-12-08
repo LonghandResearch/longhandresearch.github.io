@@ -698,5 +698,58 @@ Checks: trace exits 0 (180 claims, 0 untraced numbers), copy lint clean, check-s
 passed, `node --check` on page.js, `git diff --check`. Preview at 375 px: no page overflow, 17 charts, no
 text clipped in any chart, no label overlaps in Exhibit 14.
 
-Not yet done: the fact checker's read of section 09 is still running. Its line numbers refer to the layout
-in commit 2449bdd.
+Not yet done at that commit: the fact checker's read of section 09. Its result and fixes are in section 15.
+
+## 15. Independent read of section 09 and the fixes (8 December 2026)
+
+A Claude subagent with no writing context reviewed section 09 and the corrections at commit 2449bdd. It was
+not Codex. It reran `outlook-2027-scenarios.py` on a clean copy and got a byte-identical file. It also
+checked the covariance formula three ways, and checked the Nasdaq years and the 2008 and 2022 closes on live
+FRED. It found no wrong figure. It found 14 wording, method or resolution issues. I rechecked each one
+against the model files before changing anything.
+
+We were wrong in section 13 to say the yield curve passed its test. Its Brier edge over the base rate is
+3.1%, but a Diebold and Mariano test on the loss gap gives t 0.21 (Newey and West, 11 lags). That is no
+more distinguishable from chance than the EIA oil forecast, which the page rejects on the same ground.
+`outlook-2027-recession-probit.py` now computes this test (`brierLossGapDmT`), the base rate known at the
+last origin (12.0%) and the highest reading made in the 12 months before each recession
+(`highestReadingIn12mBeforeRecession`). Rerunning the script only added these fields. Every existing value
+is unchanged.
+
+Fixes:
+1. Yield curve. It is now "Not quite" on the evidence board and gets no weight in the stance. It is still
+   described as leaning weakly against a recession, because 9.4% is below the 12.0% base rate. The board's
+   title is now "Eight models, none with a say". The stance is unchanged: neutral, low confidence.
+2. Peaks before a recession. These are now dated by the month of the reading: 29% to 44%. The old 22% to
+   40% was dated by forecasts made 12 to 24 months ahead. "Never reached even odds" still holds both ways.
+   The trace asserts it on both datings.
+3. "Too narrow". The 1 in 10 broke at close to its stated rate, 6 of 54 and 4 of 38. Every year that broke
+   it also broke the 1 in 20. The page now says the bad tail is too thin, and keeps "too narrow" for the
+   IHSG only, because of the volatility test. It also says the counts are small.
+4. S&P 500 lower, 34.3%. Dropped from the log. History's drift contradicts the board, which is centred on
+   today's level. The log now has nine calls.
+5. 0.27. Now described as the in-model figure, next to the actual twelve month slope since 2010, 0.08
+   (`crossCheckOverlappingOLS`), in key figure 3 and in section 04.
+6. and 7. Resolution rules. The recession call resolves no if the NBER has announced no dates by
+   31 December 2028. The S&P call compares December averages on Shiller's data. The Nasdaq and S&P calls
+   use the last close on or before the date, because 4 December 2027 is a Saturday. IHSG calls use the IDX
+   close, the rupiah call uses JISDOR, and Brent uses the average of FRED DCOILBRENTEU daily prices.
+8. The rupiah is "8.0% more rupiah per dollar", not "8.0% weaker".
+9. Key figure 3 now reads "for each 1% the Nasdaq has moved".
+10. to 12. "In May 2023 it put 71% on a recession in May 2024". Nasdaq calendar years 1972 to 2025. "Five of
+   the calls are the board's own ranges".
+13. The `note` in scenarios.json now says the IHSG and rupiah scenarios failed the out of sample test and
+   are not used on the page, and that the no drift choice sets the VAR's own mean aside.
+14. The Exhibit 14 footnote gives the date of each latest level.
+
+The trace now asserts |t| < 1.96 for the yield curve, the forecast below the base rate, the 1 in 10 lists
+matching the 1 in 20 lists and within 2 points of 10%, and the actual slope below the in-model figure.
+
+Checks: trace exits 0 (184 claims, 0 untraced numbers), copy lint clean on the page and scenarios.json,
+check-site passed, 179 tests passed, `node --check` on page.js and the trace script, `git diff --check`.
+Preview at 1024 px and 375 px: 17 charts, 9 evidence cards, nine calls with their rules, no page overflow, no
+text clipped in a chart, no console errors.
+
+Still not checked independently: IHSG year ends against IDX directly (IDX returned 429), JISDOR 18,392
+against BI directly, CAPE 38.3, the New York Fed 12.4%, the EIA $86.0 and Brent $95.66. These are carried
+over from earlier sections.
