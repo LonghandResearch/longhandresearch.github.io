@@ -16,7 +16,7 @@
   "chartSeriesNotRead": "The 2020 to 2035 series sits behind the chart's download button. It needs the owner's permission to download."
  },
  "hyperscalerCapexIea": {
-  "source": "IEA, Key Questions on Energy and AI (April 2026), executive summary; IEA, Powering Artificial Intelligence (October 2026), executive summary",
+  "source": "IEA, Key Questions on Energy and AI (April 2026), executive summary, and IEA, Powering Artificial Intelligence (October 2026), executive summary",
   "urls": ["https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary", "https://www.iea.org/reports/powering-artificial-intelligence/executive-summary"],
   "capex2025": "more than USD 400 billion, largest technology companies",
   "capex2026Change": "expected to jump by another 75%",
