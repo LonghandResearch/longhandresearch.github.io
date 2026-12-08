@@ -405,9 +405,59 @@ Recycle Bin.
   IDX links the index across that change, so the close to close figure is the published index return.
 
 Other useful tables found while reading the files, not yet extracted:
-- 2023 quarterly book, page 258: Indonesia Stock Exchange activity 1987 to 2023, with the year-end
-  JCI, BI's dollar rate, market capitalisation, trading value, listed companies and trading days.
+- 2023 quarterly book, printed page 253 (PDF page 258): Indonesia Stock Exchange activity 1987 to
+  2023. The year-end JCI and dollar rate are now extracted, see section 9.
 - 2024 and 2025 yearly books: PER and PBV of each IDX-IC sector and the market (page 10), and 1, 3, 5
   and 10 year returns with volatility for headline and sector indices (page 25).
 - LQ45 company fact sheets: financial statements and ratios for each member, as of 31 July 2026 in the
   latest edition.
+
+## 9. Indonesia installment: IHSG history, large caps and sectors, 8 December
+
+Owner's go-ahead on 8 December to fill sections 05 and 08 with the IDX data already collected.
+
+Data added
+- `outlook-2027/data/idx-yearend-1987-2023.json`: year-end JCI and IDX's dollar rate, 1987 to 2023,
+  from IDX Quarterly Statistics 4th Quarter 2023, printed page 253. The book's text layer is scrambled,
+  so the page was rendered at 220 dpi and the yearly rows typed from the image. Checks: the JCI equals
+  BI SEKI's December level in all 14 overlapping years (2010 to 2023), largest gap 0.004 points. The
+  computed returns for 2017 to 2025 match the JCI row printed on the fact sheets within 0.1 points.
+  The book's dollar rate differs from SEKI in seven of those years, so no dollar returns are used.
+  The book's 2023 quarterly rows print 6,752.211 for Q4, which is the end of October 2023. Only the
+  yearly rows are used.
+- 2024 year end from SEKI (7,079.91), 2025 from the IHSG fact sheet (8,646.938, equal to SEKI).
+
+Model: `scripts/outlook-2027-idx-history.py` writes `outlook-2027/data/models/idx-history.json`.
+- IHSG calendar returns 1988 to 2025 and 2026 to 30 November (−37.62%). 2026 so far ranks fourth
+  worst of 39, after 2008, 1991 and 2000. Spearman rank correlation of each year with the next,
+  37 pairs: −0.087, p 0.61. No threshold for a bad year was chosen.
+- IHSG, LQ45 and IDX30 rebased to December 2016. The compounded IHSG path reproduces the October 2026
+  close within 0.2%. End 2016 to November 2026: IHSG +1.87%, LQ45 −36.40%, IDX30 −33.25%.
+- Sector calendar returns 2019 to 2026, checked against each sheet's own calendar row. IDX launched the
+  IDX-IC sectors on 25 January 2021 with base date 13 July 2018 (read from the fact sheets), so sector
+  months before February 2021 are back calculations. This is stated on the page and in the model file.
+  The 2025 against 2026 sector rank correlation is −0.78 (p 0.004, n 11). One cross section, a
+  description and not a tested rule.
+- Sector momentum, Moskowitz and Grinblatt (1999): six month ranking, top three against bottom three,
+  six month overlapping holding. July 2019 to November 2026, 89 months: 1.46% a month, Newey West t
+  1.76 (5 lags), right in 60% of months. Without 2021 (portfolio +122.39% that year): 0.49% a month,
+  t 0.95. Twelve months ranked skipping one, one month held: 0.09% a month, t 0.09. From the February
+  2021 launch the results are similar (t 1.79 and 0.66). Conclusion on the page: no sector calls from
+  past returns.
+
+Page: Exhibits 7 and 8 in section 05, Exhibits 11 and 12 in section 08. The two oil exhibits are now
+9 and 10, and the reference in the Brent prose was updated. Cache tag `?v=2026-12-08n`.
+
+Claim on the page that is an expectation, not a measured result: the IHSG after the 2 November
+removal of 81 stocks should move more like the large caps than in the past decade. The page says it
+will be checked against the 2027 monthly data.
+
+Checks run: trace 141 claims with 0 untraced numbers, copy lint clean, `node --check` on page.js and
+the trace script, JSON parse of the three data files, check-site passed, 179 tests passed. Preview:
+desktop dark and light and a 375px phone, no horizontal overflow, no chart text outside its box, no
+console errors.
+
+Not checked: no second reader has reviewed these figures. The year-end table was typed from an image
+by the same agent that wrote the copy. The SEKI comparison covers 2010 to 2023 only. For 1987 to 2009
+the page was rendered a second time at 300 dpi and read again: all 23 year ends and dollar rates
+matched the first reading. That is a self-check, not an independent one.

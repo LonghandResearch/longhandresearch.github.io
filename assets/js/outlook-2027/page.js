@@ -5,7 +5,7 @@
   const C = window.OutlookCharts;
   const { el, text, num, pct, signed, linear, logScale, ticks, extent, path, bar, tooltip, row, mount, svgIn, table, xAxis, yAxis } = C;
   const BASE = 'outlook-2027/data/models/';
-  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission'];
+  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history'];
   const css = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
   const q = (sel) => document.querySelector(sel);
   const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -451,6 +451,195 @@
     });
   }
 
+  /* ---------- IHSG years since 1988 ---------- */
+  function drawIhsgYears(container, model) {
+    const y0 = model.ihsgYears, ret = y0.returnsPct, ends = y0.yearEnds;
+    const rows = Object.keys(ret).map((k) => ({ year: Number(k), v: ret[k], close: ends[k], next: ret[String(Number(k) + 1)] }));
+    rows.push({ year: 2026, v: y0.ytd2026.returnPct, close: y0.ytd2026.close, next: undefined, ytd: true });
+    rows[rows.length - 2].next = y0.ytd2026.returnPct;
+    const worst = new Set(y0.yearsWorseThan2026SoFar.map((d) => d.year));
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const h = Math.round(Math.min(380, Math.max(260, w * 0.42)));
+      const L = 44, R = 8, T = 30, B = 30;
+      const svg = svgIn(container, w, h, 'Calendar year returns of the IHSG from 1988 to 2026');
+      const others = rows.filter((r) => r.year !== 1988).map((r) => r.v);
+      // room under the deepest bars for their two line labels
+      const cap = Math.max(...others) * 1.12, lo = Math.min(...others) * 1.62;
+      const y = linear(lo, cap, h - B, T);
+      const band = (w - L - R) / rows.length, bw = Math.max(3, Math.min(24, band - 2));
+      const x = (i) => L + i * band + (band - bw) / 2;
+      const g = el('g', {}, svg);
+      yAxis(g, y, ticks(lo, cap, sm ? 4 : 6), L, w - R, (v) => (v === 0 ? '0' : signed(v, 0, '%')));
+      rows.forEach((r, i) => {
+        const v = Math.min(r.v, cap);
+        const fill = r.ytd ? css('--o-ink') : r.v >= 0 ? css('--viz-up') : css('--viz-down');
+        const shape = bar(g, x(i), bw, y(0), y(v), { fill }, false);
+        if (r.v > cap) {
+          // the cut: two short strokes in the surface colour across the bar
+          [10, 16].forEach((d) => el('line', { x1: x(i) - 2, x2: x(i) + bw + 2, y1: y(cap) + d + 3, y2: y(cap) + d - 3, stroke: css('--o-paper'), 'stroke-width': 2 }, g));
+          text(g, x(i) + bw + 4, y(cap) + 10, signed(r.v, 0, '%'), { class: 'strong' });
+        }
+        const label = r.ytd || worst.has(r.year) && (!sm || r.year === 2008);
+        if (label) {
+          // the last bar sits at the right edge, so its label runs leftwards from the bar
+          const lx = r.ytd ? x(i) + bw : x(i) + bw / 2, anchor = r.ytd ? 'end' : 'middle';
+          text(g, lx, y(v) + 15, signed(r.v, 1, '%'), { 'text-anchor': anchor, class: 'strong' });
+          text(g, lx, y(v) + 29, r.ytd ? '2026' : String(r.year), { 'text-anchor': anchor, class: 'mid' });
+        }
+        const hit = el('rect', { x: L + i * band, y: T, width: band, height: h - T - B, class: 'hit' }, g);
+        const html = `<b>${r.year}${r.ytd ? ', to 30 November' : ''}</b>${row('Price return', signed(r.v, 2, '%'), fill)}${row('Close at period end', num(r.close, 2))}${r.next !== undefined ? row('The year after', signed(r.next, 2, '%') + (r.year === 2025 ? ' so far' : '')) : ''}`;
+        hit.addEventListener('pointermove', (e) => { const cb = container.getBoundingClientRect(); shape.setAttribute('fill-opacity', 0.75); tip.show(html, e.clientX - cb.left, e.clientY - cb.top); });
+        hit.addEventListener('pointerleave', () => { shape.setAttribute('fill-opacity', 1); tip.hide(); });
+      });
+      el('line', { x1: L, x2: w - R, y1: y(0), y2: y(0), class: 'rng-zero' }, g);
+      rows.forEach((r, i) => { if (r.year % (sm ? 10 : 5) === 0) text(g, x(i) + bw / 2, h - B + 18, String(r.year), { 'text-anchor': 'middle' }); });
+    });
+    table(q('[data-table="ihsgYears"]'), ['Year', 'Close at year end', 'Price return', 'The year after'],
+      rows.map((r) => [r.ytd ? '2026, to 30 November' : String(r.year), num(r.close, 3), signed(r.v, 2, '%'), r.next === undefined ? '' : signed(r.next, 2, '%')]),
+      `Rank correlation of each year with the next, ${y0.nextYearSpearman.pairs}: ${num(y0.nextYearSpearman.rho, 2)}, p value ${num(y0.nextYearSpearman.p, 2)}.`);
+  }
+
+  /* ---------- IHSG against the large caps ---------- */
+  function drawLargeCaps(container, model) {
+    const lc = model.largeCaps;
+    const pts = lc.rebasedDec2016.map(([m, a, b, c]) => ({ m, i: monthIndex(m), v: [a, b, c] }));
+    const names = ['IHSG', 'LQ45', 'IDX30'];
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const colors = [css('--o-ink'), css('--viz-3'), css('--viz-4')];
+      const h = Math.round(Math.min(360, Math.max(240, w * 0.42)));
+      const L = 40, R = sm ? 64 : 92, T = 14, B = 30;
+      const svg = svgIn(container, w, h, 'IHSG, LQ45 and IDX30 rebased to the end of 2016');
+      const ys = extent(pts.flatMap((p) => p.v), 0.08);
+      const x = linear(pts[0].i, pts[pts.length - 1].i, L, w - R), y = linear(ys[0], ys[1], h - B, T);
+      const g = el('g', {}, svg);
+      yAxis(g, y, ticks(ys[0], ys[1], 5), L, w - R, (v) => num(v, 0));
+      el('line', { x1: L, x2: w - R, y1: y(100), y2: y(100), class: 'ref' }, g);
+      pts.filter((p) => p.m.endsWith('-01') && Number(p.m.slice(0, 4)) % (sm ? 4 : 2) === 0).forEach((p) => text(g, x(p.i), h - B + 18, p.m.slice(0, 4), { 'text-anchor': 'middle' }));
+      // end labels, nudged apart so they never overlap
+      const ends = names.map((n, k) => ({ n, k, y: y(pts[pts.length - 1].v[k]) })).sort((a, b) => a.y - b.y);
+      for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 30) ends[k].y = ends[k - 1].y + 30;
+      names.forEach((n, k) => el('path', { d: path(pts.map((p) => [x(p.i), y(p.v[k])])), class: 'line', stroke: colors[k] }, g));
+      ends.forEach((e) => {
+        const last = pts[pts.length - 1];
+        el('circle', { cx: x(last.i), cy: y(last.v[e.k]), r: 4, fill: colors[e.k], class: 'dotring' }, g);
+        text(g, w - R + 10, e.y - 2, e.n, { class: 'strong' });
+        text(g, w - R + 10, e.y + 13, num(last.v[e.k], 1), { class: 'mid' });
+      });
+      const cross = el('line', { y1: T, y2: h - B, class: 'cross', visibility: 'hidden' }, g);
+      const hit = el('rect', { x: L, y: T, width: w - L - R, height: h - T - B, class: 'hit' }, g);
+      hit.addEventListener('pointermove', (e) => {
+        const b = svg.getBoundingClientRect(), i = Math.round(x.invert((e.clientX - b.left) * (w / b.width)));
+        const p = pts.find((d) => d.i === i);
+        if (!p) return;
+        cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+        const cb = container.getBoundingClientRect();
+        tip.show(`<b>${monthName(p.m)}</b>${names.map((n, k) => row(n, num(p.v[k], 1), colors[k])).join('')}`, e.clientX - cb.left, e.clientY - cb.top);
+      });
+      hit.addEventListener('pointerleave', () => { tip.hide(); cross.setAttribute('visibility', 'hidden'); });
+    });
+    const s = lc.summary;
+    table(q('[data-table="largeCaps"]'), ['Measure', 'IHSG', 'LQ45', 'IDX30'], [
+      ['End 2016 to November 2026', ...['composite', 'lq45', 'idx30'].map((k) => signed(s[k].since2016EndPct, 2, '%'))],
+      ['Peak month end', ...['composite', 'lq45', 'idx30'].map((k) => monthName(s[k].peakMonth))],
+      ['Peak to October 2026', ...['composite', 'lq45', 'idx30'].map((k) => signed(s[k].peakToTroughPct, 2, '%'))],
+      ['Peak to November 2026', ...['composite', 'lq45', 'idx30'].map((k) => signed(s[k].fromPeakToNovPct, 2, '%'))],
+      ['2026, to November', ...['composite', 'lq45', 'idx30'].map((k) => signed(s[k].ytd2026Pct, 2, '%'))],
+    ]);
+  }
+
+  /* ---------- Sector heat map ---------- */
+  const SHORT = { idxenergy: 'Energy', idxbasic: 'Basic materials', idxindust: 'Industrials', idxnoncyc: 'Non-cyclicals', idxcyclic: 'Cyclicals', idxhealth: 'Healthcare', idxfinance: 'Financials', idxpropert: 'Property', idxtechno: 'Technology', idxinfra: 'Infrastructure', idxtrans: 'Transport' };
+  function drawSectorHeat(container, model) {
+    const s = model.sectors, cols = s.columns;
+    const codes = Object.keys(s.calendarPct).sort((a, b) => s.calendarPct[b]['2026'] - s.calendarPct[a]['2026']);
+    const all = codes.flatMap((c) => cols.map((y) => Math.abs(s.calendarPct[c][y]))).sort((a, b) => a - b);
+    // colour saturates at the 90th percentile of the table's own moves, so one extreme cell cannot wash out the rest
+    const sat = all[Math.floor(0.9 * (all.length - 1))];
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const lab = sm ? 92 : 200, T = 34, cellH = sm ? 30 : 34, gap = 2, sep = 12;
+      const rowsAll = [['IHSG', null], ...codes.map((c) => [sm ? SHORT[c] : s.names[c], c])];
+      const h = T + rowsAll.length * cellH + sep + 4;
+      const svg = svgIn(container, w, h, 'Calendar year returns of the eleven IDX-IC sectors from 2019 to 2026');
+      const g = el('g', {}, svg);
+      const cw = (w - lab) / cols.length;
+      cols.forEach((yv, j) => {
+        const back = Number(yv) < 2021;
+        text(g, lab + j * cw + cw / 2, T - 18, yv === '2026' && !sm ? '2026 to Nov' : yv, { 'text-anchor': 'middle', class: back ? 'mid' : 'strong' });
+        if (back && !sm) text(g, lab + j * cw + cw / 2, T - 5, 'back calc.', { 'text-anchor': 'middle', class: 'mid' });
+      });
+      rowsAll.forEach(([name, code], i) => {
+        const yy = T + i * cellH + (i > 0 ? sep : 0);
+        text(g, 0, yy + cellH / 2 + 4, name, { class: code ? 'mid' : 'strong' });
+        cols.forEach((yv, j) => {
+          const v = code ? s.calendarPct[code][yv] : s.ihsgCalendarPct[yv];
+          const mix = Math.round(10 + 58 * Math.min(1, Math.abs(v) / sat));
+          const hue = v >= 0 ? 'var(--viz-up)' : 'var(--viz-down)';
+          const cell = el('rect', { x: lab + j * cw + gap / 2, y: yy + gap / 2, width: cw - gap, height: cellH - gap, rx: 3, class: 'mark', style: `fill:color-mix(in srgb, ${hue} ${mix}%, var(--o-paper))` }, g);
+          text(g, lab + j * cw + cw / 2, yy + cellH / 2 + 4, sm ? num(v, 0) : signed(v, 1, ''), { 'text-anchor': 'middle', class: 'heat-val' });
+          const html = `<b>${code ? s.names[code] : 'IHSG'}, ${yv === '2026' ? '2026 to November' : yv}</b>${row('Price return', signed(v, 2, '%'))}${code && Number(yv) < 2021 ? '<div class="row"><span>IDX back calculation, before the January 2021 launch</span><span></span></div>' : ''}`;
+          const hit = el('rect', { x: lab + j * cw, y: yy, width: cw, height: cellH, class: 'hit' }, g);
+          hit.addEventListener('pointermove', (e) => { const cb = container.getBoundingClientRect(); cell.setAttribute('stroke', css('--o-ink')); tip.show(html, e.clientX - cb.left, e.clientY - cb.top); });
+          hit.addEventListener('pointerleave', () => { cell.removeAttribute('stroke'); tip.hide(); });
+        });
+      });
+    });
+    table(q('[data-table="sectorHeat"]'), ['Sector', ...cols.map((y) => (y === '2026' ? '2026 to Nov' : y))],
+      [['IHSG', ...cols.map((y) => signed(s.ihsgCalendarPct[y], 2, '%'))], ...codes.map((c) => [s.names[c], ...cols.map((y) => signed(s.calendarPct[c][y], 2, '%'))])],
+      'Price returns, percent. Sector years before 2021 are IDX back calculations.');
+  }
+
+  /* ---------- Sector momentum ---------- */
+  function drawMomentum(container, model) {
+    const mo = model.momentum, ss = mo.sixSix.full;
+    let g0 = 100;
+    const pts = [{ m: null, i: monthIndex(mo.monthlyLongShortPct[0][0]) - 1, g: 100, r: null }];
+    mo.monthlyLongShortPct.forEach(([m, r]) => { g0 *= 1 + r / 100; pts.push({ m, i: monthIndex(m), g: g0, r }); });
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const h = Math.round(Math.min(330, Math.max(230, w * 0.38)));
+      const L = 40, R = sm ? 50 : 70, T = 40, B = 30;
+      const svg = svgIn(container, w, h, 'Growth of 100 in the sector momentum portfolio');
+      const ys = extent(pts.map((p) => p.g), 0.08);
+      const x = linear(pts[0].i, pts[pts.length - 1].i, L, w - R), y = linear(Math.min(ys[0], 90), ys[1], h - B, T);
+      const g = el('g', {}, svg);
+      yAxis(g, y, ticks(y.domain[0], y.domain[1], 5), L, w - R, (v) => num(v, 0));
+      el('line', { x1: L, x2: w - R, y1: y(100), y2: y(100), class: 'ref' }, g);
+      const launch = monthIndex('2021-02');
+      el('line', { x1: x(launch), x2: x(launch), y1: T, y2: h - B, class: 'ref' }, g);
+      text(g, x(launch) + 6, T + 12, 'IDX launch', { class: 'mid' });
+      for (let yr = 2020; yr <= 2026; yr += sm ? 2 : 1) text(g, x(monthIndex(`${yr}-01`)), h - B + 18, String(yr), { 'text-anchor': 'middle' });
+      el('path', { d: path(pts.map((p) => [x(p.i), y(p.g)])), class: 'line', stroke: css('--viz-3') }, g);
+      const last = pts[pts.length - 1];
+      el('circle', { cx: x(last.i), cy: y(last.g), r: 4.5, fill: css('--viz-3'), class: 'dotring' }, g);
+      text(g, x(last.i) + 9, y(last.g) + 4, num(last.g, 0), { class: 'strong' });
+      text(g, 0, 14, `${signed(ss.longShortMeanMonthlyPct, 2, '%')} a month, right in ${pct(ss.longShortHitRate, 0)} of months`, { class: 'strong' });
+      text(g, 0, 30, `t statistic ${num(ss.longShortT, 2)}, short of the 1.96 the usual test asks for`, { class: 'mid' });
+      const cross = el('line', { y1: T, y2: h - B, class: 'cross', visibility: 'hidden' }, g);
+      const hit = el('rect', { x: L, y: T, width: w - L - R, height: h - T - B, class: 'hit' }, g);
+      hit.addEventListener('pointermove', (e) => {
+        const b = svg.getBoundingClientRect(), i = Math.round(x.invert((e.clientX - b.left) * (w / b.width)));
+        const p = pts.find((d) => d.i === i && d.m);
+        if (!p) return;
+        cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+        const cb = container.getBoundingClientRect();
+        tip.show(`<b>${monthName(p.m)}</b>${row('Winners less losers, this month', signed(p.r, 2, '%'), css('--viz-3'))}${row('Growth of 100', num(p.g, 1))}`, e.clientX - cb.left, e.clientY - cb.top);
+      });
+      hit.addEventListener('pointerleave', () => { tip.hide(); cross.setAttribute('visibility', 'hidden'); });
+    });
+    const line = (lab, r) => [lab, `${monthName(r.months[0])} to ${monthName(r.months[1])}`, signed(r.longShortMeanMonthlyPct, 2, '%'), num(r.longShortT, 2), pct(r.longShortHitRate, 0), signed(r.topVsAllMeanMonthlyPct, 2, '%')];
+    table(q('[data-table="momentum"]'), ['Rule', 'Months', 'Winners less losers, a month', 'Newey West t', 'Months right', 'Winners less all sectors, a month'], [
+      line('Six months ranked, six held', mo.sixSix.full), line('Same, from the IDX launch', mo.sixSix.sinceLaunch),
+      line('Twelve months ranked, one held', mo.twelveOneOne.full), line('Same, from the IDX launch', mo.twelveOneOne.sinceLaunch),
+    ], `Formed at the end of ${monthName(mo.signalNow.formedAt)}, the six month rule holds ${mo.signalNow.top.map((c) => model.sectors.names[c]).join(', ')} and is short ${mo.signalNow.bottom.map((c) => model.sectors.names[c]).join(', ')}.`);
+  }
+
   /* ---------- Rail ---------- */
   function rail() {
     const links = [...document.querySelectorAll('.o-rail a[href^="#"]:not(.o-data-link)')];
@@ -492,6 +681,10 @@
           table(q('[data-table="irf"]'), ['Month', 'IHSG', 'IHSG 90% range', 'Rupiah per dollar', 'Rupiah 90% range'], rowsT, `After a ${num(s.shockSize, 2)}% fall in the Nasdaq Composite.`);
         },
         () => drawVarOos(at('varOos'), m['var-transmission']),
+        () => drawIhsgYears(at('ihsgYears'), m['idx-history']),
+        () => drawLargeCaps(at('largeCaps'), m['idx-history']),
+        () => drawSectorHeat(at('sectorHeat'), m['idx-history']),
+        () => drawMomentum(at('momentum'), m['idx-history']),
         () => drawOilPath(at('oilPath'), m['oil-forecast-test']),
         () => drawOilRatio(at('oilRatio'), m['oil-forecast-test']),
       ];

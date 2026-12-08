@@ -146,6 +146,52 @@ if (closes.length !== 35 || above !== 23 || Math.min(...closes) <= 4437) throw n
 claim('4,437', 'planning range low (16 Oct edition)'); claim('5,185', 'planning range high (16 Oct edition)');
 claim(String(above), 'sessions above'); claim(String(closes.length), 'sessions');
 
+// Jakarta's indices in history (idx-history.json)
+const ih = M('idx-history');
+const iy = ih.ihsgYears, ytd = iy.ytd2026;
+const p2 = (v) => fix(v, 2) + '%';
+claim(p2(Math.abs(ytd.returnPct)), 'IHSG 2026 to November');
+if (ytd.rankFromWorst !== 4) throw new Error('"fourth worst year" no longer holds');
+const worse = iy.yearsWorseThan2026SoFar;
+if (worse.map((d) => d.year).join() !== '2008,1991,2000') throw new Error('the three worse years changed');
+for (const d of worse) { claim(p2(Math.abs(d.returnPct)), `fall in ${d.year}`); claim(p2(Math.abs(d.nextYearPct)), `year after ${d.year}`); }
+claim(String(iy.nextYearSpearman.n), 'pairs of years');
+claim(fix(iy.nextYearSpearman.rho, 2), 'year to next rank correlation');
+const lcs = ih.largeCaps.summary;
+claim(p2(lcs.composite.since2016EndPct), 'IHSG since end 2016');
+claim(p2(Math.abs(lcs.lq45.since2016EndPct)), 'LQ45 since end 2016');
+claim(p2(Math.abs(lcs.idx30.since2016EndPct)), 'IDX30 since end 2016');
+if (lcs.lq45.peakMonth !== lcs.idx30.peakMonth) throw new Error('large cap peaks differ');
+claim(monthYear(lcs.lq45.peakMonth), 'large cap peak');
+claim(p2(Math.abs(lcs.lq45.fromPeakToNovPct)), 'LQ45 from peak');
+claim(monthYear(lcs.composite.peakMonth), 'IHSG peak');
+claim(p2(Math.abs(lcs.composite.peakToTroughPct)), 'IHSG peak to October');
+claim(String(read('weekly/hsc-2026-10-30.json').membership.tickers.length), 'stocks leaving the IHSG on 2 November');
+const secCal = ih.sectors.calendarPct, sn = ih.sectors.names;
+const by26 = Object.keys(secCal).sort((a, b) => secCal[a]['2026'] - secCal[b]['2026']);
+const by25 = Object.keys(secCal).sort((a, b) => secCal[b]['2025'] - secCal[a]['2025']);
+if (!by26.every((c) => secCal[c]['2026'] < 0)) throw new Error('"every sector has fallen" no longer holds');
+if (sn[by26[by26.length - 1]] !== 'Financials' || sn[by26[0]] !== 'Technology') throw new Error('least and most fallen sectors changed');
+const trio = ['idxtechno', 'idxinfra', 'idxenergy'];
+if (by26.slice(0, 3).join() !== trio.join()) throw new Error('the three worst sectors of 2026 changed');
+if (!trio.every((c) => by25.slice(0, 4).includes(c))) throw new Error('the trio is not among the four best of 2025');
+for (const c of [...trio, 'idxfinance']) claim(p2(Math.abs(secCal[c]['2026'])), `${c} 2026`);
+for (const c of trio) claim(p2(secCal[c]['2025']), `${c} 2025`);
+claim(fix(secCal.idxtechno['2021'], 1) + '%', 'Technology 2021');
+claim(fix(ih.sectors.rank2025Against2026.spearmanRho, 2), 'sector rank correlation 2025 against 2026');
+const mm = ih.momentum, m66 = mm.sixSix.full;
+claim(fix(m66.longShortMeanMonthlyPct, 2) + '%', 'momentum mean a month');
+claim(fix(m66.longShortHitRate * 100, 0) + '%', 'momentum months right');
+claim(fix(m66.longShortT, 2), 'momentum t');
+claim('1.96', 'two sided 5% critical value of the normal distribution');
+claim(p2(mm.sixSixByYearPct['2021']), 'momentum in 2021');
+claim(fix(mm.sixSixExcluding2021.meanMonthlyPct, 2) + '%', 'momentum without 2021');
+claim(fix(mm.sixSixExcluding2021.t, 2), 'momentum t without 2021');
+claim(fix(mm.twelveOneOne.full.longShortMeanMonthlyPct, 2) + '%', 'twelve month version mean');
+claim(monthYear(m66.months[0]), 'momentum first month');
+const list = (cs) => { const n = cs.map((c) => sn[c]); return n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; };
+claim(`favours ${list(mm.signalNow.top)}, and is short ${list(mm.signalNow.bottom)}`, 'momentum signal now');
+
 // Facts file size
 claim(String(facts.length), 'facts count');
 
@@ -166,7 +212,7 @@ let rest = text
   .replace(/\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December|Sep|Oct|Nov|Dec)\b/g, ' ')
   .replace(/\b(18|19|20)\d{2}\b/g, ' ')
   .replace(/\b(10th|25th|75th|90th)\b/g, ' ')
-  .replace(/S&P 500|LQ45|IDX30|above 50%|GARCH\(1,1\)|\bR²|10 year minus 3 month|Table 1|Exhibit \d|Section 0\d|90% range|for each 1%|Below 1 means|beyond 2 in size|Beyond 2 in size|four to twelve weeks|three year|ten year|twelve month/g, ' ');
+  .replace(/S&P 500|LQ45|IDX30|above 50%|GARCH\(1,1\)|\bR²|10 year minus 3 month|Table 1|Exhibit \d+|Section 0\d|90% range|for each 1%|Below 1 means|beyond 2 in size|Beyond 2 in size|four to twelve weeks|three year|ten year|twelve month| = 100|Growth of 100|45 most liquid/g, ' ');
 for (const c of [...claims].sort((a, b) => b.text.length - a.text.length)) rest = rest.replace(whole(c.text), ' ');
 const stray = rest.match(/[−+]?\$?\d[\d,]*(\.\d+)?%?/g) || [];
 

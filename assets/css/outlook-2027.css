@@ -285,3 +285,6 @@ html[data-theme="dark"] .page-outlook27 .o-standfirst { font-weight: 320; }
 .page-outlook27 .o-rail a { padding: 5px 0; }
 .page-outlook27 { --o-crayon-grid: color-mix(in srgb, var(--o-ink) 3.5%, transparent); }
 @media (max-width: 760px) { .page-outlook27 :is(.o-fig:nth-child(n + 3), .o-pending div + div) { border-top: 0; } }
+
+/* Indonesia installment: heat map values sit on tinted cells, so they take the full ink */
+.o-chart text.heat-val { fill: var(--o-ink); font-weight: 600; font-size: 12px; }
