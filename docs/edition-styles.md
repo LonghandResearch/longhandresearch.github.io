@@ -88,3 +88,8 @@ in `assets/css/outlook-2027.css` (scoped under `.page-outlook27`) and its charts
   row names above each track and the range bars carry their values above the bar.
 - Series colours are the `--viz-*` slots, validated with the dataviz palette script in light and
   dark. Motion runs only when the reader has not asked for reduced motion.
+- Crayon marks, at the owner's request on 8 December: exhibits sit on faint squared paper, and bars,
+  areas, lines and dots take the same paper-tooth filters as the crayon weekly editions (`#o-crayon`
+  and `#o-crayon-line`, made in `charts.js`). The line filter covers the whole chart, because a
+  straight level line has a box of zero height and would vanish. Median notches, text and values
+  stay sharp. Print and forced colours drop the grain.

@@ -132,7 +132,7 @@
       yAxis(g, y, ticks(ys[0], ys[1], 5), L, w - R, (v) => pct(v, 0));
       el('line', { x1: L, x2: w - R, y1: y(0), y2: y(0), class: 'ref' }, g);
       const c3 = css('--viz-3'), c2 = css('--viz-2');
-      const dots = el('g', {}, g);
+      const dots = el('g', { class: 'mark', }, g);
       pts.forEach((p) => el('circle', { cx: x(p.cape), cy: y(p.ret), r: 2.3, fill: p.late ? c2 : c3, 'fill-opacity': 0.5 }, dots));
       const a = r.inSample.intercept, s = r.inSample.slopeLogCape;
       const fx = [5, capeNow * 1.12];
@@ -396,7 +396,7 @@
       const bands = [['EIA', cur.eia2027Average, cur.band10to90_fromPastAvgErrors, css('--viz-2')], ['No change', nc, cur.noChangeBand10to90_fromPastNoChangeErrors, css('--viz-4')]];
       bands.forEach(([name, med, band, c], k) => {
         const bx = w - R + 28 + k * (sm ? 34 : 60);
-        el('rect', { x: bx - 6, y: y(band[1]), width: 12, height: y(band[0]) - y(band[1]), rx: 4, fill: c, 'fill-opacity': 0.25 }, g);
+        el('rect', { x: bx - 6, y: y(band[1]), width: 12, height: y(band[0]) - y(band[1]), rx: 4, fill: c, 'fill-opacity': 0.25, class: 'mark' }, g);
         el('line', { x1: bx - 9, x2: bx + 9, y1: y(med), y2: y(med), class: 'rng-med' }, g);
         if (sm) text(g, bx, y(band[1]) - 7, '$' + num(med, 0), { 'text-anchor': 'middle', class: 'strong' });
         else text(g, bx + 12, y(med) + 4, '$' + num(med, 0), { class: 'strong' });

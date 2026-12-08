@@ -239,3 +239,14 @@ html[data-theme="dark"] body.page-outlook27.grove-chrome.v2-page { --bg: #111418
 html[data-theme="dark"] .page-outlook27 .o-prose p { font-weight: 360; }
 html[data-theme="dark"] .page-outlook27 .o-deck,
 html[data-theme="dark"] .page-outlook27 .o-standfirst { font-weight: 320; }
+
+/* Crayon marks, as in the crayon weekly editions. Exhibits sit on faint squared paper and the marks take
+   a paper-tooth grain. Lines are a little wider because the grain thins them. Text and values stay sharp. */
+.page-outlook27 { --o-crayon-grid: color-mix(in srgb, var(--o-ink) 5%, transparent); }
+.page-outlook27 .o-exhibit .o-chart, .page-outlook27 .o-board .o-chart { background-image: linear-gradient(var(--o-crayon-grid) 1px, transparent 1px), linear-gradient(90deg, var(--o-crayon-grid) 1px, transparent 1px); background-size: 22px 22px; }
+.page-outlook27 .o-chart :is(.mark, .rng-bar, .rng-core, .area) { filter: url(#o-crayon); }
+.page-outlook27 .o-chart :is(.line, .dotring) { filter: url(#o-crayon-line); }
+.page-outlook27 .o-chart .line { stroke-width: 3; }
+.page-outlook27 .o-chart .rng-bar { fill: color-mix(in srgb, var(--viz-3) 16%, var(--o-band)); }
+@media print { .page-outlook27 .o-exhibit .o-chart, .page-outlook27 .o-board .o-chart { background-image: none; } .page-outlook27 .o-chart * { filter: none !important; } }
+@media (forced-colors: active) { .page-outlook27 .o-chart * { filter: none !important; } .page-outlook27 .o-chart { background-image: none !important; } }

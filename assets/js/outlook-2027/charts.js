@@ -93,7 +93,7 @@
         ? `M${x0},${bot}V${top + rr}Q${x0},${top} ${x0 + rr},${top}H${x0 + x1 - rr}Q${x0 + x1},${top} ${x0 + x1},${top + rr}V${bot}Z`
         : `M${x0},${top}V${bot - rr}Q${x0},${bot} ${x0 + rr},${bot}H${x0 + x1 - rr}Q${x0 + x1},${bot} ${x0 + x1},${bot - rr}V${top}Z`;
     }
-    return el('path', Object.assign({ d }, attrs), parent);
+    return el('path', Object.assign({ d }, attrs, { class: ['mark', attrs && attrs.class].filter(Boolean).join(' ') }), parent);
   }
 
   // Tooltip bound to a chart container
@@ -168,6 +168,19 @@
       text(g, x0 - 8, y(v) + 4, fmt(v), { 'text-anchor': 'end' });
     });
   }
+
+  // Crayon marks: the same paper-tooth filters the crayon weekly editions use, under ids of this page's own.
+  // Bars and areas take the wide grain, lines and dots the finer one. Values and labels are never filtered.
+  // The line filter covers the whole chart because a straight level line has a box of zero height.
+  function crayonDefs() {
+    if (document.getElementById('o-crayon-defs')) return;
+    const f = (id, freq, seed, slope, wob, scale, box) => `<filter id="${id}" ${box} color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="2" seed="${seed}" result="tooth"/><feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9" result="grain"/><feComposite in="SourceGraphic" in2="grain" operator="in" result="speckle"/><feComponentTransfer in="SourceGraphic" result="base"><feFuncA type="linear" slope="${slope}"/></feComponentTransfer><feMerge result="crayon"><feMergeNode in="base"/><feMergeNode in="speckle"/></feMerge><feTurbulence type="fractalNoise" baseFrequency="${wob}" numOctaves="1" seed="3" result="wobble"/><feDisplacementMap in="crayon" in2="wobble" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+    document.body.insertAdjacentHTML('beforeend', '<svg id="o-crayon-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">'
+      + f('o-crayon', 0.75, 11, 0.55, 0.04, 2.4, 'x="-3%" y="-12%" width="106%" height="124%"')
+      + f('o-crayon-line', 0.35, 7, 0.6, 0.05, 3, 'filterUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"')
+      + '</svg>');
+  }
+  if (document.body) crayonDefs(); else document.addEventListener('DOMContentLoaded', crayonDefs);
 
   // Colours are read from CSS when a chart is drawn, so a theme change redraws everything
   const redrawAll = () => mounted.forEach((f) => f());
