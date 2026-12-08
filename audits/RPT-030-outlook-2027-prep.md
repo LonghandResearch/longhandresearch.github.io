@@ -157,7 +157,7 @@ Not obtained from a primary source, so not in the facts file:
 
 | Data | Source | Use |
 | --- | --- | --- |
-| IHSG, LQ45, IDX30 and IDX-IC history | IDX statistics files from the owner (Fact Books, monthly statistics) | IHSG and sector models. Waiting on the owner |
+| IHSG, LQ45, IDX30 and IDX-IC history | IDX index fact sheets, October 2026 | Collected 8 December, see section 8 |
 | APBN 2027 macro assumptions | Budget law or Nota Keuangan 2027 (Kemenkeu) | Indonesia section |
 | Indonesia GDP | BPS, or SEKI tables 7_x | Indonesia section |
 | JISDOR daily | bi.go.id in the built-in browser | Rupiah section, if the SEKI monthly series is not enough |
@@ -362,3 +362,43 @@ Data audit:
 Checks: copy trace 105 claims, 0 untraced numbers. Copy lint clean. `node --check`, `check-site` and 179
 tests pass. Desktop light and dark and a 375 px phone checked in the browser, no horizontal scroll and
 no console errors.
+
+## 8. IDX index fact sheets, 8 December
+
+The owner put IDX files in `Downloads/For outlook 2027`: index fact sheets for December 2023 to
+2025 and October 2026, the 2024 and 2025 yearly statistics books, the 2023 fourth quarter statistics
+book, LQ45 company fact sheets from 2020 to the August 2026 edition and two release calendars. The
+missing October 2026 fact sheets (LQ45, IDX30 and the eleven IDX-IC sectors) were downloaded from
+idx.co.id (Data Pasar, Laporan Statistik, Fact Sheet Indeks) in the owner's Chrome with the owner's
+approval, not by CLI. Chrome saved some twice. The copies were identical by hash and went to the
+Recycle Bin.
+
+`scripts/outlook-2027-idx-factsheets.py` reads the fourteen October 2026 sheets into
+`outlook-2027/data/idx-factsheets-2026-10.json`, with each file's SHA-256. The PDFs are not committed.
+
+- The monthly heat map is read from the text layer by position. Blank cells hold a hidden "0.00%" in
+  the cell's grey (#f2f2f2) and are treated as missing.
+- The October 2026 cell is blank on every sheet. October comes from page 3's month to date change,
+  which agrees with the September and October closes printed beside it.
+- Coverage: IHSG, LQ45 and IDX30 January 2017 to October 2026, 118 months. The eleven sectors
+  August 2018 to October 2026, 99 months.
+- Checks, all passed: every full calendar year compounds to the printed calendar return within 0.1
+  points. January to September 2026 compounds to the September close over the December 2025 close
+  within 0.05 points, and January to October to the printed year to date change. The JCI and LQ45
+  rows printed on every sheet agree with their own sheets.
+- Independent checks: the IHSG months match month on month changes in BI SEKI levels plus the weekly
+  closes in all 118 months, largest gap 0.02 points (May 2021, rounding of BI's levels). The 2024 and
+  2025 December sheets in the owner's folder match the October 2026 sheets cell for cell in every
+  overlapping month (77 to 108 months each).
+- Spot check by eye: the 2019, 2021, 2024 and 2026 rows of IDXTRANS and IDX30 match the rendered heat
+  maps.
+- Not used: the December 2023 sheets carry their heat map as an image. They would add LQ45 for 2014
+  and 2015 only.
+
+Other useful tables found while reading the files, not yet extracted:
+- 2023 quarterly book, page 258: Indonesia Stock Exchange activity 1987 to 2023, with the year-end
+  JCI, BI's dollar rate, market capitalisation, trading value, listed companies and trading days.
+- 2024 and 2025 yearly books: PER and PBV of each IDX-IC sector and the market (page 10), and 1, 3, 5
+  and 10 year returns with volatility for headline and sector indices (page 25).
+- LQ45 company fact sheets: financial statements and ratios for each member, as of 31 July 2026 in the
+  latest edition.
