@@ -39,6 +39,7 @@
     hatch('land', 'var(--o-crayon-land)', 7, 3.6, -38);
     hatch('land2', 'var(--o-crayon-land)', 11, 2, 52);
     hatch('near', 'var(--o-crayon-near)', 8, 2.4, -38);
+    hatch('sea', 'var(--o-crayon-sea)', 7, 3, -38);
     for (const [k, c] of Object.entries(COLOURS)) hatch(`c-${k}`, c, 9, 4, -30);
   }
 
@@ -60,8 +61,20 @@
     // the country itself: two layers of hatching and a double hand line
     el('path', { d: m.land.main, fill: `url(#${id}-land)`, filter: `url(#${id}-grain)` }, svg);
     el('path', { d: m.land.main, fill: `url(#${id}-land2)`, filter: `url(#${id}-grain)`, opacity: 0.5 }, svg);
+    // state lines (United States map only): a light dashed crayon line, kept inside the country outline
+    if (m.land.states) {
+      const clip = el('clipPath', { id: `${id}-clip` }, svg.querySelector('defs'));
+      el('path', { d: m.land.main }, clip);
+      el('path', { d: m.land.states, fill: 'none', stroke: 'var(--o-ink-3)', 'stroke-width': 1.6, 'stroke-dasharray': '10 6', 'stroke-linecap': 'round', 'clip-path': `url(#${id}-clip)`, filter: `url(#${id}-line)`, opacity: 0.8 }, svg);
+    }
     el('path', { d: m.land.main, fill: 'none', stroke: 'var(--o-ink)', 'stroke-width': 2.4, 'stroke-linejoin': 'round', filter: `url(#${id}-line)` }, svg);
     el('path', { d: m.land.main, fill: 'none', stroke: 'var(--o-ink)', 'stroke-width': 1.1, transform: 'translate(1.6 1.1)', filter: `url(#${id}-line)`, opacity: 0.45 }, svg);
+    // lakes go over every land layer: paper first to clear the hatching, then blue strokes and a hand drawn shore
+    if (m.land.lakes) {
+      el('path', { d: m.land.lakes, fill: 'var(--o-paper)', 'fill-rule': 'evenodd' }, svg);
+      el('path', { d: m.land.lakes, fill: `url(#${id}-sea)`, 'fill-rule': 'evenodd', filter: `url(#${id}-grain)` }, svg);
+      el('path', { d: m.land.lakes, fill: 'none', stroke: 'var(--o-ink-3)', 'stroke-width': 1.4, 'stroke-linejoin': 'round', filter: `url(#${id}-line)`, opacity: 0.8 }, svg);
+    }
 
     const lab = (x, y, t, anchor, size, cls) => {
       // inline style, because the page's .o-chart text rule would beat a font-size attribute

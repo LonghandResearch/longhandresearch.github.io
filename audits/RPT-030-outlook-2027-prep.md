@@ -1007,3 +1007,16 @@ Coordinates are the town or county named in each release, to about a tenth of a 
 Road through 2027. `outlook-2027/data/road-2027.json` lists the dates that test this outlook. Every stop repeats a trigger or call already on the page, except MSCI's decision. MSCI release of 15 October 2026, read by Claude on ir.msci.com on 9 December 2026: "MSCI will announce its final decision by the end of June 2027" and the existing freeze stays in place. The section 01 narrative uses only figures already traced elsewhere on the page plus that MSCI date. The 30 April 2027 feedback deadline in the MSCI consultation paper was not reopened, so it is not used.
 
 Not verified. The US outline is low resolution. The Adoption card in section 08 is still pending.
+
+## 24. US map: lakes and state lines (9 December 2026)
+
+The owner approved downloading two Natural Earth 1:50m files on 9 December 2026. Both came from naciscdn.org, the host naturalearthdata.com links to, into `Downloads/natural-earth-50m`:
+
+| File | Version | SHA256 |
+| --- | --- | --- |
+| ne_50m_lakes.zip | 5.0.0 | f28d42c286d96b57a17aac2cbeb432f8c65532c20063495711fbc64e24666df3 |
+| ne_50m_admin_1_states_provinces_lines.zip | 5.1.0 | 464e762020d198257a07f5f62eb7cbfc287fccbc0a6db788d8068b49844d951e |
+
+`scripts/outlook-2027-build-map-us.mjs` now reads both with its own small shapefile reader. It keeps every lake that reaches the crop (69 named lakes, the Great Lakes among them) and the boundary lines whose ADM0_A3 is USA. The lakes sit on the coarser 1:110m country outline, so a shore can be a few map units off the coast line. State lines are clipped to the country outline when drawn. Every site centre was tested and none falls in a lake. Fairwater is about 2 map units from the Lake Michigan shore, which fits Mount Pleasant's distance from the lake. The map footer no longer says the outlines lack lakes and state borders.
+
+Still low resolution: the country outline itself stays at 1:110m.
