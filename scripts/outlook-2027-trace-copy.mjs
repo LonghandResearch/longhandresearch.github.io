@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
+const html0 = readFileSync('outlook-2027.html', 'utf8');
 const M = (f) => read(`outlook-2027/data/models/${f}.json`);
 const cape = M('cape-regression'), boot = M('sp-bootstrap'), probit = M('recession-probit');
 const garch = M('garch-ranges'), varm = M('var-transmission'), oil = M('oil-forecast-test');
@@ -401,6 +402,118 @@ if (ips.monthsAboveTarget.join() !== '2026-01,2026-02') throw new Error('"only i
 { const pr = asm('rupiah').probBudgetOrStronger; if (!(pr > 0.17 && pr < 0.23)) throw new Error('"about one time in five" no longer holds'); }
 { const gdp = read('outlook-2027/data/indonesia-gdp-2026-12-08.json').annual.rows; const last6 = gdp.filter(([, v]) => v >= 6).pop()[0]; if (last6 !== 2012) throw new Error('"last full year at 6% or more was 2012"'); }
 claim(String(facts.length), 'facts count');
+
+// Commodities beyond oil (commodities.json, built by outlook-2027-freeze-commodities.py)
+const cm = M('commodities');
+const pn = (k) => cm.panels.find((p) => p.key === k);
+const gas = pn('gasEurope'), coal = pn('coalAustralia'), cu = pn('copper'), palm = pn('palmOil'), ni = pn('nickel'), au = pn('gold');
+if (cm.panels[0].key !== 'gasEurope') throw new Error('"European gas rose most" no longer holds');
+if (cm.fallingOnYear.join() !== 'gold') throw new Error('"gold was the only one of six to fall" no longer holds');
+claim(fix(gas.changeYearPct, 0) + '%', 'gas on a year, title');
+claim(fix(gas.last, 2), 'gas November');
+claim(fix(gas.changeYearPct, 1) + '%', 'gas on a year');
+if (gas.peak2026[0] !== '2026-10') throw new Error('gas 2026 high is not October');
+if (gas.max2021on[0] !== '2022-08') throw new Error('gas high since 2021 is not August 2022');
+claim(fix(gas.max2021on[1], 2), 'gas August 2022');
+claim(fix(coal.changeYearPct, 1) + '%', 'coal on a year');
+claim(fix(coal.last, 1), 'coal November');
+if (!(coal.changeYearPct > 0 && cm.panels[1].key === 'coalAustralia')) throw new Error('"energy rose most" needs coal second');
+claim(fix(cu.changeYearPct, 1) + '%', 'copper on a year');
+if (cu.peak2026[0] !== '2026-10') throw new Error('copper high is not October');
+claim(fix(-cu.fromPeak2026Pct, 1) + '%', 'copper below its October high');
+claim(fix(palm.changeYearPct, 1) + '%', 'palm oil on a year');
+claim(fix(ni.changeYearPct, 1) + '%', 'nickel on a year');
+if (ni.peak2026[0] !== '2026-05') throw new Error('nickel high is not May');
+claim(fix(-ni.fromPeak2026Pct, 1) + '%', 'nickel May to November');
+claim(fix(au.last, 0), 'gold November');
+if (au.low2026[0] !== '2026-11') throw new Error('gold November is not its lowest month of 2026');
+if (au.peak2026[0] !== '2026-02') throw new Error('gold high is not February');
+claim(fix(-au.fromPeak2026Pct, 1) + '%', 'gold below February');
+claim(fix(au.peak2026[1], 0), 'gold February');
+claim(fix(fact('wgc.centralBanks.q3_2026'), 0), 'WGC central banks Q3');
+claim(fix(fact('wgc.centralBanks.ytd_2026'), 0), 'WGC central banks first nine months');
+inStmt('wgc.centralBanks.ytd_2026', '6%', 'WGC central banks growth');
+const nb = cm.balances.nickel, cb = cm.balances.copper;
+claim(fix(nb.years['2026'] * 1000, 0), 'INSG 2026 surplus');
+claim(fix(nb.shareOfUsagePct['2026'], 1) + '%', 'INSG 2026 share of usage');
+claim(fix(nb.years['2025'] * 1000, 0), 'INSG 2025 surplus');
+claim(fix(nb.years['2027'] * 1000, 0), 'INSG 2027 surplus');
+claim(fix(nb.shareOfUsagePct['2027'], 1) + '%', 'INSG 2027 share of usage');
+claim(fix((fact('insg.production.2027') / fact('insg.production.2026') - 1) * 100, 1) + '%', 'INSG production growth 2027');
+claim(fix((fact('insg.usage.2027') / fact('insg.usage.2026') - 1) * 100, 1) + '%', 'INSG usage growth 2027');
+if (!(nb.years['2027'] > nb.years['2026'] && cb.years['2027'] > cb.years['2026'])) throw new Error('"bigger surplus in 2027" no longer holds');
+claim(fix(cb.years['2026'] * 1000, 0), 'ICSG 2026 surplus');
+claim(fix(cb.aprilBalance2026 * 1000, 0), 'ICSG April 2026 surplus');
+claim(fix(cb.years['2027'] * 1000, 0), 'ICSG 2027 surplus');
+claim(fix(fact('icsg.refined.growth2027'), 1) + '%', 'ICSG refined growth 2027');
+claim(fix(fact('icsg.usage.growth2027'), 1) + '%', 'ICSG usage growth 2027');
+claim(fix(fact('icsg.usage.chinaShare'), 0) + '%', 'ICSG China share');
+
+// Our commodity forecasts (commodity-forecast.json, built by outlook-2027-commodity-forecast.py)
+const cf = M('commodity-forecast').results;
+const CFK = ['gasEurope', 'coalAustralia', 'palmOil', 'copper', 'nickel', 'gold'];
+for (const k of CFK) for (const hn of ['next', 'after']) if (cf[k].test[hn].chosen !== 'rw') throw new Error(`"none beat no change" fails for ${k} ${hn}`);
+if (cf.gasEurope.test.next.first !== '1985-01' || cf.coalAustralia.test.next.first !== '1990-01' || cf.gold.test.next.last !== '2025-10') throw new Error('test window');
+{
+  const all = CFK.flatMap((k) => Object.entries(cf[k].test.next.methods).map(([m, v]) => ({ k, m, ...v })));
+  const best = all.reduce((a, b) => (b.msfeRatio < a.msfeRatio ? b : a));
+  if (best.k !== 'gold' || best.m !== 'mom') throw new Error('closest is no longer momentum in gold');
+  claim(fix((1 - best.msfeRatio) * 100, 0) + '%', 'gold momentum, less squared error');
+  claim(fix(best.dmT, 2), 'gold momentum test statistic');
+  claim(fix(-1.96, 2), 'the 5% critical value');
+  claim('5%', 'size of the test, two sided at -1.96');
+  claim(fix(90 - 10, 0) + '%', 'a 10th to 90th percentile band promises 80%');
+  if (!(best.ratioByHalf.before > 1)) throw new Error('"before 2005 it did worse" no longer holds');
+}
+const cfc = (k) => cf[k].current, cfn = (k) => cf[k].current.byHorizon.next;
+claim(fix(cfc('gasEurope').avg2026JanNov, 2), 'gas 2026 average to November');
+{ const r = cfc('gasEurope').price / cfc('gasEurope').avg2026JanNov; if (!(r > 1.4 && r < 1.6)) throw new Error('"about half as much again"'); }
+const chance = (k) => fix(cfn(k).probAboveAvg2026 * 100, 0) + '%';
+claim(chance('gasEurope'), 'gas chance 2027 above 2026');
+claim(chance('coalAustralia'), 'coal chance');
+claim(fix(cfc('gold').avg2026JanNov, 0), 'gold 2026 average to November');
+claim(chance('gold'), 'gold chance');
+claim(chance('nickel'), 'nickel chance');
+claim(chance('copper'), 'copper chance');
+claim(chance('palmOil'), 'palm oil chance');
+for (const k of ['copper', 'palmOil']) if (Math.abs(cfn(k).probAboveAvg2026 - 0.5) > 0.05) throw new Error(`"coin toss" fails for ${k}`);
+claim(fix(cfn('nickel').p10, 0), 'nickel 2027 low');
+claim(fix(cfn('nickel').p90, 0), 'nickel 2027 high');
+claim(fix(cfn('coalAustralia').p10, 1), 'coal 2027 low');
+claim(fix(cfn('coalAustralia').p90, 1), 'coal 2027 high');
+{
+  const held = (k) => cf[k].test.next.bandCheck.inside * 100;
+  const mid = ['copper', 'palmOil', 'nickel'].map(held);
+  claim(fix(Math.min(...mid), 0) + '%', 'band held, low of the three');
+  claim(fix(Math.max(...mid), 0) + '%', 'band held, high of the three');
+  if (fix(held('gasEurope'), 0) !== fix(held('coalAustralia'), 0)) throw new Error('gas and coal band checks differ');
+  claim(fix(held('gasEurope'), 0) + '%', 'band held, gas and coal');
+  claim(fix(held('gold'), 0) + '%', 'band held, gold');
+  if (!(cf.gold.test.next.bandCheck.above > cf.gold.test.next.bandCheck.below)) throw new Error('gold misses not mostly above');
+  if (cf.gasEurope.test.next.bandCheck.from !== '2000-01') throw new Error('band check start');
+}
+
+// The map of the United States (map-us.json, built by outlook-2027-build-map-us.mjs). Each figure in the
+// prose is checked against the note copied from the company's release.
+{
+  const us = read('outlook-2027/data/map-us.json').sources;
+  const has = (k, t) => { if (!us[k].note.includes(t)) throw new Error(`map-us ${k} note lacks "${t}"`); };
+  has('meta', '5 gigawatts'); claim('5', 'Meta Richland Parish, gigawatts');
+  has('meta', '$50 billion'); claim('$50', 'Meta investment in Louisiana, more than');
+  has('google', '$40 billion in Texas through 2027'); claim('$40', 'Google Texas commitment');
+  has('micron_ny', '$100 billion'); has('micron_ny', 'up to four fabs'); claim('$100', 'Micron New York complex');
+  has('micron_id', 'Two leading-edge memory fabs in Boise'); has('micron_id', 'under construction');
+  has('tsmc', 'fifth advanced fab'); has('skhynix', '27 August 2026'); has('samsung', 'through 2025');
+}
+
+// The road through 2027 (road-2027.json). The MSCI date in section 01 must match the quote from MSCI's release,
+// and the week it lost must be the scorecard week that contains 15 October.
+{
+  const road = read('outlook-2027/data/road-2027.json');
+  const msci = road.stops.find((s) => s.id === 'msci');
+  if (!msci.quote.includes('by the end of June 2027') || !msci.source.includes('15 October 2026')) throw new Error('MSCI date');
+  if (!html0.includes('MSCI says it will decide by the end of June 2027')) throw new Error('MSCI sentence changed');
+}
 
 // ---------- page text ----------
 const html = readFileSync('outlook-2027.html', 'utf8');

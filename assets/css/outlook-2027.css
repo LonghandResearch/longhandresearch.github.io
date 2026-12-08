@@ -330,3 +330,15 @@ html[data-theme="dark"] .page-outlook27 .o-standfirst { font-weight: 320; }
 .o-jury li.sum p.read { flex: 1 1 22em; }
 @media (max-width: 1100px) { .o-jury { grid-template-columns: repeat(2, minmax(0, 1fr)); } .o-jury li.sum { grid-column: span 2; } }
 @media (max-width: 560px) { .o-jury { grid-template-columns: 1fr; } .o-jury li { min-height: 0; } .o-jury li.sum { grid-column: auto; } }
+
+/* Crayon map (section 06) */
+body.page-outlook27 { --o-crayon-land: #d9b77a; --o-crayon-near: #c9c4b6; --o-crayon-sea: #a9cbe6; }
+html[data-theme="dark"] body.page-outlook27 { --o-crayon-land: #8a7246; --o-crayon-near: #4a4840; --o-crayon-sea: #29425c; }
+.o-map .cm-label { font-family: 'Gaegu', var(--o-label); font-weight: 700; fill: var(--o-ink); paint-order: stroke; stroke: var(--o-paper); stroke-width: 7px; stroke-linejoin: round; }
+.o-map .cm-num { font-family: 'Gaegu', var(--o-label); font-weight: 700; fill: #fff; }
+.o-map .cm-list { margin: 10px 0 0; padding-left: 22px; font-family: var(--o-label); font-size: 14px; columns: 2; }
+.o-map .cm-list i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.o-map .o-chart svg { overflow: hidden; }
+.o-map .cm-month { font-family: 'Gaegu', var(--o-label); font-weight: 700; fill: var(--o-ink-2); }
+.o-map .cm-small { font-weight: 400; fill: var(--o-ink-2); }
+.o-map .cm-list.cm-list-one { columns: 1; }

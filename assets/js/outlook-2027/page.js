@@ -5,7 +5,7 @@
   const C = window.OutlookCharts;
   const { el, text, num, pct, signed, linear, logScale, ticks, extent, path, bar, tooltip, row, mount, svgIn, table, xAxis, yAxis } = C;
   const BASE = 'outlook-2027/data/models/';
-  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history', 'growth-market', 'indonesia-policy', 'scenarios'];
+  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history', 'growth-market', 'indonesia-policy', 'commodities', 'commodity-forecast', 'scenarios'];
   const css = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
   const q = (sel) => document.querySelector(sel);
   const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -756,7 +756,7 @@
     }), 'o-bad-t');
   }
 
-  // Exhibit 19: how far each market's 1 in 10 and 1 in 20 year reaches, against its worst calendar year.
+  // Exhibit 23: how far each market's 1 in 10 and 1 in 20 year reaches, against its worst calendar year.
   // Every bad move is drawn leftward by its size. Labels keep the true sign, so the rupiah reads as a rise.
   function drawBadReach(container, model) {
     const h = model.history;
@@ -968,11 +968,205 @@
       'Meetings that changed the rate: ' + dec.filter((s) => s.changeBp !== 0).map((s) => `${fmtDate(s.date)} ${s.date.slice(0, 4)}, ${signed(s.changeBp, 0, '')} bp to ${num(s.rate, 2)}%`).join(', ') + '.');
   }
 
+  /* ---------- Commodities beyond oil ---------- */
+  const priceFmt = (p, v) => '$' + num(v, p.digits);
+
+  // Exhibit 14: small multiples, one commodity a cell, each on its own scale. 2026 is shaded.
+  function drawCommodities(container, model) {
+    const ps = model.panels;
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const cols = sm ? 2 : 3, gapX = sm ? 14 : 26, gapY = 22;
+      const cw = (w - gapX * (cols - 1)) / cols, ch = sm ? 150 : 162, head = 38, padB = 20;
+      const rowsN = Math.ceil(ps.length / cols);
+      const h = rowsN * ch + (rowsN - 1) * gapY;
+      const svg = svgIn(container, w, h, 'Monthly prices of six commodities from January 2021 to November 2026');
+      const g = el('g', {}, svg);
+      const t0 = monthIndex(model.window[0]), t1 = monthIndex(model.window[1]);
+      ps.forEach((p, k) => {
+        const cx = (k % cols) * (cw + gapX), cy = Math.floor(k / cols) * (ch + gapY);
+        const L = cx + 4, R = cx + cw - 4, T = cy + head, B = cy + ch - padB;
+        const vals = p.rows.map((r) => r[1]);
+        const [lo, hi] = extent(vals, 0.06);
+        const x = linear(t0, t1, L, R), y = linear(lo, hi, B, T);
+        text(g, cx, cy + 13, p.label, { class: 'strong' });
+        text(g, cx, cy + 29, `${priceFmt(p, p.last)}, ${signed(p.changeYearPct, 1, '%')}${sm ? '' : ' on a year'}`, { class: 'mid', 'font-size': '12' });
+        el('rect', { x: x(monthIndex('2026-01')), y: T - 4, width: R - x(monthIndex('2026-01')), height: B - T + 4, fill: css('--o-shade') }, g);
+        el('line', { x1: L, x2: R, y1: B, y2: B, stroke: css('--o-rule-2'), 'stroke-width': 1 }, g);
+        [2021, 2023, 2025].forEach((yr) => { if (!sm || yr !== 2023) text(g, x(yr * 12), B + 14, String(yr), { 'text-anchor': yr === 2021 ? 'start' : 'middle', 'font-size': '11' }); });
+        const lineColor = p.changeYearPct < 0 ? css('--viz-2') : css('--viz-3');
+        el('path', { d: path(p.rows.map((r) => [x(monthIndex(r[0])), y(r[1])])), fill: 'none', stroke: lineColor, 'stroke-width': 1.75, class: 'line' }, g);
+        el('circle', { cx: x(t1), cy: y(p.last), r: 3.5, fill: lineColor, class: 'dotring' }, g);
+        const ring = el('circle', { r: 5, fill: 'none', stroke: css('--o-ink'), 'stroke-width': 1.5, visibility: 'hidden' }, g);
+        const hit = el('rect', { x: cx, y: cy, width: cw, height: ch, class: 'hit' }, g);
+        hit.addEventListener('pointermove', (e) => {
+          const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * (w / b.width);
+          const i = Math.max(0, Math.min(p.rows.length - 1, Math.round(x.invert(px) - t0)));
+          const r = p.rows[i];
+          ring.setAttribute('cx', x(monthIndex(r[0]))); ring.setAttribute('cy', y(r[1])); ring.setAttribute('visibility', 'visible');
+          const cb = container.getBoundingClientRect();
+          tip.show(`<b>${p.label}, ${monthName(r[0])}</b>${row('Monthly average', priceFmt(p, r[1]), lineColor)}${row('Unit', p.unit)}`, e.clientX - cb.left, e.clientY - cb.top);
+        });
+        hit.addEventListener('pointerleave', () => { tip.hide(); ring.setAttribute('visibility', 'hidden'); });
+      });
+    });
+    table(q('[data-table="commodities"]'), ['Commodity', 'Unit', 'Nov 2025', 'Nov 2026', 'On a year', '2026 peak', 'From the peak'],
+      ps.map((p) => [p.label, p.unit, priceFmt(p, p.yearAgo), priceFmt(p, p.last), signed(p.changeYearPct, 1, '%'), `${priceFmt(p, p.peak2026[1])} in ${monthName(p.peak2026[0])}`, signed(p.fromPeak2026Pct, 1, '%')]),
+      'World Bank monthly averages. Australian coal is the seaborne benchmark, not the price of Indonesian coal.');
+  }
+
+  // Exhibit 15: the study groups' own balances, one unit for both metals, forecasts drawn lighter.
+  function drawBalances(container, model) {
+    const groups = [['Nickel, INSG', model.balances.nickel], ['Copper, ICSG', model.balances.copper]];
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const h = sm ? 250 : 270, L = 44, R = 10, T = 22, B = 46;
+      const svg = svgIn(container, w, h, 'Nickel and copper market balances, thousand tonnes, with forecasts for 2026 and 2027');
+      const g = el('g', {}, svg);
+      const all = groups.flatMap(([, b]) => Object.values(b.years));
+      const top = Math.ceil(Math.max(...all) / 100) * 100;
+      const y = linear(0, top, h - B, T);
+      yAxis(g, y, ticks(0, top, 4), L, w - R, (v) => num(v, 0));
+      const n = groups.reduce((s, [, b]) => s + Object.keys(b.years).length, 0) + 1;
+      const slot = (w - L - R) / n, bw = Math.min(46, slot * 0.6);
+      let i = 0;
+      groups.forEach(([name, b], gi) => {
+        const start = i;
+        Object.entries(b.years).forEach(([yr, v]) => {
+          const cx = L + slot * (i + 0.5) + (gi ? slot : 0);
+          const fc = yr >= b.forecastFrom;
+          const c = gi ? css('--viz-4') : css('--viz-1');
+          bar(g, cx - bw / 2, bw, y(0), y(v), { fill: c, 'fill-opacity': fc ? 0.5 : 1 }, false);
+          text(g, cx, y(v) - 7, num(v, 0), { 'text-anchor': 'middle', class: 'strong halo' });
+          text(g, cx, h - B + 16, yr, { 'text-anchor': 'middle' });
+          const hit = el('rect', { x: cx - slot / 2, y: T, width: slot, height: h - T - B, class: 'hit' }, g);
+          hit.addEventListener('pointermove', (e) => {
+            const cb = container.getBoundingClientRect();
+            tip.show(`<b>${name}, ${yr}</b>${row(fc ? 'Forecast balance' : 'Balance', `${num(v, 0)} thousand tonnes`, c)}${row('Unit', b.unit)}`, e.clientX - cb.left, e.clientY - cb.top);
+          });
+          hit.addEventListener('pointerleave', () => tip.hide());
+          i += 1;
+        });
+        const mid = L + slot * ((start + i) / 2) + (gi ? slot : 0);
+        text(g, mid, h - B + 36, name, { 'text-anchor': 'middle', class: 'mid' });
+      });
+      el('line', { x1: L, x2: w - R, y1: y(0), y2: y(0), class: 'rng-zero' }, g);
+    });
+    const rowsT = groups.flatMap(([name, b]) => Object.entries(b.years).map(([yr, v]) => [name, yr, num(v, 0), yr >= b.forecastFrom ? 'Forecast, October 2026' : 'Past year']));
+    table(q('[data-table="balances"]'), ['Metal', 'Year', 'Balance, thousand tonnes', 'Status'], rowsT, 'Positive figures are surpluses. Nickel is primary nickel, copper is refined copper.');
+  }
+
+  /* ---------- Our commodity forecasts ---------- */
+  const FC_ORDER = ['gasEurope', 'coalAustralia', 'copper', 'palmOil', 'nickel', 'gold'];
+  const FC_METHODS = [['drift', 'Trend', '--viz-1', 'circle'], ['ar', 'Recent changes', '--viz-3', 'circle'], ['mr', 'Real price reverts', '--viz-4', 'square'], ['mom', 'Momentum', '--viz-2', 'diamond']];
+  // Shape is a second cue beside colour, so brown and orange never rely on hue alone
+  const fcMark = (g, shape, cx, cy, r, fill) => shape === 'circle'
+    ? el('circle', { cx, cy, r, fill, class: 'dotring' }, g)
+    : el('path', { d: shape === 'square' ? `M${cx - r},${cy - r}h${2 * r}v${2 * r}h${-2 * r}z` : `M${cx},${cy - r * 1.3}l${r * 1.3},${r * 1.3}l${-r * 1.3},${r * 1.3}l${-r * 1.3},${-r * 1.3}z`, fill, class: 'dotring' }, g);
+
+  // Exhibit 16: one row a commodity, one dot a method, on the error ratio against no change.
+  function drawMethodTest(container, model) {
+    const R0 = model.results;
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const L = sm ? 96 : 140, Rp = 14, T = 26, rowH = 34, B = 34;
+      const h = T + rowH * FC_ORDER.length + B;
+      const svg = svgIn(container, w, h, 'Error of four forecasting methods relative to no change, for the 2027 average, six commodities');
+      const g = el('g', {}, svg);
+      const all = FC_ORDER.flatMap((k) => FC_METHODS.map(([m]) => R0[k].test.next.methods[m].msfeRatio));
+      const lo = Math.floor(Math.min(0.75, ...all) * 20) / 20, hi = Math.ceil(Math.max(1.1, ...all) * 20) / 20;
+      const x = linear(lo, hi, L, w - Rp);
+      ticks(lo, hi, sm ? 4 : 6).forEach((v) => {
+        el('line', { x1: x(v), x2: x(v), y1: T - 6, y2: h - B + 4, class: 'grid' }, g);
+        text(g, x(v), h - B + 18, num(v, 2), { 'text-anchor': 'middle', 'font-size': '11' });
+      });
+      el('line', { x1: x(1), x2: x(1), y1: T - 10, y2: h - B + 4, stroke: css('--o-ink'), 'stroke-width': 1.25 }, g);
+      text(g, x(1) - 6, T - 12, 'better', { 'text-anchor': 'end', 'font-size': '11', class: 'mid' });
+      text(g, x(1) + 6, T - 12, sm ? 'worse' : 'worse than no change', { 'font-size': '11', class: 'mid' });
+      FC_ORDER.forEach((k, i) => {
+        const r = R0[k], y = T + rowH * i + rowH / 2;
+        el('line', { x1: L, x2: w - Rp, y1: y, y2: y, stroke: css('--o-rule-2'), 'stroke-width': 1 }, g);
+        text(g, 0, y + 4, r.label, { class: 'strong' });
+        FC_METHODS.forEach(([m, name, col, shape], j) => {
+          const s = r.test.next.methods[m];
+          const dy = (j - 1.5) * 4;
+          const dot = fcMark(g, shape, x(s.msfeRatio), y + dy, 4.5, css(col));
+          const hit = el('circle', { cx: x(s.msfeRatio), cy: y + dy, r: 10, class: 'hit' }, g);
+          hit.addEventListener('pointermove', (e) => {
+            const cb = container.getBoundingClientRect();
+            tip.show(`<b>${r.label}, ${name}</b>${row('Error against no change', num(s.msfeRatio, 3), css(col))}${row('Test statistic', num(s.dmT, 2))}${row('Direction right', pct(s.directionHit, 0))}${row('Before 2005, from 2005', `${num(s.ratioByHalf.before, 2)}, ${num(s.ratioByHalf.from, 2)}`)}`, e.clientX - cb.left, e.clientY - cb.top);
+            dot.setAttribute('stroke', css('--o-ink'));
+          });
+          hit.addEventListener('pointerleave', () => { tip.hide(); dot.removeAttribute('stroke'); });
+        });
+      });
+    });
+    const rows = [];
+    FC_ORDER.forEach((k) => {
+      const r = R0[k];
+      FC_METHODS.forEach(([m, name]) => {
+        const a = r.test.next.methods[m], b = r.test.after.methods[m];
+        rows.push([r.label, name, num(a.msfeRatio, 3), num(a.dmT, 2), num(b.msfeRatio, 3), num(b.dmT, 2)]);
+      });
+    });
+    table(q('[data-table="methodTest"]'), ['Commodity', 'Method', '2027 average, error ratio', 'Test statistic', '2028 average, error ratio', 'Test statistic'], rows,
+      'Error ratio is the mean squared log error over that of no change. A method is used only if the ratio is below 1 and the statistic below −1.96. None was.');
+  }
+
+  // Exhibit 17: one row a commodity. Bands are the 10th to 90th percentile of no change's own past
+  // misses, for the 2027 average (dark) and the 2028 average (light), in percent from November 2026.
+  function drawRanges(container, model) {
+    const R0 = model.results;
+    const tip = tooltip(container);
+    const pctOf = (r, v) => (v / r.current.price - 1) * 100;
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const L = sm ? 96 : 140, Rp = sm ? 44 : 120, T = 24, rowH = sm ? 50 : 44, B = 34;
+      const h = T + rowH * FC_ORDER.length + B;
+      const svg = svgIn(container, w, h, 'Ranges for the 2027 and 2028 average price of six commodities, percent from November 2026');
+      const g = el('g', {}, svg);
+      const vals = FC_ORDER.flatMap((k) => { const c = R0[k].current; return [c.byHorizon.after.p10VsNowPct, c.byHorizon.after.p90VsNowPct, pctOf(R0[k], c.avg2026JanNov)]; });
+      const lo = Math.floor(Math.min(...vals) / 20) * 20, hi = Math.ceil(Math.max(...vals) / 20) * 20;
+      const x = linear(lo, hi, L, w - Rp);
+      ticks(lo, hi, sm ? 4 : 7).forEach((v) => {
+        el('line', { x1: x(v), x2: x(v), y1: T - 4, y2: h - B + 4, class: 'grid' }, g);
+        text(g, x(v), h - B + 18, signed(v, 0, '%'), { 'text-anchor': 'middle', 'font-size': '11' });
+      });
+      el('line', { x1: x(0), x2: x(0), y1: T - 8, y2: h - B + 4, stroke: css('--o-ink'), 'stroke-width': 1.25 }, g);
+      if (!sm) text(g, w, T - 8, 'Chance 2027 beats 2026', { 'text-anchor': 'end', 'font-size': '11', class: 'mid' });
+      FC_ORDER.forEach((k, i) => {
+        const r = R0[k], c = r.current, y = T + rowH * i + 12;
+        const n = c.byHorizon.next, a = c.byHorizon.after;
+        text(g, 0, y + 8, r.label, { class: 'strong' });
+        el('rect', { x: x(a.p10VsNowPct), y: y + 10, width: x(a.p90VsNowPct) - x(a.p10VsNowPct), height: 7, rx: 3.5, fill: css('--viz-3'), 'fill-opacity': 0.35 }, g);
+        el('rect', { x: x(n.p10VsNowPct), y: y, width: x(n.p90VsNowPct) - x(n.p10VsNowPct), height: 9, rx: 4.5, fill: css('--viz-3') }, g);
+        const avg = pctOf(r, c.avg2026JanNov);
+        el('path', { d: `M${x(avg)},${y - 5}l4,7l-4,7l-4,-7z`, fill: css('--o-ink'), class: 'dotring' }, g);
+        const chance = pct(n.probAboveAvg2026, 0);
+        if (sm) text(g, 0, y + 24, `${chance} above 2026`, { 'font-size': '11', class: 'mid' });
+        else text(g, w, y + 8, chance, { 'text-anchor': 'end', class: 'strong' });
+        const hit = el('rect', { x: L, y: y - 8, width: w - L - Rp, height: rowH - 8, class: 'hit' }, g);
+        hit.addEventListener('pointermove', (e) => {
+          const cb = container.getBoundingClientRect();
+          tip.show(`<b>${r.label}</b>${row('November 2026', '$' + num(c.price, r.label.startsWith('Gas') ? 2 : 0))}${row('2027 average, 10th to 90th', `$${num(n.p10, 0)} to $${num(n.p90, 0)}`, css('--viz-3'))}${row('2028 average, 10th to 90th', `$${num(a.p10, 0)} to $${num(a.p90, 0)}`)}${row('Average, Jan to Nov 2026', '$' + num(c.avg2026JanNov, r.label.startsWith('Gas') ? 2 : 0), css('--o-ink'))}${row('Chance 2027 averages more', pct(n.probAboveAvg2026, 0))}`, e.clientX - cb.left, e.clientY - cb.top);
+        });
+        hit.addEventListener('pointerleave', () => tip.hide());
+      });
+    });
+    const d = (r, v) => '$' + num(v, r.label.startsWith('Gas') ? 2 : 0);
+    table(q('[data-table="ranges"]'), ['Commodity', 'November 2026', 'Average, Jan to Nov 2026', '2027 average, 10th to 90th', 'Chance 2027 averages more than Jan to Nov 2026', '2028 average, 10th to 90th', 'Band held, since 2000'],
+      FC_ORDER.map((k) => { const r = R0[k], c = r.current, n = c.byHorizon.next, a = c.byHorizon.after; return [r.label, d(r, c.price), d(r, c.avg2026JanNov), `${d(r, n.p10)} to ${d(r, n.p90)}`, pct(n.probAboveAvg2026, 0), `${d(r, a.p10)} to ${d(r, a.p90)}`, pct(r.test.next.bandCheck.inside, 0)]; }),
+      'The forecast is no change from November 2026. Bands and chances come from no change\'s own past misses since 1985 (coal since 1990). Band held is the share of months since 2000 in which a band built only from errors known at the time caught the outcome.');
+  }
+
   const AI_FILE = 'outlook-2027/data/ai-cyber-2026-12-08.json';
   const bnLab = (m, d = 1) => '$' + num(m / 1000, d) + 'bn';
   const qName = (q) => `Q${Math.ceil(Number(q.slice(5, 7)) / 3)} ${q.slice(0, 4)}`;
 
-  // Exhibit 16: stacked quarterly columns, one segment a company, in the fixed categorical order.
+  // Exhibit 20: stacked quarterly columns, one segment a company, in the fixed categorical order.
   function drawCapex(container, ai) {
     const f = ai.hyperscalerCapexFilings;
     const cos = [['MSFT', 'Microsoft', '--viz-1'], ['GOOGL', 'Alphabet', '--viz-2'], ['AMZN', 'Amazon', '--viz-3'], ['META', 'Meta', '--viz-4']];
@@ -1032,7 +1226,7 @@
       'Millions of dollars, cash paid for property and equipment.');
   }
 
-  // Exhibit 17: one horizontal bar a year. Years WSTS splits by product carry memory, logic and the rest.
+  // Exhibit 21: one horizontal bar a year. Years WSTS splits by product carry memory, logic and the rest.
   function drawChips(container, ai) {
     const s = ai.semiconductors, t = s.table;
     const rest = ['micro', 'analog', 'discretes', 'optoelectronics', 'sensors'];
@@ -1080,7 +1274,7 @@
       `Millions of dollars. Earlier world totals, billions: ${Object.entries(s.worldByYear).map(([yr, v]) => `${yr} ${num(v / 1000, 0)}`).join(', ')}.`);
   }
 
-  // Exhibit 18: a step area, one step a quarter, so each count reads as a level for its quarter.
+  // Exhibit 22: a step area, one step a quarter, so each count reads as a level for its quarter.
   function drawFlaws(container, ai) {
     const c = ai.cyber.cveRecords;
     const pts = Object.entries(c.quarters).flatMap(([yr, qs]) => qs.map((v, k) => ({ yr, k, v, name: `Q${k + 1} ${yr}` })));
@@ -1180,6 +1374,10 @@
         () => drawMomentum(at('momentum'), m['idx-history']),
         () => drawOilPath(at('oilPath'), m['oil-forecast-test']),
         () => drawOilRatio(at('oilRatio'), m['oil-forecast-test']),
+        () => drawCommodities(at('commodities'), m.commodities),
+        () => drawBalances(at('balances'), m.commodities),
+        () => drawMethodTest(at('methodTest'), m['commodity-forecast']),
+        () => drawRanges(at('ranges'), m['commodity-forecast']),
         () => drawReads(at('reads'), m.scenarios),
         () => drawBadReach(at('badReach'), m.scenarios),
         () => drawBadCase(at('badCase'), m.scenarios),

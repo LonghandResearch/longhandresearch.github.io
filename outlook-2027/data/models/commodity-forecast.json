@@ -1,0 +1,1092 @@
+{
+ "model": "Own forecasts of six commodity prices for 2027 and 2028, with a real-time test of four standard methods",
+ "method": "Our own forecasts for six commodity prices in 2027 and 2028, and a real-time test of each method.\n\nQuestion: from the November 2026 price, what will each commodity average in calendar 2027 and 2028?\nThe test asks the same question at every month in the past: standing at month t, with only the data\nknown then, forecast the average of months t+2 to t+13 (the next calendar year when t is November)\nand of months t+14 to t+25 (the year after).\n\nMethods, each a standard benchmark in the commodity forecasting literature:\n  rw     No change. The forecast for every month is the price of month t.\n         (Alquist, Kilian and Vigfusson 2013 for oil; Bowman and Husain 2004 for 15 commodities.)\n  drift  No change plus the average monthly log change since 1960, estimated on data up to t.\n  ar     Autoregression on monthly log changes. Lag order 1 to 12 chosen by BIC on data up to t,\n         iterated forward. Captures momentum or reversal in recent changes.\n  mr     Mean reversion of the real price (Pindyck 1999, Cashin, Liang and McDermott 2000).\n         The log price deflated by US CPI follows an AR(1), estimated on data up to t, and reverts\n         toward its own historical mean. Nominal forecast adds inflation at the past 12 months' rate.\n         CPI is lagged one month, as it is published after the price.\n  mom    Time-series momentum (Moskowitz, Ooi and Pedersen 2012) as a predictive regression: the\n         future log change to the target average on the past 12 months' log change, fitted by least\n         squares on the pairs whose outcome was already known at t.\n\nScores: ratio of mean squared log errors against no change (below 1 means better), the Diebold and\nMariano (1995) t statistic with Newey-West errors whose lags cover the overlapping windows, and the\nshare of origins that called the direction right. The forecast for the 2027 average is the chosen\nmethod's value. For a reader who budgets in yearly averages, we also give the share of past errors\nthat would put the target average above the average of January to November 2026. Origins run monthly from January 1985 (coal: 1990)\nso that every method has at least 15 years of data, to the last origin whose target is complete.\n\nRule, fixed before looking at the results: a method replaces no change only if its error ratio is\nbelow 1 and its Diebold and Mariano t is below -1.96, the usual 5% test. If none passes, the forecast\nis no change. The band is the 10th to 90th percentile of the chosen method's own past log errors at\nthat horizon, applied to its current forecast. Nothing is assumed about the shape of the errors.",
+ "inputs": {
+  "series": "outlook-2027/data/series-2026-12-07.json",
+  "prices": "World Bank Pink Sheet monthly, nominal dollars",
+  "cpi": "FRED CPIAUCSL, lagged one month"
+ },
+ "rule": "A method replaces no change only if its error ratio is below 1 and its Diebold and Mariano t is below -1.96. Otherwise no change.",
+ "results": {
+  "gasEurope": {
+   "test": {
+    "next": {
+     "origins": 490,
+     "first": "1985-01",
+     "last": "2025-10",
+     "rmseRw": 0.31906849108448876,
+     "methods": {
+      "drift": {
+       "msfeRatio": 1.0044647881345994,
+       "dmT": 0.16458884957638598,
+       "directionHit": 0.5346938775510204,
+       "ratioByHalf": {
+        "before": 1.0375091237693668,
+        "from": 0.9998899082831512
+       }
+      },
+      "ar": {
+       "msfeRatio": 1.0286974125433432,
+       "dmT": 0.5455900057536817,
+       "directionHit": 0.5306122448979592,
+       "ratioByHalf": {
+        "before": 1.0414691343635618,
+        "from": 1.0269292095608586
+       }
+      },
+      "mr": {
+       "msfeRatio": 0.9872312433854017,
+       "dmT": -0.6326103718381435,
+       "directionHit": 0.5530612244897959,
+       "ratioByHalf": {
+        "before": 0.9691285394631879,
+        "from": 0.989737503349162
+       }
+      },
+      "mom": {
+       "msfeRatio": 1.0392639170445612,
+       "dmT": 0.777434926108622,
+       "directionHit": 0.5,
+       "ratioByHalf": {
+        "before": 1.0796297003652824,
+        "from": 1.0336754067823792
+       }
+      }
+     },
+     "chosen": "rw",
+     "passing": [],
+     "errorQuantiles": {
+      "10": -0.2652170337522499,
+      "25": -0.09313413699419823,
+      "50": 0.01846159725303348,
+      "75": 0.16082363395198365,
+      "90": 0.29290031862553323
+     },
+     "shareAboveForecast": 0.5346938775510204,
+     "bandCheck": {
+      "from": "2000-01",
+      "origins": 310,
+      "inside": 0.5451612903225806,
+      "below": 0.20967741935483872,
+      "above": 0.24516129032258063
+     }
+    },
+    "after": {
+     "origins": 478,
+     "first": "1985-01",
+     "last": "2024-10",
+     "rmseRw": 0.5894067103212977,
+     "methods": {
+      "drift": {
+       "msfeRatio": 1.0251634257265638,
+       "dmT": 0.5976994228482043,
+       "directionHit": 0.5334728033472803,
+       "ratioByHalf": {
+        "before": 1.0587607255598408,
+        "from": 1.0200857638799592
+       }
+      },
+      "ar": {
+       "msfeRatio": 1.0679227787729275,
+       "dmT": 1.3175038783720638,
+       "directionHit": 0.5230125523012552,
+       "ratioByHalf": {
+        "before": 1.065897313963847,
+        "from": 1.0682288934140962
+       }
+      },
+      "mr": {
+       "msfeRatio": 0.9640131546641683,
+       "dmT": -0.8966614488250052,
+       "directionHit": 0.5397489539748954,
+       "ratioByHalf": {
+        "before": 0.9519082956284817,
+        "from": 0.9658425987322645
+       }
+      },
+      "mom": {
+       "msfeRatio": 0.9826017661335452,
+       "dmT": -0.2906793228757538,
+       "directionHit": 0.5397489539748954,
+       "ratioByHalf": {
+        "before": 1.1787377899595948,
+        "from": 0.9529591338426053
+       }
+      }
+     },
+     "chosen": "rw",
+     "passing": [],
+     "errorQuantiles": {
+      "10": -0.5112390912500143,
+      "25": -0.22597681310285114,
+      "50": 0.026561884672911373,
+      "75": 0.3060386859796669,
+      "90": 0.5497718818201257
+     },
+     "shareAboveForecast": 0.5334728033472803,
+     "bandCheck": {
+      "from": "2000-01",
+      "origins": 298,
+      "inside": 0.5973154362416108,
+      "below": 0.24496644295302014,
+      "above": 0.15771812080536912
+     }
+    }
+   },
+   "current": {
+    "origin": "2026-11",
+    "price": 28.37,
+    "avg2026JanNov": 19.010909090909095,
+    "byHorizon": {
+     "next": {
+      "months": [
+       "2027-01",
+       "2027-12"
+      ],
+      "byMethod": {
+       "rw": 28.37,
+       "drift": 29.528431078599635,
+       "ar": 29.47810229814311,
+       "mr": 27.148562933750952,
+       "mom": 31.60157205032134
+      },
+      "chosen": "rw",
+      "forecast": 28.37,
+      "p10": 21.760909436441455,
+      "p25": 25.84709231958868,
+      "p75": 33.31993554165941,
+      "p90": 38.02457143408323,
+      "p10VsNowPct": -23.29605415424232,
+      "p90VsNowPct": 34.03091799112876,
+      "probAboveAvg2026": 0.9571428571428572,
+      "probAboveNow": 0.5346938775510204
+     },
+     "after": {
+      "months": [
+       "2028-01",
+       "2028-12"
+      ],
+      "byMethod": {
+       "rw": 28.37,
+       "drift": 31.472636852784913,
+       "ar": 31.448675626920114,
+       "mr": 25.411661159360808,
+       "mom": 23.463010686428714
+      },
+      "chosen": "rw",
+      "forecast": 28.37,
+      "p10": 17.014963411287507,
+      "p25": 22.63178729909584,
+      "p75": 38.52744848002241,
+      "p90": 49.16117228053742,
+      "p10VsNowPct": -40.0248029210874,
+      "p90VsNowPct": 73.28576764376955,
+      "probAboveAvg2026": 0.8640167364016736,
+      "probAboveNow": 0.5334728033472803
+     }
+    }
+   },
+   "label": "Gas, Europe"
+  },
+  "coalAustralia": {
+   "test": {
+    "next": {
+     "origins": 430,
+     "first": "1990-01",
+     "last": "2025-10",
+     "rmseRw": 0.2643734592412343,
+     "methods": {
+      "drift": {
+       "msfeRatio": 1.0072635042833602,
+       "dmT": 0.20385087756426862,
+       "directionHit": 0.4255813953488372,
+       "ratioByHalf": {
+        "before": 1.048957080231651,
+        "from": 0.999049504073335
+       }
+      },
+      "ar": {
+       "msfeRatio": 1.0170209159899735,
+       "dmT": 0.3708042307304785,
+       "directionHit": 0.4883720930232558,
+       "ratioByHalf": {
+        "before": 1.2464824285604525,
+        "from": 0.9718149851102587
+       }
+      },
+      "mr": {
+       "msfeRatio": 1.0128923199383377,
+       "dmT": 0.4708691876704478,
+       "directionHit": 0.4325581395348837,
+       "ratioByHalf": {
+        "before": 1.0861053383226902,
+        "from": 0.9984687130706641
+       }
+      },
+      "mom": {
+       "msfeRatio": 1.0678847890156313,
+       "dmT": 1.1501946461080443,
+       "directionHit": 0.4604651162790698,
+       "ratioByHalf": {
+        "before": 1.1340825377821675,
+        "from": 1.0548432518026591
+       }
+      }
+     },
+     "chosen": "rw",
+     "passing": [],
+     "errorQuantiles": {
+      "10": -0.20861653455543208,
+      "25": -0.11089298336206688,
+      "50": -0.017261516799200738,
+      "75": 0.1360091723286473,
+      "90": 0.39090232621566695
+     },
+     "shareAboveForecast": 0.4255813953488372,
+     "bandCheck": {
+      "from": "2000-01",
+      "origins": 310,
+      "inside": 0.5548387096774193,
+      "below": 0.2064516129032258,
+      "above": 0.23870967741935484
+     }
+    },
+    "after": {
+     "origins": 418,
+     "first": "1990-01",
+     "last": "2024-10",
+     "rmseRw": 0.47631964823173556,
+     "methods": {
+      "drift": {
+       "msfeRatio": 1.0316382434946803,
+       "dmT": 0.547401541299369,
+       "directionHit": 0.46172248803827753,
+       "ratioByHalf": {
+        "before": 1.1287691609142994,
+        "from": 1.0127675220720227
+       }
+      },
+      "ar": {
+       "msfeRatio": 1.1235532696974797,
+       "dmT": 1.684109204431789,
+       "directionHit": 0.423444976076555,
+       "ratioByHalf": {
+        "before": 1.6975288545192087,
+        "from": 1.0120405438597853
+       }
+      },
+      "mr": {
+       "msfeRatio": 0.9915326338352695,
+       "dmT": -0.1657494475711615,
+       "directionHit": 0.5143540669856459,
+       "ratioByHalf": {
+        "before": 1.1827378997067286,
+        "from": 0.9543850251987974
+       }
+      },
+      "mom": {
+       "msfeRatio": 0.9972775228095571,
+       "dmT": -0.034718800723702294,
+       "directionHit": 0.4569377990430622,
+       "ratioByHalf": {
+        "before": 1.253996733639433,
+        "from": 0.947401779430276
+       }
+      }
+     },
+     "chosen": "rw",
+     "passing": [],
+     "errorQuantiles": {
+      "10": -0.3568028733346749,
+      "25": -0.23669537751033154,
+      "50": -0.046809347867273976,
+      "75": 0.25599560074394156,
+      "90": 0.7020331100666469
+     },
+     "shareAboveForecast": 0.46172248803827753,
+     "bandCheck": {
+      "from": "2000-01",
+      "origins": 298,
+      "inside": 0.5,
+      "below": 0.2550335570469799,
+      "above": 0.24496644295302014
+     }
+    }
+   },
+   "current": {
+    "origin": "2026-11",
+    "price": 146.40000000000006,
+    "avg2026JanNov": 135.09090909090907,
+    "byHorizon": {
+     "next": {
+      "months": [
+       "2027-01",
+       "2027-12"
+      ],
+      "byMethod": {
+       "rw": 146.40000000000006,
+       "drift": 151.21437752564924,
+       "ar": 149.187648192084,
+       "mr": 147.38360798226591,
+       "mom": 153.15416100128874
+      },
+      "chosen": "rw",
+      "forecast": 146.40000000000006,
+      "p10": 118.83382242685468,
+      "p25": 131.0330548098888,
+      "p75": 167.72936768411634,
+      "p90": 216.4251862643174,
+      "p10VsNowPct": -18.829356265809682,
+      "p90VsNowPct": 47.831411382730394,
+      "probAboveAvg2026": 0.672093023255814,
+      "probAboveNow": 0.4255813953488372
+     },
+     "after": {
+      "months": [
+       "2028-01",
+       "2028-12"
+      ],
+      "byMethod": {
+       "rw": 146.40000000000006,
+       "drift": 159.22078796290634,
+       "ar": 156.79576512449026,
+       "mr": 148.7388306674714,
+       "mom": 150.94366405049237
+      },
+      "chosen": "rw",
+      "forecast": 146.40000000000006,
+      "p10": 102.46689063405837,
+      "p25": 115.54351635901848,
+      "p75": 189.11176741745416,
+      "p90": 295.41339418174323,
+      "p10VsNowPct": -30.008954484932836,
+      "p90VsNowPct": 101.78510531539828,
+      "probAboveAvg2026": 0.5406698564593302,
+      "probAboveNow": 0.46172248803827753
+     }
+    }
+   },
+   "label": "Coal, Australian"
+  },
+  "palmOil": {
+   "test": {
+    "next": {
+     "origins": 490,
+     "first": "1985-01",
+     "last": "2025-10",
+     "rmseRw": 0.20253648193375445,
+     "methods": {
+      "drift": {
+       "msfeRatio": 1.0152209076368064,
+       "dmT": 0.858841649439944,
+       "directionHit": 0.5306122448979592,
+       "ratioByHalf": {
+        "before": 1.0320027278387915,
+        "from": 0.9974516221876175
+       }
+      },
+      "ar": {
+       "msfeRatio": 1.0100322424614763,
+       "dmT": 0.601250967867472,
+       "directionHit": 0.4959183673469388,
+       "ratioByHalf": {
+        "before": 1.0306201128011865,
+        "from": 0.9882329536802793
+       }
+      },
+      "mr": {
+       "msfeRatio": 1.038732869595002,
+       "dmT": 0.5742824486486787,
+       "directionHit": 0.5408163265306123,
+       "ratioByHalf": {
+        "before": 1.1218092995763649,
+        "from": 0.9507681088794887
+       }
+      },
+      "mom": {
+       "msfeRatio": 1.0436091294714138,
+       "dmT": 1.0592783257325917,
+       "directionHit": 0.5326530612244897,
+       "ratioByHalf": {
+        "before": 1.0832605903536723,
+        "from": 1.001624522413661
+       }
+      }
+     },
+     "chosen": "rw",
+     "passing": [],
+     "errorQuantiles": {
+      "10": -0.20905021682731187,
+      "25": -0.10689776033853793,
+      "50": 0.02171311753170535,
+      "75": 0.1586767786219545,
+      "90": 0.26123193355407726
+     },
+     "shareAboveForecast": 0.536734693877551,
+     "bandCheck": {
+      "from": "2000-01",
+      "origins": 310,
+      "inside": 0.8387096774193549,
+      "below": 0.04516129032258064,
+      "above": 0.11612903225806452
+     }
+    },
+    "after": {
+     "origins": 478,
+     "first": "1985-01",
+     "last": "2024-10",
+     "rmseRw": 0.3516370355808957,
+     "methods": {
+      "drift": {
+       "msfeRatio": 1.0295582046853238,
+       "dmT": 1.0166747318247666,
+       "directionHit": 0.5585774058577406,
+       "ratioByHalf": {
+        "before": 1.05677254397419,
+        "from": 1.0030995152145201
+       }
+      },
+      "ar": {
+       "msfeRatio": 1.0307607183922616,
+       "dmT": 0.9643062250171982,
+       "directionHit": 0.5209205020920502,
+       "ratioByHalf": {
+        "before": 1.067870381695808,
+        "from": 0.9946814644632012
+       }
+      },
+      "mr": {
+       "msfeRatio": 0.9903551785963405,
+       "dmT": -0.10581973914026611,
+       "directionHit": 0.5669456066945606,
+       "ratioByHalf": {
+        "before": 1.1052698235979783,
+        "from": 0.8786313231878844
+       }
+      },
+      "mom": {
+       "msfeRatio": 0.9932623146865467,
+       "dmT": -0.07377221423849502,
+       "directionHit": 0.5899581589958159,
+       "ratioByHalf": {
+        "before": 1.0893599020503772,
+        "from": 0.8998330311031962
+       }
+      }
+     },
+     "chosen": "rw",
+     "passing": [],
+     "errorQuantiles": {
+      "10": -0.36757276772799186,
+      "25": -0.18997087941799684,
+      "50": 0.05083821107589426,
+      "75": 0.27572190649408457,
+      "90": 0.5070778999307116
+     },
+     "shareAboveForecast": 0.5648535564853556,
+     "bandCheck": {
+      "from": "2000-01",
+      "origins": 298,
+      "inside": 0.8087248322147651,
+      "below": 0.04697986577181208,
+      "above": 0.14429530201342283
+     }
+    }
+   },
+   "current": {
+    "origin": "2026-11",
+    "price": 1085.9999999999998,
+    "avg2026JanNov": 1126.4545454545457,
+    "byHorizon": {
+     "next": {
+      "months": [
+       "2027-01",
+       "2027-12"
+      ],
+      "byMethod": {
+       "rw": 1085.9999999999998,
+       "drift": 1101.769311053593,
+       "ar": 1102.658078066715,
+       "mr": 1132.500324100056,
+       "mom": 1108.6829145831593
+      },
+      "chosen": "rw",
+      "forecast": 1085.9999999999998,
+      "p10": 881.1309771956178,
+      "p25": 975.8986513148681,
+      "p75": 1272.747564383152,
+      "p90": 1410.2022799610504,
+      "p10VsNowPct": -18.864550902797607,
+      "p90VsNowPct": 29.852880291072804,
+      "probAboveAvg2026": 0.47551020408163264,
+      "probAboveNow": 0.536734693877551
+     },
+     "after": {
+      "months": [
+       "2028-01",
+       "2028-12"
+      ],
+      "byMethod": {
+       "rw": 1085.9999999999998,
+       "drift": 1127.4382753255195,
+       "ar": 1129.649051592312,
+       "mr": 1201.8861647700057,
+       "mom": 1104.0912499581298
+      },
+      "chosen": "rw",
+      "forecast": 1085.9999999999998,
+      "p10": 751.960452469604,
+      "p25": 898.1037723862464,
+      "p75": 1430.7848330325078,
+      "p90": 1803.2293151114795,
+      "p10VsNowPct": -30.75870603410643,
+      "p90VsNowPct": 66.04321501947328,
+      "probAboveAvg2026": 0.5292887029288703,
+      "probAboveNow": 0.5648535564853556
+     }
+    }
+   },
+   "label": "Palm oil"
+  },
+  "copper": {
+   "test": {
+    "next": {
+     "origins": 490,
+     "first": "1985-01",
+     "last": "2025-10",
+     "rmseRw": 0.18739337859247263,
+     "methods": {
+      "drift": {
+       "msfeRatio": 0.9821523293302159,
+       "dmT": -0.6176731188837028,
+       "directionHit": 0.5387755102040817,
+       "ratioByHalf": {
+        "before": 0.9926953519977173,
+        "from": 0.9747684466346105
+       }
+      },
+      "ar": {
+       "msfeRatio": 0.9680578751680432,
+       "dmT": -0.9242564959660218,
+       "directionHit": 0.5306122448979592,
+       "ratioByHalf": {
+        "before": 0.9820150129461394,
+        "from": 0.9582828920943993
+       }
+      },
+      "mr": {
+       "msfeRatio": 0.9731663451034261,
+       "dmT": -0.5519681713099697,
+       "directionHit": 0.5795918367346938,
+       "ratioByHalf": {
+        "before": 0.9788965126778981,
+        "from": 0.9691531805176677
+       }
+      },
+      "mom": {
+       "msfeRatio": 0.9940367891637001,
+       "dmT": -0.15192175169913436,
+       "directionHit": 0.5122448979591837,
+       "ratioByHalf": {
+        "before": 1.022830628055376,
+        "from": 0.9738708144297493
+       }
+      }
+     },
+     "chosen": "rw",
+     "passing": [],
+     "errorQuantiles": {
+      "10": -0.16050180805591205,
+      "25": -0.07872520297420005,
+      "50": 0.013248668007873388,
+      "75": 0.15006202113647094,
+      "90": 0.31178839535446773
+     },
+     "shareAboveForecast": 0.5387755102040817,
+     "bandCheck": {
+      "from": "2000-01",
+      "origins": 310,
+      "inside": 0.8419354838709677,
+      "below": 0.054838709677419356,
+      "above": 0.1032258064516129
+     }
+    },
+    "after": {
+     "origins": 478,
+     "first": "1985-01",
+     "last": "2024-10",
+     "rmseRw": 0.3296260856701492,
+     "methods": {
+      "drift": {
+       "msfeRatio": 0.9773285170379458,
+       "dmT": -0.412142345728252,
+       "directionHit": 0.5146443514644351,
+       "ratioByHalf": {
+        "before": 0.9774015410336054,
+        "from": 0.9772402424522915
+       }
+      },
+      "ar": {
+       "msfeRatio": 0.9708895554429765,
+       "dmT": -0.4514948448133253,
+       "directionHit": 0.5125523012552301,
+       "ratioByHalf": {
+        "before": 0.9688311759259337,
+        "from": 0.9733778142316666
+       }
+      },
+      "mr": {
+       "msfeRatio": 0.9196326774635631,
+       "dmT": -0.814062413249007,
+       "directionHit": 0.606694560669456,
+       "ratioByHalf": {
+        "before": 0.9340619537006704,
+        "from": 0.9021899400508798
+       }
+      },
+      "mom": {
+       "msfeRatio": 1.0230428369340339,
+       "dmT": 0.2634689429732062,
+       "directionHit": 0.4665271966527197,
+       "ratioByHalf": {
+        "before": 1.0748560915090395,
+        "from": 0.9604087186873983
+       }
+      }
+     },
+     "chosen": "rw",
+     "passing": [],
+     "errorQuantiles": {
+      "10": -0.2575574194033697,
+      "25": -0.16003146641625143,
+      "50": 0.01483433833740655,
+      "75": 0.33006852678329635,
+      "90": 0.6023089271763006
+     },
+     "shareAboveForecast": 0.5146443514644351,
+     "bandCheck": {
+      "from": "2000-01",
+      "origins": 298,
+      "inside": 0.7785234899328859,
+      "below": 0.0738255033557047,
+      "above": 0.1476510067114094
+     }
+    }
+   },
+   "current": {
+    "origin": "2026-11",
+    "price": 13109.000000000005,
+    "avg2026JanNov": 13499.818181818184,
+    "byHorizon": {
+     "next": {
+      "months": [
+       "2027-01",
+       "2027-12"
+      ],
+      "byMethod": {
+       "rw": 13109.000000000005,
+       "drift": 13471.537481080293,
+       "ar": 13005.696599014696,
+       "mr": 13032.486580508063,
+       "mom": 13468.488970452598
+      },
+      "chosen": "rw",
+      "forecast": 13109.000000000005,
+      "p10": 11165.148761973234,
+      "p25": 12116.568509100083,
+      "p75": 15231.429729212781,
+      "p90": 17905.132660780466,
+      "p10VsNowPct": -14.828371638010296,
+      "p90VsNowPct": 36.58656389335921,
+      "probAboveAvg2026": 0.463265306122449,
+      "probAboveNow": 0.5387755102040817
+     },
+     "after": {
+      "months": [
+       "2028-01",
+       "2028-12"
+      ],
+      "byMethod": {
+       "rw": 13109.000000000005,
+       "drift": 14070.802340648796,
+       "ar": 13629.446768219896,
+       "mr": 12900.676358561012,
+       "mom": 13736.556223131662
+      },
+      "chosen": "rw",
+      "forecast": 13109.000000000005,
+      "p10": 10132.434324306301,
+      "p25": 11170.401431526767,
+      "p75": 18235.450769999807,
+      "p90": 23941.370466861095,
+      "p10VsNowPct": -22.706275655608387,
+      "p90VsNowPct": 82.63308007369812,
+      "probAboveAvg2026": 0.4895397489539749,
+      "probAboveNow": 0.5146443514644351
+     }
+    }
+   },
+   "label": "Copper"
+  },
+  "nickel": {
+   "test": {
+    "next": {
+     "origins": 490,
+     "first": "1985-01",
+     "last": "2025-10",
+     "rmseRw": 0.26723992461297114,
+     "methods": {
+      "drift": {
+       "msfeRatio": 1.0072820774528715,
+       "dmT": 0.26291387675591676,
+       "directionHit": 0.49387755102040815,
+       "ratioByHalf": {
+        "before": 1.0007358296276851,
+        "from": 1.0143833756038882
+       }
+      },
+      "ar": {
+       "msfeRatio": 1.048711141120379,
+       "dmT": 0.8091956369229473,
+       "directionHit": 0.5326530612244897,
+       "ratioByHalf": {
+        "before": 1.0891278131865971,
+        "from": 1.0048675766421389
+       }
+      },
+      "mr": {
+       "msfeRatio": 0.9678936936584699,
+       "dmT": -1.038398024296606,
+       "directionHit": 0.536734693877551,
+       "ratioByHalf": {
+        "before": 0.9762021196504115,
+        "from": 0.9588808038764127
+       }
+      },
+      "mom": {
+       "msfeRatio": 1.0249776937766009,
+       "dmT": 0.6445377413233777,
+       "directionHit": 0.4816326530612245,
+       "ratioByHalf": {
+        "before": 1.0302472914466139,
+        "from": 1.019261291771976
+       }
+      }
+     },
+     "chosen": "rw",
+     "passing": [],
+     "errorQuantiles": {
+      "10": -0.2728541238950674,
+      "25": -0.1463598237817969,
+      "50": -0.0024101591557785795,
+      "75": 0.1904298107166036,
+      "90": 0.3326477951769916
+     },
+     "shareAboveForecast": 0.49387755102040815,
+     "bandCheck": {
+      "from": "2000-01",
+      "origins": 310,
+      "inside": 0.832258064516129,
+      "below": 0.12258064516129032,
+      "above": 0.04516129032258064
+     }
+    },
+    "after": {
+     "origins": 478,
+     "first": "1985-01",
+     "last": "2024-10",
+     "rmseRw": 0.47704591074223107,
+     "methods": {
+      "drift": {
+       "msfeRatio": 1.0274791591091819,
+       "dmT": 0.565428645884174,
+       "directionHit": 0.5083682008368201,
+       "ratioByHalf": {
+        "before": 1.0059432161691468,
+        "from": 1.055224468265189
+       }
+      },
+      "ar": {
+       "msfeRatio": 1.0882840836841656,
+       "dmT": 1.1929638709742856,
+       "directionHit": 0.5083682008368201,
+       "ratioByHalf": {
+        "before": 1.1091135705391604,
+        "from": 1.0614489200713162
+       }
+      },
+      "mr": {
+       "msfeRatio": 0.9332914050842627,
+       "dmT": -1.5491645681529689,
+       "directionHit": 0.5794979079497908,
+       "ratioByHalf": {
+        "before": 0.9461174152000354,
+        "from": 0.9167673263898184
+       }
+      },
+      "mom": {
+       "msfeRatio": 0.9605647189060592,
+       "dmT": -0.5544325635017506,
+       "directionHit": 0.5209205020920502,
+       "ratioByHalf": {
+        "before": 0.9638073297248798,
+        "from": 0.9563871799939576
+       }
+      }
+     },
+     "chosen": "rw",
+     "passing": [],
+     "errorQuantiles": {
+      "10": -0.4654323227750027,
+      "25": -0.29423264991169384,
+      "50": 0.008279497047317896,
+      "75": 0.3407819593504211,
+      "90": 0.6877073024797554
+     },
+     "shareAboveForecast": 0.5083682008368201,
+     "bandCheck": {
+      "from": "2000-01",
+      "origins": 298,
+      "inside": 0.8288590604026845,
+      "below": 0.12416107382550336,
+      "above": 0.04697986577181208
+     }
+    }
+   },
+   "current": {
+    "origin": "2026-11",
+    "price": 15645.99999999999,
+    "avg2026JanNov": 17016.545454545456,
+    "byHorizon": {
+     "next": {
+      "months": [
+       "2027-01",
+       "2027-12"
+      ],
+      "byMethod": {
+       "rw": 15645.99999999999,
+       "drift": 15981.101540023896,
+       "ar": 16055.113798321334,
+       "mr": 16636.904775083753,
+       "mom": 16112.617587363588
+      },
+      "chosen": "rw",
+      "forecast": 15645.99999999999,
+      "p10": 11909.794983031878,
+      "p25": 13515.747261665241,
+      "p75": 18928.052936834243,
+      "p90": 21820.78789154726,
+      "p10VsNowPct": -23.879617902135465,
+      "p90VsNowPct": 39.46560073851,
+      "probAboveAvg2026": 0.3877551020408163,
+      "probAboveNow": 0.49387755102040815
+     },
+     "after": {
+      "months": [
+       "2028-01",
+       "2028-12"
+      ],
+      "byMethod": {
+       "rw": 15645.99999999999,
+       "drift": 16531.00358675199,
+       "ar": 16600.998038769765,
+       "mr": 18101.015477506287,
+       "mom": 16532.10358804335
+      },
+      "chosen": "rw",
+      "forecast": 15645.99999999999,
+      "p10": 9823.553991517034,
+      "p25": 11657.883464041584,
+      "p75": 21999.005606083698,
+      "p90": 31122.237497410984,
+      "p10VsNowPct": -37.21363932304078,
+      "p90VsNowPct": 98.91497825265884,
+      "probAboveAvg2026": 0.4456066945606695,
+      "probAboveNow": 0.5083682008368201
+     }
+    }
+   },
+   "label": "Nickel"
+  },
+  "gold": {
+   "test": {
+    "next": {
+     "origins": 490,
+     "first": "1985-01",
+     "last": "2025-10",
+     "rmseRw": 0.10872627867784468,
+     "methods": {
+      "drift": {
+       "msfeRatio": 0.8692402509346988,
+       "dmT": -1.2844567632281523,
+       "directionHit": 0.6163265306122448,
+       "ratioByHalf": {
+        "before": 1.196882828388525,
+        "from": 0.7726726776776592
+       }
+      },
+      "ar": {
+       "msfeRatio": 0.8713192625474505,
+       "dmT": -1.2369475765832345,
+       "directionHit": 0.6163265306122448,
+       "ratioByHalf": {
+        "before": 1.2280671607703566,
+        "from": 0.7661733469474233
+       }
+      },
+      "mr": {
+       "msfeRatio": 0.9349441721349976,
+       "dmT": -1.0775177909206652,
+       "directionHit": 0.5979591836734693,
+       "ratioByHalf": {
+        "before": 1.1192416645027412,
+        "from": 0.8806253417387288
+       }
+      },
+      "mom": {
+       "msfeRatio": 0.7679631799143143,
+       "dmT": -1.7809988902492748,
+       "directionHit": 0.6306122448979592,
+       "ratioByHalf": {
+        "before": 1.059781057318322,
+        "from": 0.6819543819341536
+       }
+      }
+     },
+     "chosen": "rw",
+     "passing": [],
+     "errorQuantiles": {
+      "10": -0.07185549200477456,
+      "25": -0.0329959806779887,
+      "50": 0.022902379950243024,
+      "75": 0.11663268275230299,
+      "90": 0.1809679240271258
+     },
+     "shareAboveForecast": 0.6163265306122448,
+     "bandCheck": {
+      "from": "2000-01",
+      "origins": 310,
+      "inside": 0.6774193548387096,
+      "below": 0.04516129032258064,
+      "above": 0.27741935483870966
+     }
+    },
+    "after": {
+     "origins": 478,
+     "first": "1985-01",
+     "last": "2024-10",
+     "rmseRw": 0.22556908322147606,
+     "methods": {
+      "drift": {
+       "msfeRatio": 0.85366838249762,
+       "dmT": -0.8397716133363319,
+       "directionHit": 0.6589958158995816,
+       "ratioByHalf": {
+        "before": 1.262052876736385,
+        "from": 0.7058340493338068
+       }
+      },
+      "ar": {
+       "msfeRatio": 0.8565861689777543,
+       "dmT": -0.8047039198795405,
+       "directionHit": 0.6589958158995816,
+       "ratioByHalf": {
+        "before": 1.2858855865140888,
+        "from": 0.7011806773040378
+       }
+      },
+      "mr": {
+       "msfeRatio": 0.9082085212319008,
+       "dmT": -0.9064984821131001,
+       "directionHit": 0.6234309623430963,
+       "ratioByHalf": {
+        "before": 1.0845609327569037,
+        "from": 0.8443693169344265
+       }
+      },
+      "mom": {
+       "msfeRatio": 0.8206521243092139,
+       "dmT": -0.9504441646464951,
+       "directionHit": 0.6589958158995816,
+       "ratioByHalf": {
+        "before": 1.2681600059590057,
+        "from": 0.6586552066922379
+       }
+      }
+     },
+     "chosen": "rw",
+     "passing": [],
+     "errorQuantiles": {
+      "10": -0.15267200637755743,
+      "25": -0.052084292758301176,
+      "50": 0.06891195496004476,
+      "75": 0.2624154758818167,
+      "90": 0.3622845386921278
+     },
+     "shareAboveForecast": 0.6589958158995816,
+     "bandCheck": {
+      "from": "2000-01",
+      "origins": 298,
+      "inside": 0.5838926174496645,
+      "below": 0.06375838926174497,
+      "above": 0.3523489932885906
+     }
+    }
+   },
+   "current": {
+    "origin": "2026-11",
+    "price": 3820.9999999999977,
+    "avg2026JanNov": 4444.90909090909,
+    "byHorizon": {
+     "next": {
+      "months": [
+       "2027-01",
+       "2027-12"
+      ],
+      "byMethod": {
+       "rw": 3820.9999999999977,
+       "drift": 3993.2385898684593,
+       "ar": 3956.7359519373917,
+       "mr": 4002.9084744621478,
+       "mom": 3894.2589529949196
+      },
+      "chosen": "rw",
+      "forecast": 3820.9999999999977,
+      "p10": 3556.072396659374,
+      "p25": 3696.979695511694,
+      "p75": 4293.682907367997,
+      "p90": 4578.997521923391,
+      "p10VsNowPct": -6.933462531814283,
+      "p90VsNowPct": 19.837673957691536,
+      "probAboveAvg2026": 0.1489795918367347,
+      "probAboveNow": 0.6163265306122448
+     },
+     "after": {
+      "months": [
+       "2028-01",
+       "2028-12"
+      ],
+      "byMethod": {
+       "rw": 3820.9999999999977,
+       "drift": 4283.715855645309,
+       "ar": 4249.494165459975,
+       "mr": 4287.461974708403,
+       "mom": 4174.07892635091
+      },
+      "chosen": "rw",
+      "forecast": 3820.9999999999977,
+      "p10": 3279.989306204414,
+      "p25": 3627.0798507554264,
+      "p75": 4967.554388972129,
+      "p90": 5489.277846978693,
+      "p10VsNowPct": -14.158877094885735,
+      "p90VsNowPct": 43.6607654273409,
+      "probAboveAvg2026": 0.38493723849372385,
+      "probAboveNow": 0.6589958158995816
+     }
+    }
+   },
+   "label": "Gold"
+  }
+ }
+}

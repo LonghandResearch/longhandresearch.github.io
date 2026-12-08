@@ -1,0 +1,114 @@
+{
+  "what": "Crayon road through 2027 for section 01: the dates on which this outlook can be checked or proved wrong. Every stop repeats a trigger or call already on the page, except the MSCI decision, which comes from MSCI's release. Positions are by month. Nothing is drawn to scale. Label positions are set in the drawing code from each stop's month, except x for the quarterly stop.",
+  "label": "Crayon drawing of a road through 2027 marking when MSCI decides on Indonesia, when the oil, chip, commodity and recession checks fall, and when the ranges resolve",
+  "width": 1280,
+  "height": 600,
+  "lanes": {
+    "jakarta": "#e07a2c",
+    "us": "#3b74c2",
+    "commod": "#2f8f7f",
+    "ai": "#c99a16",
+    "both": "var(--o-ink)"
+  },
+  "stops": [
+    {
+      "id": "wsts",
+      "lane": "ai",
+      "from": 2,
+      "to": 5,
+      "side": "above",
+      "y": 64,
+      "anchor": "middle",
+      "title": "WSTS spring forecast",
+      "lines": [
+        "A cut to memory would",
+        "mark the turn in chips"
+      ],
+      "list": "Spring: the WSTS spring forecast. A cut to what it expects memory to sell would mark the turn in chips (section 08)",
+      "source": "Section 08, What would change our mind"
+    },
+    {
+      "id": "msci",
+      "lane": "jakarta",
+      "at": 6,
+      "side": "above",
+      "y": 58,
+      "anchor": "start",
+      "title": "MSCI decides on Jakarta",
+      "lines": [
+        "Emerging or Standalone,",
+        "by the end of June"
+      ],
+      "list": "By the end of June: MSCI's final decision on moving Indonesia from Emerging Market to Standalone status",
+      "source": "MSCI, MSCI Launches a Consultation on a Proposal to Reclassify Indonesia from Emerging Market to Standalone Market Status, 15 October 2026, https://ir.msci.com/news-releases/news-release-details/msci-launches-consultation-proposal-reclassify-indonesia, read 9 December 2026",
+      "quote": "MSCI will announce its final decision by the end of June 2027. Existing freeze on Indonesian securities in MSCI Indexes to remain in place until further notice."
+    },
+    {
+      "id": "recession",
+      "lane": "us",
+      "at": 9.5,
+      "side": "above",
+      "y": 156,
+      "anchor": "end",
+      "title": "US recession call",
+      "lines": [
+        "October is the month",
+        "our reading refers to"
+      ],
+      "list": "October: the month our yield curve reading of a US recession refers to (section 10)",
+      "source": "Section 10, calls, us-recession"
+    },
+    {
+      "id": "brent",
+      "lane": "commod",
+      "from": 0,
+      "to": 6,
+      "side": "below",
+      "y": 392,
+      "anchor": "middle",
+      "title": "Brent, first half",
+      "lines": [
+        "On the EIA path, the",
+        "budget's oil price holds"
+      ],
+      "list": "January to June: if Brent's monthly average falls onto the EIA's path, the budget's oil price will look right (section 06)",
+      "source": "Section 06, What would change our mind"
+    },
+    {
+      "id": "rerun",
+      "lane": "commod",
+      "quarters": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "side": "below",
+      "x": 820,
+      "y": 392,
+      "anchor": "middle",
+      "title": "Commodity test rerun",
+      "lines": [
+        "at the end of",
+        "each quarter"
+      ],
+      "list": "Each quarter: we rerun the commodity forecast test and switch method only if one beats no change (section 06)",
+      "source": "Section 06, What would change our mind"
+    },
+    {
+      "id": "ranges",
+      "lane": "both",
+      "at": 11.05,
+      "side": "below",
+      "y": 498,
+      "anchor": "end",
+      "title": "The ranges resolve",
+      "lines": [
+        "Jakarta at the end of November,",
+        "Wall Street in early December"
+      ],
+      "list": "End of November and early December: the IHSG, rupiah and Wall Street ranges resolve (section 10)",
+      "source": "Section 10, calls, range-ihsg, range-rupiah, range-sp, range-nasdaq"
+    }
+  ]
+}

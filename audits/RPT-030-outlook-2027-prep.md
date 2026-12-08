@@ -964,3 +964,46 @@ not re-read on SEKI by the reviewer. CPI for January, February and June 2025 res
 those BPS release titles were not in the pages read. The budget law text and Nota Keuangan were not opened,
 so whether the 2.5% inflation assumption is a yearly average or a year-end figure is not confirmed. OJK
 releases for January to April, June and July 2026 were not searched for a newer loss total.
+
+## 21. Section 06 commodities, our forecasts and the map of Indonesia (8 and 9 December 2026)
+
+Data. `scripts/outlook-2027-freeze-commodities.py` builds `outlook-2027/data/models/commodities.json` from the six World Bank monthly series in the frozen series file (World Bank CMO monthly file, updated 2 December 2026) and from the INSG (13 October 2026), ICSG (14 October 2026) and WGC (Gold Demand Trends Q3 2026) figures in `facts-2026-12-07.json`. INSG balances: 116, 299, 19 and 70 thousand tonnes for 2024 to 2027.
+
+Forecasts. `scripts/outlook-2027-commodity-forecast.py` writes `commodity-forecast.json`. Four standard methods (drift, AR on log changes with BIC lags, real price mean reversion deflated by CPI lagged one month, twelve month momentum regression) against no change, monthly origins from January 1985 (coal 1990) to October 2025, targets the next and following calendar year averages. Rule: MSFE ratio below 1 and Diebold-Mariano t below −1.96 with HAC lags equal to the horizon. None passed for any commodity at either horizon. Bands are the 10th to 90th percentiles of no change's own errors, with a real time band check from 2000.
+
+Map of Indonesia. `scripts/outlook-2027-build-map.mjs` writes `map-indonesia.json` from the Natural Earth outlines already in the repo. Sources, each read by Claude: BPS palm oil 2024 table (updated 27 August 2026), Katadata on coal by province, FCX, AMMAN, bp Tangguh, and the IMIP, IWIP, Badan Geologi and ESDM pages inherited from the nickel study (re-read 9 December 2026). Bontang LNG was dropped because no primary page could be opened (esdm.go.id refused navigation, minerba.esdm.go.id was under maintenance).
+
+Mistake, stated plainly. The Katadata coal article was labelled 8 December 2026. That was the day it was read. It was published on 9 July 2026 (`article:published_time` 2026-07-09 12:24). Fixed in the build script and data file. The province split (East Kalimantan 368 Mt, South Kalimantan 237 Mt) rests on that one reputable outlet, which the map footer names.
+
+## 22. Independent read of section 06 and the fixes (9 December 2026)
+
+A fresh Claude subagent with no writing context reviewed section 06 (not Codex). It checked 77 figures and confirmed 76, found no P1, and reproduced every published ratio, DM statistic, band check, range and probability with its own numpy implementation. It could not run our script itself because its environment had no statsmodels. Fixes made:
+
+- Katadata date corrected to 9 July 2026 (above).
+- The sentence that no dated source explains the energy rise contradicted the section's own source. INSG's October release says "The conflict in the Middle East has pushed up energy prices" (checked in the PDF with PyMuPDF). The page now cites that and says no source singles out European gas or Australian coal. ICSG mentions the conflict only as a risk to its projections, so it is not cited for prices.
+- Gas and coal definition changes disclosed under Exhibit 17 and in the method text, read from the World Bank file's Description sheet: European gas is the Dutch TTF only from April 2015 (an import border price with a spot component from April 2010, excluding the UK from June 2000 to March 2010). Australian coal is a futures price from February 2022, a spot price from 2015 and a 6,300 kcal price from 2002 to 2014. Palm oil also changes definition several times, which the method text now notes in general terms.
+- Exhibit 16 title now says no method "reliably" beat no change. "Leaves out changes in stocks nobody reports". Trend "since 1960, coal since 1970". Table header compares with January to November 2026. FCX note says "province of Papua" as the page does. Read dates added to the four inherited map sources.
+- The real price method took yearly inflation twelve rows back, which crossed the missing October 2025 CPI. It now works by date. The rerun left `commodity-forecast.json` unchanged.
+- Not done: copper context on ICSG's October 2025 deficit forecast (press reports only, not ICSG's own release) and moving the April copper balance of 96 into the facts file. Both are P3.
+
+## 23. Map of the United States and the road through 2027 (9 December 2026)
+
+Map. `scripts/outlook-2027-build-map-us.mjs` writes `map-us.json` from the same Natural Earth outlines. They carry no state borders and no lakes, so the Great Lakes are not drawn, and the footer says so. Every site was read by Claude on 9 December 2026 on the company's own page:
+
+| Site | Source | What it supports |
+|---|---|---|
+| Microsoft Fairwater, Mount Pleasant, Wisconsin | Microsoft On the Issues, 18 September 2025 | Location, "the world's most powerful AI datacenter" |
+| Meta, Richland Parish, Louisiana | Meta Data Centers page | Announced December 2024, 5 gigawatts for Hyperion, more than $50 billion in Louisiana |
+| Amazon Project Rainier, St. Joseph County, Indiana | aboutamazon.com Project Rainier article | One of the Project Rainier sites |
+| Google, Armstrong and Haskell Counties, Texas | blog.google, 14 November 2025 | $40 billion in Texas through 2027, new campuses in both counties |
+| TSMC, Phoenix, Arizona | pr.tsmc.com news 3358, 4 December 2026 | Groundbreaking of the fifth Arizona fab |
+| Samsung, Taylor, Texas | Samsung Austin Semiconductor release, October 2026 | Construction progressed through 2025 |
+| Micron, Clay, New York | Micron release, 16 January 2026 | $100 billion, up to four fabs |
+| Micron, Boise, Idaho | micron.com Idaho page | Two leading-edge fabs, ID1 under construction |
+| SK hynix, West Lafayette, Indiana | SK hynix Newsroom, 28 August 2026 | Groundbreaking 27 August 2026, over $4 billion |
+
+Coordinates are the town or county named in each release, to about a tenth of a degree. The trace script checks each prose figure against the note copied from the release. The statement that none of the memory plants on the map is producing yet rests on the three Micron and SK hynix pages above, each describing construction or a groundbreaking.
+
+Road through 2027. `outlook-2027/data/road-2027.json` lists the dates that test this outlook. Every stop repeats a trigger or call already on the page, except MSCI's decision. MSCI release of 15 October 2026, read by Claude on ir.msci.com on 9 December 2026: "MSCI will announce its final decision by the end of June 2027" and the existing freeze stays in place. The section 01 narrative uses only figures already traced elsewhere on the page plus that MSCI date. The 30 April 2027 feedback deadline in the MSCI consultation paper was not reopened, so it is not used.
+
+Not verified. The US outline is low resolution. The Adoption card in section 08 is still pending.
