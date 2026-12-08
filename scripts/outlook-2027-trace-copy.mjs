@@ -192,6 +192,19 @@ claim(monthYear(m66.months[0]), 'momentum first month');
 const list = (cs) => { const n = cs.map((c) => sn[c]); return n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; };
 claim(`favours ${list(mm.signalNow.top)}, and is short ${list(mm.signalNow.bottom)}`, 'momentum signal now');
 
+// Growth against the IHSG (growth-market.json)
+const gm = M('growth-market'), gy = gm.y2026, gs = gm.sameYear;
+claim(fix(gy.gdpJanToSepPct, 2) + '%', 'growth January to September 2026');
+if (gy.lastFullYearFaster !== 2013) throw new Error('"faster than any full year since 2013" no longer holds');
+if (!gy.quarterly.every((r) => r.yoyPct > 5)) throw new Error('"every quarter grew more than 5%" no longer holds');
+for (const r of gy.quarterly) claim(fix(r.yoyPct, 2) + '%', `growth ${r.period}`);
+claim('5%', 'every quarter above 5%');
+claim(String(gs.n), 'years in the growth test');
+claim(fix(gs.spearmanRho, 2), 'growth and IHSG rank correlation');
+const pair = (yr) => gm.pairs.find((x) => x[0] === yr);
+claim(fix(Math.abs(pair(1998)[1]), 2) + '%', 'GDP 1998'); claim(fix(Math.abs(pair(1998)[2]), 2) + '%', 'IHSG 1998');
+claim(fix(pair(1999)[1], 2) + '%', 'GDP 1999'); claim(fix(pair(1999)[2], 2) + '%', 'IHSG 1999');
+
 // Facts file size
 claim(String(facts.length), 'facts count');
 

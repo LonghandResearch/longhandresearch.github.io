@@ -288,3 +288,4 @@ html[data-theme="dark"] .page-outlook27 .o-standfirst { font-weight: 320; }
 
 /* Indonesia installment: heat map values sit on tinted cells, so they take the full ink */
 .o-chart text.heat-val { fill: var(--o-ink); font-weight: 600; font-size: 12px; }
+.o-chart text.halo { paint-order: stroke; stroke: var(--o-paper); stroke-width: 4px; stroke-linejoin: round; }

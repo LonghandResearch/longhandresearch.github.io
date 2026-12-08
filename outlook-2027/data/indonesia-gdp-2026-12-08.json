@@ -1,0 +1,331 @@
+{
+ "readOn": "2026-12-08",
+ "note": "Real GDP growth, percent on the year before. Annual from the World Bank, which takes the national accounts from BPS. Quarterly 2026 from BPS releases. Every BPS figure listed under checks was read on bps.go.id on 8 December 2026.",
+ "annual": {
+  "source": "World Bank, World Development Indicators, NY.GDP.MKTP.KD.ZG (GDP growth, annual %), Indonesia",
+  "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+  "retrievedAt": "2026-12-07T23:11:52.039Z",
+  "collectedBy": "Longhand Office, .pages-data/macro-context.json, series wdi-IDN-gdp",
+  "fileSha256": "d36efd344a342396c0f6e254d0ba0ba38cf11e4f2c61f81ee9989a05b1611afc",
+  "rows": [
+   [
+    1961,
+    5.7406
+   ],
+   [
+    1962,
+    1.842
+   ],
+   [
+    1963,
+    -2.237
+   ],
+   [
+    1964,
+    3.5297
+   ],
+   [
+    1965,
+    1.0816
+   ],
+   [
+    1966,
+    2.7913
+   ],
+   [
+    1967,
+    1.3804
+   ],
+   [
+    1968,
+    10.9152
+   ],
+   [
+    1969,
+    6.8223
+   ],
+   [
+    1970,
+    7.5546
+   ],
+   [
+    1971,
+    7.024
+   ],
+   [
+    1972,
+    7.0376
+   ],
+   [
+    1973,
+    8.104
+   ],
+   [
+    1974,
+    7.6347
+   ],
+   [
+    1975,
+    4.9773
+   ],
+   [
+    1976,
+    6.8866
+   ],
+   [
+    1977,
+    8.7613
+   ],
+   [
+    1978,
+    6.7671
+   ],
+   [
+    1979,
+    7.3243
+   ],
+   [
+    1980,
+    9.8801
+   ],
+   [
+    1981,
+    7.9272
+   ],
+   [
+    1982,
+    2.2464
+   ],
+   [
+    1983,
+    4.193
+   ],
+   [
+    1984,
+    6.9755
+   ],
+   [
+    1985,
+    2.4621
+   ],
+   [
+    1986,
+    5.875
+   ],
+   [
+    1987,
+    4.9259
+   ],
+   [
+    1988,
+    5.7805
+   ],
+   [
+    1989,
+    7.4566
+   ],
+   [
+    1990,
+    7.2421
+   ],
+   [
+    1991,
+    6.912
+   ],
+   [
+    1992,
+    6.4975
+   ],
+   [
+    1993,
+    6.4964
+   ],
+   [
+    1994,
+    7.54
+   ],
+   [
+    1995,
+    8.22
+   ],
+   [
+    1996,
+    7.8182
+   ],
+   [
+    1997,
+    4.6999
+   ],
+   [
+    1998,
+    -13.1267
+   ],
+   [
+    1999,
+    0.7911
+   ],
+   [
+    2000,
+    4.9201
+   ],
+   [
+    2001,
+    3.6435
+   ],
+   [
+    2002,
+    4.4995
+   ],
+   [
+    2003,
+    4.7804
+   ],
+   [
+    2004,
+    5.0309
+   ],
+   [
+    2005,
+    5.6926
+   ],
+   [
+    2006,
+    5.501
+   ],
+   [
+    2007,
+    6.345
+   ],
+   [
+    2008,
+    6.0137
+   ],
+   [
+    2009,
+    4.6289
+   ],
+   [
+    2010,
+    6.2239
+   ],
+   [
+    2011,
+    6.1698
+   ],
+   [
+    2012,
+    6.0301
+   ],
+   [
+    2013,
+    5.5573
+   ],
+   [
+    2014,
+    5.0067
+   ],
+   [
+    2015,
+    4.8763
+   ],
+   [
+    2016,
+    5.0331
+   ],
+   [
+    2017,
+    5.0698
+   ],
+   [
+    2018,
+    5.1743
+   ],
+   [
+    2019,
+    5.0193
+   ],
+   [
+    2020,
+    -2.0655
+   ],
+   [
+    2021,
+    3.7029
+   ],
+   [
+    2022,
+    5.3072
+   ],
+   [
+    2023,
+    5.0488
+   ],
+   [
+    2024,
+    5.0326
+   ],
+   [
+    2025,
+    5.1081
+   ]
+  ]
+ },
+ "quarterly2026": {
+  "source": "BPS, Berita Resmi Statistik on quarterly GDP",
+  "rows": [
+   {
+    "period": "2026-Q1",
+    "yoyPct": 5.61,
+    "qoqPct": -0.77,
+    "released": "2026-05-05",
+    "url": "https://www.bps.go.id/en/pressrelease/2026/05/05/2575/indonesia-s-economic-growth-in-q1-2026-was-5-61-percent--y-on-y-.html"
+   },
+   {
+    "period": "2026-Q2",
+    "yoyPct": 5.29,
+    "qoqPct": 3.73,
+    "released": "2026-08-05",
+    "url": "https://www.bps.go.id/en/pressrelease/2026/08/05/2605/indonesia-s-economic-in-q2-2026-was-5-29-percent--y-on-y-.html"
+   },
+   {
+    "period": "2026-Q3",
+    "yoyPct": 5.47,
+    "qoqPct": 1.59,
+    "released": "2026-11-05",
+    "url": "https://www.bps.go.id/en/pressrelease/2026/11/05/169700/indonesia-s-economic-growth-in-q3-2026-was-5-47-percent--y-on-y-.html"
+   }
+  ],
+  "cumulativeToQ3Pct": 5.45,
+  "collectedBy": "Longhand Office, sources/macro-indonesia-reviewed.json, series id-gdp",
+  "fileSha256": "5989c9b46afa8081b2860528a22bd9d9a677c96d19ee577ed93e111981348b04"
+ },
+ "checks": {
+  "worldBankAgainstBps": [
+   {
+    "year": 2022,
+    "value": 5.31,
+    "released": "2023-02-06",
+    "title": "Ekonomi Indonesia Tahun 2022 Tumbuh 5,31 Persen",
+    "url": "https://www.bps.go.id/id/pressrelease?keyword=Ekonomi%20Indonesia%20Tahun&year=2023",
+    "worldBank": 5.307
+   },
+   {
+    "year": 2024,
+    "value": 5.03,
+    "released": "2025-02-05",
+    "title": "Ekonomi Indonesia Tahun 2024 Tumbuh 5,03 Persen (C-to-C)",
+    "url": "https://www.bps.go.id/id/pressrelease?keyword=Ekonomi%20Indonesia%20Tahun&year=2025",
+    "worldBank": 5.033
+   },
+   {
+    "year": 2025,
+    "value": 5.11,
+    "released": "2026-02-05",
+    "title": "Ekonomi Indonesia Tahun 2025 Tumbuh 5,11 Persen",
+    "url": "https://www.bps.go.id/id/pressrelease/2026/02/05/169697/ekonomi-indonesia-tahun-2025-tumbuh-5-11-persen.html",
+    "worldBank": 5.108
+   }
+  ],
+  "longhandOfficeQuarterlyAgainstBps": "All three quarters equal the BPS release pages."
+ }
+}

@@ -461,3 +461,53 @@ Not checked: no second reader has reviewed these figures. The year-end table was
 by the same agent that wrote the copy. The SEKI comparison covers 2010 to 2023 only. For 1987 to 2009
 the page was rendered a second time at 300 dpi and read again: all 23 year ends and dollar rates
 matched the first reading. That is a self-check, not an independent one.
+
+## 10. GDP from Longhand Office, checked against BPS, 8 December
+
+The owner asked for GDP from Longhand Office and for every source to be checked.
+
+Where the figures come from:
+
+- Annual real GDP growth 1961 to 2025: World Bank WDI `NY.GDP.MKTP.KD.ZG`, as Longhand Office
+  collected it on 7 December 2026 (`.pages-data/macro-context.json`, series `wdi-IDN-gdp`, retrieved
+  2026-12-07T23:11Z). The World Bank takes Indonesia's national accounts from BPS.
+- Quarterly growth 2026 Q1 to Q3: BPS releases, as stored in Longhand Office
+  (`sources/macro-indonesia-reviewed.json`, series `id-gdp`).
+- `scripts/outlook-2027-freeze-gdp.mjs` copies both into
+  `outlook-2027/data/indonesia-gdp-2026-12-08.json` with a hash of each source file (line endings
+  normalised) and stops if any figure below differs from BPS.
+
+Checked on bps.go.id in the built-in browser on 8 December:
+
+| Figure | BPS | Longhand Office or World Bank |
+| --- | --- | --- |
+| 2022 annual | 5.31 (release 6 Feb 2023) | 5.307 |
+| 2024 annual | 5.03 (release 5 Feb 2025) | 5.033 |
+| 2025 annual | 5.11 (release 5 Feb 2026) | 5.108 |
+| 2026 Q1 y/y | 5.61 (release 5 May 2026) | 5.61 |
+| 2026 Q2 y/y | 5.29 (release 5 Aug 2026) | 5.29 |
+| 2026 Q3 y/y | 5.47 (release 5 Nov 2026) | 5.47 |
+| January to September 2026 | 5.45 (Q3 release) | typed from BPS, not in Longhand Office |
+
+Release URLs are in the data file under `checks` and `quarterly2026.rows`. Yahoo Finance prices in
+Longhand Office were not used.
+
+Test (`scripts/outlook-2027-growth-market.py`, `models/growth-market.json`): same year real GDP growth
+against the IHSG price return, 1988 to 2025, the perfect foresight comparison Ritter (2005) made across
+countries. n 38. Spearman 0.115 (p 0.49), Pearson 0.064 (p 0.70), Pearson without 1988 and 1998
+−0.037. 1998: GDP −13.13%, IHSG −0.91%. 1999: GDP 0.79%, IHSG +70.06%. Growth for January to
+September 2026, 5.45%, is above every full year since 2013 (5.56%). Conclusion on the page: the IHSG
+range does not lean on a growth forecast.
+
+Page: new Exhibit 8 in section 05. Exhibits after it moved up one: large caps 9, oil 10 and 11,
+sector heat map 12, sector momentum 13 (this replaces the numbering listed in section 9). Scatter
+labels are drawn after the dots with a paper halo. On a phone the 2026 label is left off because it
+covered the 2000 dot; the legend names the black dot. Cache tag `?v=2026-12-08p`.
+
+Checks run: trace 152 claims with 0 untraced numbers, copy lint clean, `node --check` on page.js,
+the trace script and the freeze script, JSON parse of both new files, check-site passed, 179 tests
+passed. Preview: desktop light and dark and a 375px phone, no horizontal overflow, no overlapping
+chart text in Exhibit 8, no console errors.
+
+Not checked: the World Bank figures for 1961 to 2021 and for 2023 were not compared with BPS year by
+year. Only 2022, 2024 and 2025 were. No second reader has reviewed the figures.

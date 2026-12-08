@@ -5,7 +5,7 @@
   const C = window.OutlookCharts;
   const { el, text, num, pct, signed, linear, logScale, ticks, extent, path, bar, tooltip, row, mount, svgIn, table, xAxis, yAxis } = C;
   const BASE = 'outlook-2027/data/models/';
-  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history'];
+  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history', 'growth-market'];
   const css = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
   const q = (sel) => document.querySelector(sel);
   const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -501,6 +501,60 @@
       `Rank correlation of each year with the next, ${y0.nextYearSpearman.pairs}: ${num(y0.nextYearSpearman.rho, 2)}, p value ${num(y0.nextYearSpearman.p, 2)}.`);
   }
 
+  /* ---------- Growth against the IHSG ---------- */
+  function drawGrowthMarket(container, model) {
+    const pts = model.pairs.map(([year, g, r]) => ({ year, g, r }));
+    const now = { year: 2026, g: model.y2026.gdpJanToSepPct, r: model.y2026.ihsgToNovPct, now: true };
+    const named = new Set([1998, 1999, 2008, 1988]);
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const h = Math.round(Math.min(400, Math.max(270, w * 0.5)));
+      const L = 46, R = 16, T = 18, B = 40;
+      const svg = svgIn(container, w, h, 'Real GDP growth against the IHSG return in the same year, 1988 to 2026');
+      const others = pts.filter((p) => p.year !== 1988).map((p) => p.r);
+      // 1988 rose 269%, so the scale stops short of it and the dot sits on the top edge with its value
+      const cap = Math.max(...others) * 1.12, lo = Math.min(...others, now.r) * 1.15;
+      const gx = extent(pts.map((p) => p.g).concat(now.g), 0.06);
+      const x = linear(gx[0], gx[1], L, w - R), y = linear(lo, cap, h - B, T);
+      const g = el('g', {}, svg);
+      yAxis(g, y, ticks(lo, cap, 5), L, w - R, (v) => (v === 0 ? '0' : signed(v, 0, '%')));
+      ticks(gx[0], gx[1], sm ? 4 : 7).forEach((v) => text(g, x(v), h - B + 18, signed(v, 0, '%'), { 'text-anchor': 'middle' }));
+      text(g, w - R, h - 6, 'Real GDP growth', { 'text-anchor': 'end', class: 'mid' });
+      el('line', { x1: L, x2: w - R, y1: y(0), y2: y(0), class: 'rng-zero' }, g);
+      el('line', { x1: x(0), x2: x(0), y1: T, y2: h - B, class: 'ref' }, g);
+      const c3 = css('--viz-3'), ink = css('--o-ink');
+      const all = pts.concat(now);
+      all.forEach((p) => {
+        el('circle', { cx: x(p.g), cy: y(Math.min(p.r, cap)), r: p.now ? 6 : 4.5, fill: p.now ? ink : c3, 'fill-opacity': p.now ? 1 : 0.8, class: 'dotring' }, g);
+      });
+      // Labels go on after every dot, with a paper halo, so no dot or rule can cover them.
+      // On a phone the 2026 label would cover the 2000 dot, and the legend already names the black dot.
+      all.filter((p) => (p.now && !sm) || named.has(p.year)).forEach((p) => {
+        const cy = y(Math.min(p.r, cap));
+        const right = x(p.g) < w - 120;
+        const val = p.year === 1988 ? `1988, ${signed(p.r, 0, '%')}` : p.now ? '2026 so far' : String(p.year);
+        text(g, x(p.g) + (right ? 10 : -10), cy + 4, val, { 'text-anchor': right ? 'start' : 'end', class: (p.now ? 'strong' : 'mid') + ' halo' });
+      });
+      const ring = el('circle', { r: 8, fill: 'none', stroke: ink, 'stroke-width': 2, visibility: 'hidden' }, g);
+      const hit = el('rect', { x: L, y: T, width: w - L - R, height: h - T - B, class: 'hit' }, g);
+      hit.addEventListener('pointermove', (e) => {
+        const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * (w / b.width), py = (e.clientY - b.top) * (h / b.height);
+        let best = null, bd = 1e9;
+        for (const p of all) { const d = (x(p.g) - px) ** 2 + (y(Math.min(p.r, cap)) - py) ** 2; if (d < bd) { bd = d; best = p; } }
+        if (!best || bd > 900) { tip.hide(); ring.setAttribute('visibility', 'hidden'); return; }
+        ring.setAttribute('cx', x(best.g)); ring.setAttribute('cy', y(Math.min(best.r, cap))); ring.setAttribute('visibility', 'visible');
+        const cb = container.getBoundingClientRect();
+        tip.show(`<b>${best.now ? '2026 so far' : best.year}</b>${row(best.now ? 'Real GDP growth, January to September' : 'Real GDP growth', signed(best.g, 2, '%'))}${row(best.now ? 'IHSG, to 30 November' : 'IHSG price return', signed(best.r, 2, '%'))}`, e.clientX - cb.left, e.clientY - cb.top);
+      });
+      hit.addEventListener('pointerleave', () => { tip.hide(); ring.setAttribute('visibility', 'hidden'); });
+    });
+    const sy = model.sameYear;
+    table(q('[data-table="growthMarket"]'), ['Year', 'Real GDP growth', 'IHSG price return'],
+      pts.map((p) => [String(p.year), signed(p.g, 2, '%'), signed(p.r, 2, '%')]).concat([['2026 so far', signed(now.g, 2, '%') + ' to Sep', signed(now.r, 2, '%') + ' to Nov']]),
+      `Same year, ${sy.years[0]} to ${sy.years[1]}: rank correlation ${num(sy.spearmanRho, 2)} (p value ${num(sy.spearmanP, 2)}), linear correlation ${num(sy.pearsonR, 2)}.`);
+  }
+
   /* ---------- IHSG against the large caps ---------- */
   function drawLargeCaps(container, model) {
     const lc = model.largeCaps;
@@ -682,6 +736,7 @@
         },
         () => drawVarOos(at('varOos'), m['var-transmission']),
         () => drawIhsgYears(at('ihsgYears'), m['idx-history']),
+        () => drawGrowthMarket(at('growthMarket'), m['growth-market']),
         () => drawLargeCaps(at('largeCaps'), m['idx-history']),
         () => drawSectorHeat(at('sectorHeat'), m['idx-history']),
         () => drawMomentum(at('momentum'), m['idx-history']),
