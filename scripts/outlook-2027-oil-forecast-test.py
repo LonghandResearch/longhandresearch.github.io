@@ -13,7 +13,7 @@ Method (Alquist, Kilian and Vigfusson 2013, the standard benchmark for oil price
   Diebold and Mariano (1995) t statistic with Newey-West errors (lags cover the overlap of
   quarterly origins), and the share of releases that called the direction of the change right.
 - Band for the current forecast: the 10th and 90th percentiles of EIA's own past 12-month
-  log errors, applied to the November 2026 STEO path. Empirical, not assumed.
+  log errors, applied to the latest STEO path (December 2026). Empirical, not assumed.
 
 Usage: python scripts/outlook-2027-oil-forecast-test.py
 """
@@ -118,8 +118,18 @@ def current(commodity, key, fred_key, res):
     hist = real.loc['2022-01':]
     chart = {'actual': [[str(k), round(float(v), 2)] for k, v in hist.items()],
              'eiaPath': [[str(k), round(float(v), 2)] for k, v in path.items()]}
-    return {'chart': chart, 'release': 'November 2026', 'lastActualMonth': str(fc_from - 1), 'lastActual': float(last_actual),
-            'eia2027Average': avg, 'eiaForecastForLatestMonth': float(path.get(latest_m, np.nan)),
+    # The forecast for the latest complete month comes from the release that was still forecasting it:
+    # the latest release if that month is in its forecast, otherwise the release before it.
+    if latest_m >= fc_from:
+        fc_latest, fc_latest_rel = float(path[latest_m]), m['release']
+    else:
+        pk = key + '.prev'
+        pm = L.meta(pk)
+        if pd.Period(pm['forecastFrom'], 'M') > latest_m:
+            raise SystemExit(f'{pk} does not forecast {latest_m}')
+        fc_latest, fc_latest_rel = float(L.series(pk).loc[latest_m]), pm['release']
+    return {'chart': chart, 'release': m['release'], 'lastActualMonth': str(fc_from - 1), 'lastActual': float(last_actual),
+            'eia2027Average': avg, 'eiaForecastForLatestMonth': fc_latest, 'eiaForecastForLatestMonthRelease': fc_latest_rel,
             'latestCompleteMonth': str(latest_m), 'latestCompleteMonthActual': latest,
             'noChangeFromLatestMonth': latest,
             'noChangeBand10to90_fromPastNoChangeErrors': [latest * float(np.exp(rlo)), latest * float(np.exp(rhi))],
@@ -131,7 +141,7 @@ def current(commodity, key, fred_key, res):
 def main():
     out = {'model': 'EIA STEO oil forecasts against a no-change forecast',
            'method': 'Real-time vintages of the EIA Short-Term Energy Outlook (quarterly releases 2011 to 2025) scored against the monthly average of EIA daily spot prices. Mean squared log error ratio, Diebold-Mariano t with Newey-West errors, direction hit rate (Alquist, Kilian and Vigfusson 2013).',
-           'data': ['steo-vintages-2026-12-07.json', 'daily fred.DCOILBRENTEU, fred.DCOILWTICO', 'eia.steo.brent, eia.steo.wti (November 2026 release)'],
+           'data': ['steo-vintages-2026-12-07.json', 'daily fred.DCOILBRENTEU, fred.DCOILWTICO', 'eia.steo.brent, eia.steo.wti (December 2026 release), eia.steo.brent.prev and eia.steo.wti.prev (November 2026 release, for its forecast of November)'],
            'results': {}}
     for c, fk, sk in (('brent', 'fred.DCOILBRENTEU', 'eia.steo.brent'), ('wti', 'fred.DCOILWTICO', 'eia.steo.wti')):
         res, _ = test(c, fk)

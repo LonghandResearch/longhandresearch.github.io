@@ -420,7 +420,7 @@
       hit.addEventListener('pointerleave', () => { tip.hide(); cross.setAttribute('visibility', 'hidden'); });
     });
     table(q('[data-table="oilPath"]'), ['2027 average', 'Middle', '10th percentile', '90th percentile'], [
-      ['EIA path, November 2026 outlook', '$' + num(cur.eia2027Average, 2), '$' + num(cur.band10to90_fromPastAvgErrors[0], 2), '$' + num(cur.band10to90_fromPastAvgErrors[1], 2)],
+      ['EIA path, ' + cur.release + ' outlook', '$' + num(cur.eia2027Average, 2), '$' + num(cur.band10to90_fromPastAvgErrors[0], 2), '$' + num(cur.band10to90_fromPastAvgErrors[1], 2)],
       [`No change from ${monthLong(cur.latestCompleteMonth)}`, '$' + num(nc, 2), '$' + num(cur.noChangeBand10to90_fromPastNoChangeErrors[0], 2), '$' + num(cur.noChangeBand10to90_fromPastNoChangeErrors[1], 2)],
     ], 'Bands apply each method\'s own past errors on the twelve month average.');
   }

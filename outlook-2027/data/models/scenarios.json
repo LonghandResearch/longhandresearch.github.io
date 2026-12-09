@@ -16,7 +16,7 @@
   },
   "oil-forecast-test.json": {
    "file": "outlook-2027/data/models/oil-forecast-test.json",
-   "sha256": "a810fe12b39dc9b74a8592e6d0983737c705922e4b8e4a544d8dd00e475c68b2"
+   "sha256": "6f029980b7bde3f30b718b93050c7b5becc0d482f26efa35d96693422938edff"
   },
   "idx-history.json": {
    "file": "outlook-2027/data/models/idx-history.json",
@@ -24,7 +24,7 @@
   },
   "series": {
    "file": "outlook-2027/data/series-2026-12-07.json",
-   "sha256": "0aebf22fcaa2b5a654b9e3c27677e64ae65a2d787c48a44623f09b35a73a9789"
+   "sha256": "ad6ac6fbf89005c3406d063efad650186ff2e271ce277450aba3c2516f5450d1"
   }
  },
  "var": {
@@ -290,7 +290,7 @@
    "baseRate": 0.12010113780025285
   },
   "oil": {
-   "eia2027": 86.0,
+   "eia2027": 85.16666666666667,
    "noChange": 95.66238095238096,
    "msleRatio12": 0.9832106953302263,
    "dmT12": -0.11262559183266896

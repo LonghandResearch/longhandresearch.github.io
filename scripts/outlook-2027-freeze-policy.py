@@ -153,7 +153,7 @@ assumptions = [
      'probBudgetOrStronger': round(p_stronger, 3)},
     {'key': 'oil', 'label': 'Oil, dollars a barrel', 'unit': '$', 'budget': fact['apbn2027.assume.icp'],
      'latest': round(cur['latestCompleteMonthActual'], 2), 'latestLabel': 'Brent, November 2026 average',
-     'other': cur['eia2027Average'], 'otherLabel': 'EIA Brent for 2027, November',
+     'other': cur['eia2027Average'], 'otherLabel': 'EIA Brent for 2027, ' + cur['release'].split()[0],
      'band': [round(v, 2) for v in cur['noChangeBand10to90_fromPastNoChangeErrors']], 'bandLabel': 'Brent 2027 average, no change, 1 in 10 to 9 in 10', 'bandShort': 'Brent 2027, no change',
      'note': 'The budget prices ICP, Indonesian crude. The readings and the band are Brent, so the comparison is rough.'},
 ]

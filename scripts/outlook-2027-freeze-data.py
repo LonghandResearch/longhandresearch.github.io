@@ -116,16 +116,36 @@ for name, key in [('Crude oil, Brent', 'brent'), ('Crude oil, WTI', 'wti'), ('Co
     put(f'worldbank.{key}', 'World Bank Commodity Price Data (Pink Sheet), monthly', 'https://www.worldbank.org/en/research/commodity-markets',
         units[j], rows_of(pd.Series(body[j].values, index=idx.values)), label=name)
 
-# EIA STEO November 2026: Brent and WTI history and forecast
-t = pd.read_excel(RAW / 'STEO_m.xlsx', sheet_name='2tab', header=None)
-years, months = t.iloc[2].ffill(), t.iloc[3]
-cols = [c for c in range(2, t.shape[1]) if pd.notna(months[c]) and pd.notna(years[c])]
-mnum = {m: i + 1 for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
-for code, key in [('BREPUUS', 'brent'), ('WTIPUUS', 'wti')]:
-    row = t[t[0] == code].iloc[0]
-    s = pd.Series({f'{int(years[c])}-{mnum[str(months[c]).strip()]:02d}': row[c] for c in cols})
-    put(f'eia.steo.{key}', 'US EIA Short-Term Energy Outlook, November 2026, table 2', 'https://www.eia.gov/outlooks/steo/', '$/bbl', rows_of(s),
-        forecastFrom='2026-11', note='Values from November 2026 on are EIA forecasts')
+# EIA STEO: Brent and WTI history and forecast from the latest release (STEO_m.xlsx), and the
+# release before it (STEO_m_prev.xlsx, if present) so the page can compare that release's forecast
+# for the month just ended with the outcome. The release month is read from the file's "Dates" sheet,
+# and values from the release month on are forecasts.
+STEO_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+STEO_READ_ON = {'STEO_m.xlsx': '2026-12-09', 'STEO_m_prev.xlsx': '2026-12-07'}
+
+
+def steo_file(fname, suffix):
+    x = pd.ExcelFile(RAW / fname)
+    dates = pd.read_excel(x, 'Dates', header=None)
+    rel = str(dates.iat[0, 3]).strip()
+    mname, yr = rel.split()
+    release = f'{int(yr)}-{STEO_MONTHS.index(mname) + 1:02d}'
+    modelled = str(pd.Timestamp(dates.iat[1, 3]).date())
+    t = pd.read_excel(x, '2tab', header=None)
+    years, months = t.iloc[2].ffill(), t.iloc[3]
+    cols = [c for c in range(2, t.shape[1]) if pd.notna(months[c]) and pd.notna(years[c])]
+    mnum = {m: i + 1 for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
+    for code, key in [('BREPUUS', 'brent'), ('WTIPUUS', 'wti')]:
+        row = t[t[0] == code].iloc[0]
+        s = pd.Series({f'{int(years[c])}-{mnum[str(months[c]).strip()]:02d}': row[c] for c in cols})
+        put(f'eia.steo.{key}{suffix}', f'US EIA Short-Term Energy Outlook, {rel}, table 2', 'https://www.eia.gov/outlooks/steo/', '$/bbl', rows_of(s),
+            release=rel, modelledBy=modelled, readOn=STEO_READ_ON[fname], forecastFrom=release,
+            note=f'Values from {rel} on are EIA forecasts')
+
+
+steo_file('STEO_m.xlsx', '')
+if (RAW / 'STEO_m_prev.xlsx').exists():
+    steo_file('STEO_m_prev.xlsx', '.prev')
 
 # US Census, value of private construction put in place, seasonally adjusted annual rate
 cfile = RAW / 'census' / 'privsatime.xlsx'

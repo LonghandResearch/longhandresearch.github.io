@@ -1384,3 +1384,52 @@ blank feet 6.1 pages. Self audit only, not reviewed by a second agent.
 Still open: the December FOMC decision (announced 9 December at 2 pm Eastern, 10 December about 02.00 WIB,
 after this entry), the refreeze with the December STEO (needs the owner's approval to download the file),
 and the 4 December neutral call (graded after the 11 December weekly).
+
+## 37. Refreeze with the December STEO (9 December 2026)
+
+The owner approved the download on 9 December. `STEO_m.xlsx` was fetched from
+https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx (1,097,176 bytes). Its Dates sheet reads "December 2026",
+modelling completed 3 December 2026. The November file (1,096,645 bytes, modelled 5 November) is kept in the
+raw folder as `STEO_m_prev.xlsx`.
+
+Before changing anything, the freeze script was rerun on the unchanged raw folder: `series`, `daily` and
+`steo-vintages` came out byte for byte identical to the committed files.
+
+Script changes:
+- `outlook-2027-freeze-data.py` reads the release month and modelling date from each STEO file's Dates sheet
+  instead of a typed "November 2026", sets `forecastFrom` to the release month, and stores the release before
+  it as `eia.steo.brent.prev` and `eia.steo.wti.prev`. Only those four series differ from the old file. The
+  file name stays `series-2026-12-07.json`. Each STEO entry carries its own `readOn`.
+- `outlook-2027-oil-forecast-test.py` takes the release label from the series, and takes the forecast for the
+  latest complete month from whichever release was still forecasting it, here November's.
+- `outlook-2027-freeze-policy.py` and `page.js` (numbers table under Exhibit 12) took the release name as
+  typed text. Both now read it from the model. `page.js?v=2026-12-09s`.
+
+| Brent, $/bbl | November STEO | December STEO |
+| --- | --- | --- |
+| November 2026 | 104 (forecast) | 95.66 (actual, matches FRED daily average 95.66) |
+| December 2026 | 99 | 95 |
+| December 2027 | 75 | 75 |
+| 2027 average | 86.0 | 85.2 (85.1667) |
+| 2027 band, 10th to 90th, from EIA past errors | 64.9 to 114.4 | 64.3 to 113.3 |
+
+The backtest is unchanged (it uses only the 2011 to 2025 archive vintages, 54 Brent and 60 WTI releases). The
+no change band, 72.4 to 128.1, is unchanged. The ICP checks still hold: $75 sits in the lower part of the EIA
+band, at the bottom of the no change band, and equals the EIA's December 2027 value.
+
+Reruns: oil-forecast-test, indonesia-policy (EIA 2027 value and label), scenarios (eia2027), then commodities
+and stance, whose only change is the recorded hash of the series file. commodity-forecast is unchanged. The
+policy model had recorded an older hash of `garch-ranges.json`, and its rerun records the current one. The
+GARCH file itself is unchanged.
+
+Copy: four mentions of $86.0 now read $85.2 (sections 01, 05 and 06), the Exhibit 12 legend and footer name the
+December outlook, and the section 06 paragraph keeps November's $104 forecast against the $95.66 outcome, then
+says the December outlook starts at $95 for December. Trace guards: December release, November forecast of
+November, path starting in December 2026, and the $95 starting value. The board card on page 6 of the print
+edition reads $85.2.
+
+Checks: trace 515 claims, 0 untraced (19 drawn by page.js). Copy lint clean. check-site passed, 181 of 181
+tests. Exhibit 12 checked in the browser at desktop width, no console errors, no page overflow. Print 42
+pages, 12 flagged, blank feet 6.1 pages. Self audit only.
+
+The Fed range is not refrozen yet. FRED DFEDTARL and DFEDTARU will be downloaded after the FOMC statement.
