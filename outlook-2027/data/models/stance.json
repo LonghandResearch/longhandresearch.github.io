@@ -1687,6 +1687,187 @@
    ]
   }
  },
+ "board": {
+  "fred.SP500": {
+   "from": "sp500",
+   "probabilityHigher": 0.6558441558441559,
+   "baseRateSkill": 0.08274826186466533,
+   "baseRateT": 2.452147952368495,
+   "meanSkill": 0.052048153499776095,
+   "meanT": 2.2311370666715167,
+   "applies": true
+  },
+  "fred.NASDAQCOM": {
+   "from": "nasdaq",
+   "probabilityHigher": 0.7407407407407407,
+   "baseRateSkill": 0.21790521458577272,
+   "baseRateT": 1.8313460394744068,
+   "meanSkill": 0.1300328761906745,
+   "meanT": 1.284751701049475,
+   "applies": true
+  },
+  "fred.NASDAQ100": {
+   "from": "nasdaq100",
+   "probabilityHigher": 0.8205128205128205,
+   "baseRateSkill": 0.29672997648437804,
+   "baseRateT": 1.422426229812316,
+   "meanSkill": 0.06674258865322835,
+   "meanT": 0.3563547746016501,
+   "applies": true
+  },
+  "ihsg": {
+   "from": "ihsg",
+   "probabilityHigher": 0.6842105263157895,
+   "baseRateSkill": 0.082608939990647,
+   "baseRateT": 0.6289805394859994,
+   "meanSkill": 0.07520671801810941,
+   "meanT": 0.3975317097437937,
+   "applies": true
+  }
+ },
+ "boardOnlyScores": {
+  "nasdaq100": {
+   "label": "Nasdaq 100",
+   "basis": "December close to December close, FRED NASDAQ100 month-end values",
+   "history": {
+    "years": [
+     1987,
+     2025
+    ],
+    "n": 39,
+    "upYears": 32,
+    "share": 0.8205128205128205,
+    "wilson90": [
+     0.699789364705614,
+     0.8996513314099294
+    ],
+    "binomialOneSidedP": 0.00003512739203870378,
+    "medianChangePct": 17.936525612472142
+   },
+   "outOfSample": {
+    "years": [
+     1997,
+     2025
+    ],
+    "n": 29,
+    "firstForecastUses": "10 years of history",
+    "brierBaseRate": 0.1758175058789055,
+    "brierNeutral": 0.25,
+    "brierSkillVsNeutral": 0.29672997648437804,
+    "dmT": 1.4476038699283664,
+    "hlnT": 1.422426229812316,
+    "pValue": 0.16594815955278264,
+    "hitRateOfBaseRateSide": 0.7931034482758621,
+    "upYears": 23,
+    "since1951": null
+   }
+  }
+ },
+ "drift": {
+  "method": "Prevailing historical mean of yearly log changes against zero drift, expanding window from 10 years, squared error, Diebold and Mariano test with the HLN correction. This test decides whether a market gets a drift. Its size comes from the board block.",
+  "markets": {
+   "sp500": {
+    "label": "S&P 500",
+    "basis": "December average to December average, Shiller monthly data",
+    "years": [
+     1872,
+     2025
+    ],
+    "n": 154,
+    "meanLogChange": 0.04724940500197126,
+    "sdLogChange": 0.17821052566218504,
+    "meanStandardError": 0.014360613400962305,
+    "outOfSample": {
+     "years": [
+      1882,
+      2025
+     ],
+     "n": 144,
+     "mseMean": 0.03270787477132131,
+     "mseZero": 0.03450373021802388,
+     "r2VsZero": 0.052048153499776095,
+     "hlnT": 2.2311370666715167,
+     "pValue": 0.0272285930005435
+    },
+    "beatsZero": true
+   },
+   "nasdaq": {
+    "label": "Nasdaq Composite",
+    "basis": "December close to December close, FRED NASDAQCOM month-end values",
+    "years": [
+     1972,
+     2025
+    ],
+    "n": 54,
+    "meanLogChange": 0.09845306128114552,
+    "sdLogChange": 0.2464612640098305,
+    "meanStandardError": 0.033539129899192034,
+    "outOfSample": {
+     "years": [
+      1982,
+      2025
+     ],
+     "n": 44,
+     "mseMean": 0.06138397902507275,
+     "mseZero": 0.07055896406325182,
+     "r2VsZero": 0.1300328761906745,
+     "hlnT": 1.284751701049475,
+     "pValue": 0.2057570702634527
+    },
+    "beatsZero": true
+   },
+   "ihsg": {
+    "label": "IHSG",
+    "basis": "Year-end close to year-end close, idx-history.json",
+    "years": [
+     1988,
+     2025
+    ],
+    "n": 38,
+    "meanLogChange": 0.12239456104243285,
+    "sdLogChange": 0.3644514688713577,
+    "meanStandardError": 0.059121835213505516,
+    "outOfSample": {
+     "years": [
+      1998,
+      2025
+     ],
+     "n": 28,
+     "mseMean": 0.0830166778821566,
+     "mseZero": 0.08976782108997007,
+     "r2VsZero": 0.07520671801810941,
+     "hlnT": 0.3975317097437937,
+     "pValue": 0.6941008911097843
+    },
+    "beatsZero": true
+   },
+   "nasdaq100": {
+    "label": "Nasdaq 100",
+    "basis": "December close to December close, FRED NASDAQ100 month-end values",
+    "years": [
+     1987,
+     2025
+    ],
+    "n": 39,
+    "meanLogChange": 0.1329464620967209,
+    "sdLogChange": 0.2854915826988049,
+    "meanStandardError": 0.04571524006445199,
+    "outOfSample": {
+     "years": [
+      1997,
+      2025
+     ],
+     "n": 29,
+     "mseMean": 0.10216821086038926,
+     "mseZero": 0.10947484543728578,
+     "r2VsZero": 0.06674258865322835,
+     "hlnT": 0.3563547746016501,
+     "pValue": 0.7242461796866085
+    },
+    "beatsZero": true
+   }
+  }
+ },
  "calls": [
   {
    "id": "stance-sp",
@@ -1710,5 +1891,5 @@
    "source": "stance.json, markets.ihsg.forecast2027"
   }
  ],
- "note": "Shiller monthly values are averages of daily closes, so the S&P 500 test is average to average. The base rate says nothing about how far a market moves. The range board covers that."
+ "note": "Shiller monthly values are averages of daily closes, so the S&P 500 test is average to average. The base rate says nothing about how far a market moves. The drift block sets the centre of the range board and the board measures the spread."
 }

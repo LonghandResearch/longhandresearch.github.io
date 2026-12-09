@@ -1082,3 +1082,32 @@ sections. Numbers unchanged, checked by the trace script (353 claims, 0 untraced
 files are bundled by `scripts/outlook-2027-bundle-models.mjs` into
 `outlook-2027/data/outlook-2027-models.json`, which the page loads. `tests/outlook-2027-models.test.mjs`
 checks the bundle against every model file.
+
+## 29. Range board centred on the stance (9 December 2026)
+
+The board used to sit at today's level while section 01 leaned higher, so the page gave two answers.
+Now `scripts/outlook-2027-stance.mjs` writes a `board` block and `scripts/outlook-2027-garch-ranges.py`
+centres each board range with a log drift of sigma × Φ⁻¹(p), where sigma is the board's own spread and
+p the tested base rate of up years. The board's chance of a rise then equals the stance odds exactly
+(the trace script checks this). A market gets a drift only if two out-of-sample tests both favour it:
+the base rate beat a coin flip (Brier), and the historical mean log change beat zero drift (squared
+error, the Goyal and Welch prevailing mean, HLN-corrected Diebold and Mariano).
+
+| Series | p (up years) | Mean log change, se | OOS R² vs zero, t | Board drift | Median vs latest |
+| --- | --- | --- | --- | --- | --- |
+| S&P 500 | 65.6% | 4.72%, 1.44 | 5.2%, 2.23 | 6.02% | +6.2% |
+| Nasdaq Composite | 74.1% | 9.85%, 3.35 | 13.0%, 1.28 | 13.88% | +14.9% |
+| Nasdaq 100 | 82.1% (32 of 39) | 13.29%, 4.57 | 6.7%, 0.36 | 21.58% | |
+| IHSG | 68.4% | 12.24%, 5.91 | 7.5%, 0.40 | 10.75% | +11.4% |
+| Dow, rupiah | none | | | 0 | 0 |
+
+Why not the mean itself as the drift: the IHSG's mean carries 1988 (+269.48%) and has a standard error
+near six points, and at the board's one-year spread it would put the chance of a rise far above the
+record's. Matching the probability keeps the two on one number. The Dow has ten years in the frozen file,
+too few to test, so it keeps no drift. GARCH ranges (next12m) are unchanged and stay zero mean.
+
+Knock-on changes, all recomputed by `scripts/outlook-2027-scenarios.py`: bad cases (S&P 500 −12.4%,
+Nasdaq −12.8%, IHSG −16.5% at the 1 in 10), the IHSG 10% fall call (31.9% to 17.1%), the scenario
+paths, and the history tally. With the board centred higher, history beats its bad tail more often:
+the Nasdaq fell past the 1 in 20 in 7 of 54 years and the IHSG in 4 of 38, more than twice the implied
+rate, and the 1 in 10 broke in 8 and 5 years. The page says so in section 09.

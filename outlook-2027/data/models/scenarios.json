@@ -4,7 +4,7 @@
  "inputs": {
   "garch-ranges.json": {
    "file": "outlook-2027/data/models/garch-ranges.json",
-   "sha256": "7f673a39413dc7746a8d0fe991a150de2c4fd7e712b6f97fac24050603c989b2"
+   "sha256": "ff2b6daa6d3ed1cccd36495af49e988b66853a91186497ab226682b03aacc806"
   },
   "recession-probit.json": {
    "file": "outlook-2027/data/models/recession-probit.json",
@@ -100,75 +100,75 @@
  "scenarios": [
   {
    "name": "bad",
-   "nasdaqLogChange": -27.55619618254224,
-   "nasdaqPct": -24.085460739754904,
-   "nasdaqLevel": 18361.28259888911,
+   "nasdaqLogChange": -13.673705561909044,
+   "nasdaqPct": -12.780046405006583,
+   "nasdaqLevel": 21095.698292123147,
    "ihsg": {
-    "medianLevel": 5002.447210869829,
-    "medianPct": -7.264149325299862,
-    "p10Level": 4002.9330250431694,
-    "p90Level": 6251.53554680557
+    "medianLevel": 5196.162946294127,
+    "medianPct": -3.673028268667311,
+    "p10Level": 4157.943379398436,
+    "p90Level": 6493.621221062993
    },
    "usdidr": {
-    "medianLevel": 18842.367455376927,
-    "medianPct": 2.4487138722103508,
-    "p10Level": 17079.299006813842,
-    "p90Level": 20787.43461202976
+    "medianLevel": 18614.11579552683,
+    "medianPct": 1.2076761392280977,
+    "p10Level": 16872.404710934432,
+    "p90Level": 20535.620902024482
    }
   },
   {
    "name": "middle",
-   "nasdaqLogChange": 0.0,
-   "nasdaqPct": 0.0,
-   "nasdaqLevel": 24186.78,
+   "nasdaqLogChange": 13.882490620633195,
+   "nasdaqPct": 14.892291311934148,
+   "nasdaqLevel": 27788.745736576624,
    "ihsg": {
-    "medianLevel": 5394.297,
-    "medianPct": 0.0,
-    "p10Level": 4316.489249755959,
-    "p90Level": 6741.228447598736
+    "medianLevel": 5603.186802611307,
+    "medianPct": 3.87241938312457,
+    "p10Level": 4483.641816133997,
+    "p90Level": 7002.277084664258
    },
    "usdidr": {
-    "medianLevel": 18392.0,
-    "medianPct": 0.0,
-    "p10Level": 16671.072150420307,
-    "p90Level": 20290.576451705405
+    "medianLevel": 18169.203977265344,
+    "medianPct": -1.2113746342684695,
+    "p10Level": 16469.12301112952,
+    "p90Level": 20044.78155542259
    }
   },
   {
    "name": "good",
-   "nasdaqLogChange": 27.556196182542227,
-   "nasdaqPct": 31.72707227687537,
-   "nasdaqLevel": 31860.537172048833,
+   "nasdaqLogChange": 41.438686803175415,
+   "nasdaqPct": 51.34425161702969,
+   "nasdaqLevel": 36605.30118125741,
    "ihsg": {
-    "medianLevel": 5816.841017528566,
-    "medianPct": 7.833161902812669,
-    "p10Level": 4654.606841206847,
-    "p90Level": 7269.279786137612
+    "medianLevel": 6042.093496576884,
+    "medianPct": 12.008914165773298,
+    "p10Level": 4834.852738733984,
+    "p90Level": 7550.776785589561
    },
    "usdidr": {
-    "medianLevel": 17952.39716034045,
-    "medianPct": -2.3901850786187007,
-    "p10Level": 16272.602671435203,
-    "p90Level": 19805.59412099102
+    "medianLevel": 17734.92637489695,
+    "medianPct": -3.572605617132718,
+    "p10Level": 16075.480490338141,
+    "p90Level": 19565.674177643166
    }
   }
  ],
  "badScenarioSP500Model": {
   "name": "bad, S&P 500 version of the model",
-  "nasdaqLogChange": -27.55619618254224,
-  "nasdaqPct": -24.085460739754904,
-  "nasdaqLevel": 18361.28259888911,
+  "nasdaqLogChange": -13.673705561909044,
+  "nasdaqPct": -12.780046405006583,
+  "nasdaqLevel": 21095.698292123147,
   "ihsg": {
-   "medianLevel": 4689.296659433129,
-   "medianPct": -13.069364563480102,
-   "p10Level": 3700.170142058083,
-   "p90Level": 5942.83568483147
+   "medianLevel": 5032.128421046157,
+   "medianPct": -6.713916177656564,
+   "p10Level": 3970.6874371236177,
+   "p90Level": 6377.312958242836
   },
   "usdidr": {
-   "medianLevel": 19405.15894496323,
-   "medianPct": 5.5086936981471935,
-   "p10Level": 17665.715021678014,
-   "p90Level": 21315.876159963
+   "medianLevel": 18887.95142861087,
+   "medianPct": 2.696560616631527,
+   "p10Level": 17194.869066905652,
+   "p90Level": 20747.742118967137
   }
  },
  "badCase": [
@@ -176,28 +176,28 @@
    "key": "fred.SP500",
    "label": "S&P 500",
    "last": 7405.98,
-   "oneIn10": 6110.608929931472,
-   "oneIn20": 5786.47331951129,
-   "oneIn10Pct": -17.49087993848928,
-   "oneIn20Pct": -21.86755406426576
+   "oneIn10": 6489.642731875519,
+   "oneIn20": 6145.401375175089,
+   "oneIn10Pct": -12.372937384714533,
+   "oneIn20Pct": -17.021091399448963
   },
   {
    "key": "fred.NASDAQCOM",
    "label": "Nasdaq Composite",
    "last": 24186.78,
-   "oneIn10": 18361.28259888911,
-   "oneIn20": 16981.529508585856,
-   "oneIn10Pct": -24.085460739754904,
-   "oneIn20Pct": -29.790036091675464
+   "oneIn10": 21095.698292123147,
+   "oneIn20": 19510.468352226522,
+   "oneIn10Pct": -12.780046405006583,
+   "oneIn20Pct": -19.334163736443944
   },
   {
    "key": "ihsg",
    "label": "IHSG (Jakarta Composite)",
    "last": 5394.297,
-   "oneIn10": 4046.713139762978,
-   "oneIn20": 3730.0457527518647,
-   "oneIn10Pct": -24.98164005869573,
-   "oneIn20Pct": -30.852050735214153
+   "oneIn10": 4506.192645602027,
+   "oneIn20": 4153.5696152146875,
+   "oneIn10Pct": -16.46376449791275,
+   "oneIn20Pct": -23.00072437215289
   },
   {
    "key": "usdidr",
@@ -219,7 +219,9 @@
    "worseThanOneIn10": [
     1973,
     1974,
+    1990,
     2000,
+    2001,
     2002,
     2008,
     2022
@@ -228,6 +230,7 @@
     1973,
     1974,
     2000,
+    2001,
     2002,
     2008,
     2022
@@ -243,6 +246,7 @@
    "n": 38,
    "worseThanOneIn10": [
     1991,
+    1994,
     1997,
     2000,
     2008
@@ -373,7 +377,7 @@
   },
   {
    "id": "nasdaq-bad",
-   "call": "The Nasdaq Composite ends at or below 18361, its bad case",
+   "call": "The Nasdaq Composite ends at or below 21096, its bad case",
    "probability": 0.1,
    "resolves": "Last close on or before 4 December 2027",
    "source": "garch-ranges.json, Nasdaq 10th percentile"
@@ -381,7 +385,7 @@
   {
    "id": "ihsg-fall10",
    "call": "The IHSG ends November 2027 at least 10% below 5,394.30",
-   "probability": 0.3192652534952608,
+   "probability": 0.17124418616940745,
    "resolves": "IDX close on the last trading day of November 2027",
    "source": "garch-ranges.json, ihsg next12mHistVariance.probFall10pct"
   },
@@ -389,8 +393,8 @@
    "call": "The S&P 500 ends inside its range",
    "probability": 0.8,
    "range": [
-    6110.608929931472,
-    8975.953197026978
+    6489.642731875519,
+    9532.720894870654
    ],
    "unit": "index",
    "digits": 0,
@@ -402,8 +406,8 @@
    "call": "The Nasdaq Composite ends inside its range",
    "probability": 0.8,
    "range": [
-    18361.28259888911,
-    31860.537172048833
+    21095.698292123147,
+    36605.30118125741
    ],
    "unit": "index",
    "digits": 0,
@@ -415,8 +419,8 @@
    "call": "The IHSG ends inside its range",
    "probability": 0.8,
    "range": [
-    4046.713139762978,
-    7190.635737998799
+    4506.192645602027,
+    8007.088409946239
    ],
    "unit": "index",
    "digits": 0,

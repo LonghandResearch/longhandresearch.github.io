@@ -90,17 +90,20 @@
    "next12mHistVariance": {
     "lastLevel": 7405.98,
     "horizonVol": 0.15002233052979394,
+    "driftLog": 0.060181050765536016,
+    "probRise": 0.6558441558441559,
+    "driftFrom": "stance.json board['fred.SP500'], base rate 0.6558",
     "level": {
-     "p5": 5786.47331951129,
-     "p10": 6110.608929931472,
-     "p25": 6693.248004428499,
-     "p50": 7405.98,
-     "p75": 8194.607419911854,
-     "p90": 8975.953197026978,
-     "p95": 9478.750999413984
+     "p5": 6145.401375175089,
+     "p10": 6489.642731875519,
+     "p25": 7108.422214979949,
+     "p50": 7865.364128277546,
+     "p75": 8702.909168792208,
+     "p90": 9532.720894870654,
+     "p95": 10066.706646745695
     },
-    "probFall10pct": 0.2412463938200035,
-    "probFall20pct": 0.06845430209059095
+    "probFall10pct": 0.13491672741414223,
+    "probFall20pct": 0.029476107468674212
    },
    "next1mGarch": {
     "lastLevel": 7405.98,
@@ -210,17 +213,20 @@
    "next12mHistVariance": {
     "lastLevel": 24186.78,
     "horizonVol": 0.2150221413122157,
+    "driftLog": 0.1388249062063319,
+    "probRise": 0.7407407407407407,
+    "driftFrom": "stance.json board['fred.NASDAQCOM'], base rate 0.7407",
     "level": {
-     "p5": 16981.529508585856,
-     "p10": 18361.28259888911,
-     "p25": 20921.471424967433,
-     "p50": 24186.78,
-     "p75": 27961.72003802121,
-     "p90": 31860.537172048833,
-     "p95": 34449.21298005718
+     "p5": 19510.468352226522,
+     "p10": 21095.698292123147,
+     "p25": 24037.15789631664,
+     "p50": 27788.745736576624,
+     "p75": 32125.86084191079,
+     "p90": 36605.30118125741,
+     "p95": 39579.49013171592
     },
-    "probFall10pct": 0.3120674983217971,
-    "probFall20pct": 0.14968854769468581
+    "probFall10pct": 0.12805589186747968,
+    "probFall20pct": 0.04614875848809626
    },
    "next1mGarch": {
     "lastLevel": 24186.78,
@@ -330,17 +336,20 @@
    "next12mHistVariance": {
     "lastLevel": 26895.39,
     "horizonVol": 0.23521302985567258,
+    "driftLog": 0.2157658954202965,
+    "probRise": 0.8205128205128205,
+    "driftFrom": "stance.json board['fred.NASDAQ100'], base rate 0.8205",
     "level": {
-     "p5": 18266.41067768485,
-     "p10": 19895.97141558709,
-     "p25": 22949.728783089988,
-     "p50": 26895.39,
-     "p75": 31519.414023972855,
-     "p90": 36357.209615078005,
-     "p95": 39600.66463061594
+     "p5": 22665.17910451925,
+     "p10": 24687.157403264475,
+     "p25": 28476.295778476502,
+     "p50": 33372.119032700815,
+     "p75": 39109.662906877405,
+     "p90": 45112.45707800622,
+     "p95": 49136.97454571138
     },
-    "probFall10pct": 0.3270994907049881,
-    "probFall20pct": 0.17138990560189277
+    "probFall10pct": 0.08608602713778257,
+    "probFall20pct": 0.031020107857034625
    },
    "next1mGarch": {
     "lastLevel": 26895.39,
@@ -450,6 +459,9 @@
    "next12mHistVariance": {
     "lastLevel": 50760.79,
     "horizonVol": 0.14064234625279398,
+    "driftLog": 0.0,
+    "probRise": 0.5,
+    "driftFrom": "none, zero drift",
     "level": {
      "p5": 40277.30394736858,
      "p10": 42388.78349966304,
@@ -558,17 +570,20 @@
    "next12mHistVariance": {
     "lastLevel": 5394.297,
     "horizonVol": 0.22428851941722874,
+    "driftLog": 0.10754761303778977,
+    "probRise": 0.6842105263157895,
+    "driftFrom": "stance.json board['ihsg'], base rate 0.6842",
     "level": {
-     "p5": 3730.0457527518647,
-     "p10": 4046.713139762978,
-     "p25": 4636.973900894764,
-     "p50": 5394.297,
-     "p75": 6275.308152714442,
-     "p90": 7190.635737998799,
-     "p95": 7801.094692401946
+     "p5": 4153.5696152146875,
+     "p10": 4506.192645602027,
+     "p25": 5163.473902991895,
+     "p50": 6006.7864041919265,
+     "p75": 6987.8309803557095,
+     "p90": 8007.088409946239,
+     "p95": 8686.861241814051
     },
-    "probFall10pct": 0.3192652534952608,
-    "probFall20pct": 0.159893640589587
+    "probFall10pct": 0.17124418616940745,
+    "probFall20pct": 0.07018685945967237
    },
    "extendedWith": {
     "2026-10": {
@@ -654,6 +669,9 @@
    "next12mHistVariance": {
     "lastLevel": 18392.0,
     "horizonVol": 0.06013552039012266,
+    "driftLog": 0.0,
+    "probRise": 0.5,
+    "driftFrom": "none, zero drift",
     "level": {
      "p5": 16659.850425523386,
      "p10": 17027.82919629504,
@@ -677,5 +695,5 @@
   }
  },
  "decision": "Use GARCH for the one-month read only. For 12-month ranges use next12mHistVariance: in the horizon tests GARCH was no better than the past-year variance over 252 days on the long Nasdaq samples and worse on the ten-year S&P 500 and Dow samples, where it overstated 12-month volatility.",
- "note": "Ranges describe volatility only. The mean is set to zero, so the median is close to the last level by construction and carries no view on direction. Monthly fits rest on about 200 observations, so their parameters are rough."
+ "note": "GARCH ranges (next12m, next1mGarch) describe volatility only, with a zero mean. The board ranges (next12mHistVariance) are centred by the stance model: where a market has a say, the log drift is sigma times the normal quantile of its base rate of up years, so the board gives the same chance of a rise as stance.json. The Dow and the rupiah have no drift. Monthly fits rest on about 200 observations, so their parameters are rough."
 }

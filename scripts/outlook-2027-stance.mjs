@@ -19,6 +19,22 @@
 // "low" otherwise. Where two indices make up one market and disagree, the market is neutral, and
 // where both agree it takes the lower of their two confidences.
 //
+// Drift for the range board. The same question in size, not sign: does the historical mean of a
+// market's yearly log change beat a forecast of no change (zero drift)? Expanding window, one year
+// ahead, squared error, the same Diebold and Mariano test with the HLN correction. This is the
+// prevailing mean benchmark of Goyal and Welch (2008). Skill is the out-of-sample R² against zero,
+// 1 − MSE(mean) / MSE(zero) (Campbell and Thompson 2008).
+//
+// The board's centre. A market gets a drift only where both tests have a say: its base rate beat a
+// coin flip and its mean beat zero. The size of the drift is then set so that the board's own chance
+// of a rise equals the tested base rate: with the board's normal spread sigma, drift = sigma × Φ⁻¹(p).
+// We do not use the mean itself as the drift because it is not robust here: the IHSG's mean log change
+// carries 1988 (+269%) and has a standard error of about six points, and at the board's narrow
+// one-year spread it would put the chance of a rise far above the record's. Matching the probability
+// keeps the board and section 01 on one answer. The Nasdaq 100 (FRED, December closes from 1986) is
+// scored for the board only. The Dow has ten years in our frozen file, too few to test, so it keeps
+// no drift, and so do the rupiah and Brent, which have no stance.
+//
 // Data, all already frozen for this outlook:
 //   S&P 500   Shiller's monthly averages (series-2026-12-07.json, shiller.price), December to December
 //   Nasdaq    FRED NASDAQCOM month-end closes (same file), December closes
@@ -89,6 +105,33 @@ const markets = {
   ihsg: { label: 'IHSG', basis: 'Year-end close to year-end close, idx-history.json', returns: Object.fromEntries(Object.entries(idx.ihsgYears.returnsPct).filter(([y]) => +y <= LAST).map(([y, v]) => [+y, v / 100])) },
 };
 
+const driftOnly = {
+  nasdaq100: { label: 'Nasdaq 100', basis: 'December close to December close, FRED NASDAQ100 month-end values', returns: yearly(decemberOf(S['fred.NASDAQ100'].rows)) },
+};
+
+// ---------- drift test: historical mean against zero ----------
+function driftTest(m) {
+  const years = Object.keys(m.returns).map(Number).sort((a, b) => a - b);
+  const g = years.map((y) => Math.log(1 + m.returns[y]));
+  const rows = [];
+  for (let i = MIN_HISTORY; i < years.length; i++) {
+    const mu = g.slice(0, i).reduce((a, b) => a + b, 0) / i;
+    rows.push({ year: years[i], forecast: mu, actual: g[i], lossMean: (g[i] - mu) ** 2, lossZero: g[i] ** 2 });
+  }
+  const T = rows.length, d = rows.map((r) => r.lossZero - r.lossMean);
+  const dbar = d.reduce((a, b) => a + b, 0) / T, varD = d.reduce((a, b) => a + (b - dbar) ** 2, 0) / T;
+  const hln = dbar / Math.sqrt(varD / T) * Math.sqrt((T - 1) / T);
+  const mseMean = rows.reduce((a, r) => a + r.lossMean, 0) / T, mseZero = rows.reduce((a, r) => a + r.lossZero, 0) / T;
+  const skill = 1 - mseMean / mseZero, n = g.length;
+  const mean = g.reduce((a, b) => a + b, 0) / n, sd = Math.sqrt(g.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1));
+  return {
+    label: m.label, basis: m.basis, years: [years[0], years.at(-1)], n,
+    meanLogChange: mean, sdLogChange: sd, meanStandardError: sd / Math.sqrt(n),
+    outOfSample: { years: [rows[0].year, rows.at(-1).year], n: T, mseMean, mseZero, r2VsZero: skill, hlnT: hln, pValue: tTwoSided(hln, T - 1) },
+    beatsZero: skill > 0,
+  };
+}
+
 // ---------- the test ----------
 function score(name, m) {
   const years = Object.keys(m.returns).map(Number).sort((a, b) => a - b);
@@ -138,6 +181,8 @@ function combine(keys) {
   const conf = confs.reduce((a, b) => (rank[b] < rank[a] ? b : a));
   return { lean: leans[0], confidence: conf, note: 'Both indices lean the same way. The market takes the lower of their confidences.' };
 }
+const boardOnly = Object.fromEntries(Object.entries(driftOnly).map(([k, m]) => [k, score(k, m)]));
+const drift = Object.fromEntries([...Object.entries(markets), ...Object.entries(driftOnly)].map(([k, m]) => [k, driftTest(m)]));
 const stance = { wallStreet: { ...combine(['sp500', 'nasdaq']), from: ['sp500', 'nasdaq'] }, jakarta: { ...combine(['ihsg']), from: ['ihsg'] } };
 
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
@@ -148,16 +193,26 @@ const model = {
   inputs: { series: { file: SERIES, sha256: sha(SERIES) }, idxHistory: { file: IDX, sha256: sha(IDX) } },
   markets: res,
   stance,
+  board: Object.fromEntries([['fred.SP500', 'sp500', res.sp500], ['fred.NASDAQCOM', 'nasdaq', res.nasdaq], ['fred.NASDAQ100', 'nasdaq100', boardOnly.nasdaq100], ['ihsg', 'ihsg', res.ihsg]].map(([key, k, r]) => [key, {
+    from: k, probabilityHigher: r.forecast2027.probabilityHigher, baseRateSkill: r.outOfSample.brierSkillVsNeutral, baseRateT: r.outOfSample.hlnT,
+    meanSkill: drift[k].outOfSample.r2VsZero, meanT: drift[k].outOfSample.hlnT,
+    applies: r.outOfSample.brierSkillVsNeutral > 0 && drift[k].outOfSample.r2VsZero > 0,
+  }])),
+  boardOnlyScores: Object.fromEntries(Object.entries(boardOnly).map(([k, r]) => [k, { label: r.label, basis: r.basis, history: r.history, outOfSample: r.outOfSample }])),
+  drift: { method: 'Prevailing historical mean of yearly log changes against zero drift, expanding window from ' + MIN_HISTORY + ' years, squared error, Diebold and Mariano test with the HLN correction. This test decides whether a market gets a drift. Its size comes from the board block.', markets: drift },
   calls: [
     { id: 'stance-sp', call: 'The S&P 500\'s December 2027 average is above its December 2026 average', probability: res.sp500.forecast2027.probabilityHigher, resolves: 'January 2028, on Shiller\'s monthly S&P 500 data', source: 'stance.json, markets.sp500.forecast2027' },
     { id: 'stance-nasdaq', call: 'The Nasdaq Composite ends 2027 above its last close of 2026', probability: res.nasdaq.forecast2027.probabilityHigher, resolves: 'Last close of 2027 against the last close of 2026, FRED NASDAQCOM', source: 'stance.json, markets.nasdaq.forecast2027' },
     { id: 'stance-ihsg', call: 'The IHSG ends 2027 above its last close of 2026', probability: res.ihsg.forecast2027.probabilityHigher, resolves: 'IDX close on the last trading day of 2027 against that of 2026', source: 'stance.json, markets.ihsg.forecast2027' },
   ],
-  note: 'Shiller monthly values are averages of daily closes, so the S&P 500 test is average to average. The base rate says nothing about how far a market moves. The range board covers that.',
+  note: 'Shiller monthly values are averages of daily closes, so the S&P 500 test is average to average. The base rate says nothing about how far a market moves. The drift block sets the centre of the range board and the board measures the spread.',
 };
 
+const show2 = (r) => { const o = r.outOfSample; return `${r.label} up ${r.history.upYears}/${r.history.n} = ${(r.history.share * 100).toFixed(1)}% | OOS ${o.years.join('-')} n ${o.n}: skill ${(o.brierSkillVsNeutral * 100).toFixed(1)}%, t ${o.hlnT.toFixed(2)}, p ${o.pValue.toFixed(3)}`; };
 const show = (k) => { const r = res[k], o = r.outOfSample; return `${r.label.padEnd(17)} up ${r.history.upYears}/${r.history.n} = ${(r.history.share * 100).toFixed(1)}% [90% ${r.history.wilson90.map((v) => (v * 100).toFixed(1)).join(' to ')}], binom p ${r.history.binomialOneSidedP.toExponential(2)} | OOS ${o.years.join('-')} n ${o.n}: Brier ${o.brierBaseRate.toFixed(4)} vs 0.25, skill ${(o.brierSkillVsNeutral * 100).toFixed(1)}%, HLN t ${o.hlnT.toFixed(2)}, p ${o.pValue.toFixed(3)} -> ${r.lean}, ${r.confidence}`; };
 for (const k of Object.keys(res)) console.log(show(k));
 if (res.sp500.outOfSample.since1951) { const s = res.sp500.outOfSample.since1951; console.log(`S&P 500 since 1951: n ${s.n}, skill ${(s.brierSkillVsNeutral * 100).toFixed(1)}%, t ${s.hlnT.toFixed(2)}, p ${s.pValue.toFixed(3)}`); }
+for (const [k, v] of Object.entries(drift)) console.log(`drift ${k.padEnd(10)} mean log ${(v.meanLogChange * 100).toFixed(2)}% (se ${(v.meanStandardError * 100).toFixed(2)}) | OOS ${v.outOfSample.years.join('-')} n ${v.outOfSample.n}: R2 vs zero ${(v.outOfSample.r2VsZero * 100).toFixed(1)}%, t ${v.outOfSample.hlnT.toFixed(2)}, p ${v.outOfSample.pValue.toFixed(3)} -> ${v.beatsZero ? 'beats zero' : 'no'}`);
+for (const [k, v] of Object.entries(boardOnly)) console.log('board only: ' + show2(v));
 console.log('Wall Street:', stance.wallStreet.lean, stance.wallStreet.confidence, '| Jakarta:', stance.jakarta.lean, stance.jakarta.confidence);
 if (!process.argv.includes('--print')) { fs.writeFileSync(OUT, JSON.stringify(model, null, 1) + '\n'); console.log('Wrote', OUT); }

@@ -236,24 +236,29 @@ const scn = M('scenarios');
 const badc = Object.fromEntries(scn.badCase.map((b) => [b.key, b]));
 claim(fix(scn.crossCheckOverlappingOLS.ihsg, 2) + '%', 'IHSG slope on the Nasdaq over overlapping twelve month windows');
 if (!(scn.crossCheckOverlappingOLS.ihsg < varm.main.passThrough12m.ihsg)) throw new Error('"a weaker story" no longer holds');
-// "The 1 in 10 broke at close to its stated rate": same years as the 1 in 20, and within 2 points of 10%
-for (const h of [scn.history.nasdaq, scn.history.ihsg]) {
-  if (h.worseThanOneIn10.join() !== h.worseThanOneIn20.join()) throw new Error('"every year that broke the 1 in 10 also broke the 1 in 20" no longer holds');
-  if (Math.abs(h.worseThanOneIn10.length / h.n - 0.1) > 0.02) throw new Error('"the 1 in 10 broke at close to its stated rate" no longer holds');
+// "The 1 in 10 broke too often as well"
+for (const h of [scn.history.nasdaq, scn.history.ihsg]) if (!(h.worseThanOneIn10.length / h.n > 0.1)) throw new Error('"the 1 in 10 broke too often" no longer holds');
+claim(`in ${scn.history.nasdaq.worseThanOneIn10.length} Nasdaq years and ${scn.history.ihsg.worseThanOneIn10.length} IHSG years`, 'years worse than the 1 in 10');
+// Board centre, from the stance drift (garch-ranges.json next12mHistVariance)
+for (const [k, nm] of [['fred.SP500', 'S&P 500'], ['fred.NASDAQCOM', 'Nasdaq'], ['ihsg', 'IHSG']]) {
+  const h = garch.results[k].next12mHistVariance;
+  claim(fix((h.level.p50 / h.lastLevel - 1) * 100, 1) + '%', nm + ' board median above the latest level');
+  if (Math.abs(h.probRise - M('stance').board[k].probabilityHigher) > 1e-9) throw new Error(nm + ' board odds differ from the stance');
 }
+for (const k of ['fred.DJIA', 'usdidr']) if (garch.results[k].next12mHistVariance.driftLog !== 0) throw new Error(k + ' should have no drift');
 claim(fix(Math.abs(badc['fred.SP500'].oneIn10Pct), 1) + '%', 'S&P 500 1 in 10 fall');
 claim(fix(Math.abs(badc['fred.NASDAQCOM'].oneIn10Pct), 1) + '%', 'Nasdaq 1 in 10 fall');
 claim(fix(badc.usdidr.oneIn10Pct, 1) + '%', 'rupiah 1 in 10 weakening');
 claim(fix(Math.abs(badc['fred.NASDAQCOM'].oneIn20Pct), 1) + '%', 'Nasdaq 1 in 20 fall');
 claim(fix(Math.abs(badc.ihsg.oneIn20Pct), 1) + '%', 'IHSG 1 in 20 fall');
-if (Math.abs(Math.abs(badc.ihsg.oneIn10Pct) - 25) > 0.5) throw new Error('"a quarter below" no longer holds');
+claim(fix(Math.abs(badc.ihsg.oneIn10Pct), 1) + '%', 'IHSG 1 in 10 fall');
 const hny = scn.history.nasdaq, hiy = scn.history.ihsg;
 claim(`${hny.worseThanOneIn20.length} of the ${hny.n} calendar years`, 'Nasdaq years worse than its 1 in 20');
 claim(`calendar years from ${hny.years[0]} to ${hny.years[1]}`, 'Nasdaq years counted');
 claim(`in ${hiy.worseThanOneIn20.length} of ${hiy.n} years`, 'IHSG years worse than its 1 in 20');
 claim(`years since ${hiy.years[0]}`, 'IHSG years counted');
 claim(`in ${hiy.worseThanOneIn20.slice(0, -1).join(', ')} and ${hiy.worseThanOneIn20.at(-1)}`, 'IHSG years worse than its 1 in 20, listed');
-for (const h of [hny, hiy]) { const r = h.worseThanOneIn20.length / h.n / 0.05; if (r < 1.6 || r > 2.6) throw new Error('"about twice as often" no longer holds'); }
+for (const h of [hny, hiy]) { const r = h.worseThanOneIn20.length / h.n / 0.05; if (r <= 2 || r > 3) throw new Error('"more than twice as often" no longer holds'); }
 const vtt = scn.history.ihsgVolTest;
 claim(fix(vtt.meanForecastVolHist, 1) + '%', 'IHSG past year volatility, mean forecast');
 claim(fix(vtt.meanRealisedVol, 1) + '%', 'IHSG realised volatility, mean');

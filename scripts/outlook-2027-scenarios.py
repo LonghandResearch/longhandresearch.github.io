@@ -6,10 +6,10 @@ Method (standard, documented):
 - Conditional forecast by Gaussian conditioning on the VAR's forecast errors (Doan, Litterman and Sims 1984,
   Waggoner and Zha 1999). Twelve months of errors summed give the joint distribution of the cumulative changes.
   Conditioning that distribution on the Nasdaq's twelve month change gives the IHSG's and the rupiah's
-  conditional median and spread. No parameter is set by hand. As on the range board, no drift is added, so the
-  answer depends on the Nasdaq scenario and the model's error covariance only.
+  conditional median and spread. No parameter is set by hand. The VAR adds no drift of its own, so the answer
+  depends on the Nasdaq scenario and the model's error covariance only.
 - The US scenarios are the Nasdaq's own 10th, 50th and 90th percentiles on the range board (garch-ranges.json,
-  past year of volatility). The board gives the Nasdaq a 1 in 10 chance of ending at or below its 10th percentile.
+  past year of volatility, centred by the stance model's drift). The board gives the Nasdaq a 1 in 10 chance of ending at or below its 10th percentile.
 - Out-of-sample test of the twelve month mapping: origins December 2016 to October 2025 (windows January 2017
   to December 2017 through November 2025 to October 2026), the VAR refitted on data
   up to each origin, the forecast is the conditional median given the Nasdaq's realised twelve month change.
@@ -237,8 +237,8 @@ def main():
          'probability': cur['probability'], 'secondOpinion': cur['nyfedPublishedForTarget'],
          'resolves': 'Yes once the NBER dates a recession that includes ' + cur['targetMonth'] + '. No if it has announced no such dates by 31 December 2028',
          'source': 'recession-probit.json, current'},
-        # No call on the S&P 500 being lower: history's 34.3% carries its upward drift, while the board is centred
-        # on today's level, so the log would hold two answers to one question (fact check, 8 December 2026).
+        # The S&P 500's direction call comes from stance.json (65.6% higher). The board is centred to give the same
+        # chance, so no second direction call is logged here (fact check, 8 December 2026, board drift 9 December).
         {'id': 'sp-fall20', 'call': 'The S&P 500\'s December 2027 average is more than 20% below its December 2026 average',
          'probability': unc['probFallOver20pct'], 'resolves': 'January 2028, on Shiller\'s monthly S&P 500 data',
          'source': 'sp-bootstrap.json, forecastNext12m.unconditional.probFallOver20pct'},

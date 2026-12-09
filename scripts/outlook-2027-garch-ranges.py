@@ -17,9 +17,15 @@ Method:
   with Newey-West errors.
 - Horizon test: the same comparison for the summed variance over the next 21 and 252
   trading days, because a one-day test says little about a 12-month range.
+- The board (next12mHistVariance) is centred by the stance model (stance.json, board block).
+  Where a market's base rate of up years beat a coin flip and its historical mean beat zero out
+  of sample, the board's log drift is sigma * PHI^-1(p), so that its chance of a rise equals the
+  tested base rate p. Other series (Dow, rupiah) keep a zero drift. GARCH ranges stay zero mean.
+  Run scripts/outlook-2027-stance.mjs first.
 
 Usage: python scripts/outlook-2027-garch-ranges.py
 """
+import json
 import warnings
 
 import numpy as np
@@ -123,17 +129,26 @@ def horizon_test(r, h, step=21, refit=252, window=252, min_train=1260, per_year=
             'meanRealisedVol': float(np.sqrt(np.mean(a) * per_year / h))}
 
 
-def hist_range(r, last_level, window, horizon):
-    """Zero-mean range from the past-window sample variance, scaled to the horizon.
+STANCE = json.loads((L.OUT_DIR / 'stance.json').read_text(encoding='utf-8'))['board']
 
-    Quantiles of the normal distribution, since this is the benchmark the horizon test uses.
+
+def hist_range(r, last_level, window, horizon, key):
+    """Range from the past-window sample variance, scaled to the horizon, centred by the stance model.
+
+    Quantiles of the normal distribution, since this is the benchmark the horizon test uses. The log
+    drift is sigma * PHI^-1(p) where the stance gives the market a say, so P(rise) on the board = p.
     """
     from scipy.stats import norm
     sigma = np.sqrt(r.iloc[-window:].var(ddof=1) * horizon) / 100
+    st = STANCE.get(key)
+    p_up = st['probabilityHigher'] if st and st['applies'] else 0.5
+    mu = float(sigma * norm.ppf(p_up))
     keys = ['p5', 'p10', 'p25', 'p50', 'p75', 'p90', 'p95']
     z = norm.ppf([0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95])
-    return {'lastLevel': last_level, 'horizonVol': float(sigma), 'level': dict(zip(keys, last_level * np.exp(z * sigma))),
-            'probFall10pct': float(norm.cdf(np.log(0.9) / sigma)), 'probFall20pct': float(norm.cdf(np.log(0.8) / sigma))}
+    return {'lastLevel': last_level, 'horizonVol': float(sigma), 'driftLog': mu, 'probRise': float(norm.cdf(mu / sigma)),
+            'driftFrom': (f"stance.json board['{key}'], base rate {p_up:.4f}" if st and st['applies'] else 'none, zero drift'),
+            'level': dict(zip(keys, last_level * np.exp(mu + z * sigma))),
+            'probFall10pct': float(norm.cdf((np.log(0.9) - mu) / sigma)), 'probFall20pct': float(norm.cdf((np.log(0.8) - mu) / sigma))}
 
 
 def main():
@@ -152,7 +167,7 @@ def main():
             'lastDate': str(px.index[-1].date()),
             'outOfSample': oos_test(r.iloc[-2520:] if len(r) > 2520 else r, 0.5, 21, 252),
             'horizonTests': [horizon_test(r, h) for h in (21, 252)],
-            'next12mHistVariance': hist_range(r, float(px.iloc[-1]), 252, 252),
+            'next12mHistVariance': hist_range(r, float(px.iloc[-1]), 252, 252, key),
             'next1mGarch': range_forecast(res, float(px.iloc[-1]), 21),
         }
         print(label, 'done')
@@ -172,7 +187,7 @@ def main():
             'lastMonth': str(s.index[-1]),
             'outOfSample': oos_test(r, 0.5, 12, 36),
             'horizonTests': [horizon_test(r, 12, step=1, refit=12, window=36, min_train=100, per_year=12)],
-            'next12mHistVariance': hist_range(r, float(s.iloc[-1]), 36, 12),
+            'next12mHistVariance': hist_range(r, float(s.iloc[-1]), 36, 12, key),
             **extra,
         }
         print(label, 'done')
@@ -183,7 +198,7 @@ def main():
         'data': ['daily fred.SP500, fred.NASDAQCOM, fred.NASDAQ100, fred.DJIA', 'bi.ihsg plus weekly edition closes', 'bi.usdidr plus JISDOR for November 2026'],
         'results': results,
         'decision': 'Use GARCH for the one-month read only. For 12-month ranges use next12mHistVariance: in the horizon tests GARCH was no better than the past-year variance over 252 days on the long Nasdaq samples and worse on the ten-year S&P 500 and Dow samples, where it overstated 12-month volatility.',
-        'note': 'Ranges describe volatility only. The mean is set to zero, so the median is close to the last level by construction and carries no view on direction. Monthly fits rest on about 200 observations, so their parameters are rough.',
+        'note': 'GARCH ranges (next12m, next1mGarch) describe volatility only, with a zero mean. The board ranges (next12mHistVariance) are centred by the stance model: where a market has a say, the log drift is sigma times the normal quantile of its base rate of up years, so the board gives the same chance of a rise as stance.json. The Dow and the rupiah have no drift. Monthly fits rest on about 200 observations, so their parameters are rough.',
     }
     path = L.write('garch-ranges', out)
     for k, v in results.items():
@@ -197,7 +212,7 @@ def main():
             print(f"  {v['label']:30s} h={ht['horizonDays']:3d} n={ht['origins']:4d} {ht['first']}..{ht['last']} QLIKE garch {ht['qlikeGarch']:.3f} hist {ht['qlikeHist']:.3f} DM {ht['dmT_negativeFavoursGarch']:.2f}  vol fc g {ht['meanForecastVolGarch']*1:.1f} h {ht['meanForecastVolHist']:.1f} realised {ht['meanRealisedVol']:.1f}")
     for k, v in results.items():
         hr = v['next12mHistVariance']
-        print(f"  12m hist-variance {v['label']:30s} p10 {hr['level']['p10']:.0f} p50 {hr['level']['p50']:.0f} p90 {hr['level']['p90']:.0f} vol {hr['horizonVol']*100:.1f}%  P(fall>20%) {hr['probFall20pct']:.3f}")
+        print(f"  12m hist-variance {v['label']:30s} p10 {hr['level']['p10']:.0f} p50 {hr['level']['p50']:.0f} p90 {hr['level']['p90']:.0f} vol {hr['horizonVol']*100:.1f}%  drift {hr['driftLog']*100:.2f}%  P(rise) {hr['probRise']:.3f}  P(fall>20%) {hr['probFall20pct']:.3f}")
     print('wrote', path)
 
 

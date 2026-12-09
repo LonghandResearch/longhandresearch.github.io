@@ -24,7 +24,7 @@
         label, sub, digits, last,
         lo: h.level.p10 / last - 1, q1: h.level.p25 / last - 1, med: h.level.p50 / last - 1, q3: h.level.p75 / last - 1, hi: h.level.p90 / last - 1,
         levels: [h.level.p10, h.level.p50, h.level.p90],
-        method: 'Past year of volatility, twelve months ahead',
+        method: h.driftLog ? 'Past year of volatility, centred on the record of up years' : 'Past year of volatility, centred on the latest level',
       });
     };
     add('fred.SP500', 'S&P 500', `${num(g['fred.SP500'].next12mHistVariance.lastLevel, 2)} on ${fmtDate(g['fred.SP500'].lastDate)}`, 0);
