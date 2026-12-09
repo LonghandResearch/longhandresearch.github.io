@@ -1,10 +1,10 @@
 /* Longhand Outlook 2027: draws the exhibits from the frozen model files.
-   Every value on screen is read from outlook-2027/data/models/*.json. Nothing is typed in. */
+   Every value on screen is read from the model bundle, outlook-2027/data/outlook-2027-models.json. Nothing is typed in. */
 (function () {
   'use strict';
   const C = window.OutlookCharts;
   const { el, text, num, pct, signed, linear, logScale, ticks, extent, path, bar, tooltip, row, mount, svgIn, table, xAxis, yAxis } = C;
-  const BASE = 'outlook-2027/data/models/';
+  const BUNDLE = 'outlook-2027/data/outlook-2027-models.json'; /* one file holding every model, built by scripts/outlook-2027-bundle-models.mjs */
   const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history', 'growth-market', 'indonesia-policy', 'commodities', 'commodity-forecast', 'scenarios'];
   const css = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
   const q = (sel) => document.querySelector(sel);
@@ -1337,11 +1337,13 @@
   /* ---------- Load ---------- */
   async function load() {
     const out = {};
-    await Promise.all(FILES.map(async (f) => { const r = await fetch(BASE + f + '.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(f + ' ' + r.status); out[f] = await r.json(); }));
+    const r = await fetch(BUNDLE, { cache: 'no-cache' }); if (!r.ok) throw new Error('models ' + r.status);
+    const bundle = await r.json();
+    FILES.forEach((f) => { if (!bundle.models[f]) throw new Error('missing model ' + f); out[f] = bundle.models[f].content; });
     return out;
   }
   function fail(err) {
-    document.querySelectorAll('[data-exhibit] .loading').forEach((n) => { n.textContent = 'The exhibit could not load. The model files are listed under Method and data.'; });
+    document.querySelectorAll('[data-exhibit] .loading').forEach((n) => { n.textContent = 'The exhibit could not load. The model file is under Method and data.'; });
     console.error(err);
   }
   function start() {
