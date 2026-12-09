@@ -92,6 +92,8 @@ html[data-theme="dark"] body.page-outlook27.grove-chrome.v2-page { --bg: #111418
 .o-prose { max-width: 40rem; margin-top: 28px; }
 .o-prose p { font-size: 18px; line-height: 1.66; margin: 0 0 1.05em; hyphens: manual; }
 .o-prose p:last-child { margin-bottom: 0; }
+/* Justified prose on wide screens and in print, hyphenated so lines keep even spacing. Phones stay ragged right. */
+@media (min-width: 761px) { .o-prose p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; } }
 .o-with-note { display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 15rem); gap: clamp(20px, 3vw, 44px); align-items: start; }
 .o-note { margin-top: 32px; padding-top: 10px; border-top: 2px solid var(--o-call); font-family: var(--o-label); font-size: 14.5px; line-height: 1.5; color: var(--o-ink-2); }
 .o-note .o-label { display: block; color: var(--o-call); margin-bottom: 6px; }
@@ -273,7 +275,7 @@ html[data-theme="dark"] body.page-outlook27.grove-chrome.v2-page { --bg: #111418
   .o-section .o-standfirst { font-size: 15px; line-height: 1.45; max-width: 40em; margin-top: 10px; }
   .o-sub { font-size: 16px; margin-top: 24px; }
   .o-prose { max-width: none; margin-top: 16px; columns: 2; column-gap: 24px; }
-  .o-prose p { font-size: 13.3px; line-height: 1.5; margin-bottom: .7em; orphans: 3; widows: 3; }
+  .o-prose p { font-size: 13.3px; line-height: 1.5; margin-bottom: .7em; orphans: 3; widows: 3; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
   .o-with-note { display: block; }
   .o-note { break-inside: avoid; margin-top: 14px; padding: 8px 12px 10px; font-size: 11.5px; background: var(--o-panel); }
   .o-exhibit { margin-top: 22px; padding-top: 8px; break-inside: avoid; }
@@ -318,10 +320,13 @@ html[data-theme="dark"] .page-outlook27 .o-standfirst { font-weight: 320; }
 /* Table 2, the stock ratings: dates, ratings and grades read from the left */
 .page-outlook27 .o-ratings :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(8)) { text-align: left; }
 .page-outlook27 .o-ratings tbody th { font-weight: 500; }
+/* Table 3, how far each call got: dates and the reached column read from the left */
+.page-outlook27 .o-reach :is(th, td):is(:nth-child(2), :nth-child(4), :nth-child(7), :nth-child(8)) { text-align: left; }
+.page-outlook27 .o-reach tbody th { font-weight: 500; }
 @media (max-width: 760px) {
-  .page-outlook27 .o-ratings { font-size: 12.5px; }
-  .page-outlook27 .o-ratings :is(th, td) { padding: 6px 4px; }
-  .page-outlook27 .o-ratings tbody th { min-width: 84px; }
+  .page-outlook27 :is(.o-ratings, .o-reach) { font-size: 12.5px; }
+  .page-outlook27 :is(.o-ratings, .o-reach) :is(th, td) { padding: 6px 4px; }
+  .page-outlook27 :is(.o-ratings, .o-reach) tbody th { min-width: 84px; }
 }
 
 /* Archivo is set semi-condensed for labels, tables and chart text, as in a newspaper chart.

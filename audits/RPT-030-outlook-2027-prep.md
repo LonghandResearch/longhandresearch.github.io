@@ -1224,3 +1224,65 @@ Checks: `scripts/outlook-2027-scorecard.mjs` grades the ratings from the data fi
 does not match its source without a note. The trace script now carries 420 claims, with guards for "all
 seven fell", "only the two sells right", "roughly a third each", the TSM date and the Fed range. Table 2 is
 new, so the prediction log is now Table 3. Self audit only.
+
+## 34. Scorecard: did any price reach its target, and why the buys failed (9 December 2026)
+
+The owner asked whether any price passed its target from the date each report was released, and for the
+wrong calls to be explained: an error in the sums, or a risk. No file was downloaded.
+
+Daily paths. `outlook-2027/data/scorecard-paths-2026-12-08.json` holds the daily high, low and close of all
+seven stocks from the call date to 8 December, read on 9 December inside each source's own page: Nasdaq
+historical quotes (NVDA, TSM, MU), IDX GetStockSummary one day at a time (ADRO, INET, 69 sessions each, now
+complete, with no 429 this time at about 2 seconds between requests), and the Samsung and SK hynix Euroland IR
+tools in their daily view over one custom range (52 sessions each). The rows were typed from the browser
+output, so every series was checked against sums of high, low and close computed in the source page:
+
+| Series | Rows | Sum of highs | Sum of lows | Sum of closes | Source sum |
+| --- | --- | --- | --- | --- | --- |
+| NVDA | 32 | 5,624.004 | 5,363.3371 | 5,471.37 | match |
+| TSM | 27 | 10,296.4564 | 9,891.3694 | 10,038.76 | match |
+| MU | 56 | 49,712.3184 | 47,187.3791 | 48,400.41 | match |
+| ADRO | 69 | 174,790 | 169,310 | 171,900 | match |
+| INET | 69 | 16,664 | 15,537 | 15,996 | match |
+| SK hynix | 52 | 73,485,000 | 69,036,000 | 70,937,000 | match (source page to 7 Dec plus the 8 Dec row) |
+| Samsung | 52 | 11,678,050 | 11,080,800 | 11,342,500 | match (same) |
+
+Window. Sessions after the call price date and on or after the catalogue date in `reports/reports.js`:
+ADRO 3 Sep, The Memory War 24 Sep, INET 27 Sep, NVDA 25 Oct, TSM 1 Nov. No Korean rows exist for 24 and 25
+September, so the Korean window starts on 28 September. The catalogue dates differ from the dates printed on
+two reports (NVDA 23 Oct, The Memory War 23 Sep). We use the catalogue date because that is when readers
+could see the call.
+
+Result, intraday. No buy or hold touched its target. Closest: Micron, best high US$1,108.72 on 25 Sep, 12.74%
+short of US$1,250. Samsung and ADRO never closed above the call price after release. SK hynix did once, 2 Oct,
+by KRW 1,000. NVDA closed above US$210.96 in its first four sessions (26 to 29 Oct) only. Both sells went
+through: INET traded at Rp174 all day on 19 Oct (high, low and close 174), 17 closes at or below Rp175 since.
+TSM missed by US$0.19 on 5 Nov (low 351.1911) and US$0.14 on 19 Nov (low 351.1362), traded through on 20 Nov
+(low 318.481), five closes below US$351. TSM closed above the call price once, 11 Nov at US$413.35. The first
+draft said 5 November was the nearest miss. The trace guard caught it, and the copy now gives both days.
+
+Arithmetic. Recomputed from the printed inputs: NVDA target equals its base case US$285 (35.1% over
+US$210.96). The Memory War weights 25, 50, 25 give US$1,250, KRW 390,000 and KRW 2,587,500, which the report
+printed as KRW 2,600,000 (upside +41% on the rounded figure, 40.6% on the unrounded). ADRO 3,354 over 2,740 is
+22.4%. The models were not rerun. No arithmetic error found in what could be checked.
+
+Why, with sources:
+
+| Call | Finding | Source |
+| --- | --- | --- |
+| NVDA | Q3 FY27 revenue US$115.8bn against the US$108bn (plus or minus 2%) guidance in our report. Board investigation from 8 Nov, Huang resigned 11 Nov, reinstated 22 Nov, NT 10-Q 4 Dec citing material weaknesses in ICFR. The report's seven risks (page 15) cover customer returns, execution, competition, commitments, ecosystem assets, policy and discount rate. None covers key person or governance. Bear case US$182, first close below 5 Nov (ninth session after release), 8 Dec close 28.65% below it. Monte Carlo 92% above the call price (page 1) | SEC EDGAR: 8-K 0001045810-26-000082, 8-K 0001045810-26-000090, 8-K ex 99.1 0001045810-26-000088, NT 10-Q 0001045810-26-000095. Report PDF pages 1 and 15 |
+| NVDA, 5 Nov fall of 9.26% | CNBC tied the chip sell-off to the Democratic sweep of Congress and data-center buildout fears. Single outlet, named in the copy | CNBC live blog updated 5 Nov 2026 4:18 PM EST, read through the web-fetch tool. Axios returned 403 |
+| Memory trio | The Memory War page 18 calls an AI capex slowdown "the biggest single risk". Bears on page 17: MU US$600 (-43%), SK hynix KRW 1,150,000 (-38%), Samsung KRW 180,000 (-35%), timed to 2H27 and 2028, weight 25%. First closes below bear: SK hynix 6 Nov, MU 20 Nov, Samsung 23 Nov | Report PDF pages 17 and 18. Paths file |
+| Memory trio, causes | 6 Nov: SK hynix -10.44%, Samsung -6.35% on the midterm result and data-center restrictions. 25 Nov: Samsung -9.87%, SK hynix -11.05% on AI spending sustainability beyond 2027 (quoted analyst). Samsung moves match Euroland closes | CNBC, 6 Nov 2026 (Lee Ying Shan, Jenny Lee) and 25 Nov 2026 (Lee Ying Shan, Kai Nicol-Schwarz, Chloe Taylor). Single outlet. Bloomberg headlines on the same days seen in search only, not read |
+| ADRO | IHSG 6,667.891 (3 Sep) to 5,352.618 (8 Dec), -19.73%. ADRO -5.47%. 16 Oct: ADRO -10.16%, IHSG -11.57% (5,863.78 to 5,185.105). No close above Rp2,740 since release. Thesis is the smelter ramp (pages 1 and 5). Q3 2026 accounts not yet checked against it, and the copy says so | IDX GetIndexSummary COMPOSITE. Paths file. Report PDF |
+| Sells | INET through target on 19 Oct, the session after the IHSG fell 11.57%. TSM -10.78% on 5 Nov and -9.48% on 20 Nov, the days of the wider chip falls | Paths file |
+| Updates | No later catalogue entry revisits any of the five ratings. Weekly editions mention NVIDIA's daily moves only | reports/reports.js, weekly/*.json |
+
+Not used: low tier pages that came up in search (gurufocus, heygotrade, admiralmarkets, webtech360, tradingkey,
+AOL, el7.ai and others), including a claimed Micron Taiwan fab suspension and a Reuters SEC probe report on 20
+Nov, because no reputable page was read for either. The 20 November fall of NVIDIA (-14.01%) is therefore not
+explained in the copy.
+
+Checks: trace 495 claims, 0 untraced, with guards for every new claim (nearest misses, close counts, first
+breaches of bear cases, weighted values, filing dates). Copy lint clean. Desktop 1280 and mobile 375: no page
+overflow, Table 3 scrolls inside its box on mobile. Table 3 is new, so the prediction log is Table 4.
