@@ -1276,7 +1276,7 @@ Why, with sources:
 | Memory trio, causes | 6 Nov: SK hynix -10.44%, Samsung -6.35% on the midterm result and data-center restrictions. 25 Nov: Samsung -9.87%, SK hynix -11.05% on AI spending sustainability beyond 2027 (quoted analyst). Samsung moves match Euroland closes | CNBC, 6 Nov 2026 (Lee Ying Shan, Jenny Lee) and 25 Nov 2026 (Lee Ying Shan, Kai Nicol-Schwarz, Chloe Taylor). Single outlet. Bloomberg headlines on the same days seen in search only, not read |
 | ADRO | IHSG 6,667.891 (3 Sep) to 5,352.618 (8 Dec), -19.73%. ADRO -5.47%. 16 Oct: ADRO -10.16%, IHSG -11.57% (5,863.78 to 5,185.105). No close above Rp2,740 since release. Thesis is the smelter ramp (pages 1 and 5). Q3 2026 accounts not yet checked against it, and the copy says so | IDX GetIndexSummary COMPOSITE. Paths file. Report PDF |
 | Sells | INET through target on 19 Oct, the session after the IHSG fell 11.57%. TSM -10.78% on 5 Nov and -9.48% on 20 Nov, the days of the wider chip falls | Paths file |
-| Updates | No later catalogue entry revisits any of the five ratings. Weekly editions mention NVIDIA's daily moves only | reports/reports.js, weekly/*.json |
+| Updates | No later catalogue entry revisits any of the seven ratings (five reports). Weekly editions report NVIDIA's moves but publish no rating change. Correction from section 35: the 20 November weekly already tied NVIDIA's 14% fall to a reported SEC probe, citing CNBC | reports/reports.js, weekly/*.json |
 
 Not used: low tier pages that came up in search (gurufocus, heygotrade, admiralmarkets, webtech360, tradingkey,
 AOL, el7.ai and others), including a claimed Micron Taiwan fab suspension and a Reuters SEC probe report on 20
@@ -1286,3 +1286,45 @@ explained in the copy.
 Checks: trace 495 claims, 0 untraced, with guards for every new claim (nearest misses, close counts, first
 breaches of bear cases, weighted values, filing dates). Copy lint clean. Desktop 1280 and mobile 375: no page
 overflow, Table 3 scrolls inside its box on mobile. Table 3 is new, so the prediction log is Table 4.
+
+## 35. Independent review of section 02 and section 07, fixes, and print density (9 December 2026)
+
+Reviewer: a longhand-fact-checker subagent with no part in the writing (not Codex). It stopped once on the
+5-hour usage limit and was resumed after the reset. It rechecked all 98 cells of Tables 2 and 3 against
+Nasdaq, Euroland (inside each page) and IDX GetStockSummary (18 of 138 ADRO and INET stock-days spot
+checked), the IHSG closes, the SEC filings by accession, FRED, and every prose number in sections 02 and 07
+with its own script. No price, target or percentage was wrong. Each finding below was reread by the writer
+before any change.
+
+| # | Finding | Checked by the writer | Change |
+| --- | --- | --- | --- |
+| P1 | Dovish or Hawkish was graded as failed on the rate call | `Dovish_or_Hawkish.pdf` p8 Table 5: "the Fed hikes again in October or December". The December FOMC decision is due 9 December, after the data close | Copy now says one claim failed (the long end) and the rate call is still open. Recorded in `reports.dovishOrHawkish` |
+| P2 | "The shares fell for reasons our risk list did not contain" overstated it | Our own paths: first close below the US$182 bear case on 5 November (181.60), before the 8 November investigation. The report's p2 "what would make us wrong" names a hyperscaler capex cut | Copy now splits the fall: first leg on a listed risk, the rest (6 Nov close 186.64 to 129.86, −30.42%) alongside events the list did not cover |
+| P2 | "The business did what we expected" | 8-K ex 99.1 (0001045810-26-000088), Outlook: Q4 FY27 GAAP and non-GAAP gross margin 71.0% to 72.0%. Report p1 and p2: Q3 guided at 74.0%, FY28 assumed 73.5%, margin short of 73.5% is a "what would make us wrong" trigger | Copy says revenue beat and the margin guide fell below the assumption |
+| P2 | Memory bear cases were not built on an AI capex slowdown | `The_Memory_War.pdf` printed p18: "a bear case built around new supply arriving in 2028" | Copy says the named risk had no scenario |
+| P2 | Causes rest on CNBC alone | 5 Nov: the reviewer read Dow Jones via Morningstar. The writer's fetch got 403, so it is not cited. 25 Nov: the "beyond 2027" line is a quoted analyst | Copy names the analyst quote. 20 Nov now explained: CNBC (John Melloy, 20 Nov 2026 6:53 PM EST) reported the 14% fall followed a Reuters report of an SEC probe into NVIDIA's accounting, read through the web-fetch tool. Reuters itself not read. Matches the 20 November weekly |
+| P2 | "Every target is for twelve months" | ADRO PDF p1, p4, p5: fair value IDR 3,354, no horizon | Table 2 note corrected |
+| P3 | INET "17 days since" counted 19 October | Paths: 17 closes at or below Rp175 including 19 October | "17 days, that one included" |
+| P3 | Samsung "paid a dividend on 29 September" | Euroland marks the event on 29 September, total return factor from 30 September | "went ex-dividend" |
+| P3 | Micron priced US$1,050 without a note | Memory War methodology note: rounded from US$1,040 to US$1,053. Nasdaq 1,043.96 (21 Sep) and 1,096.16 (22 Sep) | Table 2 note added |
+| P3 | 92% read as a share price probability | NVDA PDF p1: 92% of simulated 12-month values above the price | Reworded |
+| P3 | ADRO "mostly with the market" | −5.47% against −19.73%, no co-movement measured | "far less than the market" |
+| P3 | Short of target undefined, risk list missed "ecosystem assets", November monthly not mentioned | NVDA PDF p15 lists seven risks. The November monthly is the 27 November edition in Table 1 | Table 3 note, full risk list, one sentence added |
+
+Not verified by anyone: ADRO, Micron, NVIDIA and TSM dividends. A second source for the Korean prices
+(KRX needs a login). The Reuters SEC probe report itself.
+
+Trace: 505 claims, 0 untraced. New guards: Q4 margin guide below the FY28 assumption, the 20 November fall,
+no session between 6 and 9 November, the Micron reference closes, the Dovish or Hawkish record.
+
+Print density. The owner found the print edition loose. `scripts/outlook-2027-print-gaps.py` measures the
+blank foot of each page and the tallest blank band inside the text area. Before: 46 pages, 15 flagged,
+blank feet adding up to 8.9 pages, an 18 mm band on most pages. The band came from a screen rule setting
+exhibits 56 px apart, which also applied in print. Changes, all print only: exhibits 16 px from the text,
+headings hug their exhibit, sections run on under a heavy rule instead of each starting a page, multi-panel
+exhibits may split between panels, long tables continue with a repeated header row and rows never split.
+Edge in a fresh headless profile has no hyphenation dictionary, so justified prose printed with wide word
+gaps. The print script now inserts soft hyphens from pyphen 0.19.0 (en_US patterns, three letters each side,
+lowercase words of eight letters or more), installed in the venv and the user Python. After: 42 pages, blank
+feet 6.5 pages, no inner band over 11 mm except next to the opening board and one wide chart. The remaining
+gaps sit before charts that cannot split (maps, scatter plots).

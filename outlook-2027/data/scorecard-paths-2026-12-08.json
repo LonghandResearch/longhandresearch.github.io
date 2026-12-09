@@ -2219,7 +2219,11 @@
     "Policy restricts access",
     "Discount rate rises"
    ],
-   "risksPage": 15
+   "risksPage": 15,
+   "fy28GrossMarginAssumedPct": 73.5,
+   "q3GrossMarginGuidePct": 74.0,
+   "marginTriggerPage": 2,
+   "monteCarloNote": "92% of simulated 12-month values above the price (pages 1 and 12), a spread of model values, not a share price probability"
   },
   "MU": {
    "file": "reports/The_Memory_War.pdf",
@@ -2227,7 +2231,8 @@
    "bear": 600,
    "base": 1250,
    "bull": 1900,
-   "bearPct": -43
+   "bearPct": -43,
+   "priceNote": "Reference price US$1,050 rounded from a range of US$1,040 to US$1,053 over the 21 and 22 September closes (methodology notes). Nasdaq: 1,043.96 and 1,096.16."
   },
   "000660": {
    "file": "reports/The_Memory_War.pdf",
@@ -2252,13 +2257,21 @@
     25
    ],
    "bearTiming": "Contract prices turn down in 2H27 and 2028 (Micron), 2028 profit falls (SK hynix), prices normalize in 2028 (Samsung)",
-   "biggestRisk": "The biggest single risk is a slowdown in AI capex (page 18)"
+   "biggestRisk": "The biggest single risk is a slowdown in AI capex (page 18)",
+   "bearBasis": "Bear cases built around new supply arriving in 2028 (page 18, printed). No scenario models an AI capex slowdown."
   },
   "ADRO": {
    "file": "reports/ADRO_Initiation_Report.pdf",
    "page": 1,
    "upsidePct": 22.4,
-   "thesis": "The aluminium smelter ramp (pages 1 and 5)"
+   "thesis": "The aluminium smelter ramp (pages 1 and 5)",
+   "horizon": "None stated. The report gives a fair value of IDR 3,354 (pages 1, 4, 5)."
+  },
+  "dovishOrHawkish": {
+   "file": "reports/Dovish_or_Hawkish.pdf",
+   "page": 8,
+   "rateCall": "Follow-through, about 65%: the Fed hikes again in October or December, fed funds 4.00 to 4.25% by year end",
+   "status": "October passed with no move. December decision due 9 December 2026, after the data close. Open."
   }
  },
  "events": [
@@ -2297,6 +2310,20 @@
    "date": "2026-11-25",
    "what": "Samsung and SK hynix fall on concerns over AI spending beyond 2027",
    "source": "CNBC, Lee Ying Shan, Kai Nicol-Schwarz and Chloe Taylor, 25 November 2026. Single outlet"
+  },
+  {
+   "date": "2026-11-17",
+   "what": "Q4 FY27 outlook: GAAP and non-GAAP gross margin 71.0% to 72.0%",
+   "grossMarginGuidePct": [
+    71.0,
+    72.0
+   ],
+   "source": "SEC 8-K exhibit 99.1, accession 0001045810-26-000088"
+  },
+  {
+   "date": "2026-11-20",
+   "what": "NVIDIA fell 14% on a Reuters report that its accounting is the focus of an SEC probe",
+   "source": "CNBC, John Melloy, 20 Nov 2026 6:53 PM EST, https://www.cnbc.com/2026/11/20/sp-500-correction-market-sell-off.html. Single outlet read, citing Reuters (not read)."
   }
  ],
  "ihsg": {

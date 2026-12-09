@@ -266,6 +266,20 @@ if (belowBear('NVDA')[0] !== '2026-11-05' || reach.NVDA.w.indexOf(belowBear('NVD
 claim('$' + rep.NVDA.bear, 'NVDA bear case');
 claim(fix(Math.abs((by.NVDA.markClose / rep.NVDA.bear - 1) * 100), 2) + '%', 'NVDA below its bear case on 8 December');
 claim(rep.NVDA.monteCarloAboveCallPct + '%', 'NVDA simulation share above the call price');
+const gm17 = ev('2026-11-17');
+const gmQ4 = sp.events.find((x) => x.date === '2026-11-17' && x.grossMarginGuidePct).grossMarginGuidePct;
+if (!(gmQ4[1] < rep.NVDA.fy28GrossMarginAssumedPct)) throw new Error('Q4 margin guide is no longer below our FY28 assumption');
+claim(fix(gmQ4[0], 1) + '% to ' + fix(gmQ4[1], 1) + '%', 'NVDA Q4 FY27 gross margin guide, 8-K'); claim(fix(rep.NVDA.fy28GrossMarginAssumedPct, 1) + '%', 'NVDA FY28 gross margin assumed, report page 2');
+if (!gm17) throw new Error('no 17 November event');
+claim(fix(Math.abs(pctDay('NVDA', '2026-11-20')), 2) + '%', 'NVDA fall on 20 November'); ev('2026-11-20'); claim(dayMon('2026-11-20'), 'NVDA SEC probe report date');
+{ const r6 = pathRows('NVDA').find((x) => x[0] === '2026-11-06');
+  if (!pathRows('NVDA').every((x) => x[0] <= '2026-11-06' || x[0] >= '2026-11-09')) throw new Error('a session between 6 and 9 November appeared');
+  claim(money(by.NVDA, r6[3]), 'NVDA close on 6 November, last before the investigation'); claim(dayMon('2026-11-06'), 'NVDA last close before the investigation');
+  claim(fix(Math.abs((by.NVDA.markClose / r6[3] - 1) * 100), 2) + '%', 'NVDA fall from 6 November to 8 December'); }
+if (!rep.dovishOrHawkish || !/October or December/.test(rep.dovishOrHawkish.rateCall)) throw new Error('Dovish or Hawkish call record missing');
+claim('9 December', 'FOMC December decision date');
+claim(money(by.MU, 1043.96), 'Micron Nasdaq close 21 September'); claim(money(by.MU, 1096.16), 'Micron Nasdaq close 22 September');
+{ const mu = pathRows('MU'); if (mu[0][0] !== '2026-09-21' || mu[0][3] !== 1043.96 || mu[1][3] !== 1096.16) throw new Error('Micron reference closes changed'); }
 const bp = ['MU', '000660', '005930'].map((k) => Math.abs(rep[k].bearPct));
 claim(Math.min(...bp) + '% to ' + Math.max(...bp) + '%', 'Memory War bear cases below the price');
 claim(rep.memoryWar.weights[0] + '% weight', 'Memory War bear weight');

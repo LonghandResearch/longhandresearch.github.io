@@ -94,6 +94,23 @@ try {
   await writeFile(py, pySource());
   const locate = (pdf) => JSON.parse(execFileSync('python', [py, 'locate', pdf, JSON.stringify(sections)], { encoding: 'utf8' }));
 
+  // Edge in a fresh headless profile has no hyphenation dictionary, so justified prose printed with wide
+  // gaps. Soft hyphens from pyphen's en_US patterns (at least three letters each side, lowercase words of
+  // eight letters or more) let the line breaker split long words. Proper nouns and figures are left alone.
+  const words = await evaluate(`(() => { const s = new Set(); document.querySelectorAll('.o-prose p, .o-standfirst, .o-note p').forEach((el) => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) (n.nodeValue.match(/(?<![A-Za-z0-9])[a-z]{8,}(?![A-Za-z0-9])/g) || []).forEach((x) => s.add(x)); }); return [...s]; })()`);
+  const hyph = path.join(work, 'hyph.py');
+  await writeFile(hyph, String.raw`import sys, json, pyphen
+d = pyphen.Pyphen(lang='en_US', left=3, right=3)
+ws = json.load(open(sys.argv[1], encoding='utf-8'))
+print(json.dumps({w: d.inserted(w, chr(173)) for w in ws}))
+`);
+  const wordsFile = path.join(work, 'words.json');
+  await writeFile(wordsFile, JSON.stringify(words));
+  const map = JSON.parse(execFileSync('python', [hyph, wordsFile], { encoding: 'utf8' }));
+  const split = await evaluate(`(() => { const m = ${JSON.stringify(map)}; let k = 0; document.querySelectorAll('.o-prose p, .o-standfirst, .o-note p').forEach((el) => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; const nodes = []; while ((n = w.nextNode())) nodes.push(n); nodes.forEach((x) => { x.nodeValue = x.nodeValue.replace(/(?<![A-Za-z0-9])[a-z]{8,}(?![A-Za-z0-9])/g, (q) => { if (m[q] && m[q] !== q) { k++; return m[q]; } return q; }); }); }); return k; })()`);
+  console.log(`Hyphenation points added to ${split} words.`);
+  await sleep(300);
+
   const first = path.join(work, 'pass1.pdf');
   await writeFile(first, await print());
   let pages = locate(first);

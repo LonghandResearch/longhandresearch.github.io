@@ -287,7 +287,7 @@ html[data-theme="dark"] body.page-outlook27.grove-chrome.v2-page { --bg: #111418
   .o-tbl { font-size: 11px; }
   .o-tbl th, .o-tbl td { padding: 4px 8px; }
   .o-section-head, .o-sub, .o-exhibit-head, .page-outlook27 h2, .page-outlook27 h3 { break-after: avoid; }
-  .o-pending, .o-foot, figure, table { break-inside: avoid; }
+  .o-pending, .o-foot { break-inside: avoid; }
 }
 
 /* Light text on a dark ground reads heavier, so the reading weight steps down */
@@ -409,3 +409,29 @@ html[data-theme="dark"] body.page-outlook27 { --o-crayon-land: #8a7246; --o-cray
 .o-map .cm-month { font-family: 'Gaegu', var(--o-label); font-weight: 700; fill: var(--o-ink-2); }
 .o-map .cm-small { font-weight: 400; fill: var(--o-ink-2); }
 .o-map .cm-list.cm-list-one { columns: 1; }
+/* Print density. The screen rule above sets exhibits 56px apart, which left an 18 mm band on most printed
+   pages. In print, exhibits sit closer to the text, a heading directly above an exhibit hugs it, and
+   prose is hyphenated by the print script (pyphen soft hyphens) so justified lines keep even spacing. */
+@media print {
+  .page-outlook27 .o-exhibit { margin-top: 16px; padding-top: 0; }
+  .page-outlook27 .o-sub { margin-top: 20px; }
+  .page-outlook27 .o-sub + .o-exhibit, .page-outlook27 .o-sub + .o-prose { margin-top: 8px; }
+  .page-outlook27 .o-exhibit + .o-prose { margin-top: 14px; }
+  .page-outlook27 .o-foot { margin-top: 6px; }
+  .page-outlook27 .o-note { margin-top: 10px; }
+  /* Sections run on instead of each starting a fresh page, so a short section end no longer leaves most of a page blank. A heavy rule marks the start. */
+  .page-outlook27 .o-section { break-before: auto; margin-top: 30px; }
+  .page-outlook27 .o-section-head { border-top: 2px solid var(--o-ink); padding-top: 12px; }
+  .page-outlook27 .o-section-head::before { display: none; }
+  /* An exhibit with several panels may split between panels, never inside one, so a tall exhibit no longer pushes its whole section to the next page. */
+  .page-outlook27 .o-exhibit { break-inside: auto; }
+  .page-outlook27 .o-exhibit :is(.o-chart, .o-legend, .o-foot, .o-exhibit-head) { break-inside: avoid; }
+  /* Long tables may continue on the next page. Rows never split and the header row repeats. */
+  .page-outlook27 .o-exhibit .scroll { overflow: visible; }
+  .page-outlook27 .o-exhibit :is(table, .scroll) { break-inside: auto; }
+  .page-outlook27 .o-exhibit tr { break-inside: avoid; }
+  .page-outlook27 .o-exhibit thead { display: table-header-group; }
+  .page-outlook27 :is(.o-sub, .o-exhibit-head, .o-section-head) { break-after: avoid; }
+  .page-outlook27 .o-exhibit-head, .page-outlook27 .o-exhibit .o-legend { break-after: avoid; }
+  .page-outlook27 .o-section-head, .page-outlook27 .o-section .o-standfirst { break-after: avoid; break-inside: avoid; }
+}
