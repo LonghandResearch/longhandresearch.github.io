@@ -218,6 +218,40 @@ claim(monthYear(m66.months[0]), 'momentum first month');
 const list = (cs) => { const n = cs.map((c) => sn[c]); return n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; };
 claim(`favours ${list(mm.signalNow.top)}, and is short ${list(mm.signalNow.bottom)}`, 'momentum signal now');
 
+// US industries (us-industries.json, from the Kenneth French twelve industries)
+const usi = M('us-industries'), uc = usi.calendar.pct;
+const u26 = Object.keys(uc).sort((a, b) => uc[b]['2026'] - uc[a]['2026']);
+const uFell = u26.filter((c) => uc[c]['2026'] < 0);
+if (uFell.length !== 2 || u26[0] !== 'Enrgy' || u26[u26.length - 1] !== 'Telcm' || !uFell.includes('Durbl')) throw new Error('the US 2026 leaders and losers changed');
+if (usi.calendar.note2026 !== 'January to October 2026.') throw new Error('US 2026 window changed');
+claim('Ten of the twelve industries have risen', 'ten US industries up in 2026');
+claim(p2(uc.Enrgy['2026']), 'oil, gas and coal 2026');
+claim(p2(Math.abs(uc.Telcm['2026'])), 'telephone and television 2026');
+claim(p2(Math.abs(uc.Durbl['2026'])), 'consumer durables 2026');
+claim(fix(usi.rank2025Against2026.spearmanRho, 2), 'US rank correlation 2025 against 2026');
+const yn = usi.yearToNextYear;
+if (yn.pairs !== '1927 and 1928 to 2024 and 2025') throw new Error('US year pairs changed');
+claim(String(yn.n), 'US year pairs');
+claim(fix(yn.meanSpearman, 2), 'US mean year to next year rank link');
+claim(fix(yn.t, 2), 'US year to next year t');
+if (!(yn.sharePositive > 0.5 && Math.abs(yn.t) < 1.96)) throw new Error('"carried over a little more often, not enough to pass" no longer holds');
+const worstPair = yn.rhoBelowMinus05[0];
+if (worstPair.from !== 2022 || worstPair.to !== 2023) throw new Error('the deepest US reversal is no longer 2022 to 2023');
+claim(fix(worstPair.rho, 2), 'US 2022 to 2023 rank link');
+const um = usi.momentum.sixSix;
+if (um.full.months[0] !== '1927-06' || um.afterPublication.months[0] !== '1999-08' || um.jakartaWindow.months[0] !== '2019-07') throw new Error('US momentum windows changed');
+claim(fix(um.full.longShortMeanMonthlyPct, 2) + '%', 'US momentum since 1927');
+claim(fix(um.full.longShortT, 2), 'US momentum t since 1927');
+if (!(um.full.longShortT >= 1.96 && um.afterPublication.longShortT < 1.96)) throw new Error('"past the bar since 1927, not since 1999" no longer holds');
+claim(fix(um.afterPublication.longShortMeanMonthlyPct, 2) + '%', 'US momentum since publication');
+claim(String(um.afterPublication.n), 'US months since publication');
+claim(fix(um.afterPublication.longShortT, 2), 'US momentum t since publication');
+claim(fix(um.jakartaWindow.longShortMeanMonthlyPct, 2) + '%', 'US momentum in Jakarta window');
+claim(fix(um.jakartaWindow.longShortT, 2), 'US momentum t in Jakarta window');
+const sig = usi.momentum.signalNow;
+if (sig.formedAt !== '2026-10' || [...sig.top].sort().join() !== 'Enrgy,Hlth,NoDur' || [...sig.bottom].sort().join() !== 'Manuf,Telcm,Utils') throw new Error('the US momentum signal changed');
+claim('favours healthcare, consumer nondurables and the oil, gas and coal industry, and is short telephone and television, manufacturing and utilities', 'US momentum signal now');
+
 // Growth against the IHSG (growth-market.json)
 const gm = M('growth-market'), gy = gm.y2026, gs = gm.sameYear;
 claim(fix(gy.gdpJanToSepPct, 2) + '%', 'growth January to September 2026');
@@ -584,8 +618,8 @@ const whole = (t) => new RegExp(`(?<![\\d.,])${esc(t)}(?![\\d]|[.,]\\d)`, 'g');
 const missing = claims.filter((c) => !whole(c.text).test(text));
 // Structural numbers: years, dates, section and exhibit numbers, percentile names, model names
 let rest = text
-  .replace(/\b\d{1,2}(?: and \d{1,2})? (January|February|March|April|May|June|July|August|September|October|November|December|Sep|Oct|Nov|Dec)\b/g, ' ')
-  .replace(/\b(18|19|20)\d{2}\b/g, ' ')
+  .replace(/\b\d{1,2}(?: (?:and|to) \d{1,2})? (January|February|March|April|May|June|July|August|September|October|November|December|Sep|Oct|Nov|Dec)\b/g, ' ')
+  .replace(/\b(18|19|20)\d{2}s?\b/g, ' ')
   .replace(/\b(10th|25th|75th|90th)\b/g, ' ')
   .replace(/\bQ[1-4]\b|\b10-[QK]\b/g, ' ')
   .replace(/S&P 500|LQ45|IDX30|above 50%|GARCH\(1,1\)|\bR²|10 year minus 3 month|10-year|Table \d+|Exhibit \d+|[Ss]ection 0\d|1 in 10|1 in 20|counted as 1 if the event happened and 0 if it did not|90% range|for each 1%|Below 1 means|beyond 2 in size|Beyond 2 in size|four to twelve weeks|three year|ten year|twelve month| = 100|Growth of 100|45 most liquid/g, ' ');

@@ -64,7 +64,7 @@ const send = (method, params = {}) => new Promise((res, rej) => { const id = ++s
 const evaluate = async (expression) => (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result.value;
 
 const MM = 1 / 25.4; // inches per millimetre
-const footer = `<div style="width:100%;margin:0 17mm;display:flex;justify-content:space-between;font-family:Georgia,serif;font-size:7.5px;color:#5b636f;-webkit-print-color-adjust:exact"><span>Longhand Outlook 2027</span><span>Draft. Data frozen 7 and 8 December 2026</span><span class="pageNumber"></span></div>`;
+const footer = `<div style="width:100%;margin:0 17mm;display:flex;justify-content:space-between;font-family:Georgia,serif;font-size:7.5px;color:#5b636f;-webkit-print-color-adjust:exact"><span>Longhand Outlook 2027</span><span>Draft. Data frozen 7 to 9 December 2026</span><span class="pageNumber"></span></div>`;
 const print = async () => Buffer.from((await send('Page.printToPDF', {
   preferCSSPageSize: true, printBackground: true, displayHeaderFooter: true,
   headerTemplate: '<span></span>', footerTemplate: footer,

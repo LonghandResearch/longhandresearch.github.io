@@ -5,7 +5,7 @@
   const C = window.OutlookCharts;
   const { el, text, num, pct, signed, linear, logScale, ticks, extent, path, bar, tooltip, row, mount, svgIn, table, xAxis, yAxis } = C;
   const BUNDLE = 'outlook-2027/data/outlook-2027-models.json'; /* one file holding every model, built by scripts/outlook-2027-bundle-models.mjs */
-  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history', 'growth-market', 'indonesia-policy', 'commodities', 'commodity-forecast', 'scenarios', 'stance'];
+  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history', 'us-industries', 'growth-market', 'indonesia-policy', 'commodities', 'commodity-forecast', 'scenarios', 'stance'];
   const css = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
   const q = (sel) => document.querySelector(sel);
   const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -696,6 +696,81 @@
     ], `Formed at the end of ${monthName(mo.signalNow.formedAt)}, the six month rule holds ${mo.signalNow.top.map((c) => model.sectors.names[c]).join(', ')} and is short ${mo.signalNow.bottom.map((c) => model.sectors.names[c]).join(', ')}.`);
   }
 
+  /* ---------- US industries, from the Kenneth French twelve industry portfolios ---------- */
+  const SHORT_US = { NoDur: 'Nondurables', Durbl: 'Durables', Manuf: 'Manufacturing', Enrgy: 'Oil, gas, coal', Chems: 'Chemicals', BusEq: 'Business equip.', Telcm: 'Phone and TV', Utils: 'Utilities', Shops: 'Shops', Hlth: 'Healthcare', Money: 'Finance', Other: 'Other' };
+  function drawUsHeat(container, model) {
+    const s = model.calendar, cols = s.columns, names = model.industryNames;
+    const codes = Object.keys(s.pct).sort((a, b) => s.pct[b]['2026'] - s.pct[a]['2026']);
+    const all = codes.flatMap((c) => cols.map((y) => Math.abs(s.pct[c][y]))).sort((a, b) => a - b);
+    // colour saturates at the 90th percentile of the table's own moves, as in Exhibit 18
+    const sat = all[Math.floor(0.9 * (all.length - 1))];
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const lab = sm ? 92 : 200, T = 22, cellH = sm ? 30 : 34, gap = 2;
+      const h = T + codes.length * cellH + 4;
+      const svg = svgIn(container, w, h, 'Calendar year total returns of the twelve Kenneth French US industries from 2016 to 2026');
+      const g = el('g', {}, svg);
+      const cw = (w - lab) / cols.length;
+      cols.forEach((yv, j) => text(g, lab + j * cw + cw / 2, T - 8, cw < 36 ? `’${yv.slice(2)}` : yv === '2026' && cw >= 84 ? '2026 to Oct' : yv, { 'text-anchor': 'middle', class: 'strong' }));
+      codes.forEach((code, i) => {
+        const yy = T + i * cellH;
+        text(g, 0, yy + cellH / 2 + 4, sm ? SHORT_US[code] : names[code], { class: 'mid' });
+        cols.forEach((yv, j) => {
+          const v = s.pct[code][yv];
+          const mix = Math.round(10 + 58 * Math.min(1, Math.abs(v) / sat));
+          const hue = v >= 0 ? 'var(--viz-up)' : 'var(--viz-down)';
+          const cell = el('rect', { x: lab + j * cw + gap / 2, y: yy + gap / 2, width: cw - gap, height: cellH - gap, rx: 3, class: 'mark', style: `fill:color-mix(in srgb, ${hue} ${mix}%, var(--o-paper))` }, g);
+          text(g, lab + j * cw + cw / 2, yy + cellH / 2 + 4, cw < 44 ? num(v, 0) : signed(v, 1, ''), { 'text-anchor': 'middle', class: 'heat-val' });
+          const html = `<b>${names[code]}, ${yv === '2026' ? '2026 to October' : yv}</b>${row('Total return', signed(v, 2, '%'))}`;
+          const hit = el('rect', { x: lab + j * cw, y: yy, width: cw, height: cellH, class: 'hit' }, g);
+          hit.addEventListener('pointermove', (e) => { const cb = container.getBoundingClientRect(); cell.setAttribute('stroke', css('--o-ink')); tip.show(html, e.clientX - cb.left, e.clientY - cb.top); });
+          hit.addEventListener('pointerleave', () => { cell.removeAttribute('stroke'); tip.hide(); });
+        });
+      });
+    });
+    table(q('[data-table="usHeat"]'), ['Industry', 'What it holds', ...cols.map((y) => (y === '2026' ? '2026 to Oct' : y))],
+      codes.map((c) => [names[c], model.definitions[c], ...cols.map((y) => signed(s.pct[c][y], 2, '%'))]),
+      'Total returns including dividends, value weighted, percent. SIC industries as Kenneth French defines them.');
+  }
+
+  function drawUsMomentum(container, model) {
+    const mo = model.momentum, dec = Object.entries(mo.sixSixByDecadeMeanMonthlyPct), ss = mo.sixSix.full, ap = mo.sixSix.afterPublication;
+    const tip = tooltip(container);
+    mount(container, (w) => {
+      const sm = narrow(w);
+      const h = Math.round(Math.min(300, Math.max(230, w * 0.34)));
+      const L = 46, R = 8, T = 50, B = 28;
+      const svg = svgIn(container, w, h, 'Average monthly return of the industry momentum rule by decade, 1927 to 2026');
+      const vals = dec.map(([, v]) => v);
+      const lo = Math.min(-0.25, ...vals), hi = Math.max(...vals) + 0.15;
+      const y = linear(lo, hi, h - B, T);
+      const g = el('g', {}, svg);
+      yAxis(g, y, ticks(lo, hi, 5), L, w - R, (v) => signed(v, 1, '%'));
+      el('line', { x1: L, x2: w - R, y1: y(0), y2: y(0), class: 'rng-zero' }, g);
+      const bw = (w - L - R) / dec.length;
+      dec.forEach(([k, v], i) => {
+        const bx = L + i * bw + bw * 0.2, bwid = bw * 0.6;
+        const y0 = y(Math.max(0, v)), y1 = y(Math.min(0, v));
+        el('rect', { x: bx, y: y0, width: bwid, height: Math.max(1, y1 - y0), rx: 3, class: 'mark', fill: css(v >= 0 ? '--viz-3' : '--viz-down') }, g);
+        if (!sm) text(g, bx + bwid / 2, v >= 0 ? y0 - 6 : y1 + 14, signed(v, 2, ''), { 'text-anchor': 'middle', class: 'mid' });
+        text(g, bx + bwid / 2, h - B + 18, sm ? `’${k.slice(2)}` : k, { 'text-anchor': 'middle' });
+        const span = k === '1920s' ? 'Jun 1927 to Dec 1929' : k === '2020s' ? `Jan 2020 to ${monthName(ss.months[1])}` : `the ${k}`;
+        const hit = el('rect', { x: L + i * bw, y: T, width: bw, height: h - T - B, class: 'hit' }, g);
+        hit.addEventListener('pointermove', (e) => { const cb = container.getBoundingClientRect(); tip.show(`<b>${k}</b>${row('Winners less losers, a month', signed(v, 2, '%'), css('--viz-3'))}<div class="row"><span>Average over ${span}</span><span></span></div>`, e.clientX - cb.left, e.clientY - cb.top); });
+        hit.addEventListener('pointerleave', tip.hide);
+      });
+      text(g, 0, 14, `${signed(ss.longShortMeanMonthlyPct, 2, '%')} a month since 1927, t statistic ${num(ss.longShortT, 2)}`, { class: 'strong' });
+      text(g, 0, 31, `Since publication in August 1999, ${signed(ap.longShortMeanMonthlyPct, 2, '%')} a month, t statistic ${num(ap.longShortT, 2)}`, { class: 'mid' });
+    });
+    const line = (lab, r) => [lab, `${monthName(r.months[0])} to ${monthName(r.months[1])}`, signed(r.longShortMeanMonthlyPct, 2, '%'), num(r.longShortT, 2), pct(r.longShortHitRate, 0), signed(r.topVsAllMeanMonthlyPct, 2, '%')];
+    const names = model.industryNames;
+    table(q('[data-table="usMomentum"]'), ['Rule', 'Months', 'Winners less losers, a month', 'Newey West t', 'Months right', 'Winners less all industries, a month'], [
+      line('Six months ranked, six held', mo.sixSix.full), line('Same, since publication', mo.sixSix.afterPublication), line('Same, Jakarta’s window', mo.sixSix.jakartaWindow),
+      line('Twelve months ranked, one held', mo.twelveOneOne.full), line('Same, since publication', mo.twelveOneOne.afterPublication), line('Same, Jakarta’s window', mo.twelveOneOne.jakartaWindow),
+    ], `Formed at the end of ${monthName(mo.signalNow.formedAt)}, the six month rule holds ${mo.signalNow.top.map((c) => names[c]).join(', ')} and is short ${mo.signalNow.bottom.map((c) => names[c]).join(', ')}.`);
+  }
+
   /* ---------- Rail ---------- */
   /* ---------- Scenarios and calls ---------- */
   // A plain table drawn into a container, for tables whose cells are sentences
@@ -761,7 +836,7 @@
     }), 'o-bad-t');
   }
 
-  // Exhibit 23: how far each market's 1 in 10 and 1 in 20 year reaches, against its worst calendar year.
+  // Exhibit 25: how far each market's 1 in 10 and 1 in 20 year reaches, against its worst calendar year.
   // Every bad move is drawn leftward by its size. Labels keep the true sign, so the rupiah reads as a rise.
   function drawBadReach(container, model) {
     const h = model.history;
@@ -1171,7 +1246,7 @@
   const bnLab = (m, d = 1) => '$' + num(m / 1000, d) + 'bn';
   const qName = (q) => `Q${Math.ceil(Number(q.slice(5, 7)) / 3)} ${q.slice(0, 4)}`;
 
-  // Exhibit 20: stacked quarterly columns, one segment a company, in the fixed categorical order.
+  // Exhibit 22: stacked quarterly columns, one segment a company, in the fixed categorical order.
   function drawCapex(container, ai) {
     const f = ai.hyperscalerCapexFilings;
     const cos = [['MSFT', 'Microsoft', '--viz-1'], ['GOOGL', 'Alphabet', '--viz-2'], ['AMZN', 'Amazon', '--viz-3'], ['META', 'Meta', '--viz-4']];
@@ -1231,7 +1306,7 @@
       'Millions of dollars, cash paid for property and equipment.');
   }
 
-  // Exhibit 21: one horizontal bar a year. Years WSTS splits by product carry memory, logic and the rest.
+  // Exhibit 23: one horizontal bar a year. Years WSTS splits by product carry memory, logic and the rest.
   function drawChips(container, ai) {
     const s = ai.semiconductors, t = s.table;
     const rest = ['micro', 'analog', 'discretes', 'optoelectronics', 'sensors'];
@@ -1279,7 +1354,7 @@
       `Millions of dollars. Earlier world totals, billions: ${Object.entries(s.worldByYear).map(([yr, v]) => `${yr} ${num(v / 1000, 0)}`).join(', ')}.`);
   }
 
-  // Exhibit 22: a step area, one step a quarter, so each count reads as a level for its quarter.
+  // Exhibit 24: a step area, one step a quarter, so each count reads as a level for its quarter.
   function drawFlaws(container, ai) {
     const c = ai.cyber.cveRecords;
     const pts = Object.entries(c.quarters).flatMap(([yr, qs]) => qs.map((v, k) => ({ yr, k, v, name: `Q${k + 1} ${yr}` })));
@@ -1379,6 +1454,8 @@
         () => drawPolicy(at('policy'), m['indonesia-policy']),
         () => drawSectorHeat(at('sectorHeat'), m['idx-history']),
         () => drawMomentum(at('momentum'), m['idx-history']),
+        () => drawUsHeat(at('usHeat'), m['us-industries']),
+        () => drawUsMomentum(at('usMomentum'), m['us-industries']),
         () => drawOilPath(at('oilPath'), m['oil-forecast-test']),
         () => drawOilRatio(at('oilRatio'), m['oil-forecast-test']),
         () => drawCommodities(at('commodities'), m.commodities),

@@ -1,4 +1,4 @@
-// Bundle the thirteen Outlook 2027 model files into one download.
+// Bundle the fourteen Outlook 2027 model files into one download.
 //
 // The model scripts keep writing their own files under outlook-2027/data/models/, because later
 // models record the SHA-256 of earlier ones. This script copies each file unchanged into
@@ -20,6 +20,7 @@ const MODELS = [
   ['recession-probit', 'Recession probit: yield curve model, check against the New York Fed and the test from 1985'],
   ['var-transmission', 'Wall Street to Jakarta: transmission model, responses and the out of sample test'],
   ['idx-history', 'Jakarta indices in history: IHSG years since 1988, the large caps since 2017, the sectors and the momentum test'],
+  ['us-industries', 'US industries: the Kenneth French twelve industries year by year, whether one year’s order carries into the next, and the industry momentum test since 1927'],
   ['growth-market', 'Growth and the IHSG: real GDP growth since 1961 and the same year test against the IHSG'],
   ['indonesia-policy', 'Budget, BI and the rupiah: budget assumptions against the record, BI-Rate decisions, the rupiah and inflation'],
   ['oil-forecast-test', 'Oil forecast test: EIA vintages against no change'],

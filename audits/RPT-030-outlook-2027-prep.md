@@ -1139,3 +1139,31 @@ values ran off the right edge. That also happened on screen at tablet widths. Th
 180 px and are spaced evenly. Checked: every page rendered and looked over as a contact sheet, pages 1 to 3
 and the scorecard at full size, the board values in the file match the page, and the desktop board after the
 change. Not checked: printing on paper.
+
+## 32. US industries in section 07 (9 December 2026)
+
+Source. The owner allowed the download on 9 December. From the Kenneth R. French Data Library:
+`12_Industry_Portfolios_CSV.zip` (built from the 202610 CRSP database, monthly July 1926 to October 2026,
+annual 1927 to 2025, zip SHA-256 3b8d703f...2e7c) and `Siccodes12.zip`, the industry definitions (SHA-256
+d801141a...9fff). Both were saved to their own new folder and read with Python in isolated mode by
+`scripts/outlook-2027-freeze-french.py`, which writes `outlook-2027/data/french-industries-2026-10.json`
+with the zip and CSV hashes. The detail page says each stock is assigned by four digit SIC code at the end
+of June. These are SIC industries, not GICS sectors, and their returns include dividends. We found no free
+GICS sector history, and the page says so.
+
+Model. `scripts/outlook-2027-us-industries.py` writes `models/us-industries.json`, now the fourteenth file
+in the bundle. It loads `momentum()` and `nw_t()` from the Jakarta script, so both markets use one rule:
+Moskowitz and Grinblatt (1999), six months ranked, top three less bottom three, six months held,
+overlapping portfolios averaged. Check: French's annual rows 1927 to 2025 against the compounded monthly
+rows, largest gap 0.044 points. Windows: the whole record from June 1927, the months since publication
+(August 1999, Journal of Finance 54(4)) and Jakarta's window from July 2019. The year to next year rank
+link uses all 98 pairs with no threshold. Results: since 1927, 0.264% a month, t 2.83. Since publication,
+0.348%, t 1.80. Jakarta's window, 0.454%, t 1.07. Year to next year link 0.058, t 1.83. 2025 against 2026,
+−0.007. The page takes the weaker reading and makes no US industry call, the same rule as for Jakarta.
+
+Self audit, not an independent reviewer. A separate numpy script written from scratch, sharing no code
+with the model, recomputed from the raw CSV: every 2026 return, the 2025 against 2026 link, and the three
+momentum means and t statistics. All matched. The trace script now carries 375 claims, with checks that
+fail if the leaders, losers, worst reversal pair, windows or signal change. Exhibits 20 and 21 are new, so
+the later exhibits moved up two numbers. The frozen data date now reads 7 to 9 December, because the BTOS
+file (read on 9 December, before this change) and the French file are from 9 December.
