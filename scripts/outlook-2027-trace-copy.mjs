@@ -171,6 +171,51 @@ if (closes.length !== 35 || above !== 23 || Math.min(...closes) <= 4437) throw n
 claim('4,437', 'planning range low (16 Oct edition)'); claim('5,185', 'planning range high (16 Oct edition)');
 claim(String(above), 'sessions above'); claim(String(closes.length), 'sessions');
 
+// Stock ratings marked to 8 December (scorecard script, from scorecard-ratings-2026-12-08.json)
+const rt = sc.ratings, rs = sc.ratingSummary;
+if (rs.rated !== 7 || rs.fell !== 7 || rs.right !== 2) throw new Error('"all seven fell, two right" no longer holds');
+if (rt.filter((r) => r.grade === 'right').map((r) => r.rating).join() !== 'SELL,SELL') throw new Error('the right calls are no longer the two sells');
+const rf = read('outlook-2027/data/scorecard-ratings-2026-12-08.json');
+const money = (r, v) => {
+  const cur = rf.ratings.find((x) => x.stock === r.stock).currency;
+  const d = Number.isInteger(v) ? 0 : 2;
+  return cur === 'IDR' ? 'Rp' + fix(v, 0) : cur === 'KRW' ? 'KRW ' + fix(v, 0) : '$' + fix(v, d);
+};
+for (const r of rt) {
+  claim(money(r, r.callPrice), `${r.stock} price at call`);
+  claim(money(r, r.target), `${r.stock} target`);
+  claim(money(r, r.markClose), `${r.stock} close 8 December`);
+  claim(fix(r.changePct, 2) + '%', `${r.stock} change since call`);
+  if (r.grade === 'wrong' || r.stock === 'INET') claim(fix(Math.abs(r.changePct), 2) + '%', `${r.stock} change, as a size in prose`);
+  if ((r.rating === 'SELL') !== r.targetReached) throw new Error(`${r.stock}: target reached changed`);
+}
+const by = Object.fromEntries(rt.map((r) => [r.stock, r]));
+claim(fix(Math.abs(by['005930'].totalReturnPct), 2) + '%', 'Samsung fall with its dividend');
+const mem = ['MU', '000660', '005930'].map((k) => Math.abs(by[k].changePct));
+if (Math.min(...mem) < 100 / 3 - 4 || Math.max(...mem) > 100 / 3 + 4) throw new Error('"roughly a third each" no longer holds');
+if (Math.min(...mem) !== Math.abs(by['000660'].changePct) || Math.max(...mem) !== Math.abs(by.MU.changePct)) throw new Error('memory range ends changed');
+const tsm = rf.ratings.find((x) => x.stock === 'TSM');
+const firstBelow = tsm.closesSinceCall.find((c) => c[1] <= tsm.target)[0];
+if (firstBelow !== '2026-11-20' || tsm.firstCloseBeyondTarget !== firstBelow) throw new Error('TSM first close below target changed');
+claim('20 November', 'TSM first close below target');
+const dayMon = (d) => `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1]}`;
+claim(dayMon(by.NVDA.callDate), 'NVDA call date'); claim(dayMon(by.ADRO.callDate), 'ADRO call date');
+// Dovish or Hawkish (24 September): the Fed range and the long end since (series-2026-12-07.json, month end values)
+const ser = read('outlook-2027/data/series-2026-12-07.json').series;
+const lastRows = (k, from) => ser[k].rows.filter((r) => r[0] >= from);
+const fedLo = lastRows('fred.DFEDTARL', '2026-09'), fedHi = lastRows('fred.DFEDTARU', '2026-09');
+if (!fedLo.every((r) => r[1] === 3.75) || !fedHi.every((r) => r[1] === 4) || ser['fred.DFEDTARU'].lastDaily < '2026-12-04') throw new Error('Fed range moved after September');
+claim('3.75% to 4.00%', 'fed funds target range since September');
+const y10 = Object.fromEntries(ser['fred.DGS10'].rows);
+claim(fix(y10['2026-09'], 2) + '%', '10-year yield end September'); claim(fix(y10['2026-10'], 2) + '%', '10-year yield end October');
+const wkO = read('weekly/2026-10-02.json').observations.closes.find((r) => r.date === '2026-09-30').close;
+const wkN = read('weekly/2026-10-30.json').observations.closes.find((r) => r.date === '2026-10-30').close;
+claim(fix(Math.abs((wkN / wkO - 1) * 100), 2) + '%', 'IHSG in October');
+const vrc = M('var-transmission').main.residCorr;
+claim(fix(vrc.us10y.ihsg, 2), 'VAR residual correlation, 10-year yield and IHSG');
+claim(fix(vrc.usEq.ihsg, 2), 'VAR residual correlation, US shares and IHSG');
+claim('Six of our eight', 'theme and macro reports without a gradable call (see audit section 33)');
+
 // Jakarta's indices in history (idx-history.json)
 const ih = M('idx-history');
 const iy = ih.ihsgYears, ytd = iy.ytd2026;

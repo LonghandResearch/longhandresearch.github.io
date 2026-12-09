@@ -1167,3 +1167,60 @@ momentum means and t statistics. All matched. The trace script now carries 375 c
 fail if the leaders, losers, worst reversal pair, windows or signal change. Exhibits 20 and 21 are new, so
 the later exhibits moved up two numbers. The frozen data date now reads 7 to 9 December, because the BTOS
 file (read on 9 December, before this change) and the French file are from 9 December.
+
+## 33. Scorecard: stock ratings and theme reports (9 December 2026)
+
+The owner said to go on with the grading. No file was downloaded. Prices were read on 9 December in the
+built-in browser, each inside a page of its own site, and typed into
+`outlook-2027/data/scorecard-ratings-2026-12-08.json` with the source of every number.
+
+| Stock | Source | Price at call, checked | Close 8 Dec |
+| --- | --- | --- | --- |
+| ADRO | IDX GetStockSummary, Close | 2,740 on 3 Sep, matches the report | 2,590 |
+| INET | IDX GetStockSummary, Close | 290 on 25 Sep, matches | 172 |
+| Micron | Nasdaq historical quotes | report printed US$1,050, rounded from closes of 21 and 22 Sep. Nasdaq: 1,043.96 on 21 Sep, 1,096.16 on 22 Sep. We grade from the printed figure | 665.15 |
+| SK hynix | SK hynix IR share price tool (Euroland), daily view | 1,840,000 on 22 Sep, matches | 1,270,000 |
+| Samsung Electronics | Samsung IR share price tool (Euroland), daily view | 276,500 on 22 Sep, matches | 187,000 |
+| NVIDIA | Nasdaq historical quotes | 210.96 on 23 Oct, matches | 129.86 |
+| TSMC ADS | Nasdaq historical quotes | 406.13 on 30 Oct, matches | 337.64 |
+
+KRX's data portal now needs a login and Naver is blocked in the browser, so the Korean closes rest on one
+source each, the companies' own IR price pages. Each matched the reference price printed in The Memory War.
+
+Rule, no threshold added: the sign of each report's own rating key. A BUY or HOLD is right so far if the
+8 December close is above the price at the call, a SELL if below. Every key makes a BUY positive and a SELL
+negative. The one HOLD, Micron, was defined in The Memory War as 0% to 25%. NVIDIA's key puts HOLD at minus
+15% to plus 15%, but no NVIDIA HOLD was issued. All targets are twelve months, so the grades are interim.
+
+Price change only. Dividends checked: Samsung's Euroland total return marks a dividend on 29 September with a
+factor of 1.016883, which makes its fall 31.23% instead of 32.37%, and the page says so. Micron US$0.15 (ex
+14 October) and NVIDIA US$0.25 (ex 2 December) are each under 0.2% of the call price. Nasdaq returned no TSM
+dividend rows and ADRO dividends were not checked. IDX corporate actions show no split, bonus or rights issue
+for ADRO or INET in their windows, only small INET warrant exercises. IDX began returning 429 after the first
+batch of daily requests, so the full ADRO and INET paths from 19 October to 7 December were not read. The
+page therefore makes no claim about when INET first crossed its target. TSM's first close at or below
+US$351 was 20 November, from the Nasdaq path stored in the data file.
+
+Result: all seven rated stocks are below the call price. Right so far: INET and TSM, both sells, both past
+target on 8 December. Wrong so far: ADRO, NVIDIA, Micron, SK hynix and Samsung.
+
+Theme and macro reports. Eight since 24 September. Read for a forward call:
+
+| Report | Call we can grade | Finding |
+| --- | --- | --- |
+| Dovish or Hawkish (24 Sep) | Table 6 put the Fed's follow-up hike at the 27 and 28 October meeting. The report said to watch the long end, not the policy rate | FRED DFEDTARL and DFEDTARU stay at 3.75 and 4.00 at every month end from September to the last daily value, 6 December. DGS10 month ends 5.29 (Sep) and 4.94 (Oct). IHSG 6,071.138 on 30 Sep to 5,057.05 on 30 Oct, minus 16.70%, from the weekly editions. VAR residual correlations, 10-year with IHSG 0.115, US shares with IHSG 0.366 |
+| The Memory War (23 Sep) | Three ratings | In Table 2 |
+| The Power Behind AI (24 Sep) and its checkpoint (9 Oct) | None. The page says it is not a recommendation | No grade |
+| AI Runs on Power and Water (5 Oct) | None. Conditional scenarios | No grade |
+| Higher Yields, Uneven Effects (8 Oct) | None. It says a broad downturn from the repricing is not established and lists what to check | No grade |
+| Coal Still Burns (9 Oct) | None. Conditions for turning more constructive or more cautious, no stock rating | No grade |
+| More Nickel (15 Oct) | None. An opinion that the next phase needs a tougher measure of success | No grade |
+
+The October yield comparison describes one month and is not a test. The page says only that the
+long-end claim did not hold in October and that the section 04 model gives the 10-year a weaker link than
+US shares.
+
+Checks: `scripts/outlook-2027-scorecard.mjs` grades the ratings from the data file and fails if a call price
+does not match its source without a note. The trace script now carries 420 claims, with guards for "all
+seven fell", "only the two sells right", "roughly a third each", the TSM date and the Fed range. Table 2 is
+new, so the prediction log is now Table 3. Self audit only.

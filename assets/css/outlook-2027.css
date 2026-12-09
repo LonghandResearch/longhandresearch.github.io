@@ -315,6 +315,15 @@ html[data-theme="dark"] .page-outlook27 .o-standfirst { font-weight: 320; }
   .page-outlook27 .o-ledger thead th { white-space: normal; }
 }
 
+/* Table 2, the stock ratings: dates, ratings and grades read from the left */
+.page-outlook27 .o-ratings :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(8)) { text-align: left; }
+.page-outlook27 .o-ratings tbody th { font-weight: 500; }
+@media (max-width: 760px) {
+  .page-outlook27 .o-ratings { font-size: 12.5px; }
+  .page-outlook27 .o-ratings :is(th, td) { padding: 6px 4px; }
+  .page-outlook27 .o-ratings tbody th { min-width: 84px; }
+}
+
 /* Archivo is set semi-condensed for labels, tables and chart text, as in a newspaper chart.
    The serifs have no width axis, so this only touches Archivo. */
 .page-outlook27 { font-stretch: 87.5%; }

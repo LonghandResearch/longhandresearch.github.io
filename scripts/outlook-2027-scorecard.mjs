@@ -5,6 +5,7 @@
 //   cautious or defensive -> "hit" if IHSG fell over the next week, "miss" if it rose
 //   neutral -> no direction to grade; judged only by the edition's own triggers
 //   positive or constructive -> "hit" if IHSG rose over the next week
+// Stock ratings: see the block above the output, graded from outlook-2027/data/scorecard-ratings-2026-12-08.json.
 // Run: node scripts/outlook-2027-scorecard.mjs [--json]
 import { readFileSync } from 'node:fs';
 
@@ -52,8 +53,27 @@ const summary = {
   ihsgSinceFirstEditionPct: +((last / first - 1) * 100).toFixed(2),
 };
 
-if (process.argv.includes('--json')) console.log(JSON.stringify({ rows, summary }, null, 1));
+// Stock ratings in our reports, marked to a fixed date (outlook-2027/data/scorecard-ratings-2026-12-08.json).
+// Interim rule, the sign of each report's own rating key: a BUY or HOLD is right so far if the price
+// is above the price at the call, a SELL if it is below. Price change only.
+const rf = JSON.parse(readFileSync('outlook-2027/data/scorecard-ratings-2026-12-08.json', 'utf8'));
+const ratings = rf.ratings.map((r) => {
+  if (r.callPriceCheck.close !== r.callPrice && !r.callPriceCheck.note) throw new Error(`${r.stock}: call price does not match its source`);
+  const changePct = (r.mark.close / r.callPrice - 1) * 100;
+  const up = r.rating === 'BUY' || r.rating === 'HOLD';
+  const grade = (up ? changePct > 0 : changePct < 0) ? 'right' : 'wrong';
+  const targetReached = up ? r.mark.close >= r.target : r.mark.close <= r.target;
+  const totalReturnPct = r.dividend ? (r.mark.close * r.dividend.totalReturnFactor / r.callPrice - 1) * 100 : null;
+  return { stock: r.stock, name: r.name, rating: r.rating, callDate: r.callDate, callPrice: r.callPrice, target: r.target,
+    markDate: r.mark.date, markClose: r.mark.close, changePct: +changePct.toFixed(2), grade, targetReached,
+    totalReturnPct: totalReturnPct == null ? null : +totalReturnPct.toFixed(2) };
+});
+const ratingSummary = { rated: ratings.length, fell: ratings.filter((r) => r.changePct < 0).length, right: ratings.filter((r) => r.grade === 'right').length };
+
+if (process.argv.includes('--json')) console.log(JSON.stringify({ rows, summary, ratings, ratingSummary }, null, 1));
 else {
   for (const r of rows) console.log(`${r.week}  ${r.stance.padEnd(8)} close ${r.close.toFixed(3).padStart(9)}  next week ${r.nextWeekPct == null ? '   n/a' : (r.nextWeekPct > 0 ? '+' : '') + r.nextWeekPct.toFixed(2) + '%'}  ${r.grade}`);
   console.log(summary);
+  for (const r of ratings) console.log(`${r.stock.padEnd(7)} ${r.rating.padEnd(5)} ${r.callDate} ${String(r.callPrice).padStart(8)} -> ${String(r.markClose).padStart(8)}  ${r.changePct.toFixed(2).padStart(7)}%  ${r.grade}${r.targetReached ? ', target reached' : ''}`);
+  console.log(ratingSummary);
 }
