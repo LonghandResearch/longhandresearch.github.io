@@ -1047,3 +1047,38 @@ Adults. St. Louis Fed Real-Time Population Survey, from the series already froze
 Picture. `drawTally` in `crayon-map.js` draws two ten by ten grids. Shares are rounded to whole dots: 17 and 25 firms, 45 and 61 adults. Checked at desktop and phone width and in dark mode, with no clipped labels.
 
 Not done. We did not search for an official Indonesian survey of AI use by firms, so the page makes no claim about Indonesia here.
+
+## 27. Stance: from neutral to a base-rate lean (9 December 2026)
+
+The draft called both markets neutral because none of eight models beat its simple rule. That misread
+our own test. For direction the simple rule is a market's record of up years, and that record is not
+50:50. Calling the year neutral put a coin flip in place of the rule we could not beat.
+
+`scripts/outlook-2027-stance.mjs` now tests the record against a coin flip, one calendar year at a time,
+using only earlier years (expanding window, 10 years before the first scored year). Score: Brier.
+Test: Diebold and Mariano with the Harvey, Leybourne and Newbold correction, t with n − 1 df. Full-sample
+shares carry a Wilson 90% interval and an exact one-sided binomial test. Output:
+`outlook-2027/data/models/stance.json`.
+
+| Market | Up years | OOS years | Brier skill vs 0.5 | HLN t | p |
+| --- | --- | --- | --- | --- | --- |
+| S&P 500 (Dec avg to Dec avg) | 101 of 154, 1872 to 2025 | 1882 to 2025, 144 | 8.3% | 2.45 | 0.015 |
+| Nasdaq (Dec close) | 40 of 54, 1972 to 2025 | 1982 to 2025, 44 | 21.8% | 1.83 | 0.074 |
+| IHSG (year end) | 26 of 38, 1988 to 2025 | 1998 to 2025, 28 | 8.3% | 0.63 | 0.535 |
+
+Rule (same as every model here): the record earns a say only if it beat the coin flip out of sample.
+Confidence is moderate only if p < 0.05, else low. A market of two indices takes the lower confidence.
+Result: Wall Street leans higher, low confidence (S&P moderate, Nasdaq low). Jakarta leans higher, low.
+
+Checked independently with scipy and statsmodels in the outlook venv: skill, t, p, Wilson bounds and binomial p match
+to four decimals. Not done: the range board still has no drift (it starts at today's level and measures
+spread only), so its median does not carry the 65.6% to 74.1% odds. The page says so in section 01.
+
+## 28. Copy pass and one model file (9 December 2026)
+
+Read the whole page and rewrote stock patterns: "So" openers, "X, not Y" reveals, quotable one-liners
+("The spending is real", "A surplus forecast is not a price forecast"), and lines repeated across
+sections. Numbers unchanged, checked by the trace script (353 claims, 0 untraced). The thirteen model
+files are bundled by `scripts/outlook-2027-bundle-models.mjs` into
+`outlook-2027/data/outlook-2027-models.json`, which the page loads. `tests/outlook-2027-models.test.mjs`
+checks the bundle against every model file.

@@ -5,7 +5,7 @@
   const C = window.OutlookCharts;
   const { el, text, num, pct, signed, linear, logScale, ticks, extent, path, bar, tooltip, row, mount, svgIn, table, xAxis, yAxis } = C;
   const BUNDLE = 'outlook-2027/data/outlook-2027-models.json'; /* one file holding every model, built by scripts/outlook-2027-bundle-models.mjs */
-  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history', 'growth-market', 'indonesia-policy', 'commodities', 'commodity-forecast', 'scenarios'];
+  const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history', 'growth-market', 'indonesia-policy', 'commodities', 'commodity-forecast', 'scenarios', 'stance'];
   const css = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
   const q = (sel) => document.querySelector(sel);
   const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -713,15 +713,17 @@
 
   // The evidence board: one card per model, stamped with whether it beat a simple rule out of sample.
   // The cards stand in for a table so the opening reads as a verdict, not a ledger.
-  function drawReads(container, model) {
+  function drawReads(container, model, st) {
     const r = model.reads;
+    const mk = st.markets, sk = (k) => mk[k].outOfSample;
     const sgn = (v) => signed(v * 100, 1, '%');
     const cards = [
+      { name: 'Up years against a coin flip', say: true, read: `Since ${mk.sp500.history.years[0]} the S&P 500 rose in ${mk.sp500.history.upYears} of ${mk.sp500.history.n} years, the Nasdaq in ${mk.nasdaq.history.upYears} of ${mk.nasdaq.history.n} since ${mk.nasdaq.history.years[0]} and the IHSG in ${mk.ihsg.history.upYears} of ${mk.ihsg.history.n} since ${mk.ihsg.history.years[0]}.`, test: `Scored a year at a time against a coin flip, it cut the Brier score by ${pct(sk('sp500').brierSkillVsNeutral, 1)} for the S&P 500, t ${num(sk('sp500').hlnT, 2)}, ${pct(sk('nasdaq').brierSkillVsNeutral, 1)} for the Nasdaq, t ${num(sk('nasdaq').hlnT, 2)}, and ${pct(sk('ihsg').brierSkillVsNeutral, 1)} for the IHSG, t ${num(sk('ihsg').hlnT, 2)}.`, lean: 'Higher for both markets' },
       { name: 'Valuation, CAPE', read: `A CAPE of ${num(r.cape.cape, 1)} points to poor real returns over the next decade.`, test: `A year out it lost to the historical mean, out of sample R² ${sgn(r.cape.oosR2_1y)}.`, lean: 'None for 2027' },
       { name: 'S&P 500 history', read: `A ${pct(r.bootstrap.probLoss, 1)} chance the index is lower in a year, ${pct(r.bootstrap.probLossCape, 1)} using only months with a similar CAPE.`, test: `The valuation version scored ${sgn(r.bootstrap.crpsSkillCape)} against all of history.`, lean: 'None' },
       { name: 'Yield curve', near: true, read: `A ${pct(r.probit.probability, 1)} chance of a US recession in ${monthName(r.probit.targetMonth)}, below the ${pct(r.probit.baseRate, 1)} base rate. The New York Fed gave ${pct(r.probit.nyfed, 1)}.`, test: `It beat the base rate by ${pct(r.probit.brierSkill, 1)}, too little to tell from chance, t ${num(r.probit.dmT, 2)}.`, lean: 'Against a recession, weakly, with no weight' },
       { name: 'EIA oil forecast', read: `Brent averages $${num(r.oil.eia2027, 1)} in 2027, against $${num(r.oil.noChange, 2)} with no change.`, test: `Its squared error a year out was ${pct(1 - r.oil.msleRatio12, 1)} smaller, too little to tell from chance.`, lean: 'None on the price' },
-      { name: 'IHSG year after year', read: 'A bad year has not told you about the next one.', test: `Rank correlation ${num(r.ihsgSerial.rho, 2)} over ${r.ihsgSerial.n} pairs of years.`, lean: 'None' },
+      { name: 'IHSG year after year', read: 'One year has not predicted the next.', test: `Rank correlation ${num(r.ihsgSerial.rho, 2)} over ${r.ihsgSerial.n} pairs of years.`, lean: 'None' },
       { name: 'Growth and the IHSG', read: 'Faster growth has not meant a better year for the index.', test: `Even with the year's growth known in advance, rank correlation ${num(r.growth.rho, 2)}.`, lean: 'None' },
       { name: 'Sector momentum', near: true, read: 'Buy the six months’ best sectors and sell the worst.', test: `Its t statistic is ${num(r.momentum.longShortT, 2)}, short of 1.96.`, lean: 'None' },
       { name: 'Wall Street to Jakarta', read: 'Jakarta and the rupiah follow Wall Street within the month.', test: `Within the month, t ${num(r.link.sameMonthT, 2)}. Over twelve months, R² ${sgn(r.link.twelveMonthR2)} against no change.`, lean: 'None for the year' },
@@ -738,9 +740,10 @@
       add(li, 'p', 'lean', `Lean: ${c.lean}`);
     });
     const sum = add(ol, 'li', 'sum');
-    add(sum, 'span', 'stamp', 'All of them');
-    add(sum, 'h4', '', 'Neutral, low confidence');
-    add(sum, 'p', 'read', 'None of the eight earned a say on which way 2027 goes. Two came close, and neither sets a direction for either market.');
+    add(sum, 'span', 'stamp', 'The read');
+    const word = (s) => (s.lean === 'none' ? 'Neutral' : 'Lean ' + s.lean) + ', ' + s.confidence + ' confidence';
+    add(sum, 'h4', '', st.stance.wallStreet.lean === st.stance.jakarta.lean && st.stance.wallStreet.confidence === st.stance.jakarta.confidence ? word(st.stance.wallStreet) : 'Wall Street ' + word(st.stance.wallStreet).toLowerCase() + '. Jakarta ' + word(st.stance.jakarta).toLowerCase());
+    add(sum, 'p', 'read', 'Only the record of up years beat its simple rule. It points higher in both markets, clearly for the S&P 500 and short of proof for the Nasdaq and the IHSG.');
     container.replaceChildren(ol);
   }
 
@@ -823,10 +826,10 @@
     });
   }
 
-  function drawCalls(container, model) {
+  function drawCalls(container, model, st) {
     const p = (v) => pct(v, Math.round(v * 1000) % 100 === 0 ? 0 : 1);
     const lv = (c, v) => (c.unit === 'dollars' ? `$${num(v, 1)}` : num(v, 0));
-    ledger(container, ['Call', 'Probability', 'Resolves'], model.calls.map((c) => {
+    ledger(container, ['Call', 'Probability', 'Resolves'], st.calls.concat(model.calls).map((c) => {
       const call = c.range ? `${c.call.replace(/ (ends|lands) inside its range/, ' $1 between')} ${lv(c, c.range[0])} and ${lv(c, c.range[1])}` : c.call.replace(/(\d{4})-(\d{2})/, (m) => monthName(m)).replace(/at or below (\d+)/, (m, n) => `at or below ${num(Number(n), 0)}`);
       return { cells: [call, p(c.probability), c.resolves.replace(/(\d{4})-(\d{2})/, (m) => monthName(m))] };
     }), 'o-calls-t');
@@ -1380,11 +1383,11 @@
         () => drawBalances(at('balances'), m.commodities),
         () => drawMethodTest(at('methodTest'), m['commodity-forecast']),
         () => drawRanges(at('ranges'), m['commodity-forecast']),
-        () => drawReads(at('reads'), m.scenarios),
+        () => drawReads(at('reads'), m.scenarios, m.stance),
         () => drawBadReach(at('badReach'), m.scenarios),
         () => drawBadCase(at('badCase'), m.scenarios),
         () => drawReplay(at('replay'), m.scenarios),
-        () => drawCalls(at('calls'), m.scenarios),
+        () => drawCalls(at('calls'), m.scenarios, m.stance),
       ];
       steps.forEach((s) => { try { s(); } catch (e) { console.error(e); } });
     }).catch(fail);

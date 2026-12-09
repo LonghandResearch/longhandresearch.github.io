@@ -1,4 +1,4 @@
-// Bundle the twelve Outlook 2027 model files into one download.
+// Bundle the thirteen Outlook 2027 model files into one download.
 //
 // The model scripts keep writing their own files under outlook-2027/data/models/, because later
 // models record the SHA-256 of earlier ones. This script copies each file unchanged into
@@ -24,6 +24,7 @@ const MODELS = [
   ['indonesia-policy', 'Budget, BI and the rupiah: budget assumptions against the record, BI-Rate decisions, the rupiah and inflation'],
   ['oil-forecast-test', 'Oil forecast test: EIA vintages against no change'],
   ['commodities', 'Commodities: six World Bank price series, the INSG and ICSG balances and the World Gold Council figures'],
+  ['stance', 'Stance: the base rate of up years for each market against a coin flip, scored out of sample'],
   ['commodity-forecast', 'Commodity forecasts: four methods against no change since 1985, the band check and the ranges for 2027 and 2028'],
 ];
 

@@ -543,6 +543,28 @@ claim(fix(cfn('coalAustralia').p90, 1), 'coal 2027 high');
   if (bt.tally.length !== 2) throw new Error('picture panels'); claim('100', 'Out of every 100, the grid size');
 }
 
+// Stance (stance.json, built by outlook-2027-stance.mjs)
+{
+  const st = M('stance'), sp = st.markets.sp500, nq = st.markets.nasdaq, ih = st.markets.ihsg;
+  for (const [m, name] of [[sp, 'S&P 500'], [nq, 'Nasdaq'], [ih, 'IHSG']]) {
+    claim(String(m.history.upYears), name + ' up years'); claim(String(m.history.n), name + ' years');
+    claim(pct(m.outOfSample.brierSkillVsNeutral, 1), name + ' Brier skill against a coin flip');
+    claim(fix(m.outOfSample.hlnT, 2), name + ' test statistic');
+    claim(pct(m.forecast2027.probabilityHigher, 1), name + ' chance of a higher 2027');
+    claim(pct(m.history.wilson90[0], 1), name + ' 90% interval low'); claim(pct(m.history.wilson90[1], 1), name + ' 90% interval high');
+    if (!(m.outOfSample.brierSkillVsNeutral > 0)) throw new Error(name + ': the record no longer beats a coin flip');
+  }
+  if (sp.history.years[0] !== 1872 || nq.history.years[0] !== 1972 || ih.history.years[0] !== 1988 || sp.outOfSample.years[0] !== 1882) throw new Error('stance start years');
+  claim(String(nq.outOfSample.n), 'Nasdaq scored years'); claim(String(ih.outOfSample.n), 'IHSG scored years');
+  claim(pct(sp.outOfSample.since1951.brierSkillVsNeutral, 1), 'S&P 500 skill since 1951');
+  if (!(sp.outOfSample.pValue < 0.05 && nq.outOfSample.pValue >= 0.05 && ih.outOfSample.pValue >= 0.05)) throw new Error('which tests clear the bar');
+  claim('1.96', 'the 5% two-sided bar');
+  if (st.stance.wallStreet.lean !== 'higher' || st.stance.wallStreet.confidence !== 'low' || st.stance.jakarta.lean !== 'higher' || st.stance.jakarta.confidence !== 'low') throw new Error('stance words');
+  const ytd = M('idx-history').ihsgYears.ytd2026;
+  if (!(ytd.returnPct < 0)) throw new Error('IHSG 2026 "lost"'); claim(fix(-ytd.returnPct, 2) + '%', 'IHSG 2026 to November, as a loss'); if (ytd.rankFromWorst !== 4) throw new Error('"fourth worst"');
+  claim('50%', 'a coin flip as a probability'); claim('90%', 'Wilson interval level');
+}
+
 // ---------- page text ----------
 const html = readFileSync('outlook-2027.html', 'utf8');
 const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'))
