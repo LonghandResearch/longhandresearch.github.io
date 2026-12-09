@@ -1111,3 +1111,14 @@ Nasdaq −12.8%, IHSG −16.5% at the 1 in 10), the IHSG 10% fall call (31.9% to
 paths, and the history tally. With the board centred higher, history beats its bad tail more often:
 the Nasdaq fell past the 1 in 20 in 7 of 54 years and the IHSG in 4 of 38, more than twice the implied
 rate, and the 1 in 10 broke in 8 and 5 years. The page says so in section 09.
+
+## 30. Cover (9 December 2026)
+
+The owner approved a crayon block cover on 9 December after five rejected drafts. It is drawn in code
+with no image model: `scripts/covers/outlook-2027/outlook-2027-crayon.js` with `engine.js`, and the title
+layout in `cover.html`. The range bars in the art are read from `garch-ranges.json` and
+`oil-forecast-test.json` at render time, not typed. Files: `assets/img/research/covers/outlook-2027-art*.webp`
+(no lettering, for the library card) and `outlook-2027-cover*.webp` (full cover with title and deck), with
+the record in `outlook-2027-art.json`. Not yet wired into `research-art.js`, which keys covers by catalogue
+id. That waits for the catalogue entry at publication. If the board numbers change after the refreeze, the
+art should be rendered again.

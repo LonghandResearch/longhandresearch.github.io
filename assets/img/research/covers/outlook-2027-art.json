@@ -1,0 +1,29 @@
+{
+  "title": "Outlook 2027: a dark crayon block packed with New York, our range board and Indonesia",
+  "created": "2026-12-09",
+  "reportId": null,
+  "method": "Drawn entirely in code by Claude, no generative image model and no photograph. scripts/covers/outlook-2027/outlook-2027-crayon.js records the scene as shapes, then colours it in with the dry-media engine in engine.js (toned paper with a tooth map, wax strokes that catch the peaks): every shape is filled with two layers of directional crayon strokes, light shapes are left as paper and the dark ground is coloured in around them. Run from that folder with @napi-rs/canvas installed (npm i @napi-rs/canvas), GARCH pointing at outlook-2027/data/models/garch-ranges.json and OIL at outlook-2027/data/models/oil-forecast-test.json, then pass an output name. It renders 2048 by 3072. scripts/covers/outlook-2027/cover.html sets the title, deck and footer over the art and was screenshotted with headless Edge at device scale 2. Both were downscaled to 1024 by 1536 and encoded as WebP with 640 and 320 pixel variants.",
+  "width": 1024,
+  "height": 1536,
+  "renderSha256": "9d8c3801780fe1a7ba81d79afeafbde07b5a0c4bea737808fed4bf518bc1a3ba",
+  "sceneScriptSha256": "df343e3360778ac4a7635527c0267f5efc7f8ee84d7372a14284dd9d678b62a2",
+  "engineSha256": "ff91a2fbdfebced5e391c7d11ff12ca11dcaf31fcc8b831ea4a13ee974ffd6c1",
+  "layoutSha256": "aa1c42ceeb1757b68c1dbbfad8b9ab15164d3b188e31e516509ec6f99fd34b86",
+  "garchRangesSha256": "ff2b6daa6d3ed1cccd36495af49e988b66853a91186497ab226682b03aacc806",
+  "oilForecastSha256": "a810fe12b39dc9b74a8592e6d0983737c705922e4b8e4a544d8dd00e475c68b2",
+  "conceptual": true,
+  "caption": "A dark crayon block on paper. In the top tier a columned exchange stands before a Manhattan skyline, beside oil drums, gold bars, an offshore rig and a data centre whose red crane rises out of the block. In the middle an open-pit mine with a haul truck, a range board of seven bars and a tanker on a sea lane with containers on the quay. Below, a nickel smelter, oil palms and a harvester, a river with a coal barge drifting out of the block, twin exchange towers above a street of motorbikes, a chip, a wafer, a padlock and a road of date flags leaving on the right. Conceptual editorial artwork.",
+  "files": [
+    "outlook-2027-art.webp",
+    "outlook-2027-art-640.webp",
+    "outlook-2027-art-320.webp",
+    "outlook-2027-cover.webp",
+    "outlook-2027-cover-640.webp",
+    "outlook-2027-cover-320.webp"
+  ],
+  "typography": "outlook-2027-art carries no lettering, for the library card where the website sets the catalogue title. outlook-2027-cover is the full designed cover with the title OUTLOOK 2027 in Archivo at its narrowest weight 900, a deck of six topics and the footer in Source Serif 4.",
+  "concept": "Each tier is a part of the outlook: Wall Street and the AI build at the top, the ranges in the middle, Indonesia's commodities, Jakarta and the calendar of tests at the bottom. The seven bars are the 10th to 90th percentile ranges and medians of the S&P 500, Nasdaq Composite, Nasdaq 100, Dow, IHSG, rupiah and Brent, read from the frozen model files at render time, so they match Exhibit 1 of the page.",
+  "ownerRevision": "On 9 December the owner asked for a cover in the pattern of The Economist's World Ahead covers, observed, imitated and modified into Longhand's own. A ligne-claire roundel was rejected as too AI-like, a sparse crayon cluster as too spread out, a stick-figure globe as confetti, a recoloured chalk block and a flat pixel-filled block as not solid and not crayon. The owner approved this stroke-coloured version on 9 December ('pake ini dulu aja'). No ElevenLabs or other image model was used, at the owner's request.",
+  "review": "Checked at full size and in a crop at full resolution. No logos, no lettering inside the art, no real person. The masthead is Longhand's own small red square, not The Economist's red box. The range bars were drawn from the model files, not typed.",
+  "prompt": "No prompt. The scene is defined by the scripts listed in method."
+}
