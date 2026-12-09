@@ -51,7 +51,9 @@
     mount(container, (w) => {
       const sm = narrow(w);
       const labelW = sm ? 0 : Math.min(230, w * 0.24);
-      const valW = sm ? 0 : Math.min(190, w * 0.2);
+      // Three value columns, each wide enough for a five digit level with its comma
+      const valW = sm ? 0 : Math.min(210, Math.max(180, w * 0.2));
+      const colX = (j) => w - valW + (j + 0.5) * (valW / 3);
       const rowH = sm ? 74 : 54, top = 30, h = top + rows.length * rowH + 12;
       const svg = svgIn(container, w, h, 'Twelve month ranges for US indices, the IHSG, the rupiah and Brent');
       const all = rows.flatMap((r) => [r.lo, r.hi]);
@@ -67,7 +69,7 @@
         text(g, x(v), top - 12, v === 0 ? '0' : signed(v * 100, 0, '%'), { 'text-anchor': 'middle', class: v === 0 ? 'strong' : '' });
       });
       if (!sm) {
-        ['10th', 'Median', '90th'].forEach((t, i) => text(g, w - valW + 8 + i * (valW / 3) + valW / 6, top - 12, t, { 'text-anchor': 'middle' }));
+        ['10th', 'Median', '90th'].forEach((t, i) => text(g, colX(i), top - 12, t, { 'text-anchor': 'middle' }));
       }
       rows.forEach((r, i) => {
         const y0 = top + i * rowH;
@@ -91,7 +93,7 @@
           text(gr, x(r.hi) + 4, by + 11, signed(r.hi * 100, 0, '%'), { class: 'rng-val' });
         } else {
           const p = r.prefix || '';
-          r.levels.forEach((v, j) => text(gr, w - valW + 8 + j * (valW / 3) + valW / 6, y0 + rowH / 2 + 5, p + num(v, r.digits), { 'text-anchor': 'middle', class: 'rng-val' + (j === 1 ? ' med' : '') }));
+          r.levels.forEach((v, j) => text(gr, colX(j), y0 + rowH / 2 + 5, p + num(v, r.digits), { 'text-anchor': 'middle', class: 'rng-val' + (j === 1 ? ' med' : '') }));
         }
         const hit = el('rect', { x: 0, y: y0, width: w, height: rowH, class: 'hit' }, gr);
         const html = `<b>${r.label}</b>${row('10th percentile', (r.prefix || '') + num(r.levels[0], r.digits) + ` (${signed(r.lo * 100, 1, '%')})`)}${row('Median', (r.prefix || '') + num(r.levels[1], r.digits) + ` (${signed(r.med * 100, 1, '%')})`)}${row('90th percentile', (r.prefix || '') + num(r.levels[2], r.digits) + ` (${signed(r.hi * 100, 1, '%')})`)}<div class="row"><span>${r.method}</span><span></span></div>`;

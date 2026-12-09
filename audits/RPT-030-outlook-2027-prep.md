@@ -1122,3 +1122,20 @@ layout in `cover.html`. The range bars in the art are read from `garch-ranges.js
 the record in `outlook-2027-art.json`. Not yet wired into `research-art.js`, which keys covers by catalogue
 id. That waits for the catalogue entry at publication. If the board numbers change after the refreeze, the
 art should be rendered again.
+
+## 31. Print edition (9 December 2026)
+
+The owner asked for a tidy print file with the cover first. `scripts/outlook-2027-print.mjs` builds
+`outlook-2027/longhand-outlook-2027.pdf` from the page itself, so it carries the same frozen figures. It
+opens the page in headless Edge in print media at the A4 text width, prints once, finds the page each section
+starts on, numbers the contents page, prints again and checks nothing moved, then PyMuPDF adds the cover as an
+unnumbered first page with bookmarks and document details. Layout: A4, the opener and range board on page one,
+a contents page, each section on a new page, prose in two columns, exhibits full width, a running footer with
+the draft notice and page number. The interactive number tables and the "still to come" boxes are left out of
+print. Rerun the script after any change to the page or the refreeze.
+
+The first build showed the board's three value columns too narrow at 665 px, so the 90th percentile
+values ran off the right edge. That also happened on screen at tablet widths. The columns now take at least
+180 px and are spaced evenly. Checked: every page rendered and looked over as a contact sheet, pages 1 to 3
+and the scorecard at full size, the board values in the file match the page, and the desktop board after the
+change. Not checked: printing on paper.
