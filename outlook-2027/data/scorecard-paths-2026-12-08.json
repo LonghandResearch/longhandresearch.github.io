@@ -2265,7 +2265,60 @@
    "page": 1,
    "upsidePct": 22.4,
    "thesis": "The aluminium smelter ramp (pages 1 and 5)",
-   "horizon": "None stated. The report gives a fair value of IDR 3,354 (pages 1, 4, 5)."
+   "horizon": "None stated. The report gives a fair value of IDR 3,354 (pages 1, 4, 5).",
+   "q3Accounts": {
+    "source": "ADRO interim consolidated financial statements to 30 September 2026, unaudited, IDX submission of 30 October 2026, inline XBRL (inlineXBRL.zip) read inside an idx.co.id page on 9 December 2026. US$ thousand.",
+    "url": "https://www.idx.co.id/id/perusahaan-tercatat/laporan-keuangan-dan-tahunan",
+    "aluminiumSales9M": [
+     522411,
+     0
+    ],
+    "revenue9M": [
+     1901504,
+     1348178
+    ],
+    "miningProductSales9M": [
+     725074,
+     670918
+    ],
+    "miningServices9M": [
+     623046,
+     645929
+    ],
+    "profit9M": [
+     606651,
+     332515
+    ],
+    "ppePayments9M": [
+     131091,
+     562614
+    ],
+    "periods": [
+     "9M 2026",
+     "9M 2025"
+    ],
+    "tonnes": "Not in the XBRL. The full statement file was not opened, so no use rate is stated."
+   },
+   "model": {
+    "source": "reports/ADRO_Initiation_Report.pdf page 4, assumptions table, and page 1",
+    "smelterCapacityT": 500000,
+    "utilisation2026": 0.25,
+    "utilisation2027": 0.7,
+    "aluminiumPrice2026": 2600,
+    "aluminiumPrice2027": 2600,
+    "smelterRevenue2027PrintedMn": 910,
+    "capexGuidance2026": [
+     400,
+     420
+    ],
+    "note": "Smelter revenue is capacity times use times price: 500,000 x 70% x 2,600 gives the printed US$910mn for 2027, so the same rule gives US$325mn for 2026."
+   },
+   "dividend": {
+    "source": "IDX GetCompanyProfilesDetail ADRO, Dividen",
+    "finalFY2025Ex": "2026-04-28",
+    "interimFY2026Cum": "2026-12-08",
+    "interimFY2026Ex": "2026-12-09"
+   }
   },
   "dovishOrHawkish": {
    "file": "reports/Dovish_or_Hawkish.pdf",

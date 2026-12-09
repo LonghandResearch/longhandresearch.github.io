@@ -289,6 +289,25 @@ const ihx = sp.ihsg.closes;
 claim(fix(Math.abs((ihx['2026-12-08'] / ihx['2026-09-03'] - 1) * 100), 2) + '%', 'IHSG 3 September to 8 December');
 claim(fix(Math.abs(pctDay('ADRO', '2026-10-16')), 2) + '%', 'ADRO on 16 October');
 claim(fix(Math.abs((ihx['2026-10-16'] / ihx['2026-10-15'] - 1) * 100), 2) + '%', 'IHSG on 16 October');
+// ADRO third quarter accounts (IDX inline XBRL, US$ thousand) against the report's smelter assumptions
+{ const q = rep.ADRO.q3Accounts, m = rep.ADRO.model;
+  if (q.aluminiumSales9M[1] !== 0) throw new Error('ADRO had aluminium sales a year earlier');
+  const smelt = (u, p) => m.smelterCapacityT * u * p / 1e6;
+  if (smelt(m.utilisation2027, m.aluminiumPrice2027) !== m.smelterRevenue2027PrintedMn) throw new Error('ADRO smelter rule no longer gives the printed 2027 revenue');
+  const s26 = smelt(m.utilisation2026, m.aluminiumPrice2026);
+  if (!(q.aluminiumSales9M[0] / 1e3 > s26)) throw new Error('ADRO nine month aluminium sales no longer above the full year assumption');
+  claim('$' + fix(q.aluminiumSales9M[0] / 1e3, 1) + ' million', 'ADRO aluminium sales, nine months to September');
+  claim(fix(m.smelterCapacityT, 0) + ' tonne', 'KAI smelter capacity'); claim(fix(m.utilisation2026 * 100, 0) + '%', 'ADRO 2026 smelter use assumed');
+  claim('$' + fix(m.aluminiumPrice2026, 0), 'ADRO 2026 aluminium price assumed'); claim('$' + fix(s26, 0) + ' million', 'ADRO 2026 smelter revenue implied by the model');
+  claim('$' + fix(q.ppePayments9M[0] / 1e3, 1) + ' million', 'ADRO fixed asset payments, nine months');
+  const share = q.ppePayments9M[0] / 1e3 / ((m.capexGuidance2026[0] + m.capexGuidance2026[1]) / 2);
+  if (Math.abs(share - 1 / 3) > 0.04) throw new Error('"about a third" of capex guidance no longer holds');
+  claim('$' + m.capexGuidance2026[0] + ' million to $' + m.capexGuidance2026[1] + ' million', 'ADRO 2026 capex guidance'); }
+// Dividends in the rating windows (ratings file, dividendsChecked)
+{ const dc = rf.dividendsChecked; if (!/ex on 9 December 2026/.test(dc) || !/ADS on 10 December 2026/.test(dc)) throw new Error('dividend record changed');
+  if (rep.ADRO.dividend.interimFY2026Ex !== '2026-12-09') throw new Error('ADRO interim ex date changed');
+  claim('0.2%', 'Micron and NVIDIA dividends as a share of the call price'); claim('10 December', 'TSMC ADS ex-dividend date');
+  for (const [k, d] of [['MU', 0.15], ['NVDA', 0.25]]) if (!(d / by[k].callPrice < 0.002)) throw new Error(`${k} dividend no longer under 0.2%`); }
 claim(fix(Math.abs(pctDay('TSM', '2026-11-05')), 2) + '%', 'TSM on 5 November'); claim(fix(Math.abs(pctDay('TSM', '2026-11-20')), 2) + '%', 'TSM on 20 November');
 // Dovish or Hawkish (24 September): the Fed range and the long end since (series-2026-12-07.json, month end values)
 const ser = read('outlook-2027/data/series-2026-12-07.json').series;

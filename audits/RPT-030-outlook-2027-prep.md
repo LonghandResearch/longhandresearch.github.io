@@ -1328,3 +1328,59 @@ gaps. The print script now inserts soft hyphens from pyphen 0.19.0 (en_US patter
 lowercase words of eight letters or more), installed in the venv and the user Python. After: 42 pages, blank
 feet 6.5 pages, no inner band over 11 mm except next to the opening board and one wide chart. The remaining
 gaps sit before charts that cannot split (maps, scatter plots).
+
+## 36. Dividends in the rating windows and ADRO's third quarter accounts (9 December 2026)
+
+No file was downloaded to disk by hand. SEC filings came through curl with a generic User-Agent. ADRO's
+accounts were read inside an idx.co.id page: the submission's `inlineXBRL.zip` was fetched and unzipped in
+the page (DecompressionStream) and its statements read as text. Opening the statement file itself in the
+browser starts a download, so it was not opened.
+
+Dividends, from the companies' own filings:
+
+| Stock | Finding | Source |
+| --- | --- | --- |
+| Micron | US$0.15 declared 30 September, record date 14 October, paid 29 October. In the window, 0.014% of US$1,050 | 8-K 0000723125-26-000018, ex 99.1 |
+| NVIDIA | US$0.25, record date 2 December, paid 23 December. In the window, 0.12% of US$210.96. The earlier US$0.25 had a record date of 10 September, before the call | 8-K 0001045810-26-000088 and 0001045810-26-000073, ex 99.1 |
+| TSMC ADS | Q2 2026 dividend NT$7.0, ADS ex and record date 10 December 2026. Q3 2026 dividend NT$9.0, ADS ex 11 March 2027. None in the window to 8 December | 6-K 0001046179-26-000536 (board, 11 Aug) and 0001046179-26-000797 (board, 10 Nov) |
+| ADRO | FY2025 final dividend, ex 28 April 2026, before the call. FY2026 interim cash dividend, cum 8 December, ex 9 December, paid 17 December. The 8 December close still carries it. None in the window | IDX GetCompanyProfilesDetail ADRO, Dividen table. The interim total is listed as 350,000,000 with no currency, so no per share figure is stated |
+
+Nothing changes a grade. The Table 2 note now says Micron and NVIDIA paid under 0.2% of the call price and
+that the ADRO and TSMC dividends go ex after our close. Recorded in `dividendsChecked` in the ratings file
+and `reports.ADRO.dividend` in the paths file.
+
+ADRO third quarter accounts. Interim consolidated statements to 30 September 2026, unaudited, US$ thousand,
+submitted to IDX on 30 October 2026 (board statement 29 October). Inline XBRL notes 1617000 (revenue by
+type), 1321000 (profit or loss) and 1510000 (cash flows):
+
+| Line | 9M 2026 | 9M 2025 |
+| --- | --- | --- |
+| Aluminium sales | 522,411 | none |
+| Mining product sales | 725,074 | 670,918 |
+| Mining services | 623,046 | 645,929 |
+| Revenue | 1,901,504 | 1,348,178 |
+| Profit for the period | 606,651 | 332,515 |
+| Payments for fixed assets | 131,091 | 562,614 |
+
+Against the report (ADRO_Initiation_Report.pdf page 4 assumptions and page 5 triggers): use of the 500,000
+tpa smelter 25% in 2026 and 70% in 2027, aluminium US$2,600 a tonne both years, 2026 capex guidance
+US$400 million to US$420 million. The report prints US$910 million of smelter revenue for 2027, which is
+500,000 x 70% x 2,600, so the same rule gives US$325 million for 2026. Nine months of aluminium sales,
+US$522.4 million, are already above that full year figure. Fixed asset payments of US$131.1 million are 32%
+of the guidance midpoint. The XBRL gives no tonnes, so the downgrade trigger in tonnes (use materially below
+25% in 2026) cannot be tested and the page says so. The met-coal price trigger was not tested, because the
+XBRL does not split mining product sales into volume and price.
+
+Copy: the ADRO paragraph now says the accounts show the ramp running ahead of our case, that they are
+unaudited and give no tonnes, and that the call is wrong on the price, not on the smelter. Trace guards: the
+2027 rule reproduces the printed US$910 million, nine month aluminium sales above US$325 million, "about a
+third" of guidance within four points, no aluminium sales a year earlier, the dividend dates, and Micron and
+NVIDIA dividends under 0.2% of the call price.
+
+Checks: trace 514 claims, 0 untraced (19 board values drawn by page.js). Copy lint clean. Scorecard script
+unchanged (7 rated, 7 fell, 2 right). check-site passed, 181 of 181 tests. Print 42 pages, 12 flagged,
+blank feet 6.1 pages. Self audit only, not reviewed by a second agent.
+
+Still open: the December FOMC decision (announced 9 December at 2 pm Eastern, 10 December about 02.00 WIB,
+after this entry), the refreeze with the December STEO (needs the owner's approval to download the file),
+and the 4 December neutral call (graded after the 11 December weekly).
