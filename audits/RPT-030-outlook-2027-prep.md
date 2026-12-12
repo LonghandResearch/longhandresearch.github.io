@@ -1433,3 +1433,99 @@ tests. Exhibit 12 checked in the browser at desktop width, no console errors, no
 pages, 12 flagged, blank feet 6.1 pages. Self audit only.
 
 The Fed range is not refrozen yet. FRED DFEDTARL and DFEDTARU will be downloaded after the FOMC statement.
+
+## 38. Handoff Part 2: the Fed and 4 December calls graded, 11 December fact checks (12 December 2026)
+
+Run under `OUTLOOK-2027-HANDOFF.md`, Stage A Part 2. Downloads approved by the owner ("Ya, download").
+
+### The Fed
+
+- FRED `DFEDTARU` and `DFEDTARL` downloaded again on 12 December (105,162 bytes each). The upper limit moves
+  from 4.00 to 4.25 and the lower from 3.75 to 4.00 on 10 December 2026. The earlier move, 3.50 to 3.75 up to
+  3.75 to 4.00, is dated 17 September. The files read on 7 December are kept in `raw/fred/_read-2026-12-07/`.
+- Federal Reserve statement and implementation note of 9 December 2026 (`monetary20261209a.htm`, sha256
+  a645f4cb...aa8a, and `monetary20261209a1.htm`, sha256 750092f0...3e42): the Committee raised the target range
+  by 1/4 point to 4 to 4-1/4 percent, statement approved by a 12-0 vote. Interest on reserve balances 4.15%,
+  overnight reverse repo offering rate 4.0%, standing repo 4.25%, primary credit 4.25%, all effective 10 December.
+- Before the swap, the freeze script was rerun on the unchanged raw folder: series, daily and steo-vintages came
+  out byte for byte identical. After it, only `fred.DFEDTARU` and `fred.DFEDTARL` differ (December rows 4.25 and
+  4.00, last daily 12 December). The script records `readOn: 2026-12-12` on those two series.
+- Dovish or Hawkish called "the Fed hikes again in October or December, fed funds 4.00 to 4.25% by year end". It
+  is graded right. The record is in `scorecard-paths-2026-12-08.json` (`decision`), and the section 02 paragraph
+  now reads one right and one failed. The 3.75% to 4.00% range is kept only for 17 September to 9 December.
+- The page quotes no Summary of Economic Projections and lists no administered rates, so the December SEP
+  medians and the IORB, ON RRP and primary credit rates in the handoff are stored in the record and not printed.
+
+### Oil: $85.2 or $85.00
+
+The EIA's own 2027 Brent average is $85.00, printed in Table 2 of the December 2026 outlook (page 33 of
+https://www.eia.gov/outlooks/steo/archives/dec26.pdf, sha256 c7ae559c...e2d5) and on page 3 as "$85/b in 2027".
+The repo's $85.2 (85.1667) was the simple mean of the twelve monthly forecasts in `STEO_m.xlsx` (93, 92, 91, 90,
+89, 87, 85, 83, 81, 79, 77 and 75). That is not the EIA's figure, so the copy was wrong to call it the EIA's
+average. The EIA's quarters and years reproduce exactly when each month is weighted by its weekdays less US
+market holidays that fall on a weekday: 1Q27 91.95, 2Q27 88.66, 3Q27 83.03, 4Q27 76.94, 2027 85.00, and for
+history 1Q26 81.11 and 4Q26 105.15. That weighting is our reconstruction, not a rule the EIA states.
+
+Fix: `scripts/outlook-2027-freeze-steo-table2.py` copies the crude rows of Table 2 into
+`outlook-2027/data/eia-steo-2026-12-table2.json`. `outlook-2027-oil-forecast-test.py` takes the 2027 average from
+it, keeps the simple mean as `eia2027MonthlyMean`, and stops unless the releases match and each printed 2027
+quarter sits within $0.50 of its three months in the spreadsheet.
+
+| | Before | After |
+| --- | --- | --- |
+| Brent 2027, EIA | 85.17 (simple mean) | 85.00 (Table 2) |
+| Brent band, 10th to 90th, EIA past errors | 64.31 to 113.27 | 64.18 to 113.05 |
+| Brent median, bias adjusted | 87.03 | 86.86 |
+| WTI 2027, EIA | 79.00 | 78.85 |
+| WTI band | 63.42 to 103.79 | 63.30 to 103.59 |
+
+The backtest and the no change band (72.4 to 128.1) are unchanged. The ICP checks still hold. Copy: the four
+mentions of $85.2 (sections 01, 05 and 06) read $85.00, and the scenario card prints two decimals.
+
+Reruns: oil-forecast-test, indonesia-policy (`--write`, EIA value and input hashes), scenarios, commodities
+(`--write`, series hash), stance (series hash), bundle. commodity-forecast was rerun too and its committed file did
+not match its own script, even on the committed series file: 12 values of the "Real price reverts" method's
+current forecasts (copper, gold, European gas, palm oil, nickel and Australian coal, both horizons) differ, the
+largest nickel after the next year, 18,101.0 to 18,005.8 (0.53% lower). No chosen method changes. The file is
+regenerated so that a rerun gives the same answer, as section 11 says.
+
+### Dividends and ADRO
+
+- Ex-dates against each rating window (call date to the 8 December mark): ADRO from 3 September, FY2025 final ex
+  28 April (before) and FY2026 interim ex 9 December (after). Micron from 22 September, US$0.15 ex 14 October
+  inside, 30 March and 6 July before. NVIDIA from 23 October, US$0.25 with record date 2 December inside, 11 March,
+  4 June and 10 September before. TSMC ADS from 30 October, 17 March, 11 June and 16 September before, 10 December
+  after. Nothing changes the grades, which use price change only. The Table 2 note now says TSMC's dividend went ex
+  on 10 December.
+- ADRO is marked "supported, with the ramp-up not yet complete". Not added: the nine month revenue, profit and
+  segment figures (the page already carries aluminium sales from the XBRL), the analyst estimate of about 146,000
+  tonnes (one analyst via one outlet, and the copy says the accounts give no tonnes), and the press and broker
+  risks on ADMR and coal volumes, which were not checked against primary sources in this pass. No EBITDA is stated.
+
+### The week to 11 December and the 4 December call
+
+- Source: the owner's `ws_261211.pdf` (IDX Weekly Statistics, December 7-11, 2026, sha256 2632b422...d40f), read from
+  rendered pages. Closes 5,357.995, 5,352.618, 5,262.599, 5,312.355 and 5,194.490 (page 1 chart labels at 300 dpi),
+  week 4.00% lower with a low of 5,189.997 and a high of 5,420.570 (page 1 table), net foreign selling Rp3,346.1bn
+  against Rp1,407.26bn (page 2), SMC Composite 3.23% and LQ45 3.86% lower (page 7). JISDOR from BI, read 12
+  December: 18,404, 18,380, 18,391, 18,387 and 18,423. The record of 18,431 on 3 December stands.
+- The handoff marked the 10 December close as derived and foreign flow as not found. Both are printed in the IDX
+  weekly file, so the file values are used.
+- Rule (Table 1): a neutral call has no direction and is judged by its own triggers. The 4 December edition kept
+  the positive trigger and moved the negative one to "a close below 5,338.457, giving back this week, with a new
+  JISDOR record". The IHSG closed below 5,338.457 on 9, 10 and 11 December, but JISDOR peaked at 18,423, below the
+  record. Foreign investors sold. Grade: neither trigger fired. Next week 4.00% lower. The prose says plainly that
+  the call missed the fall. Of the other signposts in Exhibit 21, only the foreign flow line for turning negative was
+  met. The path that fits the week is The selling returns, all but its rupiah sign.
+- `outlook-2027/data/ihsg-week-2026-12-11.json` holds the week, and the scorecard script reads its close for the
+  last edition only after checking that it starts from that edition's close. Four of nine directional calls and the
+  13.32% fall from 25 September to 4 December are unchanged.
+
+### Labels and checks
+
+Data freeze dates read 7 to 12 December 2026 in the page meta, section 11, the page footer and the print footer.
+`page.js?v=2026-12-12a`. Trace: 527 claims, 0 untraced, 19 drawn by page.js. New guards cover the Fed path and
+record, the Table 2 average, the 4 December triggers and the week to 11 December. Copy lint clean. check-site
+passed, 181 of 181 tests, changed JSON parsed. In the browser at desktop width: Table 1, the Exhibit 12 numbers
+table ($85.00, $64.18 to $113.05) and the scenario card show the new values, no console errors, no page overflow.
+Print 43 pages (42 before, the extra one from the new paragraph), 14 flagged, blank feet 7.1 pages. Self audit only.

@@ -2324,7 +2324,31 @@
    "file": "reports/Dovish_or_Hawkish.pdf",
    "page": 8,
    "rateCall": "Follow-through, about 65%: the Fed hikes again in October or December, fed funds 4.00 to 4.25% by year end",
-   "status": "October passed with no move. December decision due 9 December 2026, after the data close. Open."
+   "status": "Right. The FOMC raised the target range by a quarter point to 4.00% to 4.25% on 9 December 2026, effective 10 December, by 12 votes to 0. The range had been 3.75% to 4.00% since 17 September. October passed with no move.",
+   "decision": {
+    "date": "2026-12-09",
+    "effective": "2026-12-10",
+    "range": [
+     4.0,
+     4.25
+    ],
+    "previousRange": [
+     3.75,
+     4.0
+    ],
+    "previousRangeFrom": "2026-09-17",
+    "vote": "12-0",
+    "interestOnReserveBalances": 4.15,
+    "overnightReverseRepo": 4.0,
+    "standingRepo": 4.25,
+    "primaryCredit": 4.25,
+    "sources": [
+     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+     "FRED DFEDTARU and DFEDTARL, read 12 December 2026 (series-2026-12-07.json)"
+    ],
+    "readOn": "2026-12-12"
+   }
   }
  },
  "events": [

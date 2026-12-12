@@ -7,7 +7,7 @@
   },
   "series": {
    "file": "outlook-2027/data/series-2026-12-07.json",
-   "sha256": "ad6ac6fbf89005c3406d063efad650186ff2e271ce277450aba3c2516f5450d1"
+   "sha256": "0f14b1592b97e724a36aea367e2e83c19fd378b5e68cac8eacef579057b79f89"
   },
   "facts": {
    "file": "outlook-2027/data/facts-2026-12-07.json",
@@ -19,7 +19,7 @@
   },
   "oil": {
    "file": "outlook-2027/data/models/oil-forecast-test.json",
-   "sha256": "6f029980b7bde3f30b718b93050c7b5becc0d482f26efa35d96693422938edff"
+   "sha256": "6796e0e98a973344335a3361a922087ff041f0e5542bf6c4f8550fc17de49ed6"
   },
   "gdp": {
    "file": "outlook-2027/data/indonesia-gdp-2026-12-08.json",
@@ -474,7 +474,7 @@
    "budget": 75,
    "latest": 95.66,
    "latestLabel": "Brent, November 2026 average",
-   "other": 85.16666666666667,
+   "other": 85.0,
    "otherLabel": "EIA Brent for 2027, December",
    "band": [
     72.37,

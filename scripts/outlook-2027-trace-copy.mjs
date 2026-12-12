@@ -118,7 +118,11 @@ if (!(vo.ihsg.unconditional.oosR2_vsMean < 0 && vo.usdidr.unconditional.oosR2_vs
 
 // Oil
 const bc = oil.results.brent.current, bh = oil.results.brent.byHorizon;
-claim('$' + fix(bc.eia2027Average, 1), 'EIA 2027 average');
+// The EIA's own 2027 average, as printed in Table 2 of the December outlook. The simple mean of its
+// twelve monthly forecasts is $85.17, which the copy does not use.
+{ const t2 = read('outlook-2027/data/eia-steo-2026-12-table2.json');
+  if (t2.release !== 'December 2026' || t2.rows.brent['2027'] !== bc.eia2027Average || !/^Table 2 of the December 2026 outlook/.test(bc.eia2027AverageSource)) throw new Error('EIA 2027 average is not the Table 2 figure');
+  claim('$' + fix(bc.eia2027Average, 2), 'EIA 2027 average, Table 2 of the December outlook'); }
 claim('$' + fix(bc.latestCompleteMonthActual, 2), 'Brent November');
 claim('$' + fix(bc.eiaForecastForLatestMonth, 0), 'EIA forecast for November');
 if (bc.release !== 'December 2026' || bc.eiaForecastForLatestMonthRelease !== 'November 2026' || bc.latestCompleteMonth !== '2026-11') throw new Error('EIA releases changed (December path, November forecast of November)');
@@ -173,6 +177,21 @@ const above = closes.filter((c) => c > 5185).length;
 if (closes.length !== 35 || above !== 23 || Math.min(...closes) <= 4437) throw new Error(`planning range: ${closes.length} sessions, ${above} above, low ${Math.min(...closes)}`);
 claim('4,437', 'planning range low (16 Oct edition)'); claim('5,185', 'planning range high (16 Oct edition)');
 claim(String(above), 'sessions above'); claim(String(closes.length), 'sessions');
+// The neutral call of 4 December against its own triggers, with the week to 11 December from IDX's
+// weekly statistics and BI's JISDOR (ihsg-week-2026-12-11.json). The trigger lines are the edition's own.
+{ const wk = read('outlook-2027/data/ihsg-week-2026-12-11.json'), e4 = read('weekly/2026-12-04.json');
+  const sign = e4.sections[12].blocks[1].rows, negLine = sign[3][2], recLine = sign[2][2];
+  const num = (s) => Number(s.match(/[\d,]+\.?\d*/)[0].replace(/,/g, ''));
+  const floor = num(negLine), record = num(recLine);
+  if (!/with a new JISDOR record/.test(negLine) || floor !== 5338.457 || record !== wk.jisdorRecordBefore.value) throw new Error('4 December triggers changed');
+  const c = Object.fromEntries(wk.closes), j = Object.fromEntries(wk.jisdor);
+  const below = wk.closes.filter((r) => r[1] < floor).map((r) => r[0]), jmax = Math.max(...wk.jisdor.filter((r) => r[0] > '2026-12-04').map((r) => r[1]));
+  if (below.join() !== '2026-12-09,2026-12-10,2026-12-11' || jmax !== 18423 || j['2026-12-11'] !== jmax || jmax >= record) throw new Error('the week to 11 December no longer reads as written');
+  if (wk.foreignNetBn.thisWeek >= 0 || !(wk.foreignNetBn.thisWeek / wk.foreignNetBn.lastWeek > 2)) throw new Error('foreign selling no longer more than twice the week before');
+  if (fix((c['2026-12-11'] / wk.previousClose.close - 1) * 100, 2) !== fix(wk.week.changePct, 2) || c['2026-12-11'] !== wk.week.close) throw new Error('week to 11 December does not add up');
+  claim(fix(wk.week.close, 3), 'IHSG close 11 December, IDX weekly statistics'); claim(fix(record, 0), 'JISDOR record before the week, 3 December');
+  claim(fix(jmax, 0), 'weakest JISDOR fixing of the week, 11 December'); claim('Rp' + fix(Math.abs(wk.foreignNetBn.thisWeek), 1) + 'bn', 'foreign net selling, week to 11 December');
+  claim('11 December', 'last session of the week'); claim('9 December', 'closes below the line from this day to the end of the week'); }
 
 // Stock ratings marked to 8 December (scorecard script, from scorecard-ratings-2026-12-08.json)
 const rt = sc.ratings, rs = sc.ratingSummary;
@@ -315,9 +334,18 @@ claim(fix(Math.abs(pctDay('TSM', '2026-11-05')), 2) + '%', 'TSM on 5 November');
 // Dovish or Hawkish (24 September): the Fed range and the long end since (series-2026-12-07.json, month end values)
 const ser = read('outlook-2027/data/series-2026-12-07.json').series;
 const lastRows = (k, from) => ser[k].rows.filter((r) => r[0] >= from);
+// The range was 3.75% to 4.00% at the ends of September, October and November and 4.00% to 4.25% in
+// December (FRED, read 12 December 2026). The decision record is in scorecard-paths-2026-12-08.json.
 const fedLo = lastRows('fred.DFEDTARL', '2026-09'), fedHi = lastRows('fred.DFEDTARU', '2026-09');
-if (!fedLo.every((r) => r[1] === 3.75) || !fedHi.every((r) => r[1] === 4) || ser['fred.DFEDTARU'].lastDaily < '2026-12-04') throw new Error('Fed range moved after September');
-claim('3.75% to 4.00%', 'fed funds target range since September');
+const fedAt = (rows, mo) => (rows.find((r) => r[0] === mo) || [])[1];
+if (!['2026-09', '2026-10', '2026-11'].every((mo) => fedAt(fedLo, mo) === 3.75 && fedAt(fedHi, mo) === 4) || fedAt(fedLo, '2026-12') !== 4 ||
+    fedAt(fedHi, '2026-12') !== 4.25 || fedLo.length !== 4 || ser['fred.DFEDTARU'].lastDaily < '2026-12-10') throw new Error('Fed range path changed');
+{ const dec = rep.dovishOrHawkish.decision;
+  if (dec.date !== '2026-12-09' || dec.effective !== '2026-12-10' || dec.vote !== '12-0' || dec.range.join() !== '4,4.25' ||
+      dec.previousRange.join() !== '3.75,4' || dec.previousRangeFrom !== '2026-09-17' || !/^Right\./.test(rep.dovishOrHawkish.status)) throw new Error('December FOMC record changed');
+  if (!/4\.00 to 4\.25% by year end/.test(rep.dovishOrHawkish.rateCall)) throw new Error('Dovish or Hawkish target range changed'); }
+claim('3.75% to 4.00%', 'fed funds target range, 17 September to 9 December'); claim('4.00% to 4.25%', 'fed funds target range from 10 December, and the report\'s year-end call');
+claim('12 votes to none', 'FOMC vote on 9 December, 12-0'); claim('17 September', 'previous range in force from'); claim('10 December', 'new range in force from');
 const y10 = Object.fromEntries(ser['fred.DGS10'].rows);
 claim(fix(y10['2026-09'], 2) + '%', '10-year yield end September'); claim(fix(y10['2026-10'], 2) + '%', '10-year yield end October');
 const wkO = read('weekly/2026-10-02.json').observations.closes.find((r) => r.date === '2026-09-30').close;

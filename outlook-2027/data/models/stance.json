@@ -5,7 +5,7 @@
  "inputs": {
   "series": {
    "file": "outlook-2027/data/series-2026-12-07.json",
-   "sha256": "ad6ac6fbf89005c3406d063efad650186ff2e271ce277450aba3c2516f5450d1"
+   "sha256": "0f14b1592b97e724a36aea367e2e83c19fd378b5e68cac8eacef579057b79f89"
   },
   "idxHistory": {
    "file": "outlook-2027/data/models/idx-history.json",

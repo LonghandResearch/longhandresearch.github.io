@@ -4,7 +4,8 @@
  "data": [
   "steo-vintages-2026-12-07.json",
   "daily fred.DCOILBRENTEU, fred.DCOILWTICO",
-  "eia.steo.brent, eia.steo.wti (December 2026 release), eia.steo.brent.prev and eia.steo.wti.prev (November 2026 release, for its forecast of November)"
+  "eia.steo.brent, eia.steo.wti (December 2026 release), eia.steo.brent.prev and eia.steo.wti.prev (November 2026 release, for its forecast of November)",
+  "eia-steo-2026-12-table2.json (the 2027 averages printed in Table 2 of the December 2026 outlook)"
  ],
  "results": {
   "brent": {
@@ -385,7 +386,9 @@
     "release": "December 2026",
     "lastActualMonth": "2026-11",
     "lastActual": 95.66,
-    "eia2027Average": 85.16666666666667,
+    "eia2027Average": 85.0,
+    "eia2027AverageSource": "Table 2 of the December 2026 outlook, page 33",
+    "eia2027MonthlyMean": 85.16666666666667,
     "eiaForecastForLatestMonth": 104.0,
     "eiaForecastForLatestMonthRelease": "November 2026",
     "latestCompleteMonth": "2026-11",
@@ -396,11 +399,11 @@
      128.13049639436326
     ],
     "band10to90_fromPastAvgErrors": [
-     64.30659713735635,
-     113.26921932028901
+     64.18075252456308,
+     113.04755744294988
     ],
-    "medianBiasAdjusted": 87.02579544448642,
-    "note": "Band applies EIA past errors on the 12-month average (release month to 11 months later) to the 2027 calendar average, which starts two months later than that window."
+    "medianBiasAdjusted": 86.8554905610334,
+    "note": "Band applies EIA past errors on the 12-month average (release month to 11 months later) to the EIA's printed 2027 calendar average, which starts two months later than that window."
    }
   },
   "wti": {
@@ -781,7 +784,9 @@
     "release": "December 2026",
     "lastActualMonth": "2026-11",
     "lastActual": 89.37,
-    "eia2027Average": 79.0,
+    "eia2027Average": 78.85,
+    "eia2027AverageSource": "Table 2 of the December 2026 outlook, page 33",
+    "eia2027MonthlyMean": 79.0,
     "eiaForecastForLatestMonth": 97.0,
     "eiaForecastForLatestMonthRelease": "November 2026",
     "latestCompleteMonth": "2026-11",
@@ -792,11 +797,11 @@
      116.01435385206331
     ],
     "band10to90_fromPastAvgErrors": [
-     63.41900395903881,
-     103.7910077752513
+     63.29858812873683,
+     103.59393624150083
     ],
-    "medianBiasAdjusted": 79.37411263965535,
-    "note": "Band applies EIA past errors on the 12-month average (release month to 11 months later) to the 2027 calendar average, which starts two months later than that window."
+    "medianBiasAdjusted": 79.2234022992003,
+    "note": "Band applies EIA past errors on the 12-month average (release month to 11 months later) to the EIA's printed 2027 calendar average, which starts two months later than that window."
    }
   }
  },

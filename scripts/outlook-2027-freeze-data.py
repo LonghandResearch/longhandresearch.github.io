@@ -54,6 +54,9 @@ fred_units = {
     'SP500': 'index', 'NASDAQCOM': 'index', 'NASDAQ100': 'index', 'DJIA': 'index', 'DCOILBRENTEU': '$/bbl', 'DCOILWTICO': '$/bbl',
     'GFDEBTN': 'millions of dollars', 'FYFSD': 'millions of dollars, fiscal year', 'USREC': '1 = NBER recession month',
 }
+# Series downloaded again after the first freeze, with the day of the new download. The Fed target
+# range was read again after the FOMC decision of 9 December 2026, which took effect on 10 December.
+FRED_READ_LATER = {'DFEDTARU': '2026-12-12', 'DFEDTARL': '2026-12-12'}
 for sid, unit in fred_units.items():
     df = pd.read_csv(RAW / 'fred' / f'{sid}.csv')
     df.columns = ['date', 'value']
@@ -62,8 +65,9 @@ for sid, unit in fred_units.items():
     df = df.dropna().set_index('date')['value']
     m = df.groupby(df.index.to_period('M')).last()
     m.index = m.index.astype(str)
+    later = {'readOn': FRED_READ_LATER[sid]} if sid in FRED_READ_LATER else {}
     put(f'fred.{sid}', 'FRED, Federal Reserve Bank of St. Louis', f'https://fred.stlouisfed.org/series/{sid}', unit, rows_of(m),
-        lastDaily=str(df.index[-1].date()))
+        lastDaily=str(df.index[-1].date()), **later)
 
 # Shiller
 d = pd.read_excel(RAW / 'shiller_ie_data.xls', sheet_name='Data', header=None, skiprows=8)

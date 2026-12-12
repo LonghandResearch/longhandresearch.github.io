@@ -1,0 +1,40 @@
+{
+ "about": "The IHSG week of 7 to 11 December 2026, the week after our last weekly edition. Table 1 uses it to grade the neutral call of 4 December against that edition's own triggers.",
+ "sources": {
+  "idxWeekly": {
+   "label": "IDX Weekly Statistics, December 7-11, 2026",
+   "file": "ws_261211.pdf",
+   "sha256": "2632b4227f335bde7419bbbffef6b79f89f9fb95988d171ec5fdaf7d85ecd40f",
+   "pages": {"closes": 1, "foreignFlow": 2, "indices": 7},
+   "note": "The owner's copy. Daily closes are the labels on the page 1 chart, read from the page rendered at 300 dpi. The week's close, low and high are from the page 1 table, the net foreign figure from page 2 and the index changes from page 7, each read from the rendered page."
+  },
+  "jisdor": {
+   "label": "Bank Indonesia JISDOR",
+   "url": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx",
+   "readOn": "2026-12-12"
+  }
+ },
+ "previousClose": {"date": "2026-12-04", "close": 5410.689},
+ "closes": [
+  ["2026-12-07", 5357.995],
+  ["2026-12-08", 5352.618],
+  ["2026-12-09", 5262.599],
+  ["2026-12-10", 5312.355],
+  ["2026-12-11", 5194.49]
+ ],
+ "week": {"close": 5194.49, "changePct": -4.0, "low": 5189.997, "high": 5420.57},
+ "indices": {
+  "lq45": {"close": 543.586, "changePct": -3.86},
+  "smcComposite": {"close": 314.057, "changePct": -3.23}
+ },
+ "foreignNetBn": {"thisWeek": -3346.1, "lastWeek": -1407.26},
+ "jisdor": [
+  ["2026-12-04", 18417],
+  ["2026-12-07", 18404],
+  ["2026-12-08", 18380],
+  ["2026-12-09", 18391],
+  ["2026-12-10", 18387],
+  ["2026-12-11", 18423]
+ ],
+ "jisdorRecordBefore": {"date": "2026-12-03", "value": 18431}
+}
