@@ -345,8 +345,9 @@ every market in its own chapter.
   come in" moved to Keeping score. The report's section numbers are hidden in the book and its
   "section 06" style references name the section.
 - The rupiah paragraph moved from the global FX section to the Indonesia chapter, and the 2027 in
-  brief lede no longer leads with Indonesia. The house view table gives the US and Indonesia their
-  stance from the report's judgement, lean higher with low confidence, in place of "In Part 3".
+  brief lede no longer leads with Indonesia. In the house view table the US and Indonesia rows say
+  "In its own chapter" in place of "In Part 3". Their trigger cells are the first edition's, which
+  are not the report's change rule, so the report's stance is not put in that row.
 - News after the freeze, checked on 13 Dec 2026: nothing new from a primary source. MSCI's
   Indonesia consultation still closes on 30 Apr 2027 with a decision by 30 Jun 2027. The ECB and
   the CBC decide on 17 Dec and the BOJ on 18 Dec, after the freeze.
@@ -360,8 +361,8 @@ every market in its own chapter.
   head grid with a max-content column, the page grew to 1,110 px and the browser shrank the whole
   print to 7 pt; the head is now one column, and the print script stops if the page is ever
   wider than its column. The report prose was a one-column multicol box, and Chrome printed two
-  lines on top of each other where it crossed a page; it is now a plain block. "Part 2 of 8"
-  counts the parts.
+  lines on top of each other where it crossed a page; it is now a plain block. The part label
+  counts the parts ("Part 2 of 7").
 - The web check's draw test now waits for each chart's own staggered animation. The chart it
   scrolls to became the BOJ chart after the move, whose last group ends at 2.0 s.
 

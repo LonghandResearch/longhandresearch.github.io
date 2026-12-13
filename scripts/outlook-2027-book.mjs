@@ -70,7 +70,9 @@ const RPT = new Map();
     .replace('All eleven IDX-IC sectors in Jakarta and Kenneth French&rsquo;s twelve industries on Wall Street, with no stock lists.', 'All eleven IDX-IC sectors, with no stock lists.');
   if (!idHalf.includes('Sectors in Jakarta') || !idHalf.includes('All eleven IDX-IC sectors, with no')) throw new Error('Sectors head changed');
   RPT.set('sectors-id', `${idHalf.replace('id="sectors"', 'id="sectors-id"')}</section>`);
-  RPT.set('sectors-us', `<section aria-labelledby="sc-us-title" class="o-section" id="sectors-us">\n<div class="o-section-head"><span class="o-num">07</span><div>\n<p class="o-kicker">Sectors</p>\n<h2 id="sc-us-title">Sectors on Wall Street, <em>as themes</em></h2>\n<p class="o-standfirst">Kenneth French&rsquo;s twelve industries, with no stock lists.</p>\n</div></div>\n${sc.slice(cut)}`);
+  const usHalf = sc.slice(cut).replace('the ones used for Jakarta in Exhibit 19', 'the ones used for Jakarta in Exhibit 19, in the Indonesia chapter');
+  if (!usHalf.includes('Exhibit 19, in the Indonesia chapter')) throw new Error('Sectors no longer points to Exhibit 19');
+  RPT.set('sectors-us', `<section aria-labelledby="sc-us-title" class="o-section" id="sectors-us">\n<div class="o-section-head"><span class="o-num">07</span><div>\n<p class="o-kicker">Sectors</p>\n<h2 id="sc-us-title">Sectors on Wall Street, <em>as themes</em></h2>\n<p class="o-standfirst">Kenneth French&rsquo;s twelve industries, with no stock lists.</p>\n</div></div>\n${usHalf}`);
   RPT.delete('sectors');
 }
 const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();

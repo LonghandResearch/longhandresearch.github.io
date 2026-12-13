@@ -481,3 +481,5 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
 .page-outlook27book .bk-rpt .o-num { display: none; }
 /* Without the number the head is one column, or its max-content number column would take the title unwrapped. */
 .page-outlook27book .bk-rpt .o-section-head { grid-template-columns: minmax(0, 1fr); }
+/* The report's "still to come" stubs (o-pending) read as finished text in the book, which has no draft banner. */
+.page-outlook27book .bk-rpt .o-pending { display: none; }
