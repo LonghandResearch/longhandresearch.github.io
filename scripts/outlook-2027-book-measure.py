@@ -105,12 +105,30 @@ def runs_at(x):
 
 
 xs_jp = [98.7 + i * (954.4 - 98.7) / 9 for i in range(10)]
+
+
+def lower_grey_ends(i):
+    """Headline segment from month i to i + 1: the lower of the two warm grey lines (the headline sits below
+    the ex fresh food and energy line from April to July), fitted away from the month columns."""
+    pts = []
+    for x in range(int(xs_jp[i] + 10), int(xs_jp[i + 1] - 10) + 1):
+        ys = np.nonzero(m[300:420, x])[0] + 300
+        if len(ys):
+            runs = np.split(ys, np.nonzero(np.diff(ys) > 1)[0] + 1)
+            pts.append((x, max(runs, key=lambda q: q.mean()).mean()))
+    px_, py_ = np.array(pts, float).T
+    k, c = np.polyfit(px_, py_, 1)
+    return [r(yv(k * xs_jp[i] + c)), r(yv(k * xs_jp[i + 1] + c))]
+
+
 F['f-009-003'] = {
     'method': 'warm grey runs in the July to September columns; two runs between August and September mean both grey lines pass through August',
     'aug_grey_runs_pct': [r(yv(g.mean())) for g in groups if len(g)],
     'jul_aug_mid_runs_pct': runs_at(716),
     'aug_sep_mid_runs_pct': runs_at(811),
     'core_blue_vertices_pct': [r(yv(v)) if v else None for v in seg_fit(mask(a, BLUE, 22), xs_jp, 150, 528)],
+    # Added 13 Dec 2026: the published chart draws headline June at 1.7, the Statistics Bureau's CSV value is 1.6.
+    'headline_segments_apr_to_jul_pct': [lower_grey_ends(i) for i in (3, 4, 5)],
 }
 
 # Euro-area HICP: headline in August (blue dot looked high).
@@ -221,12 +239,25 @@ F['f-056-032'] = {'method': 'hollow 2025 ring centre = leftmost warm grey pixel 
                   'ring_values_by_row': rings, 'ring_radius_px': r(rad, 1),
                   'values_2025': [r(xv(x + rad), 1) for x in left]}
 
+# Calibration histogram: the first draft's grey bars carry no labels. Their heights are read against the
+# labelled blue bars (calls per pixel from all ten blue bars), on the shared baseline. Added 13 Dec 2026.
+a = load('f-046-023')
+blue_counts = [1, 2, 3, 6, 7, 11, 25, 10, 2, 4]
+bb = blobs(mask(a, BLUE, 22), 0, 60)
+gb = blobs(mask(a, WGREY, 14), 0, 60)
+base = max(b['y1'] for b in bb + gb) + 1
+px_per_call = float(np.mean([(base - b['y0']) / n for b, n in zip(bb, blue_counts)]))
+F['f-046-023'] = {'method': 'bar height above the shared baseline; calls = height / pixels per call, from the ten labelled blue bars',
+                  'px_per_call': r(px_per_call, 2), 'blue_bars': len(bb),
+                  'grey_bars_x': [r(b['x'], 0) for b in gb],
+                  'grey_counts': [r((base - b['y0']) / px_per_call, 2) for b in gb]}
+
 # Milestone timeline: dot centres, quarter grid at x=264, 492, 720, 948.
 a = load('f-057-033')
 bluish = (a[:, :, 2] - a[:, :, 0] > 40) & (a[:, :, 2] > 150)
 F['f-057-033'] = {'method': 'centres of blue dots; year fraction = (x - 264) / 912', 'dots': [
     {'yearfrac': r((b['x'] - 264.0) / 912.0, 3), 'y': r(b['y'], 0)} for b in blobs(bluish, 7, 40)]}
 
-with open(OUT, 'w', encoding='utf-8') as fh:
+with open(OUT, 'w', encoding='utf-8', newline='\n') as fh:
     json.dump(out, fh, ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False)[:6000])

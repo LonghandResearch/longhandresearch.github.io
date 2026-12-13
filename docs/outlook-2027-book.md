@@ -13,7 +13,7 @@ reason. No call, probability, target, stance, rating, date, source or label was 
 | Path | What it is |
 |---|---|
 | `outlook-2027-book.html` | The page. Built by the script below, never edited by hand |
-| `outlook-2027/longhand-outlook-2027-book.pdf` | The print edition, 205 pages with the cover, 31.0 MB |
+| `outlook-2027/longhand-outlook-2027-book.pdf` | The print edition, 194 pages with the cover, 31.4 MB |
 | `outlook-2027/book/md/n01.md` to `n08.md` | The pack's chapters, in the pack's order |
 | `outlook-2027/book/charts.json` | The first edition's 67 charts as data: titles, subtitles, values and a `trace` per chart |
 | `outlook-2027/book/charts-measured.json` | Positions read from the first-edition images, drawn but never printed as numbers |
@@ -22,6 +22,9 @@ reason. No call, probability, target, stance, rating, date, source or label was 
 | `outlook-2027/book/art/` | 49 crayon drawings, made by `scripts/outlook-2027-book-draw.mjs` |
 | `outlook-2027/data/global/` | Primary-source series behind the global charts, and `corrections.csv` |
 | `assets/css/outlook-2027-book.css`, `assets/js/outlook-2027/book.js` | Style "sketchbook" and its motion |
+| `assets/img/research/covers/outlook-2027-cover-a4.jpg` | The approved cover widened to the A4 shape for the print edition's first page, made by `scripts/covers/outlook-2027/cover-a4.py` |
+| `scripts/outlook-2027-book-titles.py` | Sets the part and chapter titles of 13 Dec 2026 in the md, keeps the plain names as decks |
+| `scripts/outlook-2027-book-tails.py` | Measures how full each chapter's last printed page is, the data behind the print script's TAIL |
 | `tests/outlook-2027-book.test.mjs` | Static checks that run in CI |
 
 ## Rebuild, print and check
@@ -42,11 +45,16 @@ edition and the chapter numbers.
 
 Results on 13 December 2026:
 
-- Numbers: 5,934 in the chapter text, 0 missing from the 12 Dec PDF or RPT-030. NVIDIA $285,
-  Micron $1,250 and ADRO Rp3,354 trace to the RPT-030 scorecard table.
-- Print: 205 pages, smallest text 8.0 pt, no overlapping text, every body page has the running
-  foot, 61 bookmarks, only the web fonts plus Gaegu and Consolas embedded.
-- Web: no console errors, no sideways scroll on the phone, no overlapping chart labels in 2,357
+- Numbers: 5,926 in the chapter text, 0 missing from the 12 Dec PDF or RPT-030 (8 fewer than
+  before the new titles, because the old headings carried years and counts). NVIDIA $285, Micron
+  $1,250 and ADRO Rp3,354 trace to the RPT-030 scorecard table.
+- Print: 194 pages, smallest text 8.0 pt, no overlapping text, every body page has the running
+  foot, 61 bookmarks, only the web fonts plus Gaegu and Consolas embedded. 102 figures, each with
+  its title and source on one page. Seven of the nine short chapter ends were pulled back. Two
+  still end with a few lines on a page of their own: Japan (the "What changes the call" box, 13%
+  of a page) and Appendix D (a closing paragraph, 9%). The pages before them are full, and pulling
+  them back would need tighter type than the rest of the book.
+- Web: no console errors, no sideways scroll on the phone, no overlapping chart labels in 2,290
   labels, every figure has a source and a year, every chapter has its contents link, the chart
   animation runs with motion and stays off with reduced motion, the contents drawer opens on the
   phone, the download links answer.
@@ -100,6 +108,53 @@ n07
   The digits are unchanged.
 - "Framework $62, $76 and $100", "Rp105 to 106", and "(1/71) × Σp(1 − p) = 0.212" in prose.
 
+## Titles (13 Dec 2026)
+
+The owner asked for part and chapter names that read like a book, a little poetic but within
+finance, in place of bare labels such as "Checks on the view" or "(new research)". Each new title
+says the chapter's own argument, taken from its opening lines. The plain name the heading had
+before is printed under the title as its deck, so nothing a reader used to find a chapter is lost.
+A bracketed qualifier became a hand-lettered tag beside the deck, with the same words. The US and
+Indonesia chapters name their country in the title, so they carry no deck. Anchors (`#part-1` to
+`#part-8`, `#ch1` to `#ch39`) are unchanged. `scripts/outlook-2027-book-titles.py` holds the list.
+
+| Part or chapter | Title | Deck (the earlier name) |
+|---|---|---|
+| Part 1 | Cheaper oil, dearer money | The 2027 view |
+| ch1 to ch3 | The shape of 2027; Earnings, not rate cuts; The slow unwind | 2027 in brief; Global backdrop: valuation and policy; Cross-asset |
+| Part 2 | Six markets, one yardstick | The regions |
+| ch4 to ch9 | Japan: the rate rise that pays; Taiwan: growth at a markdown; Korea: cheap on peak profits; China: cheap is not enough; India: fair value, with the brakes on; Euro area: the slow lane | Japan: overweight; Taiwan: overweight; Korea: neutral; China: neutral; India: neutral; Euro area: underweight |
+| Part 3 | Wall Street and Jakarta | The United States and Indonesia |
+| ch10 to ch12 | United States: fair price, scarce power; Indonesia: priced for a downgrade; When the verdicts come in | none; none; What to watch: the 2027 dates that settle the calls |
+| Part 4 | Scarcity over cycles | The 2027 predictions |
+| ch13 to ch19 | Seventy-one calls, one model; Energy: the year of the electron; AI: higher, but no longer faster; Science: a year of first light; Sectors: selling what is scarce; Work: the graduate squeeze; Where we part from the crowd | The 2027 predictions; The oil shock speeds up the electric shift; Spending peaks in growth, not in size; Breakthroughs: what people build and discover; Memory, defence, metals and medicine; AI changes who gets hired before it changes how many; What the big houses say, and where we differ |
+| Part 5 | The view under stress | Checks on the view |
+| ch20 to ch26 | The view, cross-examined; Credit, the weakest link; The price of money; What a dollar of earnings costs; The rally broadens; Six ifs, no odds; Gold, the one overweight | The audit in brief; Global credit markets and financial stress (tag New research); Global liquidity and financial conditions (New research); Global equity valuation framework (New research); Earnings revisions and market breadth (New research); Geopolitical risk matrix (Conditional, not predictions); Cross-asset allocation framework (Proposal) |
+| Part 6 | Keeping score | How we will be graded |
+| ch27 to ch34 | Ten problems, worst first; Fifteen areas, page by page; Better than a coin flip?; A record we cannot rewrite; Seven calls move; A blueprint for the next edition; Thirteen proposals on the ledger; What is settled, what is still open | Priority findings; Page-referenced audit of the 15 areas; Quantitative model validation; Forecasting accountability framework (tag Built); Updated forecasts: model v1.1; Proposed publication structure; Change register: what each proposal does; Integration log and open decisions |
+| Part 7 | The fine print | Appendices |
+| ch35 to ch38 | Appendix A. Every call, on the record; Appendix B. How a probability is made; Appendix C. Five facts, checked; Appendix D. What we could not verify | Scorecard of every 2027 call; Method: how the calls are built; Fact checks, 11 Dec 2026; Data gaps and checks before publishing |
+| Part 8 | The paper trail | Sources |
+| ch39 | Where every number comes from | Sources |
+
+The table separates titles with semicolons for compactness. The titles themselves carry none.
+
+## Cover and hero (13 Dec 2026)
+
+The owner kept the approved cover as it is and asked only for better placement.
+
+- Web: the cover sets large (430 px on a desktop, 360 px up to 1,240 px, centred on a phone) with
+  the title "Outlook 2027, the book edition" beside it, a "Start reading" link to Part 1 and the
+  download link. It settles in once on load (CSS only, off with reduced motion). The edition note
+  that sat in grey under the hero is now a card, "About this edition".
+- Print: the cover is 2:3 and A4 is 210:297, so it left a strip of plain page on each side in a
+  slightly different paper tone. `cover-a4.py` widens it by 62 px a side. Where the cover's edge
+  is plain paper the strip mirrors the paper. Where a shape runs off the edge (the river and barge,
+  the tanker, the road of dates) the shape carries on by copying its own last 62 columns outward,
+  shifted along its slope. Where a shape ends just short of the edge the strip is plain paper from
+  the same cover. The original 2,048 columns are unchanged (the script asserts it), and
+  `outlook-2027-cover-print.jpg`, which the RPT-030 print edition uses, is not touched.
+
 ## Captions
 
 Original chart captions stay exactly as printed. Two printed captions carry no date, so a dated
@@ -113,16 +168,41 @@ line is set under them, from the chapter's own text:
 - The 67 first-edition charts are redrawn in crayon with their printed titles, subtitles and
   values. Each chart's `trace` in `charts.json` says where every value comes from: a printed label,
   a repo data file, or a position measured from the image.
-- Two titles were clipped at the edge of the first-edition images and are completed: f-061-036
-  and f-096-057. The f-096-057 subtitle joined two notes with a middle dot, and they now set as two
-  lines.
+- Two pieces of text were cut at the edge of the first-edition images and are completed: the
+  title of f-061-036 ("$1.94t" reads "$1.94tn", as the 12 Dec text says on p.81) and the September
+  2026 block label of f-096-057 ("still ci" reads "still cites", which no uncut copy confirms).
+  The f-096-057 subtitle joined two notes with a middle dot, and they now set as two lines.
 - Where a printed chart and a newer primary series differ, the chart is drawn as published and the
-  difference is logged in its trace: Korea exports for November 259 and 99 (MOTIR gives 264.9 and
+  difference is logged in its trace: Korea exports for November 259 and 99 (MOTIE gives 264.9 and
   100.2, corrections C01 and C02), STOXX 600 +8.7 (STOXX gives 7.97, C04), Taiwan total exports
   for July 32.9 (CSV 32.8), euro-area headline HICP for August 3.3 (CSV 3.2) and energy for
-  September left out (CSV 19.0), Japan core and core-core months as published, China PPI from
-  January as published (C06 gives December 2025 at −1.9%), and three high-yield OAS points on
-  f-107-062.
+  September left out (CSV 19.0), Japan core and core-core months as published, Japan headline CPI
+  for June 1.7 as published (CSV 1.6, found by the chart review of 13 Dec and measured into
+  `charts-measured.json`), China PPI from January as published (C06 gives December 2025 at −1.9%),
+  and three high-yield OAS points on f-107-062.
+
+Chart review of 13 Dec 2026. Two fresh Claude subagents with no writing context (stand-in
+reviewers, not Codex) compared every printed text and number in `charts.json` with the
+first-edition images, 67 charts and about 1,280 items. Every printed value matched. The drawing
+was brought back to the first edition where it had drifted:
+
+- A line the first edition drew was missing: JPMorgan's 7,200 KOSPI target on f-017-007, now drawn
+  with Citi's 7,500 and Morgan Stanley's 7,000.
+- Colour roles: lines that are not Longhand's are grey again, as printed (the Reuters poll on
+  f-009-002, the DGBAS forecast on f-013-005, the base case on f-017-007, the SEP path on
+  f-096-057, which also gets its end dot back). Reference lines drawn red are grey again
+  (f-013-004, f-024-010, f-056-031), and two bars drawn light grey match their neighbours
+  (f-055-030, f-059-034).
+- Axes: tick labels, units and signs as printed on f-009-003, f-016-006, f-020-009, f-031-014,
+  f-044-021, f-052-027, f-056-031, f-056-032, f-069-043, f-070-044, f-070-045, f-074-049, f-077-052,
+  f-096-057, f-098-059, f-101-060, f-112-065 and f-120-069. The four horizontal bar charts without a
+  scale in the first edition (f-024-011, f-028-013, f-063-038, f-066-041) show only their zero
+  line, and f-046-023 has no scale or axis title, as printed.
+- Labels the first edition did not print are gone: the bar-end values on f-049-024 and the 13
+  dates on f-098-059. The second subtitle line of f-077-053 is a subtitle again, not a note.
+- A count of zero draws no column (f-046-023).
+- The source lines printed inside three images (f-114-066, f-115-067, f-125-072) stay in the
+  captions only, which carry the same sources.
 - The small chapter icons are the opener drawings without their words. At icon size the words
   would print under 2 pt in a fallback font.
 
@@ -139,6 +219,20 @@ line is set under them, from the chapter's own text:
   the bookmarks start Cover, Contents. Chrome rasterises the crayon filters at 300 dpi, so
   `scripts/outlook-2027-book-pdfslim.py` resamples only those layers to 150 dpi JPEG (about 196 MB
   to 31 MB). Text, axes and numbers stay vector.
+- Print gaps (13 Dec 2026). An RPT-030 exhibit with one chart keeps its head, legend, chart and
+  source on one page. The first build left "Out of every 100" and its legend at the foot of one
+  page and the dots on the next. Exhibits with two charts or a table still break between panels
+  or rows, as RPT-030 has them. That exhibit's two dot grids stack into a drawing taller than the
+  printed page, so in the book's print it sets 150 mm high, which keeps its smallest words at
+  8.3 pt. `outlook-2027-book-check.py` now fails any figure whose title and source print on
+  different pages.
+- A chapter whose last printed page holds only a few lines is set a little tighter (paragraph and
+  figure spacing, leading 1.5 to 1.45), so the lines join the page before. The print script
+  measures this after the first printing. The threshold, TAIL = 25% of the text area, comes from
+  `scripts/outlook-2027-book-tails.py` on the print of commit cd3ea5c: nine chapter-end pages sat
+  between 2% and 21% full with one to seven lines each, and the next fullest was 29%. A chapter
+  still short after that gets one more, smaller step (leading 1.42). Part dividers and chapter
+  starts keep their own pages.
 
 ## Open items
 
@@ -159,6 +253,12 @@ Kept as printed, with the gap logged (task 5 keeps chart values, and the text ke
 - f-121-070: the chart's $104 against the scorecard's $103.
 - f-074-050: the chart's 17,916 against the text's range starting at 17,920.
 - f-073-048: the chart's 820 MW against 815 MW for I3 in the Appendix A estimates table.
+- f-111-064: MSCI China at 9.3x against 9.4x in the valuation table on the same page (pack
+  ERRORS, cross-section item 2).
+- f-120-069: the US 10Y at 23% against 22% in the grading-bands table (pack ERRORS, item 2 of the
+  model checks).
+- f-055-029: the blue labels add to 936 against the subtitle's "total 935", a rounding in the
+  first edition.
 
 Not applied to the book, because the 12 Dec text is kept: corrections C01 to C08 in
 `outlook-2027/data/global/corrections.csv`. They check the global chapters' figures and sources

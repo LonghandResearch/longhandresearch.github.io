@@ -352,7 +352,8 @@ function barsBody(sp, S, bx, bw, topIn) {
       if (sp.stacked) { xL = cx(i) - gw / 2; y0 = Y(stackAcc[i]); stackAcc[i] += v; y1 = Y(stackAcc[i]); }
       else { xL = cx(i) - gw / 2 + si * w + gap / 2; y0 = zero; y1 = Y(v); }
       const bwid = sp.stacked ? gw : w - gap;
-      marks += G(v < 0 ? 'a-grow a-grow-d' : 'a-grow', d, S.rect(xL, Math.min(y0, y1), bwid, Math.max(1.5, Math.abs(y1 - y0)), ST.bar(c)));
+      // A count of zero draws no column, as in the first edition, rather than a sliver on the baseline.
+      if (v !== 0) marks += G(v < 0 ? 'a-grow a-grow-d' : 'a-grow', d, S.rect(xL, Math.min(y0, y1), bwid, Math.max(1.5, Math.abs(y1 - y0)), ST.bar(c)));
       const wh = s.whis && s.whis[i];
       if (wh) marks += G('a-fade', d + 0.6, S.line(xL + bwid / 2, Y(wh[0]), xL + bwid / 2, Y(wh[1]), ST.line(P.ink, 2)) + S.line(xL + bwid / 2 - 6, Y(wh[1]), xL + bwid / 2 + 6, Y(wh[1]), ST.line(P.ink, 2)) + S.line(xL + bwid / 2 - 6, Y(wh[0]), xL + bwid / 2 + 6, Y(wh[0]), ST.line(P.ink, 2)));
       const lab = s.labels && s.labels[i];

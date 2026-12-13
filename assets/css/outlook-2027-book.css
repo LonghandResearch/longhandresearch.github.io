@@ -56,6 +56,7 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
 .page-outlook27book .bk-toc a { display: block; padding: 4px 8px; border-radius: 6px; text-decoration: none; color: var(--bk-ink-3); transition: background-color .2s, color .2s; }
 .page-outlook27book .bk-toc li.part { margin-bottom: 4px; }
 .page-outlook27book .bk-toc li.part > a { display: flex; align-items: baseline; gap: 9px; padding: 6px 8px 5px 4px; font-family: var(--bk-display); font-weight: 600; font-size: 15px; line-height: 1.25; color: var(--bk-navy); }
+.page-outlook27book .bk-toc .pd { display: block; font-family: var(--bk-sans); font-stretch: 87.5%; font-weight: 500; font-size: 12px; line-height: 1.3; color: var(--bk-faint); margin-top: 1px; }
 .page-outlook27book .bk-toc .pn { flex: none; width: 17px; text-align: center; font-family: var(--bk-sans); font-stretch: 87.5%; font-weight: 700; font-size: 15px; line-height: 1.25; color: var(--bk-faint); font-variant-numeric: tabular-nums; transition: color .2s; }
 .page-outlook27book .bk-toc li.part.here > a .pn { color: var(--bk-red); }
 .page-outlook27book .bk-toc .tchaps { margin: 0 0 8px 12px; padding: 1px 0 1px 9px; border-left: 2px dotted #cfc6b2; }
@@ -75,7 +76,7 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
 /* ---------- The book column ---------- */
 .page-outlook27book .bk-main { min-width: 0; padding: 26px clamp(24px, 4vw, 56px) 80px; font-family: var(--bk-serif); font-size: 18px; line-height: 1.6; color: var(--bk-ink); }
 .page-outlook27book .bk-main > * { max-width: var(--bk-measure); margin-inline: auto; }
-.page-outlook27book .bk-main > :is(figure.fig, .bk-table, .cards, .keyfigs, .bk-hero, .bk-foot) { max-width: var(--bk-wide); }
+.page-outlook27book .bk-main > :is(figure.fig, .bk-table, .cards, .keyfigs, .bk-foot) { max-width: var(--bk-wide); }
 .page-outlook27book .bk-main > :is(p, ul, ol, pre) { margin-top: 0; margin-bottom: 1em; }
 .page-outlook27book .bk-main > :is(ul, ol) { padding-left: 1.3em; }
 .page-outlook27book .bk-main > :is(ul, ol) li { margin-bottom: .35em; }
@@ -84,25 +85,32 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
 .page-outlook27book .bk-main > :not(.bk-rpt) a:not(.bk-dl):hover { color: var(--bk-navy-2); }
 .page-outlook27book .bk-main > :is(p, ul, ol, .note, .footnote, .lede, .bridge, .trigger) { overflow-wrap: break-word; }
 
-/* Hero: the Outlook 2027 cover drawn on 9 Dec, with the edition's deck beside it */
-.page-outlook27book .bk-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
-.page-outlook27book .bk-hero { padding: 34px 0 30px; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 18px 34px; align-items: end; }
+/* Hero: the Outlook 2027 cover drawn on 9 Dec, set large like a book laid on the page, with the title beside it.
+   The note on the edition follows in its own card. */
+.page-outlook27book .bk-main > .bk-hero { max-width: 1000px; padding: 40px 0 44px; display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); gap: 32px 52px; align-items: center; }
 .page-outlook27book .bk-cover { margin: 0; }
-.page-outlook27book .bk-cover img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 1px 2px rgb(43 42 40 / .14), 0 14px 34px -12px rgb(43 42 40 / .38); }
-.page-outlook27book .bk-hero-text { padding-bottom: 4px; }
-.page-outlook27book .bk-hero .tocnote { grid-column: 1 / -1; margin-top: 10px; }
+.page-outlook27book .bk-cover img { display: block; width: 100%; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgb(43 42 40 / .05), 0 2px 3px rgb(43 42 40 / .10), 0 10px 20px -10px rgb(43 42 40 / .28), 0 34px 60px -30px rgb(43 42 40 / .50); }
+.page-outlook27book .bk-title { font-family: var(--bk-display); font-weight: 600; font-size: 54px; line-height: 1.02; letter-spacing: -.01em; color: var(--bk-navy); margin: 10px 0 18px; }
+.page-outlook27book .bk-title span { display: block; font-style: italic; font-weight: 500; font-size: 27px; line-height: 1.2; letter-spacing: 0; color: var(--bk-ink-3); margin-top: 8px; }
 .page-outlook27book .bk-kicker { font-family: var(--bk-hand); font-weight: 700; font-size: 24px; line-height: 1.2; color: var(--bk-navy); margin: 0; letter-spacing: 0; text-transform: none; }
-.page-outlook27book .bk-sub { font-size: 21px; line-height: 1.5; color: var(--bk-ink-2); max-width: 640px; margin: 8px 0 12px; }
-.page-outlook27book .bk-draft { font-family: var(--bk-sans); font-stretch: 87.5%; font-size: 14px; color: var(--bk-red); margin: 0 0 16px; }
-.page-outlook27book .bk-hero-dl { margin: 4px 0 22px; }
+.page-outlook27book .bk-sub { font-size: 20px; line-height: 1.5; color: var(--bk-ink-2); max-width: 640px; margin: 0 0 14px; }
+.page-outlook27book .bk-draft { font-family: var(--bk-sans); font-stretch: 87.5%; font-size: 14px; color: var(--bk-red); margin: 0 0 20px; }
+.page-outlook27book .bk-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.page-outlook27book .bk-dl.bk-ghost { background: transparent; color: var(--bk-navy); box-shadow: inset 0 0 0 1.5px var(--bk-navy); }
+.page-outlook27book .bk-dl.bk-ghost:hover { background: rgb(47 62 110 / .07); color: var(--bk-navy-2); }
+.page-outlook27book .bk-main > .bk-about { margin: 0 auto 8px; padding: 18px 24px 10px; background: center / 100% 100% no-repeat url("../../outlook-2027/book/art/card_soft.svg"); font-family: var(--bk-sans); font-stretch: 87.5%; font-size: 14.5px; line-height: 1.55; color: var(--bk-ink-2); }
+.page-outlook27book .bk-about .tlabel { color: var(--bk-navy); }
+.page-outlook27book .bk-about p { margin: 0 0 .7em; }
 .page-outlook27book .tocnote { font-family: var(--bk-sans); font-stretch: 87.5%; font-size: 13px; line-height: 1.5; color: var(--bk-soft); max-width: 680px; margin: 0; }
 .page-outlook27book .bk-printtoc { display: none; }
 
 /* Part dividers */
 .page-outlook27book .partdiv { min-height: 80vh; padding: 90px 0 40px; display: flex; flex-direction: column; justify-content: center; }
 .page-outlook27book .partdiv h1 { font-family: var(--bk-display); font-weight: 600; font-size: 46px; line-height: 1.1; color: var(--bk-navy); margin: 0 0 14px; }
+.page-outlook27book .partdeck { font-family: var(--bk-display); font-style: italic; font-size: 22px; line-height: 1.3; color: var(--bk-ink-3); margin: -6px 0 18px; }
 .page-outlook27book .partlist { list-style: none; padding: 0; margin: 8px 0 20px; font-size: 19px; }
-.page-outlook27book .partlist li { margin: 4px 0; }
+.page-outlook27book .partlist li { margin: 0 0 10px; line-height: 1.35; }
+.page-outlook27book .pldeck { font-family: var(--bk-sans); font-stretch: 87.5%; font-size: 14px; line-height: 1.4; color: var(--bk-soft); margin: 2px 0 0; }
 .page-outlook27book .partlist a { color: var(--bk-ink); text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .25s; }
 .page-outlook27book .partlist a:hover { background-size: 100% 1px; }
 .page-outlook27book svg.partart { display: block; width: min(560px, 100%); height: auto; margin-top: 8px; }
@@ -112,7 +120,16 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
 .page-outlook27book .chhead { display: flex; align-items: center; gap: 18px; }
 .page-outlook27book svg.chicon { width: 110px; height: 110px; flex: none; }
 .page-outlook27book svg.chicon.big { width: 240px; height: auto; }
-.page-outlook27book .chopen h2 { font-family: var(--bk-display); font-weight: 600; font-size: 36px; line-height: 1.15; color: var(--bk-ink); margin: 0; }
+.page-outlook27book .chopen h2 { font-family: var(--bk-display); font-weight: 600; font-size: 36px; line-height: 1.15; color: var(--bk-ink); margin: 0; text-wrap: balance; }
+/* The deck under a title is its plain name. A stance keeps the colour it has on the cards, and a qualifier
+   such as "New research" is a hand-lettered tag. */
+.page-outlook27book .chdeck { font-family: var(--bk-display); font-style: italic; font-size: 19px; line-height: 1.35; color: var(--bk-ink-3); margin: 6px 0 2px; }
+.page-outlook27book .st { font-weight: 600; }
+.page-outlook27book .st-ow { color: var(--bk-navy); }
+.page-outlook27book .st-n { color: var(--bk-ochre); }
+.page-outlook27book .st-uw { color: var(--bk-red); }
+.page-outlook27book .chtag { display: inline-block; font-family: var(--bk-hand); font-style: normal; font-weight: 700; font-size: .92em; line-height: 1.15; color: var(--bk-red); white-space: nowrap; padding: 0 9px 1px; margin-left: 4px; border: 1.5px solid currentColor; border-radius: 13px 9px 12px 8px; transform: rotate(-1.5deg); vertical-align: 1px; }
+.page-outlook27book .pldeck .chtag { font-size: 1.1em; padding: 0 7px; }
 .page-outlook27book .prov { font-family: var(--bk-sans); font-stretch: 87.5%; font-size: 13px; line-height: 1.4; color: var(--bk-faint); margin: 4px 0 0; }
 
 /* Headings, lede, bridge */
@@ -214,6 +231,14 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
 
 /* ---------- Motion: only on screen, when book.js runs and the reader has not asked for less ---------- */
 @media screen and (prefers-reduced-motion: no-preference) {
+  /* The cover settles onto the page once, then the title lines follow it. CSS alone, so it never waits on the script. */
+  .page-outlook27book .bk-cover { animation: bk-settle 1s cubic-bezier(.2, .7, .2, 1) both; }
+  .page-outlook27book .bk-hero-text > * { animation: bk-rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+  .page-outlook27book .bk-hero-text > :nth-child(1) { animation-delay: .18s; }
+  .page-outlook27book .bk-hero-text > :nth-child(2) { animation-delay: .26s; }
+  .page-outlook27book .bk-hero-text > :nth-child(3) { animation-delay: .34s; }
+  .page-outlook27book .bk-hero-text > :nth-child(4) { animation-delay: .42s; }
+  .page-outlook27book .bk-hero-text > :nth-child(5) { animation-delay: .5s; }
   .bk-js .page-outlook27book .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
   .bk-js .page-outlook27book .reveal.in { opacity: 1; transform: none; }
   .bk-js .page-outlook27book svg.draw path { transition: stroke-dashoffset 1.8s ease; }
@@ -240,7 +265,10 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
 @keyframes bk-grow-x { from { transform: scaleX(0); } }
 @keyframes bk-pop { from { opacity: 0; transform: scale(.2); } }
 @keyframes bk-fade { from { opacity: 0; } }
+@keyframes bk-settle { from { opacity: 0; transform: translateY(22px) rotate(-1.2deg); } }
+@keyframes bk-rise { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) {
+  .page-outlook27book :is(.bk-cover, .bk-hero-text > *) { animation: none !important; }
   .page-outlook27book .reveal, .page-outlook27book :is(.chopen h2, .partdiv h1) { opacity: 1 !important; transform: none !important; transition: none !important; }
   .page-outlook27book svg.draw path { transition: none !important; stroke-dashoffset: 0 !important; }
   .page-outlook27book .fig.chart :is(.a-wipe, .a-grow, .a-grow-x, .a-grow-xl, .a-pop, .a-fade) { animation: none !important; opacity: 1 !important; }
@@ -248,15 +276,23 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
 }
 
 /* ---------- Phone and tablet ---------- */
+@media (max-width: 1240px) {
+  .page-outlook27book .bk-main > .bk-hero { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px 38px; }
+  .page-outlook27book .bk-title { font-size: 46px; }
+}
 @media (max-width: 1000px) {
+  .page-outlook27book .bk-main > .bk-hero { grid-template-columns: minmax(0, 1fr); padding: 22px 0 30px; gap: 26px; }
+  .page-outlook27book .bk-cover { justify-self: center; width: min(78vw, 380px); }
+  .page-outlook27book .bk-title { font-size: 40px; margin: 6px 0 14px; }
+  .page-outlook27book .bk-title span { font-size: 23px; }
+  .page-outlook27book .partdeck { font-size: 19px; }
+  .page-outlook27book .chdeck { font-size: 17px; }
   .page-outlook27book .bk-layout { display: block; }
   .page-outlook27book .bk-toc { position: fixed; top: var(--bk-top); left: 0; bottom: 0; height: auto; width: min(86vw, 330px); z-index: 40; background: var(--bk-tocbg); box-shadow: 0 0 30px rgb(0 0 0 / .12); transform: translateX(-102%); visibility: hidden; transition: transform .3s ease, visibility 0s linear .3s; padding-bottom: 90px; }
   .page-outlook27book .bk-toc.open { transform: none; visibility: visible; transition: transform .3s ease; }
   .page-outlook27book .bk-navbtn { display: inline-block; }
   .page-outlook27book .bk-main { padding: 18px 18px 90px; font-size: 17px; }
   .page-outlook27book .bk-main > .bk-rpt { padding: 4px 14px 24px; border-radius: 10px; }
-  .page-outlook27book .bk-hero { grid-template-columns: minmax(0, 1fr); }
-  .page-outlook27book .bk-cover { max-width: 340px; }
   .page-outlook27book .partdiv { min-height: 70vh; padding-top: 60px; }
   .page-outlook27book .partdiv h1 { font-size: 34px; }
   .page-outlook27book .chopen { padding-top: 40px; margin-top: 30px; }
@@ -304,7 +340,8 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
   .page-outlook27book .bk-main > :is(ul, ol) li { margin-bottom: 3pt; }
 
   /* The cover goes in front as its own page (outlook-2027-book-print.mjs), so the body opens on the contents */
-  .page-outlook27book .bk-hero { display: none !important; }
+  .page-outlook27book :is(.bk-hero, .bk-about) { display: none !important; }
+  .page-outlook27book .bk-printtoc .pdk { display: block; font-weight: 400; font-style: italic; font-size: 8.5pt; color: var(--bk-soft); }
   .page-outlook27book .bk-kicker { font-size: 17pt; }
   .page-outlook27book .bk-printtoc { display: block; break-after: page; }
   .page-outlook27book .bk-printtoc .bk-sub { font-size: 12pt; line-height: 1.45; max-width: 140mm; margin: 4pt 0 16pt; }
@@ -324,8 +361,10 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
   .page-outlook27book .partdiv { break-before: page; break-after: page; min-height: 0; display: block; padding: 18mm 0 0; }
   .page-outlook27book .partdiv h1 { font-size: 30pt; max-width: 150mm; margin-bottom: 12pt; }
   .page-outlook27book .partdiv .bk-kicker { font-size: 17pt; }
+  .page-outlook27book .partdeck { font-size: 14pt; margin: -4pt 0 10pt; }
   .page-outlook27book .partlist { font-size: 11pt; margin: 12pt 0 0; }
-  .page-outlook27book .partlist li { margin: 4pt 0; }
+  .page-outlook27book .partlist li { margin: 0 0 6pt; }
+  .page-outlook27book .pldeck { font-size: 8.5pt; margin-top: 1pt; }
   .page-outlook27book svg.partart { width: 118mm; margin-top: 10mm; }
   .page-outlook27book .chopen { break-before: page; padding-top: 0; margin: 0 0 8pt; }
   .page-outlook27book .chhead { gap: 12pt; break-after: avoid; }
@@ -333,6 +372,7 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
   .page-outlook27book svg.chicon.big { width: 70mm; height: auto; }
   .page-outlook27book .chopen .bk-kicker { font-size: 17pt; }
   .page-outlook27book .chopen h2 { font-size: 21pt; line-height: 1.2; }
+  .page-outlook27book .chdeck { font-size: 11.5pt; margin: 3pt 0 1pt; }
   .page-outlook27book .prov { font-size: 8pt; margin-top: 3pt; }
 
   .page-outlook27book .bk-main > h3 { font-size: 13pt; margin: 16pt 0 6pt; break-after: avoid; }
@@ -386,4 +426,37 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
   .page-outlook27book .bk-rpt .o-prose { columns: 1; }
   .page-outlook27book .bk-rpt .o-prose p { font-size: 10.5pt; line-height: 1.5; text-align: left; }
   .page-outlook27book .bk-rpt :is(.o-board-head p, .o-foot, .o-exhibit-head p, .o-legend, .o-meta span) { font-size: 11px; }
+  /* An RPT-030 exhibit with one chart keeps its head, legend, chart and source on one page, as the book's own
+     figures do. RPT-030 lets an exhibit break between its parts, and in the book that once left "Out of every 100"
+     and its legend at the foot of one page and the dots on the next. Exhibits with two charts or a table may still
+     break between panels or rows, as RPT-030 has them. */
+  .page-outlook27book .bk-rpt .o-exhibit:has(.o-chart):not(:has(.o-chart ~ .o-chart, table)) { break-inside: avoid; }
+  /* The two dot grids of "Out of every 100" stack into a drawing 600 by 1,440 units, which at the text width
+     printed taller than the page and pushed its head onto the page before. 150 mm high keeps its smallest
+     words (28 units) at 8.3 pt and leaves room for the head, legend and source. */
+  .page-outlook27book .bk-rpt .o-chart[data-crayon-tally] svg { display: block; width: auto; height: 150mm; max-width: 100%; margin: 0 auto; }
+
+  /* A chapter whose last page would hold only a few lines is set a little tighter, so those lines join the page
+     before (outlook-2027-book-print.mjs marks it after the first printing). Only spacing and leading change. */
+  .page-outlook27book .bk-main > p.tight { margin-bottom: 5pt; line-height: 1.45; }
+  .page-outlook27book .bk-main > :is(ul, ol).tight { margin-bottom: 6pt; line-height: 1.45; }
+  .page-outlook27book .bk-main > :is(ul, ol).tight li { margin-bottom: 2pt; }
+  .page-outlook27book .bk-main > h3.tight { margin: 12pt 0 5pt; }
+  .page-outlook27book .bk-main > h4.tight { margin: 9pt 0 3pt; }
+  .page-outlook27book .bk-main > figure.fig.tight { margin: 8pt 0 10pt; }
+  .page-outlook27book .bk-main > :is(.note, .trigger, .cards, .keyfigs, .bk-table).tight { margin-top: 7pt; margin-bottom: 9pt; }
+  .page-outlook27book .bk-main > .lede.tight { margin: 8pt 0 9pt; line-height: 1.45; }
+  .page-outlook27book .bk-main > .bridge.tight { margin: 10pt 0 2pt; }
+  .page-outlook27book .bk-main > .bk-from-pack.tight { margin-top: 12pt; }
+  /* A second, last step for a chapter still short after the first. */
+  .page-outlook27book .bk-main > p.tight2 { margin-bottom: 4pt; line-height: 1.42; }
+  .page-outlook27book .bk-main > :is(ul, ol).tight2 { margin-bottom: 5pt; line-height: 1.42; }
+  .page-outlook27book .bk-main > :is(ul, ol).tight2 li { margin-bottom: 1.5pt; }
+  .page-outlook27book .bk-main > h3.tight2 { margin: 10pt 0 4pt; }
+  .page-outlook27book .bk-main > h4.tight2 { margin: 8pt 0 3pt; }
+  .page-outlook27book .bk-main > figure.fig.tight2 { margin: 6pt 0 8pt; }
+  .page-outlook27book .bk-main > :is(.note, .trigger, .cards, .keyfigs, .bk-table).tight2 { margin-top: 5pt; margin-bottom: 7pt; }
+  .page-outlook27book .bk-main > .lede.tight2 { margin: 6pt 0 7pt; line-height: 1.42; }
+  .page-outlook27book .bk-main > .bridge.tight2 { margin: 6pt 0 0; }
+  .page-outlook27book .bk-main > .bk-from-pack.tight2 { margin-top: 9pt; }
 }

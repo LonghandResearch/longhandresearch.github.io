@@ -24,6 +24,20 @@
     1.7,
     2.1,
     2.2
+   ],
+   "headline_segments_apr_to_jul_pct": [
+    [
+     1.47,
+     1.46
+    ],
+    [
+     1.5,
+     1.7
+    ],
+    [
+     1.7,
+     1.9
+    ]
    ]
   },
   "f-027-012": {
@@ -487,6 +501,35 @@
     35.0,
     10.0,
     18.0
+   ]
+  },
+  "f-046-023": {
+   "method": "bar height above the shared baseline; calls = height / pixels per call, from the ten labelled blue bars",
+   "px_per_call": 12.78,
+   "blue_bars": 10,
+   "grey_bars_x": [
+    136.0,
+    256.0,
+    374.0,
+    491.0,
+    608.0,
+    725.0,
+    842.0,
+    959.0,
+    1073.0,
+    1190.0
+   ],
+   "grey_counts": [
+    0.08,
+    1.02,
+    2.97,
+    5.01,
+    2.97,
+    15.89,
+    20.82,
+    5.95,
+    1.02,
+    1.02
    ]
   },
   "f-057-033": {

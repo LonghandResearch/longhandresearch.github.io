@@ -76,6 +76,19 @@ const iconSplit = (t) => {
   const m = t.match(/\s*\{icon=([a-z_]+)\}/);
   return m ? [(t.slice(0, m.index) + t.slice(m.index + m[0].length)).trim(), m[1]] : [t.trim(), null];
 };
+// A part or chapter heading: its title and its attributes. {deck=...} is the plain name printed under the title,
+// {tag=...} a qualifier set beside it (see scripts/outlook-2027-book-titles.py), {icon=...} and {from=...} as before.
+function heading(L) {
+  const at = {};
+  const text = L.replace(/\s*\{(icon|from|deck|tag)=([^}]*)\}/g, (m, k, v) => { at[k] = v.trim(); return ''; }).replace(/^#+\s*/, '').trim();
+  return [text, at];
+}
+// A market chapter's deck ends in its stance, which takes the stance's colour, as on the cards.
+const deckHtml = (d) => {
+  const m = d.match(/^(.*): (overweight|neutral|underweight)$/);
+  return m ? `${escText(m[1])}: <span class="st st-${TAGCLS[m[2]]}">${m[2]}</span>` : escText(d);
+};
+const deckLine = (cls, at) => (at.deck || at.tag ? `<p class="${cls}">${at.deck ? deckHtml(at.deck) : ''}${at.tag ? `${at.deck ? ' ' : ''}<span class="chtag">${escText(at.tag)}</span>` : ''}</p>` : '');
 const artSrc = (name) => `${BOOK}/art/${name}.svg`;
 let svgCount = 0;
 function svgInline(name, cls, label) {
@@ -193,25 +206,26 @@ function render(lines, nested = false) {
     if (L.trim() === '') { flush(); i++; continue; }
     if (!nested && /^# /.test(L)) {
       flush(); partNo++;
-      curPart = L.slice(2).trim();
+      const [title, at] = heading(L);
+      curPart = title;
       const id = `part-${partNo}`;
-      toc.push({ kind: 'part', title: curPart, id });
-      out.push(`<section class="partdiv" id="${id}"><p class="bk-kicker">Part ${partNo} of 8</p><h1>${escText(curPart)}</h1><ul class="partlist" data-part="${id}"></ul>${svgInline(PART_ART[curPart], 'partart draw')}</section>`);
+      const art = PART_ART[at.deck || title];
+      if (!art) throw new Error(`No part drawing for ${title}`);
+      toc.push({ kind: 'part', title, deck: at.deck || '', id });
+      out.push(`<section class="partdiv" id="${id}"><p class="bk-kicker">Part ${partNo} of 8</p><h1>${escText(title)}</h1>${deckLine('partdeck', at)}<ul class="partlist" data-part="${id}"></ul>${svgInline(art, 'partart draw')}</section>`);
       i++; continue;
     }
     if (!nested && /^## /.test(L)) {
       flush(); chapNo++;
-      const fm = L.match(/\s*\{from=([^}]*)\}/);
-      const from = fm ? fm[1] : '';
-      const [title, ic] = iconSplit(fm ? L.slice(0, fm.index) + L.slice(fm.index + fm[0].length) : L);
-      const t = title.replace(/^##\s*/, '');
+      const [t, at] = heading(L);
+      const ic = at.icon || null, from = at.from || '';
       const id = `ch${chapNo}`;
-      toc.push({ kind: 'chap', title: t, id });
+      toc.push({ kind: 'chap', title: t, deck: at.deck || '', tag: at.tag || '', id });
       let j = i + 1, slot = null;
       while (j < lines.length && !/^#{1,2} /.test(lines[j])) { const s = lines[j].match(/^\{\{rpt030 ([a-z ]+)\}\}\s*$/); if (s) { slot = s[1].trim().split(/\s+/); break; } j++; }
       if (slot) slot.forEach((sid) => toc.push({ kind: 'sub', title: `${rptNum(sid) ? rptNum(sid) + ' ' : ''}${rptKicker(sid)}`, id: rptAnchor(sid) }));
       const art = CHAPTER_ART[ic] || `icon_${ic || 'doc'}`;
-      out.push(`<section class="chopen" id="${id}"><div class="chhead">${svgInline(art, `chicon draw${ic === 'fuji' ? ' big' : ''}`)}<div><p class="bk-kicker">${escText(curPart)}</p><h2>${escText(t)}</h2><p class="prov">First edition: ${escText(from)}</p>${slot ? `<p class="prov">${escText(rptProv(slot))}</p>` : ''}</div></div></section>`);
+      out.push(`<section class="chopen" id="${id}"><div class="chhead">${svgInline(art, `chicon draw${ic === 'fuji' ? ' big' : ''}`)}<div><p class="bk-kicker">${escText(curPart)}</p><h2>${escText(t)}</h2>${deckLine('chdeck', at)}<p class="prov">First edition: ${escText(from)}</p>${slot ? `<p class="prov">${escText(rptProv(slot))}</p>` : ''}</div></div></section>`);
       i++; continue;
     }
     const h = L.match(/^(#{3,4}) (.*)$/);
@@ -289,7 +303,7 @@ toc.filter((t) => t.kind === 'part').forEach((p) => {
   const k = toc.indexOf(p);
   const chs = [];
   for (let j = k + 1; j < toc.length && toc[j].kind !== 'part'; j++) if (toc[j].kind === 'chap') chs.push(toc[j]);
-  body = body.replace(`<ul class="partlist" data-part="${p.id}"></ul>`, `<ul class="partlist">${chs.map((c) => `<li><a href="#${c.id}">${escText(c.title)}</a></li>`).join('')}</ul>`);
+  body = body.replace(`<ul class="partlist" data-part="${p.id}"></ul>`, `<ul class="partlist">${chs.map((c) => `<li><a href="#${c.id}">${escText(c.title)}</a>${deckLine('pldeck', c)}</li>`).join('')}</ul>`);
 });
 
 /* ---------- Page ---------- */
@@ -300,8 +314,8 @@ for (const t of toc) {
   else if (t.kind === 'chap') tree[tree.length - 1].chaps.push({ ...t, subs: [] });
   else tree[tree.length - 1].chaps[tree[tree.length - 1].chaps.length - 1].subs.push(t);
 }
-const navItems = tree.map((p, k) => `<li class="part"><a href="#${p.id}"><span class="pn" aria-hidden="true">${k + 1}</span><span class="pt">${escText(p.title)}</span></a>${p.chaps.length ? `<ol class="tchaps">${p.chaps.map((c) => `<li class="chap"><a href="#${c.id}">${escText(c.title)}</a>${c.subs.length ? `<ol class="tsubs">${c.subs.map((x) => `<li class="sub"><a href="#${x.id}">${escText(x.title)}</a></li>`).join('')}</ol>` : ''}</li>`).join('')}</ol>` : ''}</li>`).join('');
-const printItems = toc.filter((t) => t.kind !== 'sub').map((t) => `<li class="${t.kind}"><a href="#${t.id}"><span class="t">${t.kind === 'part' ? `Part ${toc.filter((x) => x.kind === 'part').indexOf(t) + 1}. ` : ''}${escText(t.title)}</span><span class="pg" data-page=""></span></a></li>`).join('');
+const navItems = tree.map((p, k) => `<li class="part"><a href="#${p.id}"><span class="pn" aria-hidden="true">${k + 1}</span><span class="pt">${escText(p.title)}${p.deck ? `<span class="pd">${escText(p.deck)}</span>` : ''}</span></a>${p.chaps.length ? `<ol class="tchaps">${p.chaps.map((c) => `<li class="chap"><a href="#${c.id}">${escText(c.title)}</a>${c.subs.length ? `<ol class="tsubs">${c.subs.map((x) => `<li class="sub"><a href="#${x.id}">${escText(x.title)}</a></li>`).join('')}</ol>` : ''}</li>`).join('')}</ol>` : ''}</li>`).join('');
+const printItems = toc.filter((t) => t.kind !== 'sub').map((t) => `<li class="${t.kind}"><a href="#${t.id}"><span class="t">${t.kind === 'part' ? `Part ${toc.filter((x) => x.kind === 'part').indexOf(t) + 1}. ` : ''}${escText(t.title)}${t.kind === 'part' && t.deck ? `<span class="pdk">${escText(t.deck)}</span>` : ''}</span><span class="pg" data-page=""></span></a></li>`).join('');
 const masthead = rptHtml.match(/<header class="masthead">[\s\S]*?<\/header>/)[0].replace(/<button aria-label="Switch theme"[\s\S]*?<\/button>/, '');
 const fonts = 'https://fonts.googleapis.com/css2?family=Brygada+1918:wght@400..600&family=Schibsted+Grotesk:wght@400..700&family=Besley:ital,wght@0,400..800;1,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Gaegu:wght@400;700&display=swap';
 const rptFonts = rptHtml.match(/<link href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)" rel="stylesheet"\/>/);
@@ -309,13 +323,13 @@ const rptFonts = rptHtml.match(/<link href="(https:\/\/fonts\.googleapis\.com\/c
 const fontHref = rptFonts ? rptFonts[1] : esc(fonts);
 const assetVersion = (rel) => (rptHtml.match(new RegExp(`${rel.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\?v=([^"]+)"`)) || [])[1];
 const v = (rel) => `${rel}${assetVersion(rel) ? `?v=${assetVersion(rel)}` : ''}`;
-const BOOK_V = '2026-12-13c';
+const BOOK_V = '2026-12-13d';
 // The Outlook 2027 cover drawn on 9 Dec (assets/img/research/covers/outlook-2027-art.json). The print edition
-// carries outlook-2027-cover-print.jpg as its first page.
+// carries it as its first page, widened to the A4 shape (outlook-2027-cover-a4.jpg, scripts/covers/outlook-2027/cover-a4.py).
 const COVER = 'assets/img/research/covers/outlook-2027-cover';
 // The contents note of the 12 Dec 2026 print edition (revision pack build.py), with the semicolon split into two
 // sentences, "the 133-page PDF" said without the word PDF, and one sentence on where the RPT-030 sections sit.
-const TOCNOTE = 'This edition revises the wording, layout and order of the 12 Dec 2026 report. The first edition ran in four parts, written in the order the work was done: A (global framework), B (predictions), C (fact checks) and D (audit and model). This edition reads as one argument, from the 2027 view through the regions, the US and Indonesia, the predictions, the checks on the view and how the calls will be graded, with appendices and one list of sources at the end. Each chapter opener names the part and section it comes from, so references in the text to Part A to D and to section numbers still point to the right material. Page references marked “first edition” point to the 133 pages of that edition. Calls, probabilities, targets, stances and sources are unchanged. Factual corrections are listed in the change log. The United States and Indonesia chapters open with the RPT-030 sections in full, which keep their own section, exhibit and table numbers.';
+const TOCNOTE = 'This edition revises the wording, layout and order of the 12 Dec 2026 report. The first edition ran in four parts, written in the order the work was done: A (global framework), B (predictions), C (fact checks) and D (audit and model). This edition reads as one argument, from the 2027 view through the regions, the US and Indonesia, the predictions, the checks on the view and how the calls will be graded, with appendices and one list of sources at the end. Each chapter opener names the part and section it comes from, so references in the text to Part A to D and to section numbers still point to the right material. Page references marked “first edition” point to the 133 pages of that edition. Calls, probabilities, targets, stances and sources are unchanged. Factual corrections are listed in the change log. The United States and Indonesia chapters open with the RPT-030 sections in full, which keep their own section, exhibit and table numbers. Parts and chapters carry titles of their own. Where a title does not name its subject, the line beneath it does.';
 
 // Digits in the hand-lettered lines are set in Archivo, as in the charts: Gaegu's 1 reads as a capital I.
 const HAND = /(<p class="(?:bk-kicker|bk-from[^"]*|ctag|tlabel|bk-tochead)"[^>]*>)([\s\S]*?)(<\/p>)/g;
@@ -323,7 +337,8 @@ const handDigits = (page) => page.replace(HAND, (m, a, inner, z) => a + inner.sp
 // A day and its month stay on one line ("9 Dec"), outside the drawings.
 const MONTHS = 'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December';
 const DAYMONTH = new RegExp(`\\b(\\d{1,2}) (${MONTHS})\\b`, 'g');
-const keepDates = (page) => page.split(/(<svg[\s\S]*?<\/svg>)/).map((part) => (part.startsWith('<svg') ? part : part.split(/(<[^>]+>)/).map((t) => (t.startsWith('<') ? t : t.replace(DAYMONTH, '$1\u00a0$2'))).join(''))).join('');
+// A key figure's data-final is the text book.js sets when its count-up ends, so it keeps the same spaces.
+const keepDates = (page) => page.split(/(<svg[\s\S]*?<\/svg>)/).map((part) => (part.startsWith('<svg') ? part : part.split(/(<[^>]+>)/).map((t) => (t.startsWith('<') ? t.replace(/ data-final="([^"]*)"/, (m, v) => ` data-final="${v.replace(DAYMONTH, '$1\u00a0$2')}"`) : t.replace(DAYMONTH, '$1\u00a0$2'))).join(''))).join('');
 const html = keepDates(handDigits(`<!DOCTYPE html>
 <html data-theme="light" lang="en">
 <head>
@@ -363,16 +378,16 @@ ${masthead}
 </nav>
 <main class="bk-main" id="main">
 <section class="bk-hero" aria-labelledby="bk-title">
-<h1 class="bk-vh" id="bk-title">Longhand Outlook 2027, book edition</h1>
-<figure class="bk-cover"><img src="${COVER}-640.webp" srcset="${COVER}-320.webp 320w, ${COVER}-640.webp 640w, ${COVER}.webp 1024w" sizes="(max-width: 520px) 86vw, 340px" width="640" height="960" fetchpriority="high" alt="The Outlook 2027 cover: a dark crayon block packed with New York, our range board and Indonesia, under the title OUTLOOK 2027"></figure>
+<figure class="bk-cover"><img src="${COVER}-640.webp" srcset="${COVER}-320.webp 320w, ${COVER}-640.webp 640w, ${COVER}.webp 1024w" sizes="(max-width: 1000px) min(78vw, 380px), (max-width: 1240px) 360px, 430px" width="640" height="960" fetchpriority="high" alt="The Outlook 2027 cover: a dark crayon block packed with New York, our range board and Indonesia, under the title OUTLOOK 2027"></figure>
 <div class="bk-hero-text">
 <p class="bk-kicker">Longhand Research, 12 December 2026</p>
+<h1 class="bk-title" id="bk-title">Outlook 2027 <span>The book edition</span></h1>
 <p class="bk-sub">Our own research outlook, built from our scenario model on primary data. Revised edition: one argument from the 2027 view to how every call will be graded.</p>
 <p class="bk-draft"><strong>Draft.</strong> This edition is not published yet.</p>
-<a class="bk-dl bk-hero-dl" href="${PRINT}" download="">Download the print edition</a>
+<p class="bk-cta"><a class="bk-dl bk-start" href="#part-1">Start reading</a> <a class="bk-dl bk-ghost bk-hero-dl" href="${PRINT}" download="">Download the print edition</a></p>
 </div>
-<p class="tocnote">${TOCNOTE}</p>
 </section>
+<aside class="bk-about reveal" aria-label="About this edition"><p class="tlabel">About this edition</p><p>${TOCNOTE}</p></aside>
 <section class="bk-printtoc" aria-label="Contents with page numbers">
 <p class="bk-kicker">Longhand Research, 12 December 2026</p>
 <p class="bk-sub">Our own research outlook, built from our scenario model on primary data. Revised edition: one argument from the 2027 view to how every call will be graded.</p>

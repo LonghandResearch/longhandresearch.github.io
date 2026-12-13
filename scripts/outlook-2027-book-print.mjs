@@ -6,10 +6,11 @@
 // 1. Serves the repository on a local port and opens the page in headless Microsoft Edge through the DevTools
 //    protocol, in print media with a light colour scheme, at the text width, so the RPT-030 exhibits are drawn
 //    at the width they print.
-// 2. Prints once, finds the page each part and chapter starts on, writes those numbers into the contents page,
-//    then prints again until no chapter moves.
-// 3. PyMuPDF puts the Outlook 2027 cover in front as an unnumbered page and adds bookmarks for every part,
-//    chapter and RPT-030 section, and the document details.
+// 2. Prints once, finds the page each part and chapter starts on, and sets a little tighter each chapter whose
+//    last page would hold only a few lines. Writes the page numbers into the contents page, then prints again
+//    until no chapter moves.
+// 3. PyMuPDF puts the Outlook 2027 cover in front as an unnumbered page, filling the sheet, and adds bookmarks
+//    for every part, chapter and RPT-030 section, and the document details.
 // 4. scripts/outlook-2027-book-pdfslim.py resamples the crayon layers, which Edge rasterises at 300 dpi
 //    because of their SVG filter, to 150 dpi. Without it the book prints at close to 200 MB.
 //
@@ -26,7 +27,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const out = path.resolve(process.argv[2] || path.join(root, 'outlook-2027', 'longhand-outlook-2027-book.pdf'));
-const cover = path.join(root, 'assets', 'img', 'research', 'covers', 'outlook-2027-cover-print.jpg');
+// The approved cover widened to the A4 shape by scripts/covers/outlook-2027/cover-a4.py, so it fills the first page.
+const cover = path.join(root, 'assets', 'img', 'research', 'covers', 'outlook-2027-cover-a4.jpg');
 const edge = [process.env.EDGE_PATH, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].filter(Boolean).find((p) => existsSync(p));
 if (!edge) throw new Error('Microsoft Edge not found. Set EDGE_PATH.');
 const python = process.env.PYTHON || 'python';
@@ -112,7 +114,12 @@ try {
     const out = [];
     document.querySelectorAll('.partdiv, .chopen, .bk-rpt .o-board, .bk-rpt .o-section').forEach((el) => {
       if (el.classList.contains('partdiv')) out.push({ kind: 'part', id: el.id, title: t(el.querySelector('h1')), key: t(el.querySelector('.bk-kicker')) + ' ' + t(el.querySelector('h1')) });
-      else if (el.classList.contains('chopen')) out.push({ kind: 'chap', id: el.id, title: t(el.querySelector('h2')), key: t(el.querySelector('.bk-kicker')) + ' ' + t(el.querySelector('h2')) + ' ' + t(el.querySelector('.prov')) });
+      // The deck counts without its tag: the tag is set at a slant, and the PDF text layer does not give it in line.
+      else if (el.classList.contains('chopen')) {
+        const dk = el.querySelector('.chdeck');
+        const deck = dk ? [...dk.childNodes].filter((n) => !(n.classList && n.classList.contains('chtag'))).map((n) => n.textContent).join('').replace(/\\s+/g, ' ').trim() : '';
+        out.push({ kind: 'chap', id: el.id, title: t(el.querySelector('h2')), key: [t(el.querySelector('.bk-kicker')), t(el.querySelector('h2')), deck, t(el.querySelector('.prov'))].filter(Boolean).join(' ') });
+      }
       else if (el.classList.contains('o-board')) out.push({ kind: 'sub', id: 'board-title', title: t(el.querySelector('h2')), key: t(el.querySelector('h2')) });
       else out.push({ kind: 'sub', id: el.id, title: t(el.querySelector('.o-num')) + ' ' + t(el.querySelector('.o-kicker')), key: t(el.querySelector('h2')) });
     });
@@ -129,27 +136,55 @@ try {
   await writeFile(first, await print());
   log('Printed pass 1.');
   let pages = locate(first);
-  for (let pass = 2; pass <= 4; pass++) {
-    await evaluate(`(() => { const p = ${JSON.stringify(pages)}; document.querySelectorAll('.bk-printtoc a').forEach((a) => { const id = a.getAttribute('href').slice(1); const s = a.querySelector('.pg'); if (s && p[id]) s.dataset.page = p[id]; }); })()`);
-    await sleep(300);
-    const body = path.join(work, `pass${pass}.pdf`);
-    await writeFile(body, await print());
-    log(`Printed pass ${pass}.`);
-    const again = locate(body);
-    if (JSON.stringify(again) === JSON.stringify(pages)) {
-      const pagesFile = path.join(work, 'pages.json');
-      await writeFile(pagesFile, JSON.stringify(pages));
-      const full = path.join(work, 'full.pdf');
-      execFileSync(python, ['-I', py, 'finish', body, cover, full, marksFile, pagesFile], { stdio: 'inherit' });
-      log('Added the cover, bookmarks and details.');
-      execFileSync(python, ['-I', slim, full, out], { stdio: 'inherit' });
-      const chapters = marks.filter((m) => m.kind === 'chap');
-      console.log(`Wrote ${path.relative(root, out)}. ${marks.filter((m) => m.kind === 'part').length} parts and ${chapters.length} chapters, the last starting on body page ${pages[chapters[chapters.length - 1].id]}.`);
-      break;
+  // A chapter whose last page holds only a few lines is set tight (the print rules for .tight in
+  // outlook-2027-book.css), so those lines can join the page before. A chapter still short after that is set
+  // tighter (.tight2) once more. See TAIL in the Python half.
+  let passNo = 1;
+  const tailsOf = async (pdf, pg) => {
+    const f = path.join(work, `pages${passNo}.json`);
+    await writeFile(f, JSON.stringify(pg));
+    return JSON.parse(execFileSync(python, ['-I', py, 'tails', pdf, marksFile, f], { encoding: 'utf8' }));
+  };
+  const tighten = async (ids, cls) => {
+    await evaluate(`(() => { ${JSON.stringify(ids)}.forEach((id) => { let el = document.getElementById(id).nextElementSibling; while (el && !el.matches('.chopen, .partdiv, .bk-foot')) { el.classList.add('${cls}'); el = el.nextElementSibling; } }); })()`);
+    await sleep(500);
+  };
+  // Prints until no chapter moves after the contents are numbered, and returns the last printing.
+  const settle = async () => {
+    for (let k = 0; k < 4; k++) {
+      await evaluate(`(() => { const p = ${JSON.stringify(pages)}; document.querySelectorAll('.bk-printtoc a').forEach((a) => { const id = a.getAttribute('href').slice(1); const s = a.querySelector('.pg'); if (s && p[id]) s.dataset.page = p[id]; }); })()`);
+      await sleep(300);
+      const body = path.join(work, `pass${++passNo}.pdf`);
+      await writeFile(body, await print());
+      log(`Printed pass ${passNo}.`);
+      const again = locate(body);
+      if (JSON.stringify(again) === JSON.stringify(pages)) return body;
+      pages = again;
     }
-    if (pass === 4) throw new Error('Chapter pages kept moving after the contents were numbered.');
-    pages = again;
+    throw new Error('Chapter pages kept moving after the contents were numbered.');
+  };
+  const fmtFill = (ids, t) => ids.map((id) => `${id} ${Math.round((t.fill[id] ?? 1) * 100)}%`).join(', ') || 'none';
+  const t1 = await tailsOf(first, pages);
+  if (t1.short.length) await tighten(t1.short, 'tight');
+  log(`Chapters set tight for a short last page: ${fmtFill(t1.short, t1)}.`);
+  let body = await settle();
+  let t2 = await tailsOf(body, pages);
+  const again = t2.short.filter((id) => t1.short.includes(id));
+  if (again.length) {
+    log(`Still short after tightening: ${fmtFill(again, t2)}. Set tighter.`);
+    await tighten(again, 'tight2');
+    body = await settle();
+    t2 = await tailsOf(body, pages);
   }
+  log(`Last pages of the tightened chapters: ${fmtFill(t1.short, t2)}. Still short: ${t2.short.join(', ') || 'none'}.`);
+  const pagesFile = path.join(work, 'pages.json');
+  await writeFile(pagesFile, JSON.stringify(pages));
+  const full = path.join(work, 'full.pdf');
+  execFileSync(python, ['-I', py, 'finish', body, cover, full, marksFile, pagesFile], { stdio: 'inherit' });
+  log('Added the cover, bookmarks and details.');
+  execFileSync(python, ['-I', slim, full, out], { stdio: 'inherit' });
+  const chapters = marks.filter((m) => m.kind === 'chap');
+  console.log(`Wrote ${path.relative(root, out)}. ${marks.filter((m) => m.kind === 'part').length} parts and ${chapters.length} chapters, the last starting on body page ${pages[chapters[chapters.length - 1].id]}.`);
   await rm(work, { recursive: true, force: true });
 } finally {
   ws.close();
@@ -183,13 +218,46 @@ def locate(pdf, marks):
         start = hit
     return found
 
+# A chapter's last page is short when what is printed on it reaches less than TAIL of the way down the text
+# area. Measured on the print of commit cd3ea5c (13 Dec 2026): the nine chapter-end pages under 21% held one to
+# seven lines each that had run over (a bridge sentence or a closing paragraph), and the next fullest chapter end
+# was 29% (twelve lines, the end of the sources), with the rest from 31% up. TAIL sits in that gap.
+TAIL = 0.25
+
+def fill(page):
+    w, h = page.rect.width, page.rect.height
+    top, bottom = 20 * 72 / 25.4, h - 22 * 72 / 25.4
+    y = top
+    for kind, r in page.get_bboxlog():
+        x0, y0, x1, y1 = r
+        # skip the running foot, and the paper painted behind the whole sheet or the whole text area
+        if y0 >= bottom - 1 or (x1 - x0 > 0.9 * (w - 42 * 72 / 25.4) and y1 - y0 > 0.9 * (bottom - top)):
+            continue
+        y = max(y, min(y1, bottom))
+    return (y - top) / (bottom - top)
+
+def tails(pdf, marks, pages):
+    doc = pymupdf.open(pdf)
+    heads = [m for m in marks if m['kind'] in ('part', 'chap')]
+    short, fills = [], {}
+    for k, m in enumerate(heads):
+        if m['kind'] != 'chap':
+            continue
+        first = pages[m['id']] - 1
+        last = pages[heads[k + 1]['id']] - 2 if k + 1 < len(heads) else len(doc) - 1
+        if last <= first:
+            continue
+        f = fill(doc[last])
+        fills[m['id']] = round(f, 3)
+        if f < TAIL:
+            short.append(m['id'])
+    return {'short': short, 'fill': fills}
+
 def finish(body, cover, out, marks, pages):
     doc = pymupdf.open(body)
     w, h = doc[0].rect.width, doc[0].rect.height
     page = doc.new_page(0, width=w, height=h)
-    page.draw_rect(page.rect, color=None, fill=(0xf3 / 255, 0xef / 255, 0xe6 / 255))
-    iw = h * 2 / 3
-    page.insert_image(pymupdf.Rect((w - iw) / 2, 0, (w + iw) / 2, h), filename=cover)
+    page.insert_image(page.rect, filename=cover)
     toc = [[1, 'Cover', 1], [1, 'Contents', 2]]
     n = 0
     for m in marks:
@@ -207,6 +275,8 @@ def finish(body, cover, out, marks, pages):
 cmd = sys.argv[1]
 if cmd == 'locate':
     print(json.dumps(locate(sys.argv[2], json.load(open(sys.argv[3], encoding='utf-8')))))
+elif cmd == 'tails':
+    print(json.dumps(tails(sys.argv[2], json.load(open(sys.argv[3], encoding='utf-8')), json.load(open(sys.argv[4], encoding='utf-8')))))
 else:
     finish(sys.argv[2], sys.argv[3], sys.argv[4], json.load(open(sys.argv[5], encoding='utf-8')), json.load(open(sys.argv[6], encoding='utf-8')))
 `;

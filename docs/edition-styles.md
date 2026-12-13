@@ -113,6 +113,10 @@ and Indonesia chapters carry the RPT-030 sections byte for byte with their own r
 - The first edition's 67 charts are redrawn in crayon from `outlook-2027/book/charts.json`, with
   their printed titles and values, and draw themselves in when they come into view.
 - A contents panel on the left marks the chapter on screen and becomes a drawer on a phone.
+- The approved cover opens the page at book size beside the title, and settles in once on load.
+- Parts and chapters carry book titles with the plain name under them as a deck in Besley italic.
+  A market chapter's stance takes the card colour (navy overweight, ochre neutral, red
+  underweight), and a qualifier such as "New research" is a hand-lettered tag in Gaegu.
 - The same page prints the book (`scripts/outlook-2027-book-print.mjs`): A4, paper to the edge, a
   running foot in Archivo, nothing under 8 pt. Reduced motion shows everything at once. The decision
   log is `docs/outlook-2027-book.md`.

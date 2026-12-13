@@ -19,7 +19,8 @@
     var fin = el.getAttribute('data-final');
     if (!fin) return;
     var m = fin.match(/^([^\d−-]*)([−-]?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?([^\d]*)$/);
-    if (reduce || !m || /^(19|20)\d\d$/.test(fin)) { el.textContent = fin; return; }
+    // A year or a date ("28 Feb") is not a quantity, so it shows as it is instead of counting up.
+    if (reduce || !m || /^(19|20)\d\d$/.test(fin) || /^[\s ](Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/.test(m[5])) { el.textContent = fin; return; }
     var pre = m[1], neg = m[2], ip = m[3], dp = m[4] || '', suf = m[5];
     var target = parseFloat((ip + dp).replace(/,/g, ''));
     var dec = dp ? dp.length - 1 : 0, commas = ip.indexOf(',') >= 0, t0 = null, dur = 900;

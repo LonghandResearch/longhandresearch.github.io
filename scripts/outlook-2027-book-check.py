@@ -10,7 +10,11 @@
    - no two pieces of text overlap on a page (more than 30% of the smaller one), leaving out the
      paper halo that repeats a chart label under itself;
    - every body page carries the running foot, and the file has its bookmarks;
-   - the file is under 50 MB, so GitHub takes it without a warning.
+   - the file is under 50 MB, so GitHub takes it without a warning;
+   - every figure prints its title and its source on the same page: the book's charts by their title in
+     charts.json (or the md) and the first words of their caption, and the RPT-030 exhibits with one chart
+     by their head and their source line. Added 13 Dec 2026, after an exhibit head and its legend printed at
+     the foot of one page and its chart on the next.
 
 Usage: python -I scripts/outlook-2027-book-check.py [--pack PATH-TO-12-DEC-PDF] [--pdf PATH]
 Without --pack the number check is skipped and says so. Exit code 1 on any failure.
@@ -18,6 +22,7 @@ Without --pack the number check is skipped and says so. Exit code 1 on any failu
 
 import argparse
 import html
+import json
 import os
 import re
 import sys
@@ -124,6 +129,50 @@ def check_pdf(path):
     return doc.page_count, size, smallest, fails
 
 
+def squash(text):
+    return re.sub(r'\s+', ' ', norm(text)).strip()
+
+
+def check_figures(path):
+    doc = pymupdf.open(path)
+    texts = [squash(p.get_text()) for p in doc]
+    charts = json.loads((ROOT / 'outlook-2027' / 'book' / 'charts.json').read_text(encoding='utf-8'))['charts']
+    md = '\n'.join(f.read_text(encoding='utf-8') for f in sorted((ROOT / 'outlook-2027' / 'book' / 'md').glob('n0*.md')))
+    figs = []
+    for m in re.finditer(r'\{\{fig ([^|}]+)\|([^}]*)\}\}', md):
+        figs.append((m.group(1).strip(), charts[m.group(1).strip()]['title'], m.group(2)))
+    for m in re.finditer(r'\{\{chart [^|]+\|([^|]+)\|([^}]*)\}\}', md):
+        figs.append((m.group(1).strip()[:30], m.group(1).strip(), m.group(2)))
+    rpt = (ROOT / 'outlook-2027.html').read_text(encoding='utf-8')
+    # RPT-030 exhibits drawn as a table may run on to the next page, row by row, as RPT-030 prints them. A table
+    # is drawn by script, so the exhibit keys come from page.js: a draw function that writes a table, and the
+    # key it is called with.
+    js = (ROOT / 'assets' / 'js' / 'outlook-2027' / 'page.js').read_text(encoding='utf-8')
+    tabular_fns = set()
+    for m in re.finditer(r'\n  function (draw\w+)\(([\s\S]*?)(?=\n  function |\Z)', js):
+        if re.search(r'<table|ledger\(|createElement\(.table.\)', m.group(2)):
+            tabular_fns.add(m.group(1))
+    tabular = {k for f, k in re.findall(r"(draw\w+)\(at\('([a-z-]+)'\)", js) if f in tabular_fns}
+    for ex in re.findall(r'<figure class="o-exhibit[^"]*"[\s\S]*?</figure>', rpt):
+        key = re.search(r'data-exhibit="([^"]+)"', ex)
+        if len(re.findall(r'class="o-chart', ex)) != 1 or '<table' in ex or (key and key.group(1) in tabular):
+            continue
+        head = re.search(r'<h3>([\s\S]*?)</h3>', ex)
+        foot = re.search(r'<div class="o-foot"><span>([\s\S]*?)</span>', ex)
+        if head and foot:
+            figs.append(('RPT-030 ' + html.unescape(re.sub(r'<[^>]+>', '', head.group(1)))[:30], html.unescape(re.sub(r'<[^>]+>', '', head.group(1))), html.unescape(re.sub(r'<[^>]+>', '', foot.group(1)))))
+    fails = []
+    for name, title, cap in figs:
+        t = squash(title)[:40]
+        c = squash(re.sub(r'<[^>]+>', '', cap).split(' || ')[0].split(' · ')[0])[:40]
+        pages = [i for i, x in enumerate(texts) if t in x]
+        if not pages:
+            fails.append(f'{name}: title not found in the print edition')
+        elif not any(c in texts[i] for i in pages):
+            fails.append(f'{name}: title on page {pages[0] + 1} but its source is on another page')
+    return len(figs), fails
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--pack', help='the 12 December 2026 final PDF of the revision pack')
@@ -143,6 +192,11 @@ def main():
     for f in fails[:80]:
         print('  ' + f)
     bad += len(fails)
+    n, ffails = check_figures(args.pdf)
+    print(f'Figures: {n} checked, {len(ffails)} with title and source on different pages.')
+    for f in ffails:
+        print('  ' + f)
+    bad += len(ffails)
     sys.exit(1 if bad else 0)
 
 

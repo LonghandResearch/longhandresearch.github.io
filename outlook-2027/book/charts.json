@@ -42,7 +42,7 @@
       "type": "rows",
       "title": "Base case: gold and copper rise; oil, coal and aluminium fall",
       "sub": "Change from the 10-11 Dec 2026 level to our end-2027 base (dot), low and high cases (whiskers)",
-      "axis": { "min": -40, "max": 40, "ticks": [-40, -20, 0, 20, 40], "fmt": "{}%", "plus": true },
+      "axis": { "min": -40, "max": 40, "ticks": [-40, -30, -20, -10, 0, 10, 20, 30, 40], "fmt": "{}%" },
       "labRight": true,
       "vlines": [{ "v": 0, "c": "axis", "dash": false }],
       "rows": [
@@ -101,7 +101,7 @@
       "x": { "cats": ["Dec 25", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "11 Dec"] },
       "y": { "min": 50000, "max": 75000, "ticks": [50000, 55000, 60000, 65000, 70000, 75000], "sep": true },
       "vlines": [{ "x": 6, "label": "Record month-end" }],
-      "hlines": [{ "v": 67500, "label": "Reuters poll median for end-2027: 67,500", "c": "blue" }],
+      "hlines": [{ "v": 67500, "label": "Reuters poll median for end-2027: 67,500", "c": "grey" }],
       "series": [{ "c": "blue", "w": 3, "values": [50339.48, 53322.85, 58850.27, 51063.72, 59284.92, 66329.5, 70062.32, 64362.02, 66311.93, 66753.72, 63290.11, 60070.75, 57564.61], "dots": "end", "end": ["Nikkei 225", "57,564.61"], "endBold": true }],
       "trace": { "printed": "last close and poll median", "file": "outlook-2027/data/global/nikkei.csv (Nikkei Inc. monthly closes)" }
     },
@@ -110,15 +110,15 @@
       "title": "Core inflation is back above 2% as the BOJ hikes",
       "sub": "Japan national CPI, % y/y, January to October 2026",
       "x": { "cats": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"] },
-      "y": { "min": 0, "max": 3, "ticks": [0, 1, 2, 3], "fmt": "{}%" },
+      "y": { "min": 0, "max": 3, "ticks": [0, 0.5, 1, 1.5, 2, 2.5, 3], "fmt": "{}%" },
       "vlines": [{ "x": 5, "label": "BOJ to 1.00%" }, { "x": 8, "label": "BOJ to 1.25%" }],
       "hlines": [{ "v": 2, "label": "BOJ 2% target" }],
       "series": [
-        { "c": "dgrey", "values": [1.5, 1.3, 1.5, 1.4, 1.5, 1.6, 1.9, 1.9, 2.1, 2.3], "end": "Headline 2.3%" },
+        { "c": "dgrey", "values": [1.5, 1.3, 1.5, 1.4, 1.5, 1.7, 1.9, 1.9, 2.1, 2.3], "end": "Headline 2.3%" },
         { "c": "grey", "dash": "3 5", "values": [2.6, 2.5, 2.4, 1.9, 1.8, 1.7, 1.9, null, 2.4, 2.2], "end": "Ex fresh food and energy 2.2%" },
         { "c": "blue", "w": 3, "values": [2.0, 1.6, 1.8, 1.4, 1.4, 1.6, 1.8, 1.7, 2.1, 2.2], "end": "Core ex fresh food 2.2%", "endBold": true, "endDy": -0.5 }
       ],
-      "trace": { "printed": "October values", "file": "outlook-2027/data/global/japan-cpi.csv (headline)", "measured": "core January to March and ex fresh food and energy January to February differ from the CSV and are drawn as published; ex fresh food and energy has no August point in the published chart" }
+      "trace": { "printed": "October values", "file": "outlook-2027/data/global/japan-cpi.csv (headline)", "measured": "core January to March and ex fresh food and energy January to February differ from the CSV and are drawn as published; ex fresh food and energy has no August point in the published chart", "kept": "headline June is drawn at 1.7 as published (measured, charts-measured.json headline_segments_apr_to_jul_pct); the CSV gives 1.6" }
     },
     "f-013-004": {
       "type": "line",
@@ -126,7 +126,7 @@
       "sub": "Taiwan exports, % y/y, 2026; gaps are months with no sourced component figure",
       "x": { "cats": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"] },
       "y": { "min": 0, "max": 80, "ticks": [0, 20, 40, 60, 80], "fmt": "{}%" },
-      "hlines": [{ "v": 10, "label": "Downgrade trigger: components below 10% for two months", "c": "red", "lc": "soft" }],
+      "hlines": [{ "v": 10, "label": "Downgrade trigger: components below 10% for two months", "c": "faint" }],
       "series": [
         { "c": "grey", "values": [69.9, 20.6, 61.8, 39.0, 51.7, 40.3, 32.9, 41.0, 60.9, 58.9, 44.8], "end": "Total exports 44.8%" },
         { "c": "blue", "w": 3, "values": [59.8, null, 44.0, 38.9, null, 32.8, null, null, 45.3, 61.4, 54.8], "dots": true, "ds": 8, "end": "Electronic components 54.8%", "endBold": true }
@@ -141,8 +141,8 @@
       "y": { "min": 0, "max": 20, "ticks": [0, 5, 10, 15, 20], "fmt": "{}%" },
       "hlines": [{ "v": 6.51, "label": "DGBAS forecast for 2027: 6.51%", "below": true, "pos": "right" }],
       "series": [
-        { "c": "blue", "w": 3, "values": [5.65, 7.78, 8.79, 13.11, 15.44, 13.31, 14.39, null], "dots": [6] },
-        { "c": "blue", "dash": "6 5", "pts": [[6, 14.39], [7, 10.42]], "ring": true, "dots": [1], "end": ["DGBAS forecast", "10.42%"] }
+        { "c": "blue", "w": 3, "values": [5.65, 7.78, 8.79, 13.11, 15.44, 13.31, 14.39, null], "dots": [0, 1, 2, 3, 4, 5] },
+        { "c": "grey", "dash": "6 5", "pts": [[6, 14.39], [7, 10.42]], "dots": [0, 1], "end": ["DGBAS forecast", "10.42%"] }
       ],
       "points": [{ "x": 6, "y": 14.39, "k": "none", "label": "Actual 14.39%", "pos": "above", "bold": true }],
       "rpad": 10,
@@ -153,7 +153,7 @@
       "title": "Chip exports are up about 260% y/y; total exports nearly doubled",
       "sub": "Korea exports, % y/y by month in 2026; June chip growth was reported only as nearly tripled",
       "x": { "cats": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"] },
-      "y": { "min": 0, "max": 300, "ticks": [0, 100, 200, 300], "fmt": "{}%" },
+      "y": { "min": 0, "max": 300, "ticks": [0, 50, 100, 150, 200, 250, 300], "fmt": "{}%" },
       "series": [
         { "c": "grey", "values": [33.9, 29.0, 48.3, 48.0, 53.2, 70.9, 62.8, 68.7, 83.5, 93.7, 99], "end": "Total exports 99%" },
         { "c": "blue", "w": 3, "values": [102.7, 160.8, 151.4, 173.5, 169.4, null, 178.8, 209.0, 262.8, 259.4, 259], "dots": [0, 1, 2, 3, 4, 6, 7, 8, 9, 10], "ds": 7, "end": "Semiconductors 259%", "endBold": true }
@@ -167,17 +167,18 @@
       "x": { "date": true, "min": "2025-12-15", "max": "2027-12-31", "ticks": [{ "d": "2026-01-01", "label": "Jan 26" }, { "d": "2026-07-01", "label": "Jul 26" }, { "d": "2027-01-01", "label": "Jan 27" }, { "d": "2027-07-01", "label": "Jul 27" }, { "d": "2027-12-31", "label": "Dec 27" }] },
       "y": { "min": 3000, "max": 10000, "ticks": [3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000], "sep": true },
       "bands": [{ "x0": "2026-12-11", "x1": "2027-12-31", "y0": 7000, "y1": 7500, "c": "lgrey", "label": "Bank targets: Citi, JPMorgan, Morgan Stanley", "lx": "2027-01-10" }],
+      "hlines": [{ "v": 7500, "x0": "2026-12-11", "x1": "2027-12-31", "c": "dgrey", "w": 1.2, "dash": false }, { "v": 7200, "x0": "2026-12-11", "x1": "2027-12-31", "c": "dgrey", "w": 1.2, "dash": false }, { "v": 7000, "x0": "2026-12-11", "x1": "2027-12-31", "c": "dgrey", "w": 1.2, "dash": false }],
       "series": [
         { "c": "blue", "w": 3, "pts": [["2025-12-30", 4221], ["2026-06-19", 9385], ["2026-07-29", 5667], ["2026-10-15", 5559], ["2026-12-03", 5517], ["2026-12-11", 5064]], "dots": true, "ds": 9 },
-        { "c": "grey", "dash": "6 5", "w": 2, "pts": [["2026-12-11", 5064], ["2027-12-31", 7000]], "end": "Bull 20%: 7,000" },
-        { "c": "blue", "dash": "6 5", "w": 2.4, "pts": [["2026-12-11", 5064], ["2027-12-31", 5800]], "end": "Base 50%: 5,800", "endBold": true },
-        { "c": "grey", "dash": "6 5", "w": 2, "pts": [["2026-12-11", 5064], ["2027-12-31", 4000]], "end": "Bear 30%: 4,000" }
+        { "c": "grey", "dash": "6 5", "w": 2, "pts": [["2026-12-11", 5064], ["2027-12-31", 7000]], "dots": "end", "end": "Bull 20%: 7,000" },
+        { "c": "grey", "dash": "6 5", "w": 2, "pts": [["2026-12-11", 5064], ["2027-12-31", 5800]], "dots": "end", "end": "Base 50%: 5,800", "endBold": true },
+        { "c": "grey", "dash": "6 5", "w": 2, "pts": [["2026-12-11", 5064], ["2027-12-31", 4000]], "dots": "end", "end": "Bear 30%: 4,000" }
       ],
       "points": [
         { "x": "2026-06-19", "y": 9385, "k": "none", "label": "Peak, 19 Jun: 9,385", "pos": "right" },
         { "x": "2026-12-11", "y": 5064, "k": "none", "label": "11 Dec: 5,064", "pos": "below", "a": "end", "dx": 6 }
       ],
-      "trace": { "printed": "peak, last close, bank targets and cases", "file": "outlook-2027/data/global/kospi-points.csv", "measured": "the four unlabelled closes (end-2025, 29 Jul, 15 Oct, 3 Dec)" }
+      "trace": { "printed": "peak, last close, bank targets and cases", "file": "outlook-2027/data/global/kospi-points.csv", "measured": "the four unlabelled closes (end-2025, 29 Jul, 15 Oct, 3 Dec)", "note": "the three bank targets are drawn as lines at 7,500 (Citi), 7,200 (JPMorgan) and 7,000 (Morgan Stanley), as in the first edition" }
     },
     "f-020-008": {
       "type": "line",
@@ -197,7 +198,7 @@
       "title": "China's growth is drifting down toward 4%",
       "sub": "Real GDP, % y/y by quarter, Q1 2025 to Q3 2026",
       "x": { "cats": ["Q1 25", "Q2 25", "Q3 25", "Q4 25", "Q1 26", "Q2 26", "Q3 26"] },
-      "y": { "min": 0, "max": 6, "ticks": [0, 2, 4, 6], "fmt": "{}%" },
+      "y": { "min": 0, "max": 6, "ticks": [0, 1, 2, 3, 4, 5, 6], "fmt": "{}%" },
       "hlines": [{ "v": 4.0, "label": "IMF forecast for 2027: 4.0%", "below": true }],
       "series": [{ "c": "blue", "w": 3, "values": [5.4, 5.2, 4.8, 4.5, 5.0, 4.3, 4.5], "dots": true }],
       "points": [
@@ -213,7 +214,7 @@
       "x": { "cats": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"] },
       "y": { "min": 0, "max": 8, "ticks": [0, 2, 4, 6, 8], "fmt": "{}%" },
       "vlines": [{ "x": 9, "label": "Repo to 5.50%", "a": "end" }],
-      "hlines": [{ "v": 6, "label": "RBI upper band 6%", "c": "red", "lc": "soft" }, { "v": 4, "label": "RBI target 4%" }],
+      "hlines": [{ "v": 6, "label": "RBI upper band 6%", "c": "faint" }, { "v": 4, "label": "RBI target 4%" }],
       "series": [{ "c": "blue", "w": 3, "values": [2.74, 3.21, 3.4, 3.48, 3.93, 4.38, 4.45, 4.83, 5.54, 6.09], "dots": "end", "end": "6.09% in October", "endBold": true }],
       "trace": { "printed": "October value", "file": "outlook-2027/data/global/india-cpi.csv (MoSPI)" }
     },
@@ -221,7 +222,7 @@
       "type": "hbars",
       "title": "Pharma and defence led; IT and consumer staples lost money",
       "sub": "Nifty sector indices, total return over the year to 30 Nov 2026; green gained, red lost, grey is the Nifty 50",
-      "axis": { "min": -15, "max": 35, "ticks": [-10, 0, 10, 20, 30], "fmt": "{}%", "plus": true },
+      "axis": { "min": -15, "max": 35 },
       "rowH": 27, "barH": 15,
       "rows": [
         { "label": "Pharma", "v": 30.0, "c": "green", "text": "+30.0%" },
@@ -263,7 +264,7 @@
       "type": "hbars",
       "title": "Energy led Europe in 2026 while autos fell 23%",
       "sub": "STOXX Europe 600 supersectors, 2026 to 10-11 Dec; green gained, red lost, grey is the index",
-      "axis": { "min": -30, "max": 35, "ticks": [-30, -20, -10, 0, 10, 20, 30], "fmt": "{}%", "plus": true },
+      "axis": { "min": -30, "max": 35 },
       "rowH": 29, "barH": 16,
       "rows": [
         { "label": "Oil and gas", "v": 27.2, "c": "green", "text": "+27.2%" },
@@ -284,7 +285,7 @@
     "f-077-053": {
       "type": "hbars",
       "title": "The power basket we favour costs 21x EBITDA; the names we expect to lag, 8x",
-      "sub": "EV/EBITDA, trailing, 11 Dec 2026. Blue = favoured (M6); grey = expected to lag (M7 to M10). Medians in the title",
+      "sub": ["EV/EBITDA, trailing, 11 Dec 2026. Blue = favoured (M6); grey = expected to lag (M7 to M10). Medians in the title", "M6 rests on power demand, not cheapness: its valuation premium is its main risk"],
       "axis": { "min": 0, "max": 45, "ticks": [0, 10, 20, 30, 40], "fmt": "{}x" },
       "rowH": 30, "barH": 17,
       "rows": [
@@ -300,7 +301,6 @@
         { "label": "MU (M8)", "v": 7.0, "c": "grey", "text": "7.0x" },
         { "label": "CVX (M9)", "v": 6.7, "c": "grey", "text": "6.7x" }
       ],
-      "note": "M6 rests on power demand, not cheapness: its valuation premium is its main risk",
       "trace": { "printed": "all values" }
     },
     "f-036-018": {
@@ -345,7 +345,7 @@
       "type": "rows",
       "title": "Our model centres the end-2027 BI-Rate at 6.14%, below most brokers",
       "sub": ["BI-Rate, %. Blue = Longhand model (median and 80% range); grey = other views (news only). Dashed line = 6.00% today", "BI moves in 25bp steps, so the model gives a hike to 6.25% or more a 50% chance (call I9)"],
-      "axis": { "min": 5.5, "max": 6.75, "ticks": [5.5, 5.75, 6, 6.25, 6.5, 6.75], "dec": 2, "fmt": "{}%" },
+      "axis": { "min": 5.5, "max": 6.75, "ticks": [5.5, 5.75, 6, 6.25, 6.5, 6.75], "dec": 2 },
       "labRight": true,
       "vlines": [{ "v": 6 }],
       "rows": [
@@ -381,7 +381,7 @@
       "sub": "Price to book (x) against return on equity (%), trailing, 11 Dec 2026. Valuation is a cross-check on our calls",
       "legend": [{ "label": "Our calls favour (M2 ore owners, M3 palm oil, M4 PGEO)", "c": "blue", "k": "dot" }, { "label": "Expected to lag (M1 coal, M2 smelters, M5 banks)", "c": "grey", "k": "dot" }],
       "x": { "min": 0, "max": 36, "ticks": [0, 10, 20, 30], "fmt": "{}%" },
-      "y": { "min": 0, "max": 3, "ticks": [0, 0.5, 1, 1.5, 2, 2.5, 3], "dec": 1, "fmt": "{}x" },
+      "y": { "min": 0, "max": 3, "ticks": [0, 1, 2, 3], "dec": 1, "fmt": "{}x" },
       "points": [
         { "x": 2.7, "y": 0.81, "c": "blue", "label": "INCO" },
         { "x": 6.3, "y": 0.76, "c": "blue", "label": "AALI" },
@@ -425,7 +425,7 @@
       "title": "Data centres reach about 640 TWh in 2027, on track for IEA path of 950 TWh by 2030",
       "sub": "Global data-centre electricity use, TWh. Grey = IEA, blue = Longhand",
       "x": { "min": 2024.6, "max": 2030.4, "ticks": [{ "v": 2025, "label": "2025" }, { "v": 2026, "label": "2026" }, { "v": 2027, "label": "2027" }, { "v": 2028, "label": "2028" }, { "v": 2029, "label": "2029" }, { "v": 2030, "label": "2030" }] },
-      "y": { "min": 0, "max": 1000, "ticks": [0, 250, 500, 750, 1000], "sep": true },
+      "y": { "min": 0, "max": 1000, "ticks": [0, 250, 500, 750, 1000] },
       "series": [{ "c": "grey", "dash": "7 6", "w": 2, "pts": [[2025, 485], [2030, 950]] }],
       "points": [
         { "x": 2025, "y": 485, "c": "grey", "label": "485 (IEA estimate)", "pos": "above", "a": "start", "dx": -8 },
@@ -461,7 +461,7 @@
       "sub": "Top-9 cloud providers, capex US$bn, with growth on the year. 2027 is the year growth peaks out, not the year spending falls",
       "cats": ["2025", "2026", "2027", "2028"],
       "toppad": 44,
-      "series": [{ "c": "grey", "colors": ["grey", "grey", "blue", "lgrey"], "values": [465, 957, 1460, 1670], "labels": ["$465bn", ["$957bn", "+106%"], ["$1,460bn", "+53%"], ["$1,670bn", "+14%"]] }],
+      "series": [{ "c": "grey", "colors": ["grey", "grey", "blue", "grey"], "values": [465, 957, 1460, 1670], "labels": ["$465bn", ["$957bn", "+106%"], ["$1,460bn", "+53%"], ["$1,670bn", "+14%"]] }],
       "trace": { "printed": "all values (the chart's +53% differs from the title's 55%; open in the change log)" }
     },
     "f-056-031": {
@@ -469,8 +469,8 @@
       "title": "On METR's central trend, AI handles 300-hour tasks by end-2027",
       "sub": "Task length (hours, log scale) a frontier model completes 50% of the time, projected from 27 hours in Nov 2026",
       "x": { "date": true, "min": "2026-10-20", "max": "2027-12-31", "ticks": [{ "d": "2026-11-01", "label": "Nov 2026" }, { "d": "2027-06-01", "label": "Jun 2027" }, { "d": "2027-12-31", "label": "Dec 2027" }] },
-      "y": { "min": 10, "max": 10000, "log": true, "ticks": [10, 100, 1000, 10000], "sep": true, "fmt": "{}h" },
-      "hlines": [{ "v": 150, "label": "Call A3 threshold: 150 hours", "c": "red", "lc": "soft" }],
+      "y": { "min": 10, "max": 10000, "log": true, "ticks": [10, 30, 100, 300, 1000, 3000, 10000], "sep": true },
+      "hlines": [{ "v": 150, "label": "Call A3 threshold: 150 hours", "c": "faint" }],
       "series": [
         { "c": "grey", "pts": [["2026-11-01", 27], ["2027-12-31", 6355]], "end": "Fast: 6,355h" },
         { "c": "blue", "w": 3, "pts": [["2026-11-01", 27], ["2027-12-31", 328]], "end": "Central: 328h", "endBold": true },
@@ -483,7 +483,7 @@
       "type": "rows",
       "title": "Workers adopt AI faster than firms do",
       "sub": "Share, %. Hollow = 2025, grey = 2026, blue = Longhand 2027 call",
-      "axis": { "min": 0, "max": 65, "ticks": [0, 10, 20, 30, 40, 50, 60], "fmt": "{}%" },
+      "axis": { "min": 0, "max": 65, "ticks": [0, 20, 40, 60] },
       "rowH": 54,
       "rows": [
         { "label": "US employees using AI at work (Gallup, Aug)", "marks": [{ "k": "link", "v0": 45, "v1": 60, "c": "lgrey" }, { "k": "ring", "v": 45, "c": "grey" }, { "k": "dot", "v": 53, "c": "grey", "label": "53", "pos": "above" }, { "k": "dot", "v": 60, "c": "blue", "label": "60", "pos": "above", "bold": true }] },
@@ -513,7 +513,7 @@
       "sub": "World humanoid robot shipments, thousand units, mostly Chinese makers. Blue = Longhand call, dashed line = the bar for call S8",
       "cats": [["2025", "installs"], ["2026", "to Sep"], "2026E", ["2027", "Longhand"]],
       "hlines": [{ "v": 100, "label": "S8: 100k or more" }],
-      "series": [{ "c": "grey", "colors": ["grey", "grey", "lgrey", "blue"], "values": [16, 38, 50, 110], "labels": ["16k", "38k", "50k", "110k"] }],
+      "series": [{ "c": "grey", "colors": ["grey", "grey", "grey", "blue"], "values": [16, 38, 50, 110], "labels": ["16k", "38k", "50k", "110k"] }],
       "trace": { "printed": "all values" }
     },
     "f-060-035": {
@@ -538,7 +538,7 @@
       ],
       "totals": ["$796bn", "$1,803bn", "$2,599bn"],
       "marks": [{ "cat": 2, "v": 2450, "c": "blue", "label": "Longhand $2,450bn", "lc": "blue" }, { "cat": 2, "v": 1940, "c": "dgrey", "dash": true, "label": "Gartner $1,940bn" }],
-      "trace": { "printed": "totals, memory shares and the two forecast lines", "file": "memory segment = printed total times printed share" }
+      "trace": { "printed": "totals, memory shares and the two forecast lines", "calc": "memory segment = printed total times printed share", "note": "the title is cut in the first-edition image after \"$1.94t\"; the text of the 12 Dec final (p.81) says $1.94tn" }
     },
     "f-062-037": {
       "type": "bars",
@@ -552,7 +552,7 @@
       "type": "hbars",
       "title": "Our 2027 map: gold and copper up, coal, oil and aluminium down",
       "sub": "Longhand end-2027 base target vs price on 10 to 11 Dec 2026, % change (global framework calls)",
-      "axis": { "min": -20, "max": 16, "ticks": [-15, -10, -5, 0, 5, 10, 15], "fmt": "{}%", "plus": true },
+      "axis": { "min": -20, "max": 16 },
       "rowH": 36, "barH": 19,
       "rows": [
         { "label": "Gold: 3,727 to 4,200 $/oz", "v": 12.7, "c": "blue", "text": "+12.7%" },
@@ -596,7 +596,7 @@
       "type": "hbars",
       "title": "Young workers in AI-exposed jobs lost 11% of their jobs since late 2022; peers gained 10%",
       "sub": "US employment change since Nov 2022, %. Experienced workers in the same jobs show no gap",
-      "axis": { "min": -15, "max": 15, "ticks": [-15, -10, -5, 0, 5, 10, 15], "fmt": "{}%", "plus": true },
+      "axis": { "min": -15, "max": 15 },
       "rowH": 48, "barH": 24,
       "rows": [
         { "label": "Ages 22-25, most AI-exposed jobs", "v": -11, "c": "blue", "text": "−11%", "bold": true },
@@ -616,7 +616,7 @@
       "type": "rows",
       "title": "Every house sees Brent below today; we sit in the middle at $76",
       "sub": "Brent views for 2027, $/bbl. Mixed bases: averages, quarters and year-ends, as labelled",
-      "axis": { "min": 60, "max": 90, "ticks": [60, 65, 70, 75, 80, 85, 90], "fmt": "${}" },
+      "axis": { "min": 60, "max": 90, "ticks": [60, 70, 80, 90] },
       "labRight": true,
       "rowH": 32,
       "vlines": [{ "v": 84.9, "label": "Brent 11 Dec 2026: $84.9", "a": "end" }],
@@ -637,7 +637,7 @@
       "type": "rows",
       "title": "On gold we are the most cautious: $4,200 against a $5,000 cluster",
       "sub": "Gold views for 2027, $/oz. We wait for the Fed to stop before real yields fall",
-      "axis": { "min": 3500, "max": 5100, "ticks": [3500, 3750, 4000, 4250, 4500, 4750, 5000], "sep": true, "fmt": "${}" },
+      "axis": { "min": 3500, "max": 5100, "ticks": [3500, 4000, 4500, 5000], "sep": true },
       "labRight": true,
       "rowH": 32,
       "vlines": [{ "v": 3727, "label": "Gold 11 Dec 2026: $3,727" }],
@@ -656,7 +656,7 @@
       "type": "rows",
       "title": "Wall Street targets for the S&P 500 at end-2027 cluster at 8,200 to 9,000",
       "sub": "End-2027 index target. Median 8,700. The Longhand US target stays in the RPT-030 US chapter",
-      "axis": { "min": 7500, "max": 9100, "ticks": [7500, 7750, 8000, 8250, 8500, 8750, 9000], "sep": true },
+      "axis": { "min": 7500, "max": 9100, "ticks": [7500, 8000, 8500, 9000], "sep": true },
       "labRight": true,
       "rowH": 32,
       "vlines": [{ "v": 8700 }],
@@ -721,7 +721,7 @@
       "legend": [{ "label": "EPS growth", "c": "blue" }, { "label": "Dividend yield", "c": "orange" }, { "label": "Multiple change", "c": "grey" }],
       "stack": true,
       "series": [{ "c": "blue" }, { "c": "orange" }, { "c": "grey" }],
-      "axis": { "min": -17, "max": 34, "ticks": [-10, 0, 10, 20, 30], "fmt": "{}%", "plus": true },
+      "axis": { "min": -17, "max": 34, "ticks": [-10, 0, 10, 20, 30], "fmt": "{}%" },
       "rowH": 36, "barH": 18,
       "rows": [
         { "label": "Taiwan (OW)", "parts": [30, 1.6, -10.5], "total": 21.1, "totalText": "+21.1%" },
@@ -769,7 +769,7 @@
       "title": "For eight of nine targets, the stated odds are 2 to 4 times what history gives the graded band",
       "sub": "Probability of the end-2027 level landing within the scorecard band around base, %: stated (grey) vs 10-year history (blue)",
       "legend": [{ "label": "Stated in the framework", "c": "grey", "k": "dot" }, { "label": "Implied by history, centred on base (best case)", "c": "blue", "k": "dot" }],
-      "axis": { "min": 0, "max": 60, "ticks": [0, 10, 20, 30, 40, 50, 60], "fmt": "{}%" },
+      "axis": { "min": 0, "max": 60, "ticks": [0, 20, 40, 60], "fmt": "{}%" },
       "labRight": true,
       "rowH": 32,
       "rows": [
@@ -869,7 +869,7 @@
       "title": "WSTS's next-year chip forecast missed by 8.3 points a year, mostly too low",
       "sub": ["World chip market growth, %. Grey = WSTS autumn forecast made the year before, blue = outcome", "2026 left off the scale: forecast 26.3%, latest estimate 126.6%"],
       "cats": ["2020", "2021", "2022", "2023", "2024", "2025"],
-      "y": { "min": -10, "max": 30, "ticks": [-10, 0, 10, 20, 30], "fmt": "{}%" },
+      "y": { "min": -10, "max": 30, "ticks": [-10, 0, 10, 20, 30] },
       "series": [
         { "c": "grey", "values": [5.9, 8.4, 8.8, -4.1, 13.1, 11.2], "labels": ["5.9", "8.4", "8.8", "−4.1", "13.1", "11.2"], "labelSize": 13 },
         { "c": "blue", "values": [6.8, 26.2, 3.3, -8.2, 19.7, 26.2], "labels": ["6.8", "26.2", "3.3", "−8.2", "19.7", "26.2"], "labelSize": 13 }
@@ -904,14 +904,13 @@
       "title": "Recalibrated: more high-conviction and contrarian calls, fewer coin flips",
       "sub": "Number of calls by published probability. Grey = first draft (57 calls), blue = this version (71 calls)",
       "cats": ["0-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79", "80-89", "90-99"],
-      "y": { "min": 0, "max": 25, "ticks": [0, 5, 10, 15, 20, 25] },
+      "y": { "min": 0, "max": 25, "ticks": [0, 5, 10, 15, 20, 25], "hide": true },
       "gw": 0.8,
       "series": [
         { "c": "grey", "values": [0, 1, 3, 5, 3, 16, 21, 6, 1, 1] },
         { "c": "blue", "values": [1, 2, 3, 6, 7, 11, 25, 10, 2, 4], "labels": ["1", "2", "3", "6", "7", "11", "25", "10", "2", "4"], "labelSize": 13 }
       ],
-      "xTitle": "Published probability, %",
-      "trace": { "printed": "this version's counts", "measured": "first-draft counts (12.6 px per call; they sum to 57 as the subtitle says)" }
+      "trace": { "printed": "this version's counts", "measured": "first-draft counts, from the bar heights against the ten labelled blue bars (12.8 px per call, charts-measured.json); they sum to 57 as the subtitle says" }
     },
     "f-049-024": {
       "type": "hbars",
@@ -922,13 +921,13 @@
       "rowH": 32, "barH": 18,
       "cols": [{ "head": "", "vals": ["A11 −9", "A2 +5", "E9 −8", "E9 +9", "I9 +8", "M5 +5", "M5 −5"] }, { "head": "", "vals": ["−0.5", "+0.2", "−0.2", "+0.0", "+0.1", "+0.1", "−0.1"] }],
       "rows": [
-        { "label": "AI bear 25% to 35%", "v": 9, "c": "blue", "text": "9", "bold": true },
-        { "label": "AI bull 20% to 30%", "v": 5, "c": "grey", "text": "5" },
-        { "label": "Oil shock 30% to 45%", "v": 8, "c": "grey", "text": "8" },
-        { "label": "Oil low case 20% to 35%", "v": 9, "c": "grey", "text": "9" },
-        { "label": "Fed high case +10 pts", "v": 8, "c": "grey", "text": "8" },
-        { "label": "MSCI Standalone 55% to 80%", "v": 5, "c": "grey", "text": "5" },
-        { "label": "MSCI Standalone 55% to 30%", "v": 5, "c": "grey", "text": "5" }
+        { "label": "AI bear 25% to 35%", "v": 9, "c": "blue", "bold": true },
+        { "label": "AI bull 20% to 30%", "v": 5, "c": "grey" },
+        { "label": "Oil shock 30% to 45%", "v": 8, "c": "grey" },
+        { "label": "Oil low case 20% to 35%", "v": 9, "c": "grey" },
+        { "label": "Fed high case +10 pts", "v": 8, "c": "grey" },
+        { "label": "MSCI Standalone 55% to 80%", "v": 5, "c": "grey" },
+        { "label": "MSCI Standalone 55% to 30%", "v": 5, "c": "grey" }
       ],
       "trace": { "printed": "all values" }
     },
@@ -937,7 +936,7 @@
       "title": "The Fed hiked 25bp to 4.00-4.25% on 9 Dec: the Outlook's hike call is correct",
       "sub": ["Federal funds target range by effective date, Jan 2025 to Dec 2026, %", "dashed: December SEP median path to end-2027"],
       "x": { "min": "2025-01-01", "max": "2027-12-31", "ticks": [{ "d": "2025-01-01", "label": "Jan 2025", "a": "start" }, { "d": "2026-01-01", "label": "Jan 2026" }, { "d": "2027-01-01", "label": "Jan 2027" }, { "d": "2027-12-31", "label": "Dec 2027", "a": "end" }] },
-      "y": { "min": 3.5, "max": 5.0, "ticks": [3.5, 3.75, 4.0, 4.25, 4.5, 4.75, 5.0], "dec": 2, "fmt": "{}%" },
+      "y": { "min": 3.25, "max": 5.0, "ticks": [3.25, 3.5, 4.0, 4.5, 5.0], "labels": ["", "3.50%", "4.00%", "4.50%", "5.00%"] },
       "blocks": [
         { "from": "2025-01-01", "to": "2025-09-18", "lo": 4.25, "hi": 4.5, "label": "4.25-4.50%" },
         { "from": "2025-09-18", "to": "2025-10-30", "lo": 4.0, "hi": 4.25 },
@@ -946,10 +945,10 @@
         { "from": "2026-09-17", "to": "2026-12-10", "lo": 3.75, "hi": 4.0, "label": ["3.75-4.00% from 17 Sep 2026:", "the range RPT-030 still cites"], "lx": "2026-09-10", "la": "end", "ly": 3.9 },
         { "from": "2026-12-10", "to": "2026-12-31", "lo": 4.0, "hi": 4.25, "c": "blue", "label": "4.00-4.25% from 10 Dec 2026", "lx": "2026-12-20", "ly": 4.31, "la": "end", "lc": "blue", "bold": true }
       ],
-      "path": { "c": "blue", "pts": [["2026-12-31", 4.125], ["2027-12-31", 4.625]], "label": ["December SEP median,", "end-2027: 4.625%"] },
-      "points": [{ "d": "2027-12-31", "v": 4.125, "k": "ring", "c": "grey", "label": "September SEP: 4.125%", "dy": 26, "a": "end" }],
+      "path": { "c": "grey", "pts": [["2026-12-31", 4.125], ["2027-12-31", 4.625]], "label": ["December SEP median,", "end-2027: 4.625%"] },
+      "points": [{ "d": "2027-12-31", "v": 4.625, "c": "grey" }, { "d": "2027-12-31", "v": 4.125, "k": "ring", "c": "grey", "label": "September SEP: 4.125%", "dy": 26, "a": "end" }],
       "rpad": 12,
-      "trace": { "printed": "all ranges and SEP medians", "measured": "block start and end dates from the image, checked against the Fed's open market dates (18 Sep, 30 Oct and 11 Dec 2025; 17 Sep and 10 Dec 2026)" }
+      "trace": { "printed": "all ranges and SEP medians", "measured": "block start and end dates from the image, checked against the Fed's open market dates (18 Sep, 30 Oct and 11 Dec 2025; 17 Sep and 10 Dec 2026)", "note": "the September 2026 block label is cut in the first-edition image after \"still ci\"; \"cites\" completes it and could not be checked against an uncut copy. The subtitle is split at its middle dot into two lines" }
     },
     "f-097-058": {
       "type": "line",
@@ -965,29 +964,29 @@
       ],
       "xsubLabel": "Dec − Nov",
       "xsub": [{ "t": "0" }, { "t": "0" }, { "t": "0" }, { "t": "−$3.98" }, { "t": "−$2.95" }, { "t": "−$0.34" }, { "t": "0" }, { "t": "0" }],
-      "trace": { "printed": "the Dec minus Nov row", "file": "outlook-2027/data/eia-steo-2026-12-table2.json (December STEO); November STEO from the November archive table 2" }
+      "trace": { "printed": "the Dec minus Nov row", "file": "outlook-2027/data/eia-steo-2026-12-table2.json (December STEO)", "calc": "November 4Q26 to 2Q27 = December plus the printed Dec minus Nov row; the November archive table is not in the repository" }
     },
     "f-098-059": {
       "type": "timeline",
       "title": "11 ex-dates fall before the 8 Dec mark; ADRO's and TSMC's latest fall just after",
       "sub": ["Ex-dividend dates in calendar 2026 with cash per share", "filled = on or before 8 Dec 2026, hollow = after"],
-      "x": { "date": true, "min": "2026-01-01", "max": "2026-12-31", "grid": ["2026-01-01", "2026-04-01", "2026-07-01", "2026-10-01", "2026-12-31"], "ticks": [{ "d": "2026-01-15", "label": "Jan" }, { "d": "2026-02-15", "label": "Feb" }, { "d": "2026-03-15", "label": "Mar" }, { "d": "2026-04-15", "label": "Apr" }, { "d": "2026-05-15", "label": "May" }, { "d": "2026-06-15", "label": "Jun" }, { "d": "2026-07-15", "label": "Jul" }, { "d": "2026-08-15", "label": "Aug" }, { "d": "2026-09-15", "label": "Sep" }, { "d": "2026-10-15", "label": "Oct" }, { "d": "2026-11-15", "label": "Nov" }, { "d": "2026-12-15", "label": "Dec" }] },
+      "x": { "date": true, "min": "2026-01-01", "max": "2026-12-31", "grid": ["2026-01-01", "2026-04-01", "2026-07-01", "2026-10-01", "2026-12-31"], "ticks": [{ "d": "2026-01-01", "label": "Jan" }, { "d": "2026-03-01", "label": "Mar" }, { "d": "2026-05-01", "label": "May" }, { "d": "2026-07-01", "label": "Jul" }, { "d": "2026-09-01", "label": "Sep" }, { "d": "2026-11-01", "label": "Nov" }] },
       "vlines": [{ "d": "2026-12-08", "label": "rating marks end 8 Dec", "a": "end" }],
       "rowH": 70,
       "rows": [
-        { "label": "ADRO", "sub": "Rp per share", "items": [{ "d": "2026-04-28", "label": "~Rp117", "sub": "28 Apr" }, { "d": "2026-12-09", "label": "Rp223.3", "sub": "9 Dec", "hollow": true, "a": "end", "dx": 10 }] },
-        { "label": "MU", "sub": "US$ per share", "items": [{ "d": "2026-03-30", "label": "$0.15", "sub": "30 Mar" }, { "d": "2026-07-06", "label": "$0.15", "sub": "6 Jul" }, { "d": "2026-10-14", "label": "$0.15", "sub": "14 Oct" }] },
-        { "label": "NVDA", "sub": "US$ per share", "items": [{ "d": "2026-03-11", "label": "$0.01", "sub": "11 Mar" }, { "d": "2026-06-04", "label": "$0.25", "sub": "4 Jun" }, { "d": "2026-09-10", "label": "$0.25", "sub": "10 Sep" }, { "d": "2026-12-02", "label": "$0.25", "sub": "2 Dec" }] },
-        { "label": "TSM", "sub": "US$ per ADR, gross", "items": [{ "d": "2026-03-17", "label": "$0.94", "sub": "17 Mar" }, { "d": "2026-06-11", "label": "$0.94", "sub": "11 Jun" }, { "d": "2026-09-16", "label": "$1.10", "sub": "16 Sep" }, { "d": "2026-12-10", "label": "~$1.08", "sub": "10 Dec", "hollow": true, "a": "end", "dx": 10 }] }
+        { "label": "ADRO", "sub": "Rp per share", "items": [{ "d": "2026-04-28", "label": "~Rp117" }, { "d": "2026-12-09", "label": "Rp223.3", "hollow": true, "a": "end", "dx": 10 }] },
+        { "label": "MU", "sub": "US$ per share", "items": [{ "d": "2026-03-30", "label": "$0.15" }, { "d": "2026-07-06", "label": "$0.15" }, { "d": "2026-10-14", "label": "$0.15" }] },
+        { "label": "NVDA", "sub": "US$ per share", "items": [{ "d": "2026-03-11", "label": "$0.01" }, { "d": "2026-06-04", "label": "$0.25" }, { "d": "2026-09-10", "label": "$0.25" }, { "d": "2026-12-02", "label": "$0.25" }] },
+        { "label": "TSM", "sub": "US$ per ADR, gross", "items": [{ "d": "2026-03-17", "label": "$0.94" }, { "d": "2026-06-11", "label": "$0.94" }, { "d": "2026-09-16", "label": "$1.10" }, { "d": "2026-12-10", "label": "~$1.08", "hollow": true, "a": "end", "dx": 10 }] }
       ],
-      "trace": { "printed": "all dates and amounts", "file": "dividend table in the predictions chapter (n07)" }
+      "trace": { "printed": "all amounts; the dates are placed on the axis, as in the first edition, which prints no date labels", "file": "dividend table in Appendix C, check 3 (n07)" }
     },
     "f-101-060": {
       "type": "line",
       "title": "IHSG closed the week at 5,194.49, −4.00% from 4 Dec",
       "sub": "Jakarta Composite Index daily close, 4 to 11 Dec 2026; daily change in % under each day",
       "x": { "cats": [["Fri", "4 Dec"], ["Mon", "7 Dec"], ["Tue", "8 Dec"], ["Wed", "9 Dec"], ["Thu", "10 Dec"], ["Fri", "11 Dec"]], "pad": 40 },
-      "y": { "min": 5150, "max": 5450, "ticks": [5200, 5250, 5300, 5350, 5400], "sep": true },
+      "y": { "min": 5150, "max": 5450, "ticks": [5200, 5300, 5400], "sep": true },
       "hlines": [{ "v": 5410.69, "label": "prior Friday close", "pos": "right" }],
       "series": [{ "c": "blue", "w": 3, "values": [5410.69, 5357.99, 5352.62, 5262.60, 5312.35, 5194.49], "dots": true }],
       "points": [
