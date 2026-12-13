@@ -13,6 +13,22 @@
   var reduce = !!(mq && mq.matches);
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
+  // The report's sections sit with their subjects across the book and their numbers are hidden, so the
+  // "(section 06)" pointers its scripts draw from data (the road through 2027) name the section instead, as
+  // the builder does for the report's own text.
+  var SEC = { 1: 'judgement', 2: 'scorecard', 4: 'Wall Street to Jakarta', 6: 'commodities', 8: 'AI and technology', 9: 'bad year' };
+  var SECRE = /\b([Ss])ection 0([124689])\b/g;
+  function nameSections(node) {
+    var walk = d.createTreeWalker(node, NodeFilter.SHOW_TEXT, null), t, hits = [];
+    while ((t = walk.nextNode())) if (/\b[Ss]ection 0[124689]\b/.test(t.nodeValue)) hits.push(t);
+    hits.forEach(function (n) { SECRE.lastIndex = 0; n.nodeValue = n.nodeValue.replace(SECRE, function (m, c, k) { return (c === 'S' ? 'The ' : 'the ') + SEC[k] + ' section'; }); });
+    SECRE.lastIndex = 0;
+  }
+  each(d.querySelectorAll('.bk-rpt'), function (el) {
+    nameSections(el);
+    if (window.MutationObserver) new MutationObserver(function (rs) { rs.forEach(function (r) { each(r.addedNodes, function (n) { if (n.nodeType === 1 || n.nodeType === 3) nameSections(n.nodeType === 1 ? n : n.parentNode); }); }); }).observe(el, { childList: true, subtree: true });
+  });
+
   // Key figures count up once, and always end on the exact printed text.
   function finish(el) { var fin = el.getAttribute('data-final'); if (fin != null) el.textContent = fin; }
   function countUp(el) {

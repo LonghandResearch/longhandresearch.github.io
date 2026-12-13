@@ -1,5 +1,8 @@
 """Give the parts and chapters of the Outlook 2027 book edition their titles (13 Dec 2026), once.
 
+A record of the first naming pass. The region split of the same day removed n03.md and renamed Part 2, so
+this script is not rerun. docs/outlook-2027-book.md lists the titles as they stand.
+
   python -I scripts/outlook-2027-book-titles.py          # rewrites the headings in outlook-2027/book/md
   python -I scripts/outlook-2027-book-titles.py --check  # only says whether every heading is in place
 

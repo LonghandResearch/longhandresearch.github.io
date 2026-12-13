@@ -161,9 +161,11 @@ try {
     } else {
       if (!motion.anim) fails.push('the chart animation is not turned on');
       // Scroll a chart into view and wait for it to finish drawing.
-      const drawn = await evaluate(`(async () => { const f = document.querySelectorAll('figure.fig.chart')[10]; f.scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 3200)); const g = [...f.querySelectorAll(':is(.a-wipe,.a-grow,.a-grow-x,.a-grow-xl,.a-pop,.a-fade)')]; return { inView: f.classList.contains('in'), groups: g.length, notDrawn: g.filter((e) => getComputedStyle(e).opacity !== '1').length }; })()`);
-      if (!drawn.inView) fails.push('a chart scrolled into view was not marked in view');
-      if (drawn.notDrawn) fails.push(drawn.notDrawn + ' of ' + drawn.groups + ' groups not drawn 3.2 s after the chart came into view');
+      // The chart must be marked in view within 1.5 s of scrolling to it, and every group must have finished by the
+      // end of its own staggered animation (the longest delay plus duration) and half a second more.
+      const drawn = await evaluate(`(async () => { const f = document.querySelectorAll('figure.fig.chart')[10]; f.scrollIntoView({ block: 'center' }); const t0 = performance.now(); while (!f.classList.contains('in') && performance.now() - t0 < 1500) await new Promise((r) => setTimeout(r, 50)); const inView = f.classList.contains('in'); const g = [...f.querySelectorAll(':is(.a-wipe,.a-grow,.a-grow-x,.a-grow-xl,.a-pop,.a-fade)')]; const sec = (v) => Math.max(...v.split(',').map((x) => parseFloat(x) * (x.trim().endsWith('ms') ? 0.001 : 1))); const end = Math.max(0, ...g.map((e) => { const c = getComputedStyle(e); return sec(c.animationDelay) + sec(c.animationDuration); })); await new Promise((r) => setTimeout(r, end * 1000 + 500)); return { inView, end, groups: g.length, notDrawn: g.filter((e) => getComputedStyle(e).opacity !== '1').length }; })()`);
+      if (!drawn.inView) fails.push('a chart scrolled into view was not marked in view within 1.5 s');
+      if (drawn.notDrawn) fails.push(drawn.notDrawn + ' of ' + drawn.groups + ' groups not drawn ' + (drawn.end + 0.5).toFixed(1) + ' s after the chart came into view');
       // Let every chart finish, so the label check sees the final layout.
       await evaluate(`(async () => { document.querySelectorAll('figure.fig.chart').forEach((f) => f.classList.add('in')); await new Promise((r) => setTimeout(r, 2600)); })()`);
       // The contents panel marks the chapter on screen.

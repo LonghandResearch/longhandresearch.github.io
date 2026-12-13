@@ -47,7 +47,7 @@ Results on 13 December 2026:
 
 - Numbers: 5,913 in the chapter text (after the review of 13 Dec removed notes and the secondary CAPE readings; before it, 5,928), 0 missing from the 12 Dec PDF or RPT-030 (the old headings
   carried years and counts, and the restored byline adds two). This check matches numbers, not
-  their sentences, so the facts dropped in the RPT-030 merge were also read in context (n03 below). NVIDIA $285, Micron
+  their sentences, so the facts dropped in the RPT-030 merge were also read in context (the United States and Indonesia notes below). NVIDIA $285, Micron
   $1,250 and ADRO Rp3,354 trace to the RPT-030 scorecard table.
 - Print: 194 pages (205 before), smallest text 8.0 pt, no overlapping text, every body page has
   the running foot, 61 bookmarks, only the web fonts plus Gaegu and Consolas embedded. 102 figures,
@@ -82,7 +82,7 @@ n02
   Reuters poll".
   The JGB title reads "…below its September peak, and our end-2027 base is 2.80%".
 
-n03
+n03, the United States and Indonesia (split into Part 2 on 13 Dec 2026)
 - Market-call captions: semicolons became sentences, and "(200,000 simulated years), with prices
   from Pluang" twice.
 - The transmission map caption gets a dated line beside the printed words (see Captions below).
@@ -153,27 +153,26 @@ finance, in place of bare labels such as "Checks on the view" or "(new research)
 says the chapter's own argument, taken from its opening lines. The plain name the heading had
 before is printed under the title as its deck, so nothing a reader used to find a chapter is lost.
 A bracketed qualifier became a hand-lettered tag beside the deck, with the same words. The US and
-Indonesia chapters name their country in the title, so they carry no deck. Anchors (`#part-1` to
-`#part-8`, `#ch1` to `#ch39`) are unchanged. `scripts/outlook-2027-book-titles.py` holds the list.
+Indonesia chapters carry their stance as the deck, as the other markets do. Anchors run `#part-1`
+to `#part-7` and `#ch1` to `#ch43` since the region split below. `scripts/outlook-2027-book-titles.py`
+records the first naming pass and is not rerun.
 
 | Part or chapter | Title | Deck (the earlier name) |
 |---|---|---|
 | Part 1 | Cheaper oil, dearer money | The 2027 view |
-| ch1 to ch3 | The shape of 2027; Earnings, not rate cuts; The slow unwind | 2027 in brief; Global backdrop: valuation and policy; Cross-asset |
-| Part 2 | Six markets, one yardstick | The regions |
-| ch4 to ch9 | Japan: the rate rise that pays; Taiwan: growth at a markdown; Korea: cheap on peak profits; China: cheap is not enough; India: fair value, with the brakes on; Euro area: the slow lane | Japan: overweight; Taiwan: overweight; Korea: neutral; China: neutral; India: neutral; Euro area: underweight |
-| Part 3 | Wall Street and Jakarta | The United States and Indonesia |
-| ch10 to ch12 | United States: fair price, scarce power; Indonesia: priced for a downgrade; When the verdicts come in | none; none; What to watch: the 2027 dates that settle the calls |
-| Part 4 | Scarcity over cycles | The 2027 predictions |
+| ch1 to ch4 | The shape of 2027; Earnings, not rate cuts; The slow unwind; The forecast to beat | 2027 in brief; Global backdrop: valuation and policy; Cross-asset; Commodity models against no change |
+| Part 2 | Eight markets, one question | The regions |
+| ch5 to ch12 | United States: fair price, scarce power; Japan: the rate rise that pays; Taiwan: growth at a markdown; Korea: cheap on peak profits; China: cheap is not enough; India: fair value, with the brakes on; Euro area: the slow lane; Indonesia: priced for a downgrade | United States: lean higher; Japan: overweight; Taiwan: overweight; Korea: neutral; China: neutral; India: neutral; Euro area: underweight; Indonesia: lean higher |
+| Part 3 | Scarcity over cycles | The 2027 predictions |
 | ch13 to ch19 | Seventy-one calls, one model; Energy: the year of the electron; AI: higher, but no longer faster; Science: a year of first light; Sectors: selling what is scarce; Work: the graduate squeeze; Where we part from the crowd | The 2027 predictions; The oil shock speeds up the electric shift; Spending peaks in growth, not in size; Breakthroughs: what people build and discover; Memory, defence, metals and medicine; AI changes who gets hired before it changes how many; What the big houses say, and where we differ |
-| Part 5 | The view under stress | Checks on the view |
-| ch20 to ch26 | The view, cross-examined; Credit, the weakest link; The price of money; What a dollar of earnings costs; The rally broadens; Six ifs, no odds; Gold, the one overweight | The audit in brief; Global credit markets and financial stress (tag New research); Global liquidity and financial conditions (New research); Global equity valuation framework (New research); Earnings revisions and market breadth (New research); Geopolitical risk matrix (Conditional, not predictions); Cross-asset allocation framework (Proposal) |
-| Part 6 | Keeping score | How we will be graded |
-| ch27 to ch34 | Ten problems, seven of them serious; Fifteen areas, page by page; Better than a coin flip?; A record we cannot rewrite; Seven calls move; A blueprint for the next edition; Thirteen proposals on the ledger; What is settled, what is still open | Priority findings; Page-referenced audit of the 15 areas; Quantitative model validation; Forecasting accountability framework (tag Built); Updated forecasts: model v1.1; Proposed publication structure; Change register: what each proposal does; Integration log and open decisions |
-| Part 7 | The fine print | Appendices |
-| ch35 to ch38 | Appendix A. Every call, on the record; Appendix B. How a probability is made; Appendix C. Five facts, checked; Appendix D. What we could not verify | Scorecard of every 2027 call; Method: how the calls are built; Fact checks, 11 Dec 2026; Data gaps and checks before publishing |
-| Part 8 | The paper trail | Sources |
-| ch39 | Where every number comes from | Sources |
+| Part 4 | The view under stress | Checks on the view |
+| ch20 to ch27 | The view, cross-examined; Ranges, not targets; Credit, the weakest link; The price of money; What a dollar of earnings costs; The rally broadens; Six ifs, no odds; Gold, the one overweight | The audit in brief; Where the indices could land, and the bad year; Global credit markets and financial stress (tag New research); Global liquidity and financial conditions (tag New research); Global equity valuation framework (tag New research); Earnings revisions and market breadth (tag New research); Geopolitical risk matrix (tag Conditional, not predictions); Cross-asset allocation framework (tag Proposal) |
+| Part 5 | Keeping score | How we will be graded |
+| ch28 to ch37 | The record so far; Ten problems, seven of them serious; Fifteen areas, page by page; Better than a coin flip?; A record we cannot rewrite; When the verdicts come in; Seven calls move; A blueprint for the next edition; Thirteen proposals on the ledger; What is settled, what is still open | Our weekly calls and stock ratings, graded; Priority findings; Page-referenced audit of the 15 areas; Quantitative model validation; Forecasting accountability framework (tag Built); What to watch: the 2027 dates that settle the calls; Updated forecasts: model v1.1; Proposed publication structure; Change register: what each proposal does; Integration log and open decisions |
+| Part 6 | The fine print | Appendices |
+| ch38 to ch42 | Appendix A. Every call, on the record; Appendix B. How a probability is made; Appendix C. Five facts, checked; Appendix D. What we could not verify; Appendix E. The market models | Scorecard of every 2027 call; Method: how the calls are built; Fact checks, 11 Dec 2026; Data gaps and checks before publishing; Data and method behind the market exhibits |
+| Part 7 | The paper trail | Sources |
+| ch43 | Where every number comes from | Sources |
 
 The table separates titles with semicolons for compactness. The titles themselves carry none.
 
@@ -196,10 +195,11 @@ The owner kept the approved cover as it is and asked only for better placement.
   the RPT-030 cover spoke mainly of Indonesia (Jakarta, Indonesia's commodity year, the rupiah). The
   book's cover keeps the art, title, masthead and foot and sets six global lines instead, in the
   same box, type and colours: "The world, Cheaper oil, dearer money", "Artificial intelligence,
-  Who pays for the build", "Six markets, One yardstick", "Wall Street and Jakarta, Two markets, two
-  prices", "Commodities, The slow unwind" and "The calendar, Dates that will test every call". Each
-  points to a part or chapter of the book (Parts 1 to 3, the cross-asset chapter, the RPT-030 AI
-  section in the United States chapter and What to watch). Two lines are the RPT-030 cover's own. `cover-book-erase.py` clears the old deck (only that band
+  Who pays for the build", "Eight markets, One question", "The checks, The view under stress",
+  "Commodities, The slow unwind" and "The calendar, Dates that will test every call". Each points to
+  a part or chapter of the book. Two lines changed after the region split of 13 Dec, when the
+  combined Wall Street and Jakarta part went: they read "Six markets, One yardstick" and "Wall
+  Street and Jakarta, Two markets, two prices" before. Two lines are the RPT-030 cover's own. `cover-book-erase.py` clears the old deck (only that band
   changes, which it asserts), `cover-book.html` sets the new one, and `cover-book.mjs` renders it in
   headless Edge and writes the files. RPT-030 keeps its own cover.
 
@@ -318,6 +318,53 @@ against the files first. Several did not hold for this book. What was done, and 
 
 The two secondary CAPE sources stay in the sources list, because the audit consulted them.
 
+## Plain names and one chapter per market (13 Dec 2026)
+
+The owner asked for a book that reads as research, with no internal codes, no model files and
+every market in its own chapter.
+
+- Names, not codes. "RPT-030" became "our market report". Parts A to D became the framework,
+  the predictions, the fact checks and the audit. Evidence tags such as [A] and [S] stay only in
+  the source list, with a legend. Decision codes left the prose. Call IDs (E1, U1, M6, I9 and so
+  on) stay, because the scorecard grades them.
+- No model files. The book's copy of the report drops its download list and every model or data
+  file link (`forBook()` in the builder). File names in the text became words. The report's own
+  page keeps its files.
+- Punctuation. Chart titles and captions lost their semicolons, slashes and middle dots, and the
+  copy lint is clean on the whole page.
+- Each part opens with a short intro that says where it sits in the argument (`{intro=...}`).
+- One chapter per market. The combined part "Wall Street and Jakarta" is gone. The United States
+  now opens the regions part and Indonesia closes it, so Part 2 has eight market chapters. Each
+  carries only its own market's report sections: Wall Street, AI and technology and the US half of
+  Sectors in the US chapter, Indonesia, Wall Street to Jakarta and the Jakarta half of Sectors in
+  the Indonesia chapter. The builder splits Sectors at its United States heading.
+- Report sections that cover both markets sit with their subject. Commodities closes Part 1 as
+  "The forecast to beat". The range board, the judgement and the bad year open the checks as
+  "Ranges, not targets". The scorecard opens Keeping score as "The record so far", the prediction
+  log follows "A record we cannot rewrite", and Method and data is Appendix E. "When the verdicts
+  come in" moved to Keeping score. The report's section numbers are hidden in the book and its
+  "section 06" style references name the section.
+- The rupiah paragraph moved from the global FX section to the Indonesia chapter, and the 2027 in
+  brief lede no longer leads with Indonesia. The house view table gives the US and Indonesia their
+  stance from the report's judgement, lean higher with low confidence, in place of "In Part 3".
+- News after the freeze, checked on 13 Dec 2026: nothing new from a primary source. MSCI's
+  Indonesia consultation still closes on 30 Apr 2027 with a decision by 30 Jun 2027. The ECB and
+  the CBC decide on 17 Dec and the BOJ on 18 Dec, after the freeze.
+- Print layout, measured with PyMuPDF on the text area of each page. Before: 194 pages, 50 of them
+  more than a fifth empty, most at chapter ends. Chapters now run on inside their part under a
+  navy rule, and only parts start a page. The report's sections no longer start a page each in
+  the book. A part's title page with a long chapter list gets a smaller drawing, so it fits one
+  page (Parts 2 and 5 ran onto a blank page). The float step now also lifts paragraphs and cards
+  under a subheading that opens the next page, scoped to the gap's own chapter.
+- Three print faults found and fixed on the way. Hiding the report's section numbers left its
+  head grid with a max-content column, the page grew to 1,110 px and the browser shrank the whole
+  print to 7 pt; the head is now one column, and the print script stops if the page is ever
+  wider than its column. The report prose was a one-column multicol box, and Chrome printed two
+  lines on top of each other where it crossed a page; it is now a plain block. "Part 2 of 8"
+  counts the parts.
+- The web check's draw test now waits for each chart's own staggered animation. The chart it
+  scrolls to became the BOJ chart after the move, whose last group ends at 2.0 s.
+
 ## Open items
 
 Skipped by instruction, because they need `predictions-model/` or `audit/`, which are not in the
@@ -349,11 +396,10 @@ Kept from the pack's own errors log, unchanged: figures that differ between chap
 1,325 against 1,327.7, palm oil US$995 against US$994, W4 230k against 243k, A1 $985bn against
 $993bn), Part D's chart numbers, and Tokyo Electron's forward P/E. The sentence with the BI rate
 source dated 18 Jun 2026 for an 18 November decision is not in the book: it was one of the
-duplicates dropped in the RPT-030 merge (n03 above), and RPT-030 states the same path without
+duplicates dropped in the RPT-030 merge (the United States and Indonesia notes above), and RPT-030 states the same path without
 that source date.
 
-Copy lint: 67 hits remain, all kept on purpose. 58 semicolons, 2 "PDF" and 1 slash are in
-first-edition chart titles and captions, 4 middle dots and 1 slash are in the formula block, and
-1 slash is the quoted "4 / 1041 / 38".
+Copy lint: clean on the whole page since 13 Dec 2026. The formula block uses × and an unspaced
+division slash, which the lint allows.
 
 The book page is not yet linked from the site or listed in the sitemap.

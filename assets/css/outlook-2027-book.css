@@ -108,6 +108,7 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
 .page-outlook27book .partdiv { min-height: 80vh; padding: 90px 0 40px; display: flex; flex-direction: column; justify-content: center; }
 .page-outlook27book .partdiv h1 { font-family: var(--bk-display); font-weight: 600; font-size: 46px; line-height: 1.1; color: var(--bk-navy); margin: 0 0 14px; }
 .page-outlook27book .partdeck { font-family: var(--bk-display); font-style: italic; font-size: 22px; line-height: 1.3; color: var(--bk-ink-3); margin: -6px 0 18px; }
+.page-outlook27book .partintro { font-size: 19px; line-height: 1.55; color: var(--bk-ink-2); max-width: 600px; margin: 0 0 22px; }
 .page-outlook27book .partlist { list-style: none; padding: 0; margin: 8px 0 20px; font-size: 19px; }
 .page-outlook27book .partlist li { margin: 0 0 10px; line-height: 1.35; }
 .page-outlook27book .pldeck { font-family: var(--bk-sans); font-stretch: 87.5%; font-size: 14px; line-height: 1.4; color: var(--bk-soft); margin: 2px 0 0; }
@@ -357,16 +358,28 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
   .page-outlook27book .bk-printtoc .pg::after { content: attr(data-page); }
   .page-outlook27book .bk-printtoc .tocnote { font-size: 8pt; margin-top: 14pt; max-width: none; }
 
-  /* Parts and chapters each start a page */
+  /* Parts start a page. Chapters run on inside their part, under a rule, so a chapter's last page is not left
+     half empty (owner, 13 Dec 2026). A chapter head never ends a page: it keeps its first lines with it. */
   .page-outlook27book .partdiv { break-before: page; break-after: page; min-height: 0; display: block; padding: 18mm 0 0; }
   .page-outlook27book .partdiv h1 { font-size: 30pt; max-width: 150mm; margin-bottom: 12pt; }
   .page-outlook27book .partdiv .bk-kicker { font-size: 17pt; }
   .page-outlook27book .partdeck { font-size: 14pt; margin: -4pt 0 10pt; }
+  .page-outlook27book .partintro { font-size: 11.5pt; line-height: 1.5; max-width: 140mm; margin: 0 0 10pt; }
+  /* The report's number tables open on screen only. */
+  .page-outlook27book .bk-rpt details.o-table { display: none !important; }
   .page-outlook27book .partlist { font-size: 11pt; margin: 12pt 0 0; }
-  .page-outlook27book .partlist li { margin: 0 0 6pt; }
+  .page-outlook27book .partlist li { margin: 0 0 4pt; }
   .page-outlook27book .pldeck { font-size: 8.5pt; margin-top: 1pt; }
+  /* A part's title page must fit one page, or the foot of its drawing runs onto a blank page (Parts 2 and 5
+     have eight and ten chapters). The drawing is smaller when the list is long. */
   .page-outlook27book svg.partart { width: 118mm; margin-top: 10mm; }
-  .page-outlook27book .chopen { break-before: page; padding-top: 0; margin: 0 0 8pt; }
+  .page-outlook27book .partdiv:has(.partlist li:nth-child(7)) svg.partart { width: 80mm; margin-top: 4mm; }
+  .page-outlook27book .chopen { break-before: auto; break-inside: avoid; break-after: avoid; padding-top: 12pt; margin: 20pt 0 8pt; border-top: 1.2pt solid var(--bk-navy); }
+  .page-outlook27book .partdiv + .chopen { margin-top: 0; padding-top: 0; border-top: 0; }
+  .page-outlook27book .chopen + :not(.bk-rpt) { break-before: avoid; }
+  /* A chapter that opens on the report keeps only the report's own label and section head with it: holding the
+     whole first exhibit to the chapter head left a blank page after a part's title page. */
+  .page-outlook27book .chopen:has(+ .bk-rpt) { break-after: auto; }
   .page-outlook27book .chhead { gap: 12pt; break-after: avoid; }
   .page-outlook27book svg.chicon { width: 30mm; height: 30mm; }
   .page-outlook27book svg.chicon.big { width: 70mm; height: auto; }
@@ -420,10 +433,13 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
   .page-outlook27book .bk-main > .bk-from-pack { margin-top: 18pt; }
   .page-outlook27book .bk-main > .bk-rpt { --o-paper: #fbf8f1; max-width: none; padding: 0; margin: 0; background: transparent; border-radius: 0; }
   .page-outlook27book .bk-rpt .o-board { margin-top: 10pt; }
-  .page-outlook27book .bk-rpt .o-section { margin-top: 22pt; }
+  /* The report's own print starts each section on a page. In the book its sections run on like the chapters. */
+  .page-outlook27book .bk-rpt .o-section { margin-top: 22pt; break-before: auto; }
   .page-outlook27book .bk-rpt .o-section-head { border-top: 0; padding-top: 12px; }
   .page-outlook27book .bk-rpt .o-section-head::before { display: block; }
-  .page-outlook27book .bk-rpt .o-prose { columns: 1; }
+  /* auto, not 1: a one-column multicol box still fragments as multicol, and on 13 Dec 2026 Chrome printed the
+     first two lines of a paragraph on top of each other where one ran over a page. */
+  .page-outlook27book .bk-rpt .o-prose { columns: auto; }
   .page-outlook27book .bk-rpt .o-prose p { font-size: 10.5pt; line-height: 1.5; text-align: left; }
   .page-outlook27book .bk-rpt :is(.o-board-head p, .o-foot, .o-exhibit-head p, .o-legend, .o-meta span) { font-size: 11px; }
   /* An RPT-030 exhibit with one chart keeps its head, legend, chart and source on one page, as the book's own
@@ -460,3 +476,8 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
   .page-outlook27book .bk-main > .bridge.tight2 { margin: 6pt 0 0; }
   .page-outlook27book .bk-main > .bk-from-pack.tight2 { margin-top: 9pt; }
 }
+
+/* The report's sections sit with their subjects across the book, so their running numbers are hidden. */
+.page-outlook27book .bk-rpt .o-num { display: none; }
+/* Without the number the head is one column, or its max-content number column would take the title unwrapped. */
+.page-outlook27book .bk-rpt .o-section-head { grid-template-columns: minmax(0, 1fr); }

@@ -79,8 +79,7 @@ test('the small drawings carry no words, which would print under 2 pt in a fallb
 });
 
 test('the reader copy keeps the house rules outside the first-edition charts and the formula block', () => {
-  // First-edition chart titles, subtitles and captions stay as printed, and so does the model's formula
-  // block and the first edition's own count "4 / 1041 / 38", which the text quotes.
+  // First-edition chart pictures keep their own lettering, and the model's formula block is set as code.
   let body = page.match(/<main\b[\s\S]*<\/main>/)[0];
   body = body
     .replace(/<script\b[\s\S]*?<\/script>/g, ' ')
@@ -88,7 +87,7 @@ test('the reader copy keeps the house rules outside the first-edition charts and
     .replace(/<svg\b[\s\S]*?<\/svg>/g, ' ')
     .replace(/<pre\b[\s\S]*?<\/pre>/g, ' ')
     .replace(/<figure class="fig chart crayon reveal"[\s\S]*?<\/figure>/g, ' ');
-  const copy = text(body).replace('4 / 1041 / 38', ' ');
+  const copy = text(body);
   const hits = [];
   for (const [rule, re] of [['semicolon', /;/g], ['em dash', /—/g], ['en dash', /–/g], ['middle dot', /·/g], ['spaced slash', / \/ /g], ['the word PDF', /\bPDF\b/g], ['hyphen as a minus sign', /(?:^|[\s(\[])-\d/g]]) {
     for (const m of copy.matchAll(re)) hits.push(`${rule}: ...${copy.slice(Math.max(0, m.index - 40), m.index + 40)}...`);

@@ -108,6 +108,10 @@ try {
   log('Fonts loaded and the RPT-030 exhibits drawn.');
   await evaluate(`document.documentElement.dataset.theme = 'light'`);
   await sleep(1500);
+  // Anything wider than the text column makes the browser shrink every page to fit it. On 13 Dec 2026 a report
+  // section head did that and set the body at 7 pt, so the print stops instead.
+  const wide = await evaluate(`(() => { const d = document.documentElement; return d.scrollWidth > d.clientWidth + 1 ? [d.scrollWidth, d.clientWidth] : null; })()`);
+  if (wide) throw new Error(`The page is ${wide[0]} px wide in print, wider than its ${wide[1]} px column, so the print would be shrunk.`);
 
   // Every part, chapter and RPT-030 section, with the text that marks where it starts.
   const marks = await evaluate(`(() => {
@@ -119,7 +123,7 @@ try {
       else if (el.classList.contains('chopen')) {
         const dk = el.querySelector('.chdeck');
         const deck = dk ? [...dk.childNodes].filter((n) => !(n.classList && n.classList.contains('chtag'))).map((n) => n.textContent).join('').replace(/\\s+/g, ' ').trim() : '';
-        out.push({ kind: 'chap', id: el.id, title: t(el.querySelector('h2')), key: [t(el.querySelector('.bk-kicker')), t(el.querySelector('h2')), deck, t(el.querySelector('.prov'))].filter(Boolean).join(' ') });
+        out.push({ kind: 'chap', id: el.id, title: t(el.querySelector('h2')), key: [t(el.querySelector('.bk-kicker')), t(el.querySelector('h2')), deck].filter(Boolean).join(' ') });
       }
       else if (el.classList.contains('o-board')) out.push({ kind: 'sub', id: 'board-title', title: t(el.querySelector('h2')), key: t(el.querySelector('h2')) });
       else out.push({ kind: 'sub', id: el.id, title: t(el.querySelector('.o-num')) + ' ' + t(el.querySelector('.o-kicker')), key: t(el.querySelector('h2')) });
@@ -179,11 +183,19 @@ try {
     const figs = [...document.querySelectorAll('.bk-main > figure.fig')];
     return ${JSON.stringify(cands)}.map((c) => {
       const head = sq(c.next).slice(0, 30);
-      const fig = head.length > 8 ? figs.find((f) => { const t = f.querySelector('.ctitle2'); return t && sq(t.textContent).startsWith(head); }) : null;
+      let fig = head.length > 8 ? figs.find((f) => { const t = f.querySelector('.ctitle2'); return t && sq(t.textContent).startsWith(head); }) : null;
+      // A subheading kept with the figure under it opens the next page too. The paragraphs after the figure
+      // then move up under the subheading, so they stay in the section they belong to.
+      if (!fig && head.length > 8) {
+        const inChap = (h) => { let el = h.previousElementSibling; while (el && !el.matches('.chopen')) el = el.previousElementSibling; return el && el.id === c.chap; };
+        const hd = [...document.querySelectorAll('.bk-main > :is(h3, h4)')].find((h) => sq(h.textContent).startsWith(head) && inChap(h));
+        if (hd && hd.nextElementSibling && hd.nextElementSibling.matches('figure.fig')) fig = hd.nextElementSibling;
+      }
       if (!fig || fig.dataset.floated) return { page: c.page, moved: 0 };
       let room = c.gap * 4 / 3 - 4, el = fig.nextElementSibling;
       const take = [];
-      while (el && el.matches('p:not([class]), ul:not([class]), ol:not([class])')) {
+      // Scenario and channel cards move like paragraphs: they say the same thing as the chart in words.
+      while (el && el.matches('p:not([class]), ul:not([class]), ol:not([class]), .cards')) {
         const cs = getComputedStyle(el);
         const h = el.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
         if (h > room + 8) break;
@@ -332,13 +344,16 @@ def gaps(pdf, marks, pages):
     out = []
     for i in range(1, len(doc) - 1):
         pno = i + 1
-        if pno in parts or pno + 1 in starts:
+        # Chapters run on inside a part, so only a part's title page and the page before it are left alone.
+        if pno in parts or pno + 1 in parts:
             continue
         h = doc[i].rect.height
         top, bottom = 20 * 72 / 25.4, h - 22 * 72 / 25.4
         gap = (1 - fill(doc[i])) * (bottom - top)
         if gap >= FLOAT_GAP * (bottom - top):
-            out.append({'page': pno, 'gap': round(gap, 1), 'next': first_line(doc[i + 1], bottom)})
+            # the chapter the next page belongs to, so a subheading that every region repeats is found in the right one
+            chap = [m['id'] for m in marks if m['kind'] == 'chap' and pages[m['id']] <= pno + 1]
+            out.append({'page': pno, 'gap': round(gap, 1), 'next': first_line(doc[i + 1], bottom), 'chap': chap[-1] if chap else None})
     return out
 
 def finish(body, cover, out, marks, pages):
@@ -357,7 +372,7 @@ def finish(body, cover, out, marks, pages):
         else:
             toc.append([3, m['title'], pages[m['id']] + 1])
     doc.set_toc(toc)
-    doc.set_metadata({'title': 'Longhand Outlook 2027, book edition', 'author': 'Longhand Research', 'subject': 'The 2027 view, the regions, the United States and Indonesia with the RPT-030 sections, 71 predictions, the checks on the view and how every call will be graded. Draft.', 'keywords': 'outlook, 2027, regions, predictions, S&P 500, IHSG, forecast register', 'creator': 'Longhand Research', 'producer': 'Microsoft Edge and PyMuPDF'})
+    doc.set_metadata({'title': 'Longhand Outlook 2027, book edition', 'author': 'Longhand Research', 'subject': 'The 2027 view, eight markets, 71 predictions, the checks on the view and how every call will be graded. Draft.', 'keywords': 'outlook, 2027, regions, predictions, S&P 500, IHSG, forecast register', 'creator': 'Longhand Research', 'producer': 'Microsoft Edge and PyMuPDF'})
     doc.save(out, garbage=4, deflate=True)
 
 cmd = sys.argv[1]

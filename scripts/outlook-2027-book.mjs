@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Builds the book edition of Longhand Outlook 2027 as one page, outlook-2027-book.html.
 //
-//   Text     outlook-2027/book/md/n01.md to n08.md, the chapters of the revision pack of 12 Dec 2026
+//   Text     outlook-2027/book/md/n01.md to n08.md (no n03 since the region split of 13 Dec 2026), the chapters of
+//            the revision pack of 12 Dec 2026
 //   Drawings outlook-2027/book/art/*.svg, from scripts/outlook-2027-book-draw.mjs
 //   Charts   outlook-2027/book/charts.json, the first edition's 67 charts redrawn in crayon with the
 //            same titles and values by scripts/outlook-2027-book-charts.mjs (the first edition's PNGs
@@ -25,20 +26,52 @@ const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const BOOK = 'outlook-2027/book';
 const PAGE = 'outlook-2027-book.html';
 const PRINT = 'outlook-2027/longhand-outlook-2027-book.pdf';
-const ORDER = ['n01', 'n02', 'n03', 'n04', 'n05', 'n06', 'n07', 'n08'];
+const ORDER = ['n01', 'n02', 'n04', 'n05', 'n06', 'n07', 'n08'];
 const PART_ART = { 'The 2027 view': 'part_A', 'The regions': 'part_regions', 'The United States and Indonesia': 'part_usid', 'The 2027 predictions': 'part_B', 'Checks on the view': 'part_checks', 'How we will be graded': 'part_graded', Appendices: 'part_appx', Sources: 'part_sources' };
 const CHAPTER_ART = { fuji: 'ill_fuji', yen_bond: 'ill_yen_bond', calendar: 'ill_calendar' };
 const TAGCLS = { overweight: 'ow', neutral: 'n', underweight: 'uw' };
 const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
+// How many parts the book has, for the "Part 2 of 7" line on each part's title page.
+const PARTS = ORDER.reduce((n, f) => n + (read(`${BOOK}/md/${f}.md`).match(/^# /gm) || []).length, 0);
 const CHARTS = JSON.parse(read(`${BOOK}/charts.json`)).charts;
 
 /* ---------- RPT-030, byte for byte ---------- */
 const rptHtml = read('outlook-2027.html');
+// The book reads as research, not as a repository (owner, 13 Dec 2026): its copy of the report drops the
+// download list and the links to model and data files. The report's own page keeps them.
+const SECNAME = { 1: 'judgement', 2: 'scorecard', 4: 'Wall Street to Jakarta', 6: 'commodities', 8: 'AI and technology', 9: 'bad year' };
+const forBook = (h) => {
+  const out = h
+    .replace(/<ul class="o-downloads">[\s\S]*?<\/ul>\n?/g, '')
+    .replace(/<a (?:download="" )?href="[^"]+\.(?:json|csv)">(?:Model file|Data file|JSON)<\/a>/g, '')
+    .replace('Every number, <em>downloadable</em>', 'Every number, <em>sourced</em>')
+    .replace(' These are the files behind every exhibit.', '')
+    .replace(', and each test is in its model file.', '.')
+    .replace('Every figure is read from the one model file under Method and data.', 'Every figure comes from our model, described under Method and data.')
+    // The report's sections sit with their subjects across the book (owner, 13 Dec 2026), so its section numbers
+    // are hidden and its "section 06" style references name the section instead.
+    .replace(' and section 09 the bad year we would least like to see', ' and the bad year section what we would least like to see')
+    .replace(/\b([Ss])ection 0([124689])\b/g, (m, s, n) => `${s === 'S' ? 'The' : 'the'} ${SECNAME[n]} section`);
+  if (/\.(?:json|csv)"|Model file|Data file/.test(out.replace(/data-[a-z-]+="[^"]+"/g, ''))) throw new Error('A file link is left in the report copy');
+  return out;
+};
 const RPT = new Map();
 {
   const board = rptHtml.match(/<section aria-labelledby="board-title" class="o-board">[\s\S]*?<\/section>/);
-  if (board) RPT.set('board', board[0]);
-  for (const m of rptHtml.matchAll(/<section aria-labelledby="[^"]+" class="o-section" id="([a-z]+)">[\s\S]*?<\/section>/g)) RPT.set(m[1], m[0]);
+  if (board) RPT.set('board', forBook(board[0]));
+  for (const m of rptHtml.matchAll(/<section aria-labelledby="[^"]+" class="o-section" id="([a-z]+)">[\s\S]*?<\/section>/g)) RPT.set(m[1], forBook(m[0]));
+  // Sectors covers both markets. The book splits it at its United States heading, so each half sits in its own
+  // region chapter, and gives each half a head that names only its market.
+  const sc = RPT.get('sectors');
+  const cut = sc.indexOf('<h3 class="o-sub">United States:');
+  if (cut < 0) throw new Error('Sectors has no United States heading');
+  const idHalf = sc.slice(0, cut)
+    .replace('<h2 id="sc-title">Sectors in both markets, <em>as themes</em></h2>', '<h2 id="sc-title">Sectors in Jakarta, <em>as themes</em></h2>')
+    .replace('All eleven IDX-IC sectors in Jakarta and Kenneth French&rsquo;s twelve industries on Wall Street, with no stock lists.', 'All eleven IDX-IC sectors, with no stock lists.');
+  if (!idHalf.includes('Sectors in Jakarta') || !idHalf.includes('All eleven IDX-IC sectors, with no')) throw new Error('Sectors head changed');
+  RPT.set('sectors-id', `${idHalf.replace('id="sectors"', 'id="sectors-id"')}</section>`);
+  RPT.set('sectors-us', `<section aria-labelledby="sc-us-title" class="o-section" id="sectors-us">\n<div class="o-section-head"><span class="o-num">07</span><div>\n<p class="o-kicker">Sectors</p>\n<h2 id="sc-us-title">Sectors on Wall Street, <em>as themes</em></h2>\n<p class="o-standfirst">Kenneth French&rsquo;s twelve industries, with no stock lists.</p>\n</div></div>\n${sc.slice(cut)}`);
+  RPT.delete('sectors');
 }
 const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const rptNum = (id) => (id === 'board' ? null : strip(RPT.get(id).match(/<span class="o-num">([^<]+)<\/span>/)[1]));
@@ -80,7 +113,7 @@ const iconSplit = (t) => {
 // {tag=...} a qualifier set beside it (see scripts/outlook-2027-book-titles.py), {icon=...} and {from=...} as before.
 function heading(L) {
   const at = {};
-  const text = L.replace(/\s*\{(icon|from|deck|tag)=([^}]*)\}/g, (m, k, v) => { at[k] = v.trim(); return ''; }).replace(/^#+\s*/, '').trim();
+  const text = L.replace(/\s*\{(icon|from|deck|tag|intro)=([^}]*)\}/g, (m, k, v) => { at[k] = v.trim(); return ''; }).replace(/^#+\s*/, '').trim();
   return [text, at];
 }
 // A market chapter's deck ends in its stance, which takes the stance's colour, as on the cards.
@@ -214,7 +247,7 @@ function render(lines, nested = false) {
       const art = PART_ART[at.deck || title];
       if (!art) throw new Error(`No part drawing for ${title}`);
       toc.push({ kind: 'part', title, deck: at.deck || '', id });
-      out.push(`<section class="partdiv" id="${id}"><p class="bk-kicker">Part ${partNo} of 8</p><h1>${escText(title)}</h1>${deckLine('partdeck', at)}<ul class="partlist" data-part="${id}"></ul>${svgInline(art, 'partart draw')}</section>`);
+      out.push(`<section class="partdiv" id="${id}"><p class="bk-kicker">Part ${partNo} of ${PARTS}</p><h1>${escText(title)}</h1>${deckLine('partdeck', at)}${at.intro ? `<p class="partintro">${escText(at.intro)}</p>` : ''}<ul class="partlist" data-part="${id}"></ul>${svgInline(art, 'partart draw')}</section>`);
       i++; continue;
     }
     if (!nested && /^## /.test(L)) {
@@ -224,10 +257,10 @@ function render(lines, nested = false) {
       const id = `ch${chapNo}`;
       toc.push({ kind: 'chap', title: t, deck: at.deck || '', tag: at.tag || '', id });
       let j = i + 1, slot = null;
-      while (j < lines.length && !/^#{1,2} /.test(lines[j])) { const s = lines[j].match(/^\{\{rpt030 ([a-z ]+)\}\}\s*$/); if (s) { slot = s[1].trim().split(/\s+/); break; } j++; }
-      if (slot) slot.forEach((sid) => toc.push({ kind: 'sub', title: `${rptNum(sid) ? rptNum(sid) + ' ' : ''}${rptKicker(sid)}`, id: rptAnchor(sid) }));
+      while (j < lines.length && !/^#{1,2} /.test(lines[j])) { const s = lines[j].match(/^\{\{rpt030 ([a-z\- ]+?)\s*(?:\|[^}]*)?\}\}\s*$/); if (s) { slot = s[1].trim().split(/\s+/); break; } j++; }
+      if (slot) slot.forEach((sid) => toc.push({ kind: 'sub', title: rptKicker(sid), id: rptAnchor(sid) }));
       const art = CHAPTER_ART[ic] || `icon_${ic || 'doc'}`;
-      out.push(`<section class="chopen" id="${id}"><div class="chhead">${svgInline(art, `chicon draw${ic === 'fuji' ? ' big' : ''}`)}<div><p class="bk-kicker">${escText(curPart)}</p><h2>${escText(t)}</h2>${deckLine('chdeck', at)}<p class="prov">First edition: ${escText(from)}</p>${slot ? `<p class="prov">${escText(rptProv(slot))}</p>` : ''}</div></div></section>`);
+      out.push(`<section class="chopen" id="${id}"><div class="chhead">${svgInline(art, `chicon draw${ic === 'fuji' ? ' big' : ''}`)}<div><p class="bk-kicker">${escText(curPart)}</p><h2>${escText(t)}</h2>${deckLine('chdeck', at)}</div></div></section>`);
       i++; continue;
     }
     const h = L.match(/^(#{3,4}) (.*)$/);
@@ -274,12 +307,12 @@ function render(lines, nested = false) {
       i++; continue;
     }
     if (L.trim() === '{{pagebreak}}') { flush(); out.push('<div class="pb" aria-hidden="true"></div>'); i++; continue; }
-    m = L.match(/^\{\{rpt030 ([a-z ]+)\}\}\s*$/);
+    m = L.match(/^\{\{rpt030 ([a-z\- ]+?)\s*(?:\|\s*([^}]*?))?\s*\}\}\s*$/);
     if (m) {
       flush();
       const ids = m[1].trim().split(/\s+/);
       ids.forEach((sid) => { if (!RPT.has(sid)) throw new Error(`RPT-030 has no section ${sid}`); });
-      out.push(`<div class="bk-rpt" data-rpt030="${ids.join(' ')}"><p class="bk-from">From RPT-030</p>\n${ids.map((sid) => RPT.get(sid)).join('\n\n')}\n</div><p class="bk-from bk-from-pack">From the first edition</p>`);
+      out.push(`<div class="bk-rpt" data-rpt030="${ids.join(' ')}"><p class="bk-from">From our market report</p>\n${ids.map((sid) => RPT.get(sid)).join('\n\n')}\n</div>${m[2] ? `<p class="bk-from bk-from-pack">${escText(m[2])}</p>` : ''}`);
       i++; continue;
     }
     if (L.trim().startsWith('```')) {
@@ -325,14 +358,14 @@ const rptFonts = rptHtml.match(/<link href="(https:\/\/fonts\.googleapis\.com\/c
 const fontHref = rptFonts ? rptFonts[1] : esc(fonts);
 const assetVersion = (rel) => (rptHtml.match(new RegExp(`${rel.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\?v=([^"]+)"`)) || [])[1];
 const v = (rel) => `${rel}${assetVersion(rel) ? `?v=${assetVersion(rel)}` : ''}`;
-const BOOK_V = '2026-12-13d';
+const BOOK_V = '2026-12-13f';
 // The Outlook 2027 cover drawn on 9 Dec (assets/img/research/covers/outlook-2027-art.json), with the book's own
 // global deck under the title (scripts/covers/outlook-2027/cover-book.mjs). The print edition carries it as its first
 // page, widened to the A4 shape (outlook-2027-book-cover-a4.jpg). RPT-030 keeps its own cover.
 const COVER = 'assets/img/research/covers/outlook-2027-book-cover';
 // The contents note of the 12 Dec 2026 print edition (revision pack build.py), with the semicolon split into two
 // sentences, "the 133-page PDF" said without the word PDF, and one sentence on where the RPT-030 sections sit.
-const TOCNOTE = 'This edition revises the wording, layout and order of the 12 Dec 2026 report. The first edition ran in four parts, written in the order the work was done: A (global framework), B (predictions), C (fact checks) and D (audit and model). This edition reads as one argument, from the 2027 view through the regions, the US and Indonesia, the predictions, the checks on the view and how the calls will be graded, with appendices and one list of sources at the end. Each chapter opener names the part and section it comes from, so references in the text to Part A to D and to section numbers still point to the right material. Page references marked “first edition” point to the 133 pages of that edition. Calls, probabilities, targets, stances and sources are unchanged. Factual corrections are listed in the change log. The United States and Indonesia chapters open with the RPT-030 sections in full, which keep their own section, exhibit and table numbers. Parts and chapters carry titles of their own. Where a title does not name its subject, the line beneath it does.';
+const TOCNOTE = 'This edition revises the wording, layout and order of the report of 12 December 2026. The first edition ran in four parts, in the order the work was done: a global framework, the predictions, fact checks and an audit. This edition reads as one argument, from the 2027 view through the regions, the predictions and the tests of the view to how every call will be graded, with appendices and one list of sources at the end. References to the framework, the predictions, the fact checks and the audit point to those four parts, and page references marked “first edition” to its 133 pages. Calls, probabilities, targets, stances and sources are unchanged, and factual corrections are noted where they apply. Our market report of 12 December runs through the book in full. Each of its sections sits with the subject it covers and keeps its own exhibit and table numbers. Parts and chapters carry titles of their own. Where a title does not name its subject, the line beneath it does.';
 
 // Digits in the hand-lettered lines are set in Archivo, as in the charts: Gaegu's 1 reads as a capital I.
 const HAND = /(<p class="(?:bk-kicker|bk-from[^"]*|ctag|tlabel|bk-tochead)"[^>]*>)([\s\S]*?)(<\/p>)/g;
@@ -348,7 +381,7 @@ const html = keepDates(handDigits(`<!DOCTYPE html>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>Outlook 2027, book edition | Longhand Research</title>
-<meta content="Longhand Outlook 2027 in one book: the 2027 view, the regions, the United States and Indonesia with the RPT-030 sections, 71 predictions, the checks and how every call will be graded." name="description"/>
+<meta content="Longhand Outlook 2027 in one book: the 2027 view, eight markets, 71 predictions, the checks and how every call will be graded." name="description"/>
 <meta content="noindex" name="robots"/>
 <meta content="#fbf8f1" name="theme-color"/>
 <link href="assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
@@ -381,7 +414,7 @@ ${masthead}
 </nav>
 <main class="bk-main" id="main">
 <section class="bk-hero" aria-labelledby="bk-title">
-<figure class="bk-cover"><img src="${COVER}-640.webp" srcset="${COVER}-320.webp 320w, ${COVER}-640.webp 640w, ${COVER}.webp 1024w" sizes="(max-width: 1000px) min(78vw, 380px), (max-width: 1240px) 360px, 430px" width="640" height="960" fetchpriority="high" alt="The Outlook 2027 cover: a dark crayon block packed with New York, our range board and Indonesia, under the title OUTLOOK 2027"></figure>
+<figure class="bk-cover"><img src="${COVER}-640.webp?v=${BOOK_V}" srcset="${COVER}-320.webp?v=${BOOK_V} 320w, ${COVER}-640.webp?v=${BOOK_V} 640w, ${COVER}.webp?v=${BOOK_V} 1024w" sizes="(max-width: 1000px) min(78vw, 380px), (max-width: 1240px) 360px, 430px" width="640" height="960" fetchpriority="high" alt="The Outlook 2027 cover: a dark crayon block with a stock exchange, a crane, an oil rig, a port, a mine, factories, palm trees, office towers, a chip and a road with flags, under the title OUTLOOK 2027"></figure>
 <div class="bk-hero-text">
 <p class="bk-kicker">Longhand Research, 12 December 2026</p>
 <h1 class="bk-title" id="bk-title">Outlook 2027 <span>The book edition</span></h1>
@@ -399,10 +432,10 @@ ${masthead}
 <p class="tocnote">${TOCNOTE}</p>
 </section>
 ${body}
-<footer class="bk-foot"><p>Longhand Research, Outlook 2027. For research purposes and not personal investment advice. Data as of 11 to 12 Dec 2026, and frozen from 7 to 12 December 2026 in the RPT-030 sections.</p></footer>
+<footer class="bk-foot"><p>Longhand Research, Outlook 2027. For research purposes and not personal investment advice. Data as of 11 to 12 Dec 2026, and frozen from 7 to 12 December 2026 in our market report.</p></footer>
 </main>
 </div>
-<noscript><p class="bk-noscript">The text is readable without JavaScript. The RPT-030 exhibits need it.</p></noscript>
+<noscript><p class="bk-noscript">The text is readable without JavaScript. The exhibits of our market report need it.</p></noscript>
 <footer class="site-footer"><div class="wrap"><div class="footer-inner"><p class="disclaimer">Longhand Outlook 2027, book edition. Draft, not yet published. For research purposes and not personal investment advice.</p><p class="colophon">Longhand Research. Independent research.</p></div></div></footer>
 </body>
 </html>
