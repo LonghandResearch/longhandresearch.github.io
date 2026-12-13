@@ -402,4 +402,4 @@ that source date.
 Copy lint: clean on the whole page since 13 Dec 2026. The formula block uses × and an unspaced
 division slash, which the lint allows.
 
-The book page is not yet linked from the site or listed in the sitemap.
+The book is in the Library as "Outlook 2027: Cheaper Oil, Dearer Money" (catalogue id outlook-2027-2026-12-13, dated 13 Dec 2026, added 14 Dec), with the crayon block art as its card. Both pages are in the sitemap. The report page (`outlook-2027.html`) has no card of its own, because the book carries it in full.

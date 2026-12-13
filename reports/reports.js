@@ -37,6 +37,23 @@
 */
 window.LONGHAND_REPORTS = [
 {
+  "id": "outlook-2027-2026-12-13",
+  "ticker": "",
+  "company": "Global markets and commodities",
+  "sector": "Macro, equities and commodities",
+  "category": "Macro",
+  "title": "Outlook 2027: Cheaper Oil, Dearer Money",
+  "date": "2026-12-13",
+  "blurb": "Oil falls back from the 2026 shock while central banks keep raising rates. We expect Brent at $76 by end-2027, overweight Japan and Taiwan, hold China, Korea and India at neutral and underweight the euro area. The United States and Indonesia get ranges, not targets.",
+  "summary": "Longhand Outlook 2027 in one book, in seven parts. The 2027 view with our targets for rates, currencies and commodities. Eight markets, each in its own chapter. 71 dated predictions on energy, AI, science, sectors and work. The checks on the view, from credit and liquidity to six geopolitical cases. How every call will be graded in December 2027 against a record frozen on 12 December 2026, then the appendices and one list of sources. It carries our market report in full and comes with a print edition.",
+  "tags": ["Outlook", "2027", "Macro", "Global markets", "Commodities", "Oil", "Central banks", "AI", "Predictions", "United States", "Indonesia", "Japan", "Taiwan", "Korea", "China", "India", "Euro area"],
+  "rating": null,
+  "price": null,
+  "targetPrice": null,
+  "upside": null,
+  "page": "outlook-2027-book.html"
+},
+{
   "id": "ihsg-weekly-2026-12-04",
   "ticker": "IHSG",
   "exchange": "IDX",

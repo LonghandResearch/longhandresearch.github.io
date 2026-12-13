@@ -18,6 +18,7 @@
     'adro-2026-09-03': ['adro-2026-09-03.png', 'Original report · opening page', 'document']
   };
   const covers = {
+    'outlook-2027-2026-12-13': ['outlook-2027', '#14262b', 5.8, 'Outlook 2027:|Cheaper Oil, Dearer Money', 'A dark crayon block with a stock exchange, a crane, an oil rig, a port, a mine, factories, palm trees, office towers and a chip, drawn in code'],
     'tsm-2026-11-01': ['tsmc-fab', '#14262b', 7.6, 'The Price|Arrived Before|the Profits.', 'A TSMC fab building with a red stripe and the tsmc wordmark on a wafer emblem above a grassy hill, where a red sports car has already arrived while a truck of crates is still climbing the lane, conceptually illustrated'],
     'nvda-2026-10-25': ['nvda-road', '#14262b', 11.2, 'Not a Cliff.|The Road|Goes On.', 'A man in a leather jacket pulls a small cart of chips along a road that runs past a cliff edge onto a long bridge, toward data-center halls still under construction'],
     'ihsg-weekly-2026-12-04': ['ihsg-ledger-stack', '#14262b', 6.4, "Jakarta and|Wall Street Both|Hung on a Few|Big Stocks. We Stay|Neutral on Both.", 'A paper-cut stack standing on an ink rule: a gold bar, a banknote bundle, a block printed with signal arcs, a block printed with benzene rings and a hammered copper plate, topped by a loose ream of slips, beside rows of coins, while two cracked red blocks fall into dark rock strata below the rule, conceptually illustrated'],
