@@ -13,7 +13,7 @@ reason. No call, probability, target, stance, rating, date, source or label was 
 | Path | What it is |
 |---|---|
 | `outlook-2027-book.html` | The page. Built by the script below, never edited by hand |
-| `outlook-2027/longhand-outlook-2027-book.pdf` | The print edition, 194 pages with the cover, 31.4 MB |
+| `outlook-2027/longhand-outlook-2027-book.pdf` | The print edition, 195 pages with the cover, 31.2 MB |
 | `outlook-2027/book/md/n01.md` to `n08.md` | The pack's chapters, in the pack's order |
 | `outlook-2027/book/charts.json` | The first edition's 67 charts as data: titles, subtitles, values and a `trace` per chart |
 | `outlook-2027/book/charts-measured.json` | Positions read from the first-edition images, drawn but never printed as numbers |
@@ -45,15 +45,18 @@ edition and the chapter numbers.
 
 Results on 13 December 2026:
 
-- Numbers: 5,926 in the chapter text, 0 missing from the 12 Dec PDF or RPT-030 (8 fewer than
-  before the new titles, because the old headings carried years and counts). NVIDIA $285, Micron
+- Numbers: 5,928 in the chapter text, 0 missing from the 12 Dec PDF or RPT-030 (the old headings
+  carried years and counts, and the restored byline adds two). This check matches numbers, not
+  their sentences, so the facts dropped in the RPT-030 merge were also read in context (n03 below). NVIDIA $285, Micron
   $1,250 and ADRO Rp3,354 trace to the RPT-030 scorecard table.
-- Print: 194 pages, smallest text 8.0 pt, no overlapping text, every body page has the running
-  foot, 61 bookmarks, only the web fonts plus Gaegu and Consolas embedded. 102 figures, each with
-  its title and source on one page. Seven of the nine short chapter ends were pulled back. Two
-  still end with a few lines on a page of their own: Japan (the "What changes the call" box, 13%
-  of a page) and Appendix D (a closing paragraph, 9%). The pages before them are full, and pulling
-  them back would need tighter type than the rest of the book.
+- Print: 195 pages (205 before), smallest text 8.0 pt, no overlapping text, every body page has
+  the running foot, 61 bookmarks, only the web fonts plus Gaegu and Consolas embedded. 102 figures,
+  each with its title and source on one page. Twelve figures float past a paragraph to fill a gap.
+  Mid-chapter pages more than a quarter empty at the foot: 11 of 146 (15 before the floats, the
+  largest 46%, the RPT-030 dot grids that may not split). The rest close a section with a chart
+  that cannot move past the next heading, or open an RPT-030 section. Two chapters still end with
+  a few lines on a page of their own: Appendix A and Appendix D (9% each). The pages before them
+  are full, and pulling them back would need tighter type than the rest of the book.
 - Web: no console errors, no sideways scroll on the phone, no overlapping chart labels in 2,290
   labels, every figure has a source and a year, every chapter has its contents link, the chart
   animation runs with motion and stays off with reduced motion, the contents drawer opens on the
@@ -68,6 +71,8 @@ word "PDF", ranges with "to", minus as U+2212. The changes below are wording onl
 n01
 - The house-view header "Low / High (prob.)" reads "Low and high (prob.)", and its six cells
   "X (p%) / Y (q%)" read "X (p%) and Y (q%)".
+- "Dec 11, 2026 · ridwan" reads "Ridwan, 11 December 2026", as n04 does. The first build dropped
+  this line by mistake, and it was put back on 13 Dec.
 
 n02
 - Key figures written as pairs: "3,400 and 4,700", "30,000 and 50,000", "4,000 and 7,000",
@@ -81,6 +86,39 @@ n03
 - Market-call captions: semicolons became sentences, and "(200,000 simulated years), with prices
   from Pluang" twice.
 - The transmission map caption gets a dated line beside the printed words (see Captions below).
+- The RPT-030 merge (README-PROMPT, "Merge without duplication"): where the pack and the RPT-030
+  sections state the same fact, the RPT-030 version is kept once and the pack's copy dropped. The
+  first build did this but did not list the dropped copies. They are, all in the Indonesia chapter:
+  the key figure "6.00% BI-Rate after the 25bp hike on 17 to 18 Nov"; the sentence "Bank Indonesia
+  raised the BI-Rate by 25bp on 17 to 18 Nov to 6.00%, up from 4.75% at end-2025. GDP grew 5.47%
+  y/y in the third quarter, and CPI rose 3.01% y/y in November."; in the APBN sentence, "an ICP of
+  $75/bbl, a rate of Rp17,500 per dollar and"; and in Macro links, "BI raised its rate in steps from
+  4.75% in May 2026 to 6.00% on 18 November, 125bp in all (BI, 18 Jun 2026).", "November CPI
+  inflation at 3.01% and" and "BI's JISDOR reference rate was Rp18,423 on 11 December, against an
+  APBN 2027 assumption of Rp17,500 (BI JISDOR)." Every one of these figures is in the RPT-030
+  sections of the same chapter (the BI path from 4.75% to 6.00% by 125bp on 18 November, growth of
+  5.47% in the third quarter, November inflation 3.01%, the rupiah's 18,423 fixing on 11 December,
+  the budget's 17,500 and $75), each read in its sentence on 13 Dec, not only matched as a number. RPT-030 does not give the dates of the 17 to 18 November meeting, only the
+  18 November decision.
+- Pointers to RPT-030 now point to its sections in the book: "The full calls stay in RPT-030"
+  reads "The full calls are in the RPT-030 sections above" (twice), "the RPT-030 Indonesia or US
+  chapter" reads "RPT-030", "the RPT-030 Indonesia chapter has a currency view" reads "the RPT-030
+  sections above have a currency view", and "The next chapter, Transmission to IHSG and US
+  equities" reads "The section below, How the global calls reach IHSG".
+
+n04, n07 (RPT-030 pointers)
+- "Our own S&P 500 target stays in the RPT-030 US chapter" reads "RPT-030 gives the S&P 500 a
+  range, not a target, on its board in the United States chapter". The same correction in
+  Appendix B ("RPT-030 gives the US a range, not a target") and Appendix D, because RPT-030 sets
+  ranges, not targets.
+- Appendix C: the pack's instructions to the repo read as what was done. "The changes to make are
+  in the prompt at the end" reads "The RPT-030 sections in the United States and Indonesia chapters
+  now carry them", "Fill Table 1" reads "Table 1 of the RPT-030 scorecard now grades the week", the
+  Fed note says the RPT-030 scorecard now gives both ranges, and "The windows should be taken from
+  the repo" reads "The rating dates are in Table 2 of the RPT-030 scorecard". Checked on 13 Dec
+  against `outlook-2027.html`: the 9 Dec hike, EIA's $85.00 Brent average for 2027, the ADRO and
+  TSMC ex-dates of 9 and 10 December, ADRO's nine-month results and the week to 11 December in
+  Table 1 are all there.
 
 n04
 - "Dec 12, 2026 · ridwan" reads "Ridwan, 12 December 2026".
@@ -131,7 +169,7 @@ Indonesia chapters name their country in the title, so they carry no deck. Ancho
 | Part 5 | The view under stress | Checks on the view |
 | ch20 to ch26 | The view, cross-examined; Credit, the weakest link; The price of money; What a dollar of earnings costs; The rally broadens; Six ifs, no odds; Gold, the one overweight | The audit in brief; Global credit markets and financial stress (tag New research); Global liquidity and financial conditions (New research); Global equity valuation framework (New research); Earnings revisions and market breadth (New research); Geopolitical risk matrix (Conditional, not predictions); Cross-asset allocation framework (Proposal) |
 | Part 6 | Keeping score | How we will be graded |
-| ch27 to ch34 | Ten problems, worst first; Fifteen areas, page by page; Better than a coin flip?; A record we cannot rewrite; Seven calls move; A blueprint for the next edition; Thirteen proposals on the ledger; What is settled, what is still open | Priority findings; Page-referenced audit of the 15 areas; Quantitative model validation; Forecasting accountability framework (tag Built); Updated forecasts: model v1.1; Proposed publication structure; Change register: what each proposal does; Integration log and open decisions |
+| ch27 to ch34 | Ten problems, seven of them serious; Fifteen areas, page by page; Better than a coin flip?; A record we cannot rewrite; Seven calls move; A blueprint for the next edition; Thirteen proposals on the ledger; What is settled, what is still open | Priority findings; Page-referenced audit of the 15 areas; Quantitative model validation; Forecasting accountability framework (tag Built); Updated forecasts: model v1.1; Proposed publication structure; Change register: what each proposal does; Integration log and open decisions |
 | Part 7 | The fine print | Appendices |
 | ch35 to ch38 | Appendix A. Every call, on the record; Appendix B. How a probability is made; Appendix C. Five facts, checked; Appendix D. What we could not verify | Scorecard of every 2027 call; Method: how the calls are built; Fact checks, 11 Dec 2026; Data gaps and checks before publishing |
 | Part 8 | The paper trail | Sources |
@@ -226,6 +264,16 @@ was brought back to the first edition where it had drifted:
   printed page, so in the book's print it sets 150 mm high, which keeps its smallest words at
   8.3 pt. `outlook-2027-book-check.py` now fails any figure whose title and source print on
   different pages.
+- Gaps before figures. A book figure too tall for the space left on a page used to leave the
+  foot of that page empty. After the first printing, the print script finds each page whose foot is
+  at least a tenth of the text area empty (FLOAT_GAP: four lines of body text plus a figure's top
+  margin) and whose next page opens with a book figure, and moves the whole paragraphs that follow
+  the figure up into the gap, as a book's figures float. The text keeps its order and nothing is
+  added. When the figure closes its section (a heading, a note or another figure follows), no text
+  from the next section may move above it. The figure may instead set before the last paragraph of
+  its own section, when the gap and that paragraph together hold it. RPT-030 blocks are left alone,
+  because there the next paragraph sits under the exhibit's own subheading. The text does not refer
+  to these charts as "above" or "below".
 - A chapter whose last printed page holds only a few lines is set a little tighter (paragraph and
   figure spacing, leading 1.5 to 1.45), so the lines join the page before. The print script
   measures this after the first printing. The threshold, TAIL = 25% of the text area, comes from
@@ -266,8 +314,10 @@ against primary releases.
 
 Kept from the pack's own errors log, unchanged: figures that differ between chapters (USD/KRW
 1,325 against 1,327.7, palm oil US$995 against US$994, W4 230k against 243k, A1 $985bn against
-$993bn), the BI rate source dated 18 Jun 2026 for an 18 November decision, Part D's chart
-numbers, and Tokyo Electron's forward P/E.
+$993bn), Part D's chart numbers, and Tokyo Electron's forward P/E. The sentence with the BI rate
+source dated 18 Jun 2026 for an 18 November decision is not in the book: it was one of the
+duplicates dropped in the RPT-030 merge (n03 above), and RPT-030 states the same path without
+that source date.
 
 Copy lint: 67 hits remain, all kept on purpose. 58 semicolons, 2 "PDF" and 1 slash are in
 first-edition chart titles and captions, 4 middle dots and 1 slash are in the formula block, and

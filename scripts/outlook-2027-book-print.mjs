@@ -164,10 +164,64 @@ try {
     throw new Error('Chapter pages kept moving after the contents were numbered.');
   };
   const fmtFill = (ids, t) => ids.map((id) => `${id} ${Math.round((t.fill[id] ?? 1) * 100)}%`).join(', ') || 'none';
-  const t1 = await tailsOf(first, pages);
+  // A book figure too tall for the space left on a page leaves a gap at the foot and opens the next page. The
+  // whole paragraphs that follow it move up to fill the gap and the figure sets after them, as a book's figures
+  // float. Text keeps its order and nothing is added. RPT-030 blocks stay as they are: there the next
+  // paragraph sits under the exhibit's own subheading. See FLOAT_GAP in the Python half.
+  const gapsOf = async (pdf) => {
+    const f = path.join(work, `gaps${passNo}.json`);
+    await writeFile(f, JSON.stringify(pages));
+    return JSON.parse(execFileSync(python, ['-I', py, 'gaps', pdf, marksFile, f], { encoding: 'utf8' }));
+  };
+  const floatFigs = async (cands) => evaluate(`(() => {
+    const sq = (s) => s.replace(/\\s+/g, ' ').trim();
+    const figs = [...document.querySelectorAll('.bk-main > figure.fig')];
+    return ${JSON.stringify(cands)}.map((c) => {
+      const head = sq(c.next).slice(0, 30);
+      const fig = head.length > 8 ? figs.find((f) => { const t = f.querySelector('.ctitle2'); return t && sq(t.textContent).startsWith(head); }) : null;
+      if (!fig || fig.dataset.floated) return { page: c.page, moved: 0 };
+      let room = c.gap * 4 / 3 - 4, el = fig.nextElementSibling;
+      const take = [];
+      while (el && el.matches('p:not([class]), ul:not([class]), ol:not([class])')) {
+        const cs = getComputedStyle(el);
+        const h = el.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+        if (h > room + 8) break;
+        take.push(el); room -= h; el = el.nextElementSibling;
+      }
+      take.forEach((t) => fig.parentNode.insertBefore(t, fig));
+      const name = fig.id || sq(fig.querySelector('.ctitle2').textContent).slice(0, 40);
+      if (take.length) { fig.dataset.floated = String(take.length); return { page: c.page, moved: take.length, fig: name }; }
+      // When the figure closes its section (a heading, a note or another figure follows), no later text may
+      // move above it. It may instead set before the last paragraph of its own section, if the gap and that
+      // paragraph together hold the figure.
+      const prev = fig.previousElementSibling;
+      if (prev && prev.matches('p:not([class]), ul:not([class]), ol:not([class])')) {
+        const cs = getComputedStyle(prev), fs = getComputedStyle(fig);
+        const hp = prev.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+        const hf = fig.getBoundingClientRect().height + parseFloat(fs.marginTop) + parseFloat(fs.marginBottom);
+        if (hp <= 300 && c.gap * 4 / 3 + hp >= hf + 12) {
+          fig.parentNode.insertBefore(fig, prev);
+          fig.dataset.floated = 'up';
+          return { page: c.page, moved: 1, up: true, fig: name };
+        }
+      }
+      fig.dataset.floated = '0';
+      return { page: c.page, moved: 0 };
+    });
+  })()`);
+  let body = first;
+  for (let round = 1; round <= 2; round++) {
+    const cands = await gapsOf(body);
+    const done = (await floatFigs(cands)).filter((f) => f.moved);
+    log(`Gaps of a tenth of a page or more before a figure, round ${round}: ${cands.length}. Floated: ${done.map((f) => `${f.fig} (p${f.page}, ${f.up ? 'up past its last paragraph' : `${f.moved} paragraph${f.moved > 1 ? 's' : ''} moved up`})`).join(', ') || 'none'}.`);
+    if (!done.length) break;
+    await sleep(500);
+    body = await settle();
+  }
+  const t1 = await tailsOf(body, pages);
   if (t1.short.length) await tighten(t1.short, 'tight');
   log(`Chapters set tight for a short last page: ${fmtFill(t1.short, t1)}.`);
-  let body = await settle();
+  body = await settle();
   let t2 = await tailsOf(body, pages);
   const again = t2.short.filter((id) => t1.short.includes(id));
   if (again.length) {
@@ -253,6 +307,39 @@ def tails(pdf, marks, pages):
             short.append(m['id'])
     return {'short': short, 'fill': fills}
 
+# A page's foot is worth filling when the gap holds at least four lines of the body text (10.5 pt at 1.5
+# leading, 15.75 pt a line) plus a figure's 12 pt top margin: 75 pt, a tenth of the 255 mm text area. Less than
+# that, no whole paragraph fits, and orphans and widows keep three lines together anyway.
+FLOAT_GAP = 0.1
+
+def first_line(page, bottom):
+    lines = []
+    for b in page.get_text('dict')['blocks']:
+        for ln in b.get('lines', []):
+            if ln['bbox'][1] >= bottom - 1:
+                continue
+            t = ''.join(s['text'] for s in ln['spans']).strip()
+            if t:
+                lines.append((round(ln['bbox'][1], 1), ln['bbox'][0], t))
+    lines.sort()
+    return norm(lines[0][2]) if lines else ''
+
+def gaps(pdf, marks, pages):
+    doc = pymupdf.open(pdf)
+    starts = {pages[m['id']] for m in marks if m['kind'] in ('part', 'chap')}
+    parts = {pages[m['id']] for m in marks if m['kind'] == 'part'}
+    out = []
+    for i in range(1, len(doc) - 1):
+        pno = i + 1
+        if pno in parts or pno + 1 in starts:
+            continue
+        h = doc[i].rect.height
+        top, bottom = 20 * 72 / 25.4, h - 22 * 72 / 25.4
+        gap = (1 - fill(doc[i])) * (bottom - top)
+        if gap >= FLOAT_GAP * (bottom - top):
+            out.append({'page': pno, 'gap': round(gap, 1), 'next': first_line(doc[i + 1], bottom)})
+    return out
+
 def finish(body, cover, out, marks, pages):
     doc = pymupdf.open(body)
     w, h = doc[0].rect.width, doc[0].rect.height
@@ -275,6 +362,8 @@ def finish(body, cover, out, marks, pages):
 cmd = sys.argv[1]
 if cmd == 'locate':
     print(json.dumps(locate(sys.argv[2], json.load(open(sys.argv[3], encoding='utf-8')))))
+elif cmd == 'gaps':
+    print(json.dumps(gaps(sys.argv[2], json.load(open(sys.argv[3], encoding='utf-8')), json.load(open(sys.argv[4], encoding='utf-8')))))
 elif cmd == 'tails':
     print(json.dumps(tails(sys.argv[2], json.load(open(sys.argv[3], encoding='utf-8')), json.load(open(sys.argv[4], encoding='utf-8')))))
 else:

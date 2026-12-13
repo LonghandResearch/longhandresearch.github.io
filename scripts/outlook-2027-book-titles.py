@@ -51,7 +51,7 @@ TITLES = [
     ('n05', '## Geopolitical risk matrix (conditional, not predictions)', 'Six ifs, no odds', 'Geopolitical risk matrix', 'Conditional, not predictions'),
     ('n05', '## Cross-asset allocation framework (proposal)', 'Gold, the one overweight', 'Cross-asset allocation framework', 'Proposal'),
     ('n06', '# How we will be graded', 'Keeping score', 'How we will be graded', None),
-    ('n06', '## Priority findings', 'Ten problems, worst first', 'Priority findings', None),
+    ('n06', '## Priority findings', 'Ten problems, seven of them serious', 'Priority findings', None),
     ('n06', '## Page-referenced audit of the 15 areas', 'Fifteen areas, page by page', 'Page-referenced audit of the 15 areas', None),
     ('n06', '## Quantitative model validation', 'Better than a coin flip?', 'Quantitative model validation', None),
     ('n06', '## Forecasting accountability framework (built)', 'A record we cannot rewrite', 'Forecasting accountability framework', 'Built'),
