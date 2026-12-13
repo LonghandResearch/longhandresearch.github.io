@@ -22,7 +22,7 @@ reason. No call, probability, target, stance, rating, date, source or label was 
 | `outlook-2027/book/art/` | 49 crayon drawings, made by `scripts/outlook-2027-book-draw.mjs` |
 | `outlook-2027/data/global/` | Primary-source series behind the global charts, and `corrections.csv` |
 | `assets/css/outlook-2027-book.css`, `assets/js/outlook-2027/book.js` | Style "sketchbook" and its motion |
-| `assets/img/research/covers/outlook-2027-cover-a4.jpg` | The approved cover widened to the A4 shape for the print edition's first page, made by `scripts/covers/outlook-2027/cover-a4.py` |
+| `assets/img/research/covers/outlook-2027-book-cover*` | The book's cover: the approved art with a global deck (`-print.jpg`, WebPs at 1024, 640 and 320) and its A4 first page (`-a4.jpg`), made by `scripts/covers/outlook-2027/cover-book.mjs` and `cover-a4.py` |
 | `scripts/outlook-2027-book-titles.py` | Sets the part and chapter titles of 13 Dec 2026 in the md, keeps the plain names as decks |
 | `scripts/outlook-2027-book-tails.py` | Measures how full each chapter's last printed page is, the data behind the print script's TAIL |
 | `tests/outlook-2027-book.test.mjs` | Static checks that run in CI |
@@ -192,6 +192,16 @@ The owner kept the approved cover as it is and asked only for better placement.
   shifted along its slope. Where a shape ends just short of the edge the strip is plain paper from
   the same cover. The original 2,048 columns are unchanged (the script asserts it), and
   `outlook-2027-cover-print.jpg`, which the RPT-030 print edition uses, is not touched.
+- Deck (13 Dec, approved by the owner). The book is global, and the six lines under the title on
+  the RPT-030 cover spoke mainly of Indonesia (Jakarta, Indonesia's commodity year, the rupiah). The
+  book's cover keeps the art, title, masthead and foot and sets six global lines instead, in the
+  same box, type and colours: "The world, Cheaper oil, dearer money", "Artificial intelligence,
+  Who pays for the build", "Six markets, One yardstick", "Wall Street and Jakarta, Two markets, two
+  prices", "Commodities, The slow unwind" and "The calendar, Dates that will test every call". Each
+  points to a part or chapter of the book (Parts 1 to 3, the cross-asset chapter, the RPT-030 AI
+  section in the United States chapter and What to watch). Two lines are the RPT-030 cover's own. `cover-book-erase.py` clears the old deck (only that band
+  changes, which it asserts), `cover-book.html` sets the new one, and `cover-book.mjs` renders it in
+  headless Edge and writes the files. RPT-030 keeps its own cover.
 
 ## Captions
 

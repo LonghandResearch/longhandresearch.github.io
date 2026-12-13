@@ -27,8 +27,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const out = path.resolve(process.argv[2] || path.join(root, 'outlook-2027', 'longhand-outlook-2027-book.pdf'));
-// The approved cover widened to the A4 shape by scripts/covers/outlook-2027/cover-a4.py, so it fills the first page.
-const cover = path.join(root, 'assets', 'img', 'research', 'covers', 'outlook-2027-cover-a4.jpg');
+// The book's cover (the approved art with the book's deck, scripts/covers/outlook-2027/cover-book.mjs), widened to
+// the A4 shape by cover-a4.py, so it fills the first page.
+const cover = path.join(root, 'assets', 'img', 'research', 'covers', 'outlook-2027-book-cover-a4.jpg');
 const edge = [process.env.EDGE_PATH, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].filter(Boolean).find((p) => existsSync(p));
 if (!edge) throw new Error('Microsoft Edge not found. Set EDGE_PATH.');
 const python = process.env.PYTHON || 'python';

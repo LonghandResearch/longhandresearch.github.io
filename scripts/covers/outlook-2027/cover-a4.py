@@ -1,8 +1,9 @@
 """Fit the approved Outlook 2027 cover to an A4 sheet for the book's print edition, without changing the cover.
 
-  python -I scripts/covers/outlook-2027/cover-a4.py [--sheet <contact.png>]
+  python -I scripts/covers/outlook-2027/cover-a4.py [--src NAME] [--out NAME] [--sheet <contact.png>]
 
-The cover (assets/img/research/covers/outlook-2027-cover-print.jpg, 2048 x 3072) is 2:3 and A4 is 210:297, so set
+The book's cover (assets/img/research/covers/outlook-2027-book-cover-print.jpg by default, the approved cover with
+the book's deck from cover-book.mjs, 2048 x 3072) is 2:3 and A4 is 210:297, so set
 at the full height of the sheet it left a strip of plain page on each side, in a slightly different paper tone, and
 the shapes that run off the cover's edge (the river and the coal barge on the left, the tanker and the road of dates
 on the right) stopped short of the sheet's edge.
@@ -17,8 +18,8 @@ changes (the script asserts it). Each row of each new strip is filled one of thr
     a blank patch at the top of the same cover, so nothing is invented beyond the drawing.
 A pixel counts as ink when it sits more than INK luma levels below the cover's paper after a 3 px blur. The paper's
 own grain (standard deviation about 6 levels) stays within 3 standard deviations of it. Writes
-outlook-2027-cover-a4.jpg next to the source. The original file stays as it is, because the RPT-030 print edition
-uses it. --sheet writes full-size crops of every seam with ink near it.
+outlook-2027-book-cover-a4.jpg next to the source by default. The source stays as it is. --sheet writes full-size
+crops of every seam with ink near it.
 """
 import sys
 from pathlib import Path
@@ -34,7 +35,8 @@ FEATHER = 3       # rows over which one fill hands over to the next
 MAXDY = 60        # largest slope shift tried, in rows per 62 columns
 NEAR = 6          # ink pixels in a row of the 62 columns next to the edge that count as a shape there
 
-src = Image.open(COV / 'outlook-2027-cover-print.jpg').convert('RGB')
+arg = lambda flag, default: sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv else default
+src = Image.open(COV / arg('--src', 'outlook-2027-book-cover-print.jpg')).convert('RGB')
 w, h = src.size
 target = round(h * 210 / 297)
 left = (target - w) // 2
@@ -116,7 +118,7 @@ for name in ('left', 'right'):
 
 out = np.clip(np.rint(out), 0, 255).astype(np.uint8)
 assert np.array_equal(out[:, P:P + w], np.asarray(src)), 'the original columns must be unchanged'
-dest = COV / 'outlook-2027-cover-a4.jpg'
+dest = COV / arg('--out', 'outlook-2027-book-cover-a4.jpg')
 Image.fromarray(out).save(dest, quality=92, subsampling=0, optimize=True, dpi=(round(target / (210 / 25.4)), round(h / (297 / 25.4))))
 print(f'Wrote {dest.name}: {target} x {h}, the {w} x {h} cover widened by {P} px on each side.')
 for name, done, paper_runs in report:

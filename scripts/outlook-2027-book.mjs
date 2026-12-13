@@ -324,9 +324,10 @@ const fontHref = rptFonts ? rptFonts[1] : esc(fonts);
 const assetVersion = (rel) => (rptHtml.match(new RegExp(`${rel.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\?v=([^"]+)"`)) || [])[1];
 const v = (rel) => `${rel}${assetVersion(rel) ? `?v=${assetVersion(rel)}` : ''}`;
 const BOOK_V = '2026-12-13d';
-// The Outlook 2027 cover drawn on 9 Dec (assets/img/research/covers/outlook-2027-art.json). The print edition
-// carries it as its first page, widened to the A4 shape (outlook-2027-cover-a4.jpg, scripts/covers/outlook-2027/cover-a4.py).
-const COVER = 'assets/img/research/covers/outlook-2027-cover';
+// The Outlook 2027 cover drawn on 9 Dec (assets/img/research/covers/outlook-2027-art.json), with the book's own
+// global deck under the title (scripts/covers/outlook-2027/cover-book.mjs). The print edition carries it as its first
+// page, widened to the A4 shape (outlook-2027-book-cover-a4.jpg). RPT-030 keeps its own cover.
+const COVER = 'assets/img/research/covers/outlook-2027-book-cover';
 // The contents note of the 12 Dec 2026 print edition (revision pack build.py), with the semicolon split into two
 // sentences, "the 133-page PDF" said without the word PDF, and one sentence on where the RPT-030 sections sit.
 const TOCNOTE = 'This edition revises the wording, layout and order of the 12 Dec 2026 report. The first edition ran in four parts, written in the order the work was done: A (global framework), B (predictions), C (fact checks) and D (audit and model). This edition reads as one argument, from the 2027 view through the regions, the US and Indonesia, the predictions, the checks on the view and how the calls will be graded, with appendices and one list of sources at the end. Each chapter opener names the part and section it comes from, so references in the text to Part A to D and to section numbers still point to the right material. Page references marked “first edition” point to the 133 pages of that edition. Calls, probabilities, targets, stances and sources are unchanged. Factual corrections are listed in the change log. The United States and Indonesia chapters open with the RPT-030 sections in full, which keep their own section, exhibit and table numbers. Parts and chapters carry titles of their own. Where a title does not name its subject, the line beneath it does.';

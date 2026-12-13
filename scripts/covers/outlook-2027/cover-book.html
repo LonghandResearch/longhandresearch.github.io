@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Longhand Outlook 2027, book edition cover lettering</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap" rel="stylesheet">
+<!-- The deck of the book edition's cover, set over the approved cover with its own deck cleared
+     (cover-book.mjs fills BLANK). Same box, type and colours as the deck in cover.html; only the words differ:
+     the book is global, so its lines name the world, the markets and commodities, not mainly Indonesia. -->
+<style>
+  html, body { margin: 0; background: #d9dad5; }
+  .cover { width: 1024px; height: 1536px; margin: 0; position: relative; overflow: hidden;
+    background: #f3efe6 url('BLANK') 0 0 / 1024px 1536px no-repeat; color: #17191d; font-family: 'Source Serif 4', serif; }
+  .deck { position: absolute; top: 258px; left: 128px; right: 128px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; row-gap: 4px;
+    font-size: 19.5px; line-height: 1.3; font-variation-settings: 'opsz' 16; color: #2c3038; }
+  .deck span { white-space: nowrap; }
+  .deck em { color: #a1392a; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="deck">
+    <span>The world <em>Cheaper oil, dearer money</em></span>
+    <span>Artificial intelligence <em>Who pays for the build</em></span>
+    <span>Six markets <em>One yardstick</em></span>
+    <span>Wall Street and Jakarta <em>Two markets, two prices</em></span>
+    <span>Commodities <em>The slow unwind</em></span>
+    <span>The calendar <em>Dates that will test every call</em></span>
+  </div>
+</div>
+</body>
+</html>
