@@ -1,0 +1,11 @@
+label,value,unit,as_of,kind,probability,source
+M3 Palm oil basket vs IHSG,6.3,pp mean simulated 2027 relative return,2026-12-11,M,65%,Longhand model outputs/calls.csv via Outlook 2027 p.76
+M2 Nickel ore owners vs smelters,5.0,pp,2026-12-11,M,65%,same
+M4 PGEO vs IHSG,4.3,pp,2026-12-11,M,60%,same
+M6 US power and grid vs S&P 500,3.2,pp,2026-12-11,M,55%,same
+"M5 Big-four banks vs IHSG, 1H27",-2.2,pp,2026-12-11,M,60%,same
+M7 NVDA vs power and grid basket,-2.2,pp,2026-12-11,M,55%,same
+M9 XOM and CVX vs S&P 500,-4.6,pp,2026-12-11,M,65%,same
+M1 Coal basket vs IHSG,-5.2,pp,2026-12-11,M,65%,same
+M8 MU vs S&P 500,-8.8,pp,2026-12-11,M,65%,same
+M10 CRWV price change,-12.7,% own price change,2026-12-11,M,60%,same

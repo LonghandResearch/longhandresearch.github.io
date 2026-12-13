@@ -1,0 +1,10 @@
+series,label,value,unit,as_of,source,source_url,kind,tag,note
+production,2025,106.47,mb/d,2025,"EIA Short-Term Energy Outlook, December 2026, Table 3a, world total",https://www.eia.gov/outlooks/steo/archives/dec26.pdf,actual,A,
+consumption,2025,104.79,mb/d,2025,"EIA Short-Term Energy Outlook, December 2026, Table 3a, world total",https://www.eia.gov/outlooks/steo/archives/dec26.pdf,actual,A,
+production,2026,101.88,mb/d,2026,"EIA Short-Term Energy Outlook, December 2026, Table 3a, world total",https://www.eia.gov/outlooks/steo/archives/dec26.pdf,actual,A,
+consumption,2026,102.45,mb/d,2026,"EIA Short-Term Energy Outlook, December 2026, Table 3a, world total",https://www.eia.gov/outlooks/steo/archives/dec26.pdf,actual,A,
+production,2027,108.18,mb/d,2027,"EIA Short-Term Energy Outlook, December 2026, Table 3a, world total",https://www.eia.gov/outlooks/steo/archives/dec26.pdf,forecast,C,
+consumption,2027,104.36,mb/d,2027,"EIA Short-Term Energy Outlook, December 2026, Table 3a, world total",https://www.eia.gov/outlooks/steo/archives/dec26.pdf,forecast,C,
+inventory_withdrawal,2025,-1.68,mb/d,2025,"EIA STEO December 2026, Table 3a, inventory net withdrawals",https://www.eia.gov/outlooks/steo/archives/dec26.pdf,actual,A,negative is a stock build
+inventory_withdrawal,2026,0.58,mb/d,2026,"EIA STEO December 2026, Table 3a, inventory net withdrawals",https://www.eia.gov/outlooks/steo/archives/dec26.pdf,actual,A,negative is a stock build
+inventory_withdrawal,2027,-3.81,mb/d,2027,"EIA STEO December 2026, Table 3a, inventory net withdrawals",https://www.eia.gov/outlooks/steo/archives/dec26.pdf,forecast,C,negative is a stock build

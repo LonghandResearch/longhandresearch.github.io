@@ -1,0 +1,9 @@
+id,where,old,new,evidence,source_url,logged
+C01,"Korea chapter, exports line",about +99% y/y,+100.2% y/y,MOTIR release for November 2026: exports up 100.2 percent to $121.64 billion,https://english.motir.go.kr/eng/article/EATCLdfa319ada/2816/view,2026-12-12
+C02,"Korea chapter, exports line",+259%,+264.9%,Same release: chips up 264.9 percent to $62.98 billion. 259.4% was October,https://english.motir.go.kr/eng/article/EATCLdfa319ada/2816/view,2026-12-12
+C03,"Cross-asset, rates",up about 78bp from 4.14% at end-2025,up about 74bp from 4.18% at end-2025,FRED DGS10 closed 2025 at 4.18. 4.14 is the December 2025 monthly average (GS10),https://fred.stlouisfed.org/series/DGS10,2026-12-12
+C04,"Euro area chapter, banks row",+8.7% for the index,+8.0% for the index,STOXX page: year-to-date change 7.97% at 643.67. The 8.7% came from Yahoo closes (banned source),https://www.stoxx.com/index/sxxp/,2026-12-12
+C05,Japan CPI chart caption,August core-core not published in sources found,August core-core 1.9%,"e-Stat Table 1-1, sheet am01-1 (3), row 202608",https://www.e-stat.go.jp/en/stat-search/file-download?statInfId=000040525999&fileKind=4,2026-12-12
+C06,China prices chart caption,Dec 2025 PPI omitted (unconfirmed),Dec 2025 PPI -1.9%,NBS release of 9 Jan 2026,https://www.stats.gov.cn/sj/zxfb/202601/t20260109_1962272.html,2026-12-12
+C07,Chart sources,"Yahoo Finance (Nikkei, STOXX), Trading Economics and press for official series","Nikkei Inc., STOXX, MOTIR, MOF Taiwan, e-Stat, NBS, Eurostat, FRED",primary sources replace secondary ones,,2026-12-12
+C08,Data gaps appendix,TAIEX month-ends and end-2025 USD/TWD not found,found: taiex-closes.csv,TWSE FMTQIK and CBC,https://www.twse.com.tw/exchangeReport/FMTQIK?response=json&date=20261101,2026-12-12

@@ -97,3 +97,22 @@ in `assets/css/outlook-2027.css` (scoped under `.page-outlook27`) and its charts
   and `#o-crayon-line`, made in `charts.js`). The line filter covers the whole chart, because a
   straight level line has a box of zero height and would vanish. Median notches, text and values
   stay sharp. Print and forced colours drop the grain.
+
+### sketchbook (Outlook 2027 book edition, `outlook-2027-book.html`, 13 December 2026)
+
+The revision pack of 12 December as a book on a crayon canvas. The style lives in
+`assets/css/outlook-2027-book.css` (scoped under `.page-outlook27book`) and
+`assets/js/outlook-2027/book.js`. The page also loads `outlook-2027.css`, because the United States
+and Indonesia chapters carry the RPT-030 sections byte for byte with their own rules.
+
+- Cream paper (`#fbf8f1`) and one navy ink, crayon drawings from
+  `scripts/outlook-2027-book-draw.mjs`, cards and notes on crayon paper. No long table rules: tables
+  keep one rule under the header, as RPT-030 does.
+- Type: the house set. Besley for display, Source Serif 4 for text, Archivo at 87.5% width for
+  labels and numbers, and Gaegu for hand lettering in the drawings and kickers.
+- The first edition's 67 charts are redrawn in crayon from `outlook-2027/book/charts.json`, with
+  their printed titles and values, and draw themselves in when they come into view.
+- A contents panel on the left marks the chapter on screen and becomes a drawer on a phone.
+- The same page prints the book (`scripts/outlook-2027-book-print.mjs`): A4, paper to the edge, a
+  running foot in Archivo, nothing under 8 pt. Reduced motion shows everything at once. The decision
+  log is `docs/outlook-2027-book.md`.

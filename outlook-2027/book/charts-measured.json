@@ -1,0 +1,542 @@
+{
+ "about": "Read unlabelled positions from the first-edition Outlook 2027 chart images.",
+ "figs": {
+  "f-009-003": {
+   "method": "warm grey runs in the July to September columns; two runs between August and September mean both grey lines pass through August",
+   "aug_grey_runs_pct": [
+    1.9,
+    -0.0
+   ],
+   "jul_aug_mid_runs_pct": [
+    1.9
+   ],
+   "aug_sep_mid_runs_pct": [
+    2.0
+   ],
+   "core_blue_vertices_pct": [
+    2.0,
+    1.6,
+    1.8,
+    1.4,
+    1.4,
+    1.6,
+    1.8,
+    1.7,
+    2.1,
+    2.2
+   ]
+  },
+  "f-027-012": {
+   "method": "segment fit of the blue headline line between markers",
+   "headline_pct": [
+    1.72,
+    1.89,
+    2.64,
+    3.02,
+    3.22,
+    2.83,
+    2.92,
+    3.32,
+    3.82,
+    4.01,
+    3.72
+   ]
+  },
+  "f-107-062": {
+   "method": "centre of the blue (high yield) and orange (investment grade) strokes at 37 equally spaced points, Dec 2023 to Nov 2026 then 10 Dec 2026",
+   "hy": [
+    3.34,
+    3.59,
+    3.29,
+    3.12,
+    3.18,
+    3.2,
+    3.18,
+    3.25,
+    3.13,
+    3.03,
+    2.89,
+    2.72,
+    2.92,
+    2.68,
+    2.87,
+    3.55,
+    3.94,
+    3.31,
+    2.96,
+    2.86,
+    2.82,
+    2.8,
+    2.94,
+    2.95,
+    2.81,
+    2.8,
+    3.1,
+    3.28,
+    2.83,
+    2.72,
+    2.75,
+    2.85,
+    2.63,
+    3.12,
+    3.44,
+    3.61,
+    3.76
+   ],
+   "ig": [
+    1.03,
+    1.02,
+    1.0,
+    0.93,
+    0.91,
+    0.88,
+    0.96,
+    0.97,
+    0.94,
+    0.92,
+    0.85,
+    0.82,
+    0.82,
+    0.82,
+    0.88,
+    0.97,
+    1.09,
+    0.91,
+    0.85,
+    0.79,
+    0.8,
+    0.76,
+    0.8,
+    0.82,
+    0.79,
+    0.74,
+    0.85,
+    0.9,
+    0.81,
+    0.73,
+    0.76,
+    0.79,
+    0.8,
+    0.84,
+    0.94,
+    0.96,
+    0.97
+   ],
+   "hy_segfit": [
+    3.34,
+    3.6,
+    3.29,
+    3.12,
+    3.18,
+    3.2,
+    3.18,
+    3.25,
+    3.13,
+    3.03,
+    2.88,
+    2.72,
+    2.93,
+    2.67,
+    2.87,
+    3.56,
+    3.95,
+    3.31,
+    2.96,
+    2.86,
+    2.82,
+    2.8,
+    2.94,
+    2.95,
+    2.81,
+    2.8,
+    3.1,
+    3.29,
+    2.83,
+    2.72,
+    2.75,
+    2.85,
+    2.62,
+    3.12,
+    3.44,
+    3.6,
+    3.76
+   ],
+   "ig_segfit": [
+    1.04,
+    1.02,
+    1.0,
+    0.93,
+    0.91,
+    0.88,
+    0.96,
+    0.97,
+    0.95,
+    0.92,
+    0.86,
+    0.82,
+    0.82,
+    0.82,
+    0.88,
+    0.97,
+    1.09,
+    0.91,
+    0.86,
+    0.79,
+    0.8,
+    0.76,
+    0.8,
+    0.82,
+    0.79,
+    0.74,
+    0.85,
+    0.9,
+    0.81,
+    0.73,
+    0.76,
+    0.79,
+    0.8,
+    0.84,
+    0.94,
+    0.96,
+    0.98
+   ]
+  },
+  "f-017-007": {
+   "method": "blue dot centres; value from gridlines (3,000 to 10,000), day of 2026 from the labelled 19 Jun and 11 Dec dots",
+   "points": [
+    {
+     "day2026": -0.5,
+     "value": 4221.0
+    },
+    {
+     "day2026": 170.0,
+     "value": 9378.0
+    },
+    {
+     "day2026": 210.2,
+     "value": 5667.0
+    },
+    {
+     "day2026": 288.0,
+     "value": 5559.0
+    },
+    {
+     "day2026": 337.0,
+     "value": 5517.0
+    },
+    {
+     "day2026": 345.0,
+     "value": 5068.0
+    }
+   ]
+  },
+  "f-110-063": {
+   "method": "blue dot centres against the $6tn to $9tn gridlines",
+   "tn": [
+    8.77,
+    8.94,
+    8.89,
+    8.76,
+    8.51,
+    8.63,
+    8.3,
+    7.96,
+    7.68,
+    7.44,
+    7.22,
+    7.05,
+    6.85,
+    6.72,
+    6.66,
+    6.59,
+    6.57,
+    6.68,
+    6.72,
+    6.75,
+    6.74
+   ]
+  },
+  "f-096-057": {
+   "method": "x extent of each target-range block (pixels); dates from the axis",
+   "blocks": [
+    {
+     "x0": 124,
+     "x1": 391,
+     "y": 310.5
+    },
+    {
+     "x0": 124,
+     "x1": 1254,
+     "y": 583.0
+    },
+    {
+     "x0": 393,
+     "x1": 435,
+     "y": 370.5
+    },
+    {
+     "x0": 436,
+     "x1": 479,
+     "y": 431.5
+    },
+    {
+     "x0": 480,
+     "x1": 768,
+     "y": 492.5
+    },
+    {
+     "x0": 769,
+     "x1": 855,
+     "y": 431.5
+    },
+    {
+     "x0": 856,
+     "x1": 876,
+     "y": 370.5
+    }
+   ]
+  },
+  "f-072-046": {
+   "method": "top pixel row of each bar; value = height scaled on the labelled bars",
+   "bars": [
+    {
+     "x": 222.5,
+     "top": 174,
+     "base": 495
+    },
+    {
+     "x": 222.5,
+     "top": 174,
+     "base": 495
+    },
+    {
+     "x": 455.5,
+     "top": 240,
+     "base": 493
+    },
+    {
+     "x": 689.5,
+     "top": 220,
+     "base": 495
+    },
+    {
+     "x": 689.5,
+     "top": 220,
+     "base": 495
+    },
+    {
+     "x": 922.5,
+     "top": 230,
+     "base": 495
+    },
+    {
+     "x": 922.5,
+     "top": 230,
+     "base": 495
+    },
+    {
+     "x": 1156.0,
+     "top": 224,
+     "base": 494
+    }
+   ]
+  },
+  "f-073-048": {
+   "method": "top pixel row of each bar; value = height scaled on the labelled bars",
+   "bars": [
+    {
+     "x": 222.5,
+     "top": 400,
+     "base": 495
+    },
+    {
+     "x": 222.5,
+     "top": 400,
+     "base": 495
+    },
+    {
+     "x": 455.5,
+     "top": 377,
+     "base": 495
+    },
+    {
+     "x": 455.5,
+     "top": 377,
+     "base": 495
+    },
+    {
+     "x": 689.5,
+     "top": 375,
+     "base": 494
+    },
+    {
+     "x": 922.5,
+     "top": 304,
+     "base": 495
+    },
+    {
+     "x": 922.5,
+     "top": 304,
+     "base": 495
+    },
+    {
+     "x": 1156.0,
+     "top": 176,
+     "base": 493
+    }
+   ]
+  },
+  "f-077-052": {
+   "method": "dot centres; P/B from the 0x to 3x gridlines, ROE from the 0% and 30% ticks",
+   "points": [
+    {
+     "group": "favour",
+     "roe": 2.7,
+     "pb": 0.81
+    },
+    {
+     "group": "favour",
+     "roe": 6.3,
+     "pb": 0.76
+    },
+    {
+     "group": "favour",
+     "roe": 6.7,
+     "pb": 1.04
+    },
+    {
+     "group": "favour",
+     "roe": 13.5,
+     "pb": 0.73
+    },
+    {
+     "group": "favour",
+     "roe": 20.4,
+     "pb": 1.84
+    },
+    {
+     "group": "favour",
+     "roe": 33.1,
+     "pb": 2.91
+    },
+    {
+     "group": "lag",
+     "roe": 1.9,
+     "pb": 1.59
+    },
+    {
+     "group": "lag",
+     "roe": 9.9,
+     "pb": 0.93
+    },
+    {
+     "group": "lag",
+     "roe": 10.1,
+     "pb": 0.87
+    },
+    {
+     "group": "lag",
+     "roe": 11.7,
+     "pb": 0.73
+    },
+    {
+     "group": "lag",
+     "roe": 13.0,
+     "pb": 1.54
+    },
+    {
+     "group": "lag",
+     "roe": 17.5,
+     "pb": 1.34
+    },
+    {
+     "group": "lag",
+     "roe": 19.2,
+     "pb": 1.19
+    },
+    {
+     "group": "lag",
+     "roe": 20.5,
+     "pb": 2.58
+    },
+    {
+     "group": "lag",
+     "roe": 22.8,
+     "pb": 1.26
+    },
+    {
+     "group": "lag",
+     "roe": 23.2,
+     "pb": 1.15
+    }
+   ]
+  },
+  "f-056-032": {
+   "method": "hollow 2025 ring centre = leftmost warm grey pixel on the row plus the ring radius; value from the labelled 2026 and 2027 dots",
+   "ring_values_by_row": [
+    [
+     44.5
+    ],
+    [],
+    [],
+    []
+   ],
+   "ring_radius_px": 11.8,
+   "values_2025": [
+    45.0,
+    35.0,
+    10.0,
+    18.0
+   ]
+  },
+  "f-057-033": {
+   "method": "centres of blue dots; year fraction = (x - 264) / 912",
+   "dots": [
+    {
+     "yearfrac": 0.126,
+     "y": 456.0
+    },
+    {
+     "yearfrac": 0.201,
+     "y": 357.0
+    },
+    {
+     "yearfrac": 0.426,
+     "y": 555.0
+    },
+    {
+     "yearfrac": 0.526,
+     "y": 258.0
+    },
+    {
+     "yearfrac": 0.601,
+     "y": 456.0
+    },
+    {
+     "yearfrac": 0.775,
+     "y": 159.0
+    },
+    {
+     "yearfrac": 0.876,
+     "y": 555.0
+    },
+    {
+     "yearfrac": 0.95,
+     "y": 357.0
+    },
+    {
+     "yearfrac": 0.976,
+     "y": 258.0
+    },
+    {
+     "yearfrac": 1.001,
+     "y": 456.0
+    },
+    {
+     "yearfrac": 1.025,
+     "y": 159.0
+    }
+   ]
+  }
+ }
+}

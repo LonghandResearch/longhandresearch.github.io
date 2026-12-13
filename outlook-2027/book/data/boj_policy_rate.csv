@@ -1,0 +1,6 @@
+label,value,unit,as_of,kind,source
+End-2025,0.75,% policy rate,2025-12-31,A,Outlook 2027 p.9 (BOJ)
+16 Jun 2026,1.00,% policy rate,2026-06-16,A,Outlook 2027 p.9 (BOJ)
+18 Sep 2026,1.25,% policy rate,2026-09-18,A,Outlook 2027 p.9 (BOJ)
+18 Dec 2026 (poll),1.50,% policy rate,2026-12-18,C,Outlook 2027 p.9 (Reuters poll; all 70 economists)
+End-2027 (poll median),2.00,% policy rate,2027-12-31,C,Outlook 2027 p.9 (Reuters poll median)

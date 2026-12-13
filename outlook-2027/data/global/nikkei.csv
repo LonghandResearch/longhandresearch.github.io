@@ -1,0 +1,16 @@
+series,label,value,unit,as_of,source,source_url,kind,tag,note
+close,2025-12,50339.48,index,month-end,"Nikkei Inc., Nikkei 225 monthly closes",https://indexes.nikkei.co.jp/en/nkave/archives/data?list=monthly,actual,A,"end-of-day basis, page updated 11 Dec 2026"
+close,2026-01,53322.85,index,month-end,"Nikkei Inc., Nikkei 225 monthly closes",https://indexes.nikkei.co.jp/en/nkave/archives/data?list=monthly,actual,A,"end-of-day basis, page updated 11 Dec 2026"
+close,2026-02,58850.27,index,month-end,"Nikkei Inc., Nikkei 225 monthly closes",https://indexes.nikkei.co.jp/en/nkave/archives/data?list=monthly,actual,A,"end-of-day basis, page updated 11 Dec 2026"
+close,2026-03,51063.72,index,month-end,"Nikkei Inc., Nikkei 225 monthly closes",https://indexes.nikkei.co.jp/en/nkave/archives/data?list=monthly,actual,A,"end-of-day basis, page updated 11 Dec 2026"
+close,2026-04,59284.92,index,month-end,"Nikkei Inc., Nikkei 225 monthly closes",https://indexes.nikkei.co.jp/en/nkave/archives/data?list=monthly,actual,A,"end-of-day basis, page updated 11 Dec 2026"
+close,2026-05,66329.5,index,month-end,"Nikkei Inc., Nikkei 225 monthly closes",https://indexes.nikkei.co.jp/en/nkave/archives/data?list=monthly,actual,A,"end-of-day basis, page updated 11 Dec 2026"
+close,2026-06,70062.32,index,month-end,"Nikkei Inc., Nikkei 225 monthly closes",https://indexes.nikkei.co.jp/en/nkave/archives/data?list=monthly,actual,A,"end-of-day basis, page updated 11 Dec 2026"
+close,2026-07,64362.02,index,month-end,"Nikkei Inc., Nikkei 225 monthly closes",https://indexes.nikkei.co.jp/en/nkave/archives/data?list=monthly,actual,A,"end-of-day basis, page updated 11 Dec 2026"
+close,2026-08,66311.93,index,month-end,"Nikkei Inc., Nikkei 225 monthly closes",https://indexes.nikkei.co.jp/en/nkave/archives/data?list=monthly,actual,A,"end-of-day basis, page updated 11 Dec 2026"
+close,2026-09,66753.72,index,month-end,"Nikkei Inc., Nikkei 225 monthly closes",https://indexes.nikkei.co.jp/en/nkave/archives/data?list=monthly,actual,A,"end-of-day basis, page updated 11 Dec 2026"
+close,2026-10,63290.11,index,month-end,"Nikkei Inc., Nikkei 225 monthly closes",https://indexes.nikkei.co.jp/en/nkave/archives/data?list=monthly,actual,A,"end-of-day basis, page updated 11 Dec 2026"
+close,2026-11,60070.75,index,month-end,"Nikkei Inc., Nikkei 225 monthly closes",https://indexes.nikkei.co.jp/en/nkave/archives/data?list=monthly,actual,A,"end-of-day basis, page updated 11 Dec 2026"
+close,2026-12-11,57564.61,index,2026-12-11,Nikkei Inc.,https://indexes.nikkei.co.jp/en/nkave/archives/data?list=monthly,actual,A,daily close
+note,June 2026 highest daily close,72366.34,index,2026-06,Nikkei Inc. daily data,https://indexes.nikkei.co.jp/en/nkave/archives/data?list=monthly,actual,A,"record daily close; the June month-end 70,062.32 is the record month-end"
+poll,end-2027 Reuters poll median,67500,index,2026-11-25,Reuters poll via Foreks (global chapter text),,forecast,C,

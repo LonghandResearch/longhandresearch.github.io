@@ -1,0 +1,5 @@
+label,value,unit,as_of,kind,source
+End-2025,2.05,% yield,2025-12-31,A,Outlook 2027 p.10
+Sep 2026 peak (monthly series; text says near),3.05,% yield,2026-09-30,A,Outlook 2027 p.10
+11 Dec 2026,2.54,% yield,2026-12-11,A,Outlook 2027 p.10 and p.5 (Trading Economics)
+End-2027 base (55%),2.80,% yield,2027-12-31,L,Outlook 2027 p.5 (house view)

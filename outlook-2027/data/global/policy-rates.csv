@@ -1,0 +1,20 @@
+series,label,value,unit,as_of,source,source_url,kind,tag,note
+end_2025,"Fed, upper bound",3.75,%,2025-12-31,FRED DFEDTARU (repo series-2026-12-07.json); FOMC 9 Dec 2026,https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm,actual,A,
+latest,"Fed, upper bound",4.25,%,2026-12-11,FRED DFEDTARU (repo series-2026-12-07.json); FOMC 9 Dec 2026,https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm,actual,A,
+end_2025,"ECB, deposit rate",2.0,%,2025-12-31,ECB; next move: all 71 economists in the Reuters poll expect 2.75% on 17 Dec,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260630~9f54a0a4fb.en.html,actual,A,
+latest,"ECB, deposit rate",2.5,%,2026-12-11,ECB; next move: all 71 economists in the Reuters poll expect 2.75% on 17 Dec,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260630~9f54a0a4fb.en.html,actual,A,
+next_expected,"ECB, deposit rate",2.75,%,2026-12-18,ECB; next move: all 71 economists in the Reuters poll expect 2.75% on 17 Dec,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260630~9f54a0a4fb.en.html,forecast,C,poll or economist expectation
+end_2025,Bank of Japan,0.75,%,2025-12-31,BOJ; next move: all 70 economists in the Reuters poll expect 1.50% on 18 Dec,https://www.fxstreet.com/news/boj-to-raise-rates-by-a-quarter-point-in-december-reuters-poll-202612092334,actual,A,
+latest,Bank of Japan,1.25,%,2026-12-11,BOJ; next move: all 70 economists in the Reuters poll expect 1.50% on 18 Dec,https://www.fxstreet.com/news/boj-to-raise-rates-by-a-quarter-point-in-december-reuters-poll-202612092334,actual,A,
+next_expected,Bank of Japan,1.5,%,2026-12-18,BOJ; next move: all 70 economists in the Reuters poll expect 1.50% on 18 Dec,https://www.fxstreet.com/news/boj-to-raise-rates-by-a-quarter-point-in-december-reuters-poll-202612092334,forecast,C,poll or economist expectation
+end_2025,Bank of Korea,2.5,%,2025-12-31,"BOK hikes 16 Jul, 27 Aug, 26 Nov (Korea Times)",https://www.koreatimes.co.kr/economy/20261126/bok-raises-key-rate-by-quarter-point-to-325-as-inflation-concerns-mount,actual,A,
+latest,Bank of Korea,3.25,%,2026-12-11,"BOK hikes 16 Jul, 27 Aug, 26 Nov (Korea Times)",https://www.koreatimes.co.kr/economy/20261126/bok-raises-key-rate-by-quarter-point-to-325-as-inflation-concerns-mount,actual,A,
+end_2025,Reserve Bank of India,5.25,%,2025-12-31,RBI policy statement 4 Dec 2026,https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116,actual,A,
+latest,Reserve Bank of India,6.0,%,2026-12-11,RBI policy statement 4 Dec 2026,https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116,actual,A,
+end_2025,Bank Indonesia,4.75,%,2025-12-31,Bank Indonesia 18 Nov 2026 decision,https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx,actual,A,
+latest,Bank Indonesia,6.0,%,2026-12-11,Bank Indonesia 18 Nov 2026 decision,https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx,actual,A,
+end_2025,"CBC Taiwan, discount rate",2.0,%,2025-12-31,CBC; next move: Fubon and SinoPac economists expect +12.5bp on 17 Dec,https://www.cbc.gov.tw/en/cp-448-192883-c5fa1-2.html,actual,A,
+latest,"CBC Taiwan, discount rate",2.0,%,2026-12-11,CBC; next move: Fubon and SinoPac economists expect +12.5bp on 17 Dec,https://www.cbc.gov.tw/en/cp-448-192883-c5fa1-2.html,actual,A,
+next_expected,"CBC Taiwan, discount rate",2.125,%,2026-12-18,CBC; next move: Fubon and SinoPac economists expect +12.5bp on 17 Dec,https://www.cbc.gov.tw/en/cp-448-192883-c5fa1-2.html,forecast,C,poll or economist expectation
+end_2025,"PBOC, 7-day reverse repo",1.4,%,2025-12-31,"PBOC, unchanged since May 2025 (global chapter text)",,actual,A,
+latest,"PBOC, 7-day reverse repo",1.4,%,2026-12-11,"PBOC, unchanged since May 2025 (global chapter text)",,actual,A,

@@ -1,0 +1,10 @@
+series,label,value,unit,as_of,source,source_url,kind,tag,note
+gdp_yoy,2025Q1,5.65,% y/y,2026-11-27,"DGBAS release of 27 Nov 2026, Table 1-1",https://eng.dgbas.gov.tw/News_Content.aspx?n=4438&s=236907,actual,A,
+gdp_yoy,2025Q2,7.78,% y/y,2026-11-27,"DGBAS release of 27 Nov 2026, Table 1-1",https://eng.dgbas.gov.tw/News_Content.aspx?n=4438&s=236907,actual,A,
+gdp_yoy,2025Q3,8.79,% y/y,2026-11-27,"DGBAS release of 27 Nov 2026, Table 1-1",https://eng.dgbas.gov.tw/News_Content.aspx?n=4438&s=236907,actual,A,
+gdp_yoy,2025Q4,13.11,% y/y,2026-11-27,"DGBAS release of 27 Nov 2026, Table 1-1",https://eng.dgbas.gov.tw/News_Content.aspx?n=4438&s=236907,actual,A,
+gdp_yoy,2026Q1,15.44,% y/y,2026-11-27,"DGBAS release of 27 Nov 2026, Table 1-1",https://eng.dgbas.gov.tw/News_Content.aspx?n=4438&s=236907,actual,A,
+gdp_yoy,2026Q2,13.31,% y/y,2026-11-27,"DGBAS release of 27 Nov 2026, Table 1-1",https://eng.dgbas.gov.tw/News_Content.aspx?n=4438&s=236907,actual,A,
+gdp_yoy,2026Q3,14.39,% y/y,2026-11-27,"DGBAS release of 27 Nov 2026, Table 1-1",https://eng.dgbas.gov.tw/News_Content.aspx?n=4438&s=236907,actual,A,2026Q3 preliminary
+gdp_yoy,2026Q4,10.42,% y/y,2026-11-27,"DGBAS release of 27 Nov 2026, Table 1-1",https://eng.dgbas.gov.tw/News_Content.aspx?n=4438&s=236907,forecast,C,
+gdp_yoy,2027,6.51,% y/y,2026-11-27,"DGBAS release of 27 Nov 2026, Table 1-1",https://eng.dgbas.gov.tw/News_Content.aspx?n=4438&s=236907,forecast,C,annual forecast
