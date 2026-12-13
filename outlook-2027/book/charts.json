@@ -415,10 +415,10 @@
       "title": "Solar dips in 2026 and recovers in 2027; storage keeps setting records",
       "sub": "Annual additions. Grey = BNEF, light grey = BNEF forecast, blue = Longhand call",
       "panels": [
-        { "head": "Solar PV, GW DC", "cats": ["2025", "2026", "2027", ["2027", "Longhand"]], "series": [{ "c": "grey", "colors": ["grey", "lgrey", "lgrey", "blue"], "values": [655, 584, 618, 630], "labels": ["655", "584", "618", "630"] }] },
-        { "head": "Battery storage, GW", "cats": ["2025", "2026", "2027", ["2027", "Longhand"]], "series": [{ "c": "grey", "colors": ["grey", "lgrey", "lgrey", "blue"], "values": [130, 188, 209, 215], "labels": ["130", "188", "209", "215"] }] }
+        { "head": "Solar PV, GW DC", "cats": ["2025", "2026", "2027", ["2027", "Longhand"]], "series": [{ "c": "grey", "colors": ["grey", "lgrey", "lgrey", "blue"], "values": [655, 584, 618, 640], "labels": ["655", "584", "618", "640"] }] },
+        { "head": "Battery storage, GW", "cats": ["2025", "2026", "2027", ["2027", "Longhand"]], "series": [{ "c": "grey", "colors": ["grey", "lgrey", "lgrey", "blue"], "values": [130, 188, 209, 222], "labels": ["130", "188", "209", "222"] }] }
       ],
-      "trace": { "printed": "all values (the chart's 630 and 215 differ from the text's 640 and 222; open in the change log)" }
+      "trace": { "printed": "all values except the Longhand bars", "corrected": "Longhand 2027 bars set to 640 GW and 222 GW, the values of the input register and the text (the first edition drew 630 and 215; pack ERRORS, text-chart item 1)" }
     },
     "f-052-027": {
       "type": "line",
@@ -452,17 +452,17 @@
         { "c": "grey", "values": [170, 200, 220, 140], "labels": ["170", "200", "220", "140"] },
         { "c": "blue", "values": [208, 285, 257, 186], "labels": ["208", "285", "257", "186"] }
       ],
-      "note": "Our Call A1: the four report at least $950bn of 2027 capex (60%).",
-      "trace": { "printed": "all values (the 60% beside A1 differs from the register's 65%; open in the change log)" }
+      "note": "Our Call A1: the four report at least $950bn of 2027 capex (65%).",
+      "trace": { "printed": "all values", "corrected": "A1 at 65%, as in the text and the scorecard (the first edition printed 60%; pack ERRORS, text-chart item 2)" }
     },
     "f-055-030": {
       "type": "bars",
-      "title": "Cloud capex still rises in 2027, but growth halves from 106% to 55%",
+      "title": "Cloud capex still rises in 2027, but growth halves from 106% to 53%",
       "sub": "Top-9 cloud providers, capex US$bn, with growth on the year. 2027 is the year growth peaks out, not the year spending falls",
       "cats": ["2025", "2026", "2027", "2028"],
       "toppad": 44,
       "series": [{ "c": "grey", "colors": ["grey", "grey", "blue", "grey"], "values": [465, 957, 1460, 1670], "labels": ["$465bn", ["$957bn", "+106%"], ["$1,460bn", "+53%"], ["$1,670bn", "+14%"]] }],
-      "trace": { "printed": "all values (the chart's +53% differs from the title's 55%; open in the change log)" }
+      "trace": { "printed": "all values", "corrected": "title set to 53%, the growth of its own bars ($957bn to $1,460bn is +52.6%); the first edition's title said 55%, TrendForce's figure on its own 2026 base, which the text quotes as TrendForce's" }
     },
     "f-056-031": {
       "type": "line",

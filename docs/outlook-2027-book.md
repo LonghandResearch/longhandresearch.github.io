@@ -13,7 +13,7 @@ reason. No call, probability, target, stance, rating, date, source or label was 
 | Path | What it is |
 |---|---|
 | `outlook-2027-book.html` | The page. Built by the script below, never edited by hand |
-| `outlook-2027/longhand-outlook-2027-book.pdf` | The print edition, 195 pages with the cover, 31.2 MB |
+| `outlook-2027/longhand-outlook-2027-book.pdf` | The print edition, 194 pages with the cover, 30.1 MB |
 | `outlook-2027/book/md/n01.md` to `n08.md` | The pack's chapters, in the pack's order |
 | `outlook-2027/book/charts.json` | The first edition's 67 charts as data: titles, subtitles, values and a `trace` per chart |
 | `outlook-2027/book/charts-measured.json` | Positions read from the first-edition images, drawn but never printed as numbers |
@@ -45,17 +45,17 @@ edition and the chapter numbers.
 
 Results on 13 December 2026:
 
-- Numbers: 5,928 in the chapter text, 0 missing from the 12 Dec PDF or RPT-030 (the old headings
+- Numbers: 5,913 in the chapter text (after the review of 13 Dec removed notes and the secondary CAPE readings; before it, 5,928), 0 missing from the 12 Dec PDF or RPT-030 (the old headings
   carried years and counts, and the restored byline adds two). This check matches numbers, not
   their sentences, so the facts dropped in the RPT-030 merge were also read in context (n03 below). NVIDIA $285, Micron
   $1,250 and ADRO Rp3,354 trace to the RPT-030 scorecard table.
-- Print: 195 pages (205 before), smallest text 8.0 pt, no overlapping text, every body page has
+- Print: 194 pages (205 before), smallest text 8.0 pt, no overlapping text, every body page has
   the running foot, 61 bookmarks, only the web fonts plus Gaegu and Consolas embedded. 102 figures,
   each with its title and source on one page. Twelve figures float past a paragraph to fill a gap.
   Mid-chapter pages more than a quarter empty at the foot: 11 of 146 (15 before the floats, the
   largest 46%, the RPT-030 dot grids that may not split). The rest close a section with a chart
   that cannot move past the next heading, or open an RPT-030 section. Two chapters still end with
-  a few lines on a page of their own: Appendix A and Appendix D (9% each). The pages before them
+  a few lines on a page of their own: Appendix A (6%) and Appendix D (4%). The pages before them
   are full, and pulling them back would need tighter type than the rest of the book.
 - Web: no console errors, no sideways scroll on the phone, no overlapping chart labels in 2,290
   labels, every figure has a source and a year, every chapter has its contents link, the chart
@@ -205,7 +205,7 @@ The owner kept the approved cover as it is and asked only for better placement.
 
 ## Captions
 
-Original chart captions stay exactly as printed. Two printed captions carry no date, so a dated
+Original chart captions stay as printed, except for the edits of the review of 13 Dec 2026 below (file names, a draft note and a data apology). Two printed captions carry no date, so a dated
 line is set under them, from the chapter's own text:
 
 - f-036-018, transmission map: "Longhand view as of 12 Dec 2026" (the edition date).
@@ -292,6 +292,32 @@ was brought back to the first edition where it had drifted:
   still short after that gets one more, smaller step (leading 1.42). Part dividers and chapter
   starts keep their own pages.
 
+## Review of 13 Dec 2026 (outside review by Gemini)
+
+The owner passed on a review written by Gemini and asked for its fixes. Each point was checked
+against the files first. Several did not hold for this book. What was done, and what was not:
+
+| Point | Verdict | Action |
+|---|---|---|
+| RPT-030 ratings beside the 2027 calls (NVIDIA, Micron, TSMC ADS, ADRO) | Holds | "RPT-030 prevails" notes replaced by one reconciliation in each market-calls section: Table 2 grades single stocks against their own targets, the calls rank baskets against an index over 2027. No rating or call changed. RPT-030's own text is unchanged |
+| APBN set against year-end levels | Holds | The budget comparison and the oil card in the Indonesia chapter now use 2027 averages: EIA's $85.00 Brent and our model's Rp18,490 (5.7% weaker than Rp17,500). Both raise the subsidy cost. The notes that flagged the mismatch are removed |
+| Korea's multiple "stays near 3.5 times" | Holds | The base case says the multiple falls from 3.2 to about 2.8 times on 2027 earnings (5,800 / 5,064.32 / 1.30 = 0.881). Base, probability and stance unchanged |
+| DXY 101 without numbers | Holds | Rate gaps in figures from 11 Dec: Fed +50bp to 4.75% (our base), BOJ +75bp to 2.00% (Reuters poll), ECB about +75bp to 3.25% (market pricing), so the gaps narrow by about 25bp. The call is framed as late in 2027, needing the Fed to stop at 4.75%, and as a 50% call |
+| Three US multiples, CAPE "not reachable" | Holds | Each multiple names its index, source and date, and one sentence sets the three side by side. The secondary CAPE readings (36.6x, 40.3x) give way to RPT-030's 38.3 from Shiller's data, December 2026, 97.8th percentile since 1881 (cape-regression.json) |
+| 200,000 draws read as precision | Holds | The predictions chapter now says the calls are structured judgements priced on one set of scenarios, that the draws add consistency and not accuracy, that RPT-030's tests are fitted and tested out of sample, and that the audit widened the grading bands |
+| "10.6 mb/d", USD/KRW "1.325", "CEG 225.93GEV", missing ₹ | Does not hold | The book already prints 0.6 mb/d, 1,325, "CEG 225.93, GEV 684.93" and the ₹ signs. No change |
+| Solar 630/215 GW, A1 60%, cloud capex 55% | Holds | Settled by the pack's own errors log: chart bars 640 and 222 GW and A1 at 65%, as the register, text and scorecard give. Cloud capex title and the house-view summary use the chart's own +53% ($957bn to $1,460bn). The text keeps TrendForce's +55%, attributed to TrendForce, which uses its own 2026 base |
+| trn | Holds | "trn" reads "tn" (9 places in the regions chapters). $ and US$ are left as printed: US$ marks the US dollar in Asian contexts beside NT$, HK$ and Rp |
+| Draft notes in key-stock tables | Holds | Tokyo Electron's unconfirmed 14.5x, HDFC Bank's 12.0x from 23 Oct and Schneider Electric's €323.48 target now read "n/a", as other unsourced cells do (the house rules bar the dash Gemini suggested). The apology notes and the Reliance sentence are gone. Korea's price column (three of five n/a) is folded into the data column, with both prices kept |
+| Pluang as a source | Partly | Pluang stays named, because it is the source. The sector-fund caption now says "Nine of the eleven sector funds, without communication services and industrials" instead of an apology |
+| Workflow wording | Holds | The audit's scope line, "blocked for our reader" (2), "pages we opened" (5) and the "seven of nine" caption note are rewritten or removed. File names leave prose and captions in Parts 1 to 5: "data in x.csv" shows as a "Data file" link. Part 6 (the ledger) and Appendix B (the method) keep theirs |
+| Part D notes in Parts 1 to 4 | Holds | Of 23 notes that carried audit updates or patches, 19 become short footnotes and 4 go, because the text now settles them. Decision and log codes (P1, P11, U001 to U023) leave the body and stay in Part 6 |
+| Doubled chart text, broken hyphens, blurry scatter | Does not hold | This book's text layer has no doubled letters, "end-2027" is intact 112 times, and the P/B against ROE scatter (p.101) sets in vector text. Gemini's page numbers fit neither this book nor the pack |
+| Bridge sentences, Part 2 openings | Holds | All 38 chapter-end bridges are removed. The six regional openings are rewritten with every number kept |
+| Repeated background across parts | Not done | Each chapter is meant to read on its own, and cutting the repeats would take sourced figures out of the chapters that use them |
+
+The two secondary CAPE sources stay in the sources list, because the audit consulted them.
+
 ## Open items
 
 Skipped by instruction, because they need `predictions-model/` or `audit/`, which are not in the
@@ -304,9 +330,6 @@ repo:
 
 Kept as printed, with the gap logged (task 5 keeps chart values, and the text keeps its numbers):
 
-- f-052-026: the chart's 630 GW and 215 GW against the text's 640 GW and 222 GW.
-- f-055-029: 60% beside A1 against the register's 65%.
-- f-055-030: the chart's +53% against the title's 55%.
 - f-056-031: the title's 300 hours against the chart's 328 hours.
 - f-121-070: the chart's $104 against the scorecard's $103.
 - f-074-050: the chart's 17,916 against the text's range starting at 17,920.

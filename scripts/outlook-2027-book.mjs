@@ -108,7 +108,9 @@ function minW(svg) {
 // A caption is "source · period" as printed in the pack. Where the printed caption carries no date, the md
 // adds one after " || ", and it sets as a line of its own so the printed words stay as they were.
 function caption(cap) {
-  const link = (s) => inline(s).replace(/\b([a-z0-9_]+\.csv)\b/g, (m, f) => (existsSync(path.join(root, BOOK, 'data', f)) ? `<a href="${BOOK}/data/${f}">${f}</a>` : m));
+  // "data in x.csv" reads as a "Data file" link, as RPT-030 labels its data, so no file name shows in the caption.
+  const has = (f) => existsSync(path.join(root, BOOK, 'data', f));
+  const link = (s) => inline(s).replace(/\b([Dd]ata in )?([a-z0-9_]+\.csv)\b/g, (m, d, f) => (has(f) ? `<a href="${BOOK}/data/${f}">${d ? 'Data file' : f}</a>` : m));
   const [printed, note] = cap.split(' || ');
   const [src, ...rest] = printed.split(' · ');
   return `<figcaption><span class="cap-src">${link(src)}</span>${rest.map((r) => `<span class="cap-per">${link(r)}</span>`).join('')}${note ? `<span class="cap-per cap-note">${link(note.trim())}</span>` : ''}</figcaption>`;
