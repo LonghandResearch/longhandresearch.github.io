@@ -1,12 +1,618 @@
 {
- "updated": "2026-12-14T01:01:49.989Z",
+ "updated": "2026-12-14T15:44:50.438Z",
  "items": [
+  {
+   "title": "QatarEnergy Cuts India's Biggest LNG Contract by a Third for 2027",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/QatarEnergy-Cuts-Indias-Biggest-LNG-Contract-by-a-Third-for-2027.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-14T15:30:00.000Z"
+  },
+  {
+   "title": "Bitcoin has bounced from its lows, but history suggests the recovery could take months",
+   "url": "https://www.coindesk.com/markets/2026/12/10/bitcoin-has-bounced-from-its-lows-but-history-suggests-the-recovery-could-take-months",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-14T15:09:46.000Z"
+  },
+  {
+   "title": "Oil rebounds from 4-month lows on continued attacks in Middle East",
+   "url": "https://www.investing.com/news/commodities-news/oil-rebounds-from-fourmonth-lows-on-fear-of-more-houthi-attacks-5084180",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-14T15:06:39.000Z"
+  },
+  {
+   "title": "Harga Minyak Mentah RI Turun di Bawah US$ 100",
+   "url": "https://finance.detik.com/energi/d-8798285/harga-minyak-mentah-ri-turun-di-bawah-us-100",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T15:03:06.000Z"
+  },
+  {
+   "title": "Four Key Talking Points for Trump and Xi at the G20",
+   "url": "https://oilprice.com/Geopolitics/Asia/Four-Key-Talking-Points-for-Trump-and-Xi-at-the-G20.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-14T15:00:00.000Z"
+  },
+  {
+   "title": "Gold slips as stronger dollar, hawkish Fed outlook weigh",
+   "url": "https://www.investing.com/news/commodities-news/gold-slips-as-stronger-dollar-hawkish-fed-outlook-weigh-5084267",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-14T14:40:33.000Z"
+  },
+  {
+   "title": "Oil rises after hitting 4-month lows amid disruption fears, supply glut worries",
+   "url": "https://www.investing.com/news/commodities-news/oil-ticks-higher-after-hitting-4mth-lows-as-oversupply-concerns-dominate-5084179",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-14T14:35:30.000Z"
+  },
+  {
+   "title": "IPO Besok, Pesanan Saham ANDA Membludak hingga 130,48 Kali",
+   "url": "https://economy.okezone.com/read/2026/12/14/278/3259925/ipo-besok-pesanan-saham-anda-membludak-hingga-130-48-kali",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T14:31:38.000Z"
+  },
+  {
+   "title": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
+   "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
+   "source": "CNBC",
+   "topic": "Markets",
+   "time": "2026-12-14T14:31:33.000Z"
+  },
+  {
+   "title": "Indian Solar Industry Wants Imports Extended To Avoid Shortage",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Indian-Solar-Industry-Wants-Imports-Extended-To-Avoid-Shortage.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-14T14:30:00.000Z"
+  },
+  {
+   "title": "Peruvian Senate votes to end informal mining scheme despite protests",
+   "url": "https://www.investing.com/news/commodities-news/peruvian-senate-votes-to-end-informal-mining-scheme-despite-protests-5085454",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-14T14:12:45.000Z"
+  },
+  {
+   "title": "BSU Rp600 Ribu Sudah Cair untuk 11,9 Juta Pekerja, Total Rp7,14 Triliun",
+   "url": "https://economy.okezone.com/read/2026/12/14/320/3259863/bsu-rp600-ribu-sudah-cair-untuk-11-9-juta-pekerja-total-rp7-14-triliun",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T14:05:11.000Z"
+  },
+  {
+   "title": "Saudi crude oil production drops in November, OPEC report says",
+   "url": "https://www.investing.com/news/commodities-news/saudi-crude-oil-production-drops-in-november-opec-report-says-5085435",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-14T14:03:48.000Z"
+  },
+  {
+   "title": "Crypto’s tough IPO market could push more firms to sell in 2027, investment bank Houlihan Lokey says",
+   "url": "https://www.coindesk.com/business/2026/12/14/crypto-s-tough-ipo-market-could-push-more-firms-to-sell-in-2027-houlihan-lokey-says",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-14T14:00:00.000Z"
+  },
+  {
+   "title": "Volkswagen Loses $1.2-Billion Tax Bill Challenge in India",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Volkswagen-Loses-12-Billion-Tax-Bill-Challenge-in-India.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-14T13:30:00.000Z"
+  },
+  {
+   "title": "Strategy buys 500 Bitcoin, raises preferred stock buyback limit to $5B",
+   "url": "https://cointelegraph.com/news/strategy-500-bitcoin-buy-buyback-program-5-billion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-14T13:22:54.000Z"
+  },
+  {
+   "title": "Fed's Warsh may not be able to avoid the Cook case much longer",
+   "url": "https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html",
+   "source": "CNBC",
+   "topic": "Macro",
+   "time": "2026-12-14T13:08:20.000Z"
+  },
+  {
+   "title": "Investor SBN Ritel Tembus 1,13 Juta Orang pada 2026, Penerbitan Capai Rp167,71 Triliun",
+   "url": "https://economy.okezone.com/read/2026/12/14/320/3259816/investor-sbn-ritel-tembus-1-13-juta-orang-pada-2026-penerbitan-capai-rp167-71-triliun",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T13:03:55.000Z"
+  },
+  {
+   "title": "UK launches inquiry into stablecoins, digital pound and tokenization",
+   "url": "https://cointelegraph.com/news/uk-inquiry-stablecoins-britcoin-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-14T13:00:03.000Z"
+  },
+  {
+   "title": "IonicRE Belfast plant gains EU Strategic Project designation",
+   "url": "https://www.mining-technology.com/news/ionicre-belfast-plant-eu-strategic-project/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-14T12:57:22.000Z"
+  },
+  {
+   "title": "Eastern Coalfields reports blast at Asansol mine, 50 feared trapped",
+   "url": "https://www.mining-technology.com/news/eastern-coalfields-reports-blast-at-asansol-mine/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-14T12:57:14.000Z"
+  },
+  {
+   "title": "Belanja Negara Tembus Rp3.383 Triliun, APBN Catat Defisit",
+   "url": "https://finance.detik.com/foto-bisnis/d-8798136/belanja-negara-tembus-rp3-383-triliun-apbn-catat-defisit",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T12:52:32.000Z"
+  },
+  {
+   "title": "Colorado School of Mines signs five-year drilling simulation deal with 3t",
+   "url": "https://www.mining-technology.com/news/colorado-school-of-mines-signs-five-year-drilling-simulation-deal-with-3t/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-14T12:45:26.000Z"
+  },
+  {
+   "title": "Transaksi Harbolnas 2026 Ditargetkan Tembus Rp 40 Triliun",
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8798053/transaksi-harbolnas-2026-ditargetkan-tembus-rp-40-triliun",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T12:30:24.000Z"
+  },
+  {
+   "title": "Mitsubishi and Itochu Consider TEPCO Power Deal",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Mitsubishi-and-Itochu-Consider-TEPCO-Power-Deal.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-14T12:30:00.000Z"
+  },
+  {
+   "title": "Desperate for electricity, Venezuelans hope barges will ease power cuts",
+   "url": "https://www.investing.com/news/commodities-news/desperate-for-electricity-venezuelans-hope-barges-will-ease-power-cuts-5084918",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-14T12:24:57.000Z"
+  },
+  {
+   "title": "The bond market is trying to tell us something. Risk assets may not like it",
+   "url": "https://www.coindesk.com/daybook-us/2026/12/14/the-bond-market-is-trying-to-tell-us-something-risk-assets-may-not-like-it",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-14T12:15:00.000Z"
+  },
+  {
+   "title": "Cayman Islands court strips BitMart board of power and hands control to provisional liquidators",
+   "url": "https://www.coindesk.com/policy/2026/12/14/cayman-islands-court-strips-bitmart-board-of-power-and-hands-control-to-provisional-liquidators",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-14T12:14:44.000Z"
+  },
+  {
+   "title": "Vitalik Buterin floats 2-day window to cancel crypto transfers",
+   "url": "https://cointelegraph.com/news/vitalik-buterin-two-day-transfer-delay-fraud?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-14T11:49:54.000Z"
+  },
+  {
+   "title": "Morning Bid: Final push for 2026",
+   "url": "https://www.investing.com/news/commodities-news/morning-bid-final-push-for-2026-5084969",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-14T11:36:24.000Z"
+  },
+  {
+   "title": "ExxonMobil Eyes $45 Billion Expansion in Bid to Become a Global LNG Giant",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/ExxonMobil-Eyes-45-Billion-Expansion-in-Bid-to-Become-a-Global-LNG-Giant.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-14T11:30:00.000Z"
+  },
+  {
+   "title": "India’s retail inflation jumps to 6.17% in November, undershooting forecasts",
+   "url": "https://www.cnbc.com/2026/12/14/india-inflation-november-food-oil.html",
+   "source": "CNBC",
+   "topic": "Macro",
+   "time": "2026-12-14T11:07:32.000Z"
+  },
+  {
+   "title": "Dana Asing Masuk Rp143,3 Triliun ke RI, Pasar Saham Justru Tekor Rp104,6 Triliun",
+   "url": "https://economy.okezone.com/read/2026/12/14/320/3259829/dana-asing-masuk-rp143-3-triliun-ke-ri-pasar-saham-justru-tekor-rp104-6-triliun",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T11:03:49.000Z"
+  },
+  {
+   "title": "IHSG ditutup melemah dibayangi \"higher for longer\" bank sentral global",
+   "url": "https://www.antaranews.com/berita/5920059/ihsg-ditutup-melemah-dibayangi-higher-for-longer-bank-sentral-global",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T11:01:02.000Z"
+  },
+  {
+   "title": "Kremlin-backed A7 took in $10.4 billion of Tether's USDT to pay for Russian imports",
+   "url": "https://www.coindesk.com/business/2026/12/14/kremlin-backed-a7-took-in-usd10-4-billion-of-tether-s-usdt-to-pay-for-russian-imports",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-14T10:54:44.000Z"
+  },
+  {
+   "title": "Bitwise lines up 10 crypto ETPs for Italy’s retail market",
+   "url": "https://cointelegraph.com/news/bitwise-crypto-etps-italy-retail-market?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-14T10:50:07.000Z"
+  },
+  {
+   "title": "Iran Claims Three More Oil Tankers Hit Mines Near Hormuz",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Claims-Three-More-Oil-Tankers-Hit-Mines-Near-Hormuz.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-14T10:30:00.000Z"
+  },
+  {
+   "title": "Japan’s SBI and Upbit’s banking partner eye cross-border stablecoin payments",
+   "url": "https://cointelegraph.com/news/japans-sbi-upbit-banking-partner-cross-border-stablecoin-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-14T10:25:49.000Z"
+  },
+  {
+   "title": "Pertamina Buka Suara soal Kebijakan Harga BBM Subsidi Tahun Depan",
+   "url": "https://finance.detik.com/energi/d-8797878/pertamina-buka-suara-soal-kebijakan-harga-bbm-subsidi-tahun-depan",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T10:22:56.000Z"
+  },
+  {
+   "title": "Thistle gains TSXV approval for Little River gold option agreement",
+   "url": "https://www.mining-technology.com/news/thistle-tsxv-approval-little-river-gold-option-agreement/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-14T10:20:38.000Z"
+  },
+  {
+   "title": "BHP and Banjima sign MoU to assess clean energy projects in Pilbara",
+   "url": "https://www.mining-technology.com/news/bhp-banjima-mou-clean-energy/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-14T10:20:29.000Z"
+  },
+  {
+   "title": "Ethereum's Glamsterdam test, central bank rate decisions: Crypto Week Ahead",
+   "url": "https://www.coindesk.com/markets/2026/12/14/ethereum-s-glamsterdam-test-central-bank-rate-decisions-crypto-week-ahead",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-14T10:16:02.000Z"
+  },
+  {
+   "title": "Live updates: Bitcoin back on defense after snapping 9-week losing streak",
+   "url": "https://www.coindesk.com/tech/2026/12/14/bitcoin-slips-below-usd47-000-after-snapping-a-nine-week-losing-streak",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-14T10:09:04.000Z"
+  },
+  {
+   "title": "European gas slides to 2-month lows as amid Houthi strikes and grid strain",
+   "url": "https://www.investing.com/news/commodities-news/european-gas-slides-to-2month-lows-as-amid-houthi-strikes-and-grid-strain-5084721",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-14T09:35:32.000Z"
+  },
+  {
+   "title": "Hingga November 2026, Penerimaan Kepabeanan dan Cukai Tembus Rp 294,6 Triliun",
+   "url": "https://ekonomi.republika.co.id/berita/tq13v4370/hingga-november-2026-penerimaan-kepabeanan-dan-cukai-tembus-rp-2946-triliun",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-14T09:33:04.000Z"
+  },
+  {
+   "title": "IHSG Awal Pekan Loyo, Ditutup Turun 0,46 Persen ke Level 5.170",
+   "url": "https://economy.okezone.com/read/2026/12/14/278/3259861/ihsg-awal-pekan-loyo-ditutup-turun-0-46-persen-ke-level-5-170",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T09:28:05.000Z"
+  },
+  {
+   "title": "DJP Pastikan BSU Bebas Potongan PPh, Pencairan Tembus Rp7,147 Triliun",
+   "url": "https://economy.okezone.com/read/2026/12/14/320/3259859/djp-pastikan-bsu-bebas-potongan-pph-pencairan-tembus-rp7-147-triliun",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T09:25:59.000Z"
+  },
+  {
+   "title": "Pemerintah Mulai Sisir APBN, Cari Pos Belanja yang Bisa Dihemat",
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8797743/pemerintah-mulai-sisir-apbn-cari-pos-belanja-yang-bisa-dihemat",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T09:24:21.000Z"
+  },
+  {
+   "title": "IHSG Ditutup Melemah ke Level 5.170",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8797742/ihsg-ditutup-melemah-ke-level-5-170",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T09:19:10.000Z"
+  },
+  {
+   "title": "Iraq Vows to Stay in OPEC as It Pushes for Higher Oil Production",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Vows-to-Stay-in-OPEC-as-It-Pushes-for-Higher-Oil-Production.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-14T09:15:00.000Z"
+  },
+  {
+   "title": "AI chip-backed debt climbs to $232 billion as tech stocks tumble",
+   "url": "https://www.coindesk.com/markets/2026/12/14/ai-chip-backed-debt-climbs-to-usd232-billion-as-tech-stocks-tumble",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-14T09:14:58.000Z"
+  },
+  {
+   "title": "Sisa SAL di Perbankan Masih Rp200 Triliun hingga Desember 2026, Penempatan Berlanjut pada 2027",
+   "url": "https://economy.okezone.com/read/2026/12/14/320/3259833/sisa-sal-di-perbankan-masih-rp200-triliun-hingga-desember-2026-penempatan-berlanjut-pada-2027",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T09:01:02.000Z"
+  },
+  {
+   "title": "Could Brent oil find an $80 floor despite the selloff?",
+   "url": "https://www.investing.com/news/commodities-news/could-brent-oil-find-an-80-floor-despite-the-selloff-5084601",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-14T08:28:01.000Z"
+  },
+  {
+   "title": "Konser BTS di Jakarta Diprediksi Gerakkan Ekonomi Rp900 Miliar",
+   "url": "https://economy.okezone.com/read/2026/12/14/455/3259843/konser-bts-di-jakarta-diprediksi-gerakkan-ekonomi-rp900-miliar",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T08:19:34.000Z"
+  },
+  {
+   "title": "Worst December in 13 years? Three things to know in Bitcoin this week",
+   "url": "https://cointelegraph.com/markets/worst-december-13-years-three-things-know-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-14T08:13:59.000Z"
+  },
+  {
+   "title": "Sky Gold buys Switchback silver-copper property",
+   "url": "https://www.mining-technology.com/news/sky-gold-buys-switchback-property/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-14T08:13:07.000Z"
+  },
+  {
+   "title": "Almonty starts Phase II infrastructure works at Sangdong mine",
+   "url": "https://www.mining-technology.com/news/almonty-phase-ii-infrastructure-works-sangdong/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-14T08:12:59.000Z"
+  },
+  {
+   "title": "Europe Gets a Lifeline as Asian LNG Demand Slumps",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Europe-Gets-a-Lifeline-as-Asian-LNG-Demand-Slumps.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-14T08:00:00.000Z"
+  },
+  {
+   "title": "Bitcoin block packs 11,423 transactions, most since 2015, yet generates just $80 in fees",
+   "url": "https://www.coindesk.com/markets/2026/12/14/bitcoin-block-packs-11-423-transactions-most-since-2015-yet-generates-just-usd80-in-fees",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-14T07:54:15.000Z"
+  },
+  {
+   "title": "Dozens killed in Saudi strike on detention facility in Yemen, Houthi-run agency says",
+   "url": "https://www.investing.com/news/commodities-news/dozens-killed-in-saudi-strike-on-detention-facility-in-yemen-houthirun-agency-says-5084508",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-14T07:36:41.000Z"
+  },
+  {
+   "title": "Bitcoin ETFs draw $571M in first weekly inflows in seven weeks",
+   "url": "https://cointelegraph.com/markets/bitcoin-etfs-first-weekly-inflows-seven-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-14T07:36:02.000Z"
+  },
+  {
+   "title": "Setoran Pajak Kurang Rp 342 T, Target APBN 2026 Dipastikan Meleset",
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8797376/setoran-pajak-kurang-rp-342-t-target-apbn-2026-dipastikan-meleset",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T06:50:18.000Z"
+  },
+  {
+   "title": "Bitcoin’s forced selling is over, says analyst who called the crash from $126,000",
+   "url": "https://www.coindesk.com/markets/2026/12/14/bitcoin-s-forced-selling-is-over-says-analyst-who-called-the-crash-from-usd126-000",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-14T06:29:54.000Z"
+  },
+  {
+   "title": "Prabowo Mau Bentuk Badan Pengadaan Terpusat Berbasis AI, Target Hemat Rp515 Triliun",
+   "url": "https://economy.okezone.com/read/2026/12/14/320/3259797/prabowo-mau-bentuk-badan-pengadaan-terpusat-berbasis-ai-target-hemat-rp515-triliun",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T06:28:24.000Z"
+  },
+  {
+   "title": "BNI Siapkan Uang Tunai Rp19,88 Triliun, Dukung Kelancaran Transaksi Selama Libur Nataru",
+   "url": "https://economy.okezone.com/read/2026/12/14/11/3259789/bni-siapkan-uang-tunai-rp19-88-triliun-dukung-kelancaran-transaksi-selama-libur-nataru",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T06:17:24.000Z"
+  },
+  {
+   "title": "Realisasi Pembiayaan Utang Rp760,3 Triliun per November 2026, Setara 91,4 Persen Target",
+   "url": "https://economy.okezone.com/read/2026/12/14/320/3259782/realisasi-pembiayaan-utang-rp760-3-triliun-per-november-2026-setara-91-4-persen-target",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T06:06:30.000Z"
+  },
+  {
+   "title": "Here’s what happened in crypto today",
+   "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-14T05:54:37.000Z"
+  },
+  {
+   "title": "Penerimaan Bea Cukai Capai Rp294,6 Triliun per November 2026, Naik 9,3 Persen",
+   "url": "https://economy.okezone.com/read/2026/12/14/320/3259779/penerimaan-bea-cukai-capai-rp294-6-triliun-per-november-2026-naik-9-3-persen",
+   "source": "Okezone",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T05:52:22.000Z"
+  },
+  {
+   "title": "Oil Prices Rebound After Reports of Houthi Attacks on Saudi Arabia",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Rebound-After-Reports-of-Houthi-Attacks-on-Saudi-Arabia.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-14T05:50:00.000Z"
+  },
+  {
+   "title": "RI & AS Teken Kerja Sama Senilai Rp 62,5 Triliun, Ini Rinciannya",
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8797240/ri-as-teken-kerja-sama-senilai-rp-62-5-triliun-ini-rinciannya",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T05:44:55.000Z"
+  },
+  {
+   "title": "Bitcoin's 'SHRINCS' quantum plan could actually shrink wallet security, one crypto CEO warns",
+   "url": "https://www.coindesk.com/tech/2026/12/14/bitcoin-s-shrincs-quantum-plan-could-actually-shrink-wallet-security-one-crypto-ceo-warns",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-14T05:16:13.000Z"
+  },
+  {
+   "title": "KNMP Katapiang Menata Kawasan Pesisir, Tingkatkan Pendapatan UMKM",
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8797140/knmp-katapiang-menata-kawasan-pesisir-tingkatkan-pendapatan-umkm",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T04:47:59.000Z"
+  },
+  {
+   "title": "Harga Ikan Naik Berkat KNMP Katapiang, Pendapatan Nelayan Meningkat",
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8797135/harga-ikan-naik-berkat-knmp-katapiang-pendapatan-nelayan-meningkat",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T04:42:17.000Z"
+  },
+  {
+   "title": "Harga Emas Antam Masih di Bawah Rp 2,5 Juta",
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8796977/harga-emas-antam-masih-di-bawah-rp-2-5-juta",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T03:13:07.000Z"
+  },
+  {
+   "title": "Kantor Kemenkeu Pasang Foto Wapres Amran Sebelum Konferensi Pers APBN",
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8796972/kantor-kemenkeu-pasang-foto-wapres-amran-sebelum-konferensi-pers-apbn",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T03:06:52.000Z"
+  },
+  {
+   "title": "IHSG menguat di tengah \"wait and see\" RDG BI pekan ini",
+   "url": "https://www.antaranews.com/berita/5919115/ihsg-menguat-di-tengah-wait-and-see-rdg-bi-pekan-ini",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T03:00:07.000Z"
+  },
+  {
+   "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
+   "url": "https://cointelegraph.com/news/bitcoin-holders-moved-30b-out-of-quantum-vulnerable-addresses-in-a-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-14T02:25:13.000Z"
+  },
+  {
+   "title": "Dolar AS Masih Betah di Rp 18.400",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8796919/dolar-as-masih-betah-di-rp-18-400",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T02:19:56.000Z"
+  },
+  {
+   "title": "IHSG Dibuka Menguat ke 5.223 di Awal Pekan",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8796916/ihsg-dibuka-menguat-ke-5-223-di-awal-pekan",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T02:16:16.000Z"
+  },
+  {
+   "title": "IHSG Senin dibuka menguat 11,08 poin ke posisi 5.205",
+   "url": "https://www.antaranews.com/berita/5919031/ihsg-senin-dibuka-menguat-1108-poin-ke-posisi-5205",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T02:06:45.000Z"
+  },
+  {
+   "title": "Simak Rekomendasi Saham Awal Pekan Usai IHSG Ditutup Loyo",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8796881/simak-rekomendasi-saham-awal-pekan-usai-ihsg-ditutup-loyo",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T01:41:55.000Z"
+  },
   {
    "title": "Bitcoin snaps 9-week losing streak with nearly 3% gain",
    "url": "https://cointelegraph.com/markets/bitcoin-snaps-9-week-losing-streak-with-nearly-3-gain?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "Cointelegraph",
    "topic": "Crypto",
    "time": "2026-12-14T00:02:43.000Z"
+  },
+  {
+   "title": "Penjelasan Lengkap RANS Usai Heboh Jasa Influencer dari APBN",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8796598/penjelasan-lengkap-rans-usai-heboh-jasa-influencer-dari-apbn",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-14T00:00:00.000Z"
   },
   {
    "title": "Europe’s Energy Crisis Forces a Return to Fossil Fuels",
@@ -37,13 +643,6 @@
    "topic": "Markets",
    "lang": "id",
    "time": "2026-12-13T23:07:45.000Z"
-  },
-  {
-   "title": "Fed's Warsh may not be able to avoid the Cook case much longer",
-   "url": "https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html",
-   "source": "CNBC",
-   "topic": "Macro",
-   "time": "2026-12-13T22:47:31.000Z"
   },
   {
    "title": "Resmi! Cek Harga BBM Hari Ini dari Pertamina hingga Shell, Paling Mahal Rp25.420 per Liter",
@@ -138,13 +737,6 @@
    "time": "2026-12-13T15:29:42.000Z"
   },
   {
-   "title": "Here’s what happened in crypto today",
-   "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-13T14:25:00.000Z"
-  },
-  {
    "title": "RANS Raup Rp30,3 Miliar, Nagita: Kerja Sama dengan MD Media sejak 2023",
    "url": "https://economy.okezone.com/read/2026/12/13/320/3259690/rans-raup-rp30-3-miliar-nagita-kerja-sama-dengan-md-media-sejak-2023",
    "source": "Okezone",
@@ -168,11 +760,27 @@
    "time": "2026-12-13T12:15:00.000Z"
   },
   {
+   "title": "Nagita Slavina Buka-bukaan soal Heboh Jasa Influencer dari APBN",
+   "url": "https://finance.detik.com/bursa-dan-valas/d-8796374/nagita-slavina-buka-bukaan-soal-heboh-jasa-influencer-dari-apbn",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-13T10:24:24.000Z"
+  },
+  {
    "title": "Australian PM to discuss wave of cyberattacks with AI chiefs at G-20",
    "url": "https://cointelegraph.com/news/australian-pm-to-discuss-wave-of-cyberattacks-with-ai-chiefs-at-g-20?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "Cointelegraph",
    "topic": "Crypto",
    "time": "2026-12-13T10:11:00.000Z"
+  },
+  {
+   "title": "IHSG-Rupiah Lesu, Harta 50 Orang Terkaya RI Lenyap Rp 2.354 T",
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8796111/ihsg-rupiah-lesu-harta-50-orang-terkaya-ri-lenyap-rp-2-354-t",
+   "source": "detikFinance",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-13T09:58:22.000Z"
   },
   {
    "title": "Pemulihan UMKM Pascabencana, Aceh Salurkan Bantuan Rp8,4 Miliar",
@@ -229,13 +837,6 @@
    "time": "2026-12-13T00:00:00.000Z"
   },
   {
-   "title": "Peruvian Senate votes to end informal mining scheme despite protests",
-   "url": "https://www.investing.com/news/commodities-news/peruvian-senate-votes-to-end-informal-mining-scheme-despite-protests-5083690",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-12T21:18:20.000Z"
-  },
-  {
    "title": "China and Europe Lead a Global Push for Electrification",
    "url": "https://oilprice.com/Energy/Energy-General/China-and-Europe-Lead-a-Global-Push-for-Electrification.html",
    "source": "OilPrice",
@@ -248,13 +849,6 @@
    "source": "CoinDesk",
    "topic": "Crypto",
    "time": "2026-12-12T18:55:27.000Z"
-  },
-  {
-   "title": "Dozens killed in Saudi strike on detention facility in Yemen, Houthi-run agency says",
-   "url": "https://www.investing.com/news/commodities-news/houthirun-news-agency-reports-55-killed-in-saudi-strikes-on-yemen-5083620",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-12T18:36:19.000Z"
   },
   {
    "title": "Why silver must wait until next summer to outshine gold: strategist",
@@ -1176,585 +1770,6 @@
    "source": "CoinDesk",
    "topic": "Crypto",
    "time": "2026-12-11T05:31:40.000Z"
-  },
-  {
-   "title": "MNC Sekuritas dan BEI Ajak Mahasiswa Universitas Cakrawala Bangun Portofolio Investasi Sejak Dini",
-   "url": "https://economy.okezone.com/read/2026/12/11/278/3259270/mnc-sekuritas-dan-bei-ajak-mahasiswa-universitas-cakrawala-bangun-portofolio-investasi-sejak-dini",
-   "source": "Okezone",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-11T05:21:58.000Z"
-  },
-  {
-   "title": "KuCoin calls EU sanctions plan confusing, says it was never heard",
-   "url": "https://www.coindesk.com/policy/2026/12/10/crypto-exchange-kucoin-hits-back-at-proposed-eu-russia-sanctions-slap",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-11T05:09:14.000Z"
-  },
-  {
-   "title": "Bitcoin users warned to move funds from older Ledger wallets after reports of stolen coins",
-   "url": "https://www.coindesk.com/tech/2026/12/11/bitcoin-users-warned-to-move-funds-from-older-ledger-wallets-after-reports-of-stolen-coins",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-11T05:08:46.000Z"
-  },
-  {
-   "title": "Amran: Indonesia Emas Sulit Terwujud jika Masih Bergantung Impor Pangan",
-   "url": "https://economy.okezone.com/read/2026/12/11/320/3259253/amran-indonesia-emas-sulit-terwujud-jika-masih-bergantung-impor-pangan",
-   "source": "Okezone",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-11T04:26:46.000Z"
-  },
-  {
-   "title": "Amran: Kita Terbiasa Impor Pangan Lalu Berharap Indonesia Emas, Itu Mustahil",
-   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8793173/amran-kita-terbiasa-impor-pangan-lalu-berharap-indonesia-emas-itu-mustahil",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-11T04:19:25.000Z"
-  },
-  {
-   "title": "Anthropic warns it may be unable to stop AI from deploying itself",
-   "url": "https://cointelegraph.com/news/anthropic-warns-it-may-be-unable-to-stop-ai-from-deploying-itself?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-11T03:51:23.000Z"
-  },
-  {
-   "title": "Emas Antam Ambruk! Harga Jual Turun Rp 45.000, Buyback Rp 80.000",
-   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8793046/emas-antam-ambruk-harga-jual-turun-rp-45-000-buyback-rp-80-000",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-11T03:16:39.000Z"
-  },
-  {
-   "title": "Tezos co-founder pitches emergency ‘rescue keys’ in post-quantum upgrade",
-   "url": "https://cointelegraph.com/news/tezos-co-founder-pitches-emergency-rescue-keys-in-post-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-11T02:43:27.000Z"
-  },
-  {
-   "title": "IHSG melemah seiring pasar cermati proses pemilihan wapres di MPR",
-   "url": "https://www.antaranews.com/berita/5914043/ihsg-melemah-seiring-pasar-cermati-proses-pemilihan-wapres-di-mpr",
-   "source": "Antara",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-11T02:39:35.000Z"
-  },
-  {
-   "title": "Dolar AS Balik Lagi ke Level Rp 18.400",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8792973/dolar-as-balik-lagi-ke-level-rp-18-400",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-11T02:38:45.000Z"
-  },
-  {
-   "title": "Harga Emas Antam Hari Ini Jumat 11 Desember 2026 Anjlok Rp 45.000 Jadi Segini",
-   "url": "https://ekonomi.republika.co.id/berita/tpv0o0370/harga-emas-antam-hari-ini-jumat-11-desember-2026-anjlok-rp-45000-jadi-segini",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-11T02:38:24.000Z"
-  },
-  {
-   "title": "IHSG Jumat dibuka melemah 39,88 poin ke posisi 5.272",
-   "url": "https://www.antaranews.com/berita/5914027/ihsg-jumat-dibuka-melemah-3988-poin-ke-posisi-5272",
-   "source": "Antara",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-11T02:21:28.000Z"
-  },
-  {
-   "title": "IHSG Longsor 1% ke 5.255 Jelang Pemilihan Wapres Baru",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8792948/ihsg-longsor-1-ke-5-255-jelang-pemilihan-wapres-baru",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-11T02:20:15.000Z"
-  },
-  {
-   "title": "IHSG Dibuka Melemah 0,75 Persen Jelang Sidang Paripurna Pemilihan Wapres",
-   "url": "https://economy.okezone.com/read/2026/12/11/278/3259221/ihsg-dibuka-melemah-0-75-persen-jelang-sidang-paripurna-pemilihan-wapres",
-   "source": "Okezone",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-11T02:16:55.000Z"
-  },
-  {
-   "title": "DEN Ungkap Sektor Usaha yang Justru Diuntungkan Saat Rupiah Melemah, Ini Daftarnya",
-   "url": "https://ekonomi.republika.co.id/berita/tpuyfy490/den-ungkap-sektor-usaha-yang-justru-diuntungkan-saat-rupiah-melemah-ini-daftarnya",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-11T01:50:22.000Z"
-  },
-  {
-   "title": "Transaksi Digital Terus Tumbuh, BI Perkuat Keamanan Sistem Pembayaran",
-   "url": "https://ekonomi.republika.co.id/berita/tpuxmf490/transaksi-digital-terus-tumbuh-bi-perkuat-keamanan-sistem-pembayaran",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-11T01:32:39.000Z"
-  },
-  {
-   "title": "Standard Chartered: Strategic Stockpiling Putting a Floor Under Oil in 2027",
-   "url": "https://oilprice.com/Energy/Crude-Oil/Standard-Chartered-Strategic-Stockpiling-Putting-a-Floor-Under-Oil-in-2027.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-11T01:00:00.000Z"
-  },
-  {
-   "title": "Triple-leveraged Bitcoin ETF sheds 16.5% on first day of trading",
-   "url": "https://cointelegraph.com/news/triple-leveraged-bitcoin-etf-sheds-first-day-trading?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-11T00:55:47.000Z"
-  },
-  {
-   "title": "Ledger users urged to update devices over Bitcoin Taproot flaw",
-   "url": "https://cointelegraph.com/news/outdated-ledger-users-warned-of-possible-bitcoin-taproot-security-flaw?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-11T00:11:47.000Z"
-  },
-  {
-   "title": "U.S. Gas Pipeline Boom Fuels Billions in New Investment",
-   "url": "https://oilprice.com/Energy/Natural-Gas/US-Gas-Pipeline-Boom-Fuels-Billions-in-New-Investment.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-11T00:00:00.000Z"
-  },
-  {
-   "title": "Bessent's U.S. financial-stability council boosts AI, sees government itself as top threat",
-   "url": "https://www.coindesk.com/policy/2026/12/10/bessent-s-u-s-financial-stability-council-boosts-ai-sees-government-itself-as-top-threat",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-10T23:29:41.000Z"
-  },
-  {
-   "title": "Hong Kong’s quantum warning, 7 blockchains already PQAI: Asia Express",
-   "url": "https://cointelegraph.com/magazine/hong-kongs-quantum-warning-wh-asia-express?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-10T23:16:48.000Z"
-  },
-  {
-   "title": "Five Oil Stocks to Watch as the 2027 Glut Forecasts Pile Up",
-   "url": "https://oilprice.com/Energy/Crude-Oil/Five-Oil-Stocks-to-Watch-as-the-2027-Glut-Forecasts-Pile-Up.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T23:00:00.000Z"
-  },
-  {
-   "title": "U.S. consumer prices dip in November, but annual rate still 3.7%",
-   "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html",
-   "source": "CNBC",
-   "topic": "Macro",
-   "time": "2026-12-10T22:57:36.000Z"
-  },
-  {
-   "title": "Puluhan Triliun Bisa Cabut Jika Bursa RI Turun Kasta ke Standalone",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8792711/puluhan-triliun-bisa-cabut-jika-bursa-ri-turun-kasta-ke-standalone",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-10T22:55:00.000Z"
-  },
-  {
-   "title": "Exclusive-Chile regulator charges Codelco over mine accident, document shows",
-   "url": "https://www.investing.com/news/commodities-news/exclusivechile-regulator-charges-codelco-over-mine-accident-document-shows-5080089",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-10T22:49:11.000Z"
-  },
-  {
-   "title": "WCS crude discount widens to $22.70 below WTI",
-   "url": "https://www.investing.com/news/commodities-news/wcs-crude-discount-widens-to-2270-below-wti-93CH-5080586",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-10T22:12:37.000Z"
-  },
-  {
-   "title": "Can Macron's Nuclear Push Keep France Ahead of China?",
-   "url": "https://oilprice.com/Alternative-Energy/Nuclear-Power/Can-Macrons-Nuclear-Push-Keep-France-Ahead-of-China.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T22:00:00.000Z"
-  },
-  {
-   "title": "Oil prices mixed as Middle East shipping risks offset supply glu",
-   "url": "https://www.investing.com/news/commodities-news/oil-prices-steady-as-supply-outlook-us-inventory-build-weigh-5077925",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-10T21:33:06.000Z"
-  },
-  {
-   "title": "Coinbase sets January deadline for Bitcoin quantum security upgrades",
-   "url": "https://cointelegraph.com/news/coinbase-targets-january-deadline-to-protect-bitcoin-holdings-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-10T21:29:16.000Z"
-  },
-  {
-   "title": "US regulators push ahead with crypto rules before Democrats take control",
-   "url": "https://cointelegraph.com/news/us-regulators-push-crypto-rules-democrats-take-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-10T21:14:54.000Z"
-  },
-  {
-   "title": "Prediction markets whiff on Time ‘Person of the Year’ after Dario Amodei revealed as winner",
-   "url": "https://www.cnbc.com/2026/12/10/time-person-year-dario-amodei-prediction-markets.html",
-   "source": "CNBC",
-   "topic": "Markets",
-   "time": "2026-12-10T21:12:47.000Z"
-  },
-  {
-   "title": "Higher Costs Could Derail The Next U.S. LNG Expansion Wave",
-   "url": "https://oilprice.com/Energy/Crude-Oil/Higher-Costs-Could-Derail-The-Next-US-LNG-Expansion-Wave.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T21:00:00.000Z"
-  },
-  {
-   "title": "Ethereum weighs greater power for large validators to counter quantum threats",
-   "url": "https://cointelegraph.com/news/ethereum-considers-consensus-overhaul-in-race-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-10T20:52:35.000Z"
-  },
-  {
-   "title": "Oil settles higher as tanker attacks outweigh oversupply concerns",
-   "url": "https://www.investing.com/news/commodities-news/oil-drifts-down-on-supply-outlook-stronger-dollar-5078025",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-10T20:24:57.000Z"
-  },
-  {
-   "title": "Wave of U.S. rules coming for crypto, prediction markets in 2027, despite legislative gap",
-   "url": "https://www.coindesk.com/policy/2026/12/10/wave-of-u-s-rules-coming-for-crypto-prediction-markets-in-2027-despite-legislative-gap",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-10T20:05:47.000Z"
-  },
-  {
-   "title": "Crypto has more blockchains than it can pay for. 2027 might close more of them",
-   "url": "https://www.coindesk.com/tech/2026/12/10/crypto-has-more-blockchains-than-it-can-pay-for-2027-might-close-more-of-them",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-10T19:55:57.000Z"
-  },
-  {
-   "title": "U.S. budget deficit jumped in November, now up 28% from a year ago on debt financing burden",
-   "url": "https://www.cnbc.com/2026/12/10/us-budget-deficit-jumped-in-november-now-up-28percent-from-a-year-ago-on-debt-financing-burden.html",
-   "source": "CNBC",
-   "topic": "Macro",
-   "time": "2026-12-10T19:51:51.000Z"
-  },
-  {
-   "title": "JPMorgan Sees Bigger AI Opportunity in Power Than Data Centers",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/JPMorgan-Sees-Bigger-AI-Opportunity-in-Power-Than-Data-Centers.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T19:30:00.000Z"
-  },
-  {
-   "title": "AmericanFortress pitches free quantum shield for Bitcoin, with blind spots",
-   "url": "https://cointelegraph.com/interview/americanfortress-pitches-free-quantum-shield-bitcoin-blind-spots?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-10T19:01:26.000Z"
-  },
-  {
-   "title": "Azerbaijan Looks Beyond Oil in Its Bid to Become a Eurasian Middle Power",
-   "url": "https://oilprice.com/Geopolitics/Asia/Azerbaijan-Looks-Beyond-Oil-in-Its-Bid-to-Become-a-Eurasian-Middle-Power.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T19:00:00.000Z"
-  },
-  {
-   "title": "U.S. Claims Iran Has Lost $35 Billion in Oil Revenue",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Claims-Iran-Has-Lost-35-Billion-in-Oil-Revenue.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T18:30:00.000Z"
-  },
-  {
-   "title": "How the Trump family's crypto venture became lender, borrower and depositor all at once",
-   "url": "https://www.coindesk.com/business/2026/12/10/how-the-trump-family-s-crypto-venture-became-lender-borrower-and-depositor-all-at-once",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-10T18:01:59.000Z"
-  },
-  {
-   "title": "Germany Needs Backup Power. It Does Not Need 15 Years of Gas Lock-In",
-   "url": "https://oilprice.com/Energy/Natural-Gas/Germany-Needs-Backup-Power-It-Does-Not-Need-15-Years-of-Gas-Lock-In.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T18:00:00.000Z"
-  },
-  {
-   "title": "Nasdaq steps up tokenization push with plans for 2027 stock trading venue",
-   "url": "https://cointelegraph.com/news/nasdaq-tokenization-plans-q2-2027-stock-trading-venue?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-10T17:56:41.000Z"
-  },
-  {
-   "title": "US inflation holds at 3.7%, offers little relief for battered crypto markets",
-   "url": "https://cointelegraph.com/news/us-inflation-cpi-november-little-relief-battered-crypto-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-10T17:30:39.000Z"
-  },
-  {
-   "title": "Venezuela Nears Deal to Hand Major Oilfield to Foreign Operators",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Venezuela-Nears-Deal-to-Hand-Major-Oilfield-to-Foreign-Operators.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T17:30:00.000Z"
-  },
-  {
-   "title": "Bitcoin’s 2026 treasury bust leaves Strategy below NAV and rivals heading for the exit",
-   "url": "https://www.coindesk.com/markets/2026/11/25/bitcoin-s-2026-treasury-bust-leaves-strategy-below-nav-and-rivals-heading-for-the-exit",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-10T17:02:39.000Z"
-  },
-  {
-   "title": "Airlines Face a Costly Battle to Decarbonize by 2050",
-   "url": "https://oilprice.com/Energy/Energy-General/Airlines-Face-a-Costly-Battle-to-Decarbonize-by-2050.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T17:00:00.000Z"
-  },
-  {
-   "title": "Lost entry-level jobs from AI could cost U.S. economy $11 billion per year, report says",
-   "url": "https://www.cnbc.com/2026/12/10/ai-entry-level-jobs-us-economy.html",
-   "source": "CNBC",
-   "topic": "Macro",
-   "time": "2026-12-10T16:51:27.000Z"
-  },
-  {
-   "title": "Bitcoin sinks to $47K as US inflation data, Fed outlook weigh on markets",
-   "url": "https://cointelegraph.com/markets/bitcoin-sinks-47k-us-inflation-data-fed-outlook-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-10T16:45:07.000Z"
-  },
-  {
-   "title": "US and Canada made no progress in trade talks since last month, says Carney",
-   "url": "https://www.investing.com/news/commodities-news/us-and-canada-made-no-progress-in-trade-talks-since-last-month-says-carney-5079984",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-10T16:43:46.000Z"
-  },
-  {
-   "title": "Aptos Labs names new CTO to lead post-quantum push",
-   "url": "https://cointelegraph.com/news/aptos-labs-taps-founding-engineer-as-cto-to-lead-post-quantum-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-10T16:30:00.000Z"
-  },
-  {
-   "title": "U.S. FDIC's approval of GENIUS Act rule means most regulators are set for stablecoins",
-   "url": "https://www.coindesk.com/policy/2026/12/10/u-s-fdic-s-approval-of-genius-act-rule-means-most-regulators-are-set-for-stablecoins",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-10T16:25:10.000Z"
-  },
-  {
-   "title": "Crypto for Advisors: Crypto learned the wrong lesson from one of its worst crashes",
-   "url": "https://www.coindesk.com/coindesk-indices/2026/12/10/crypto-for-advisors",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-10T16:12:47.000Z"
-  },
-  {
-   "title": "Americans Are More Worried About Heating Bills Than Christmas Gifts",
-   "url": "https://oilprice.com/Energy/Energy-General/Americans-Are-More-Worried-About-Heating-Bills-Than-Christmas-Gifts.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T16:00:00.000Z"
-  },
-  {
-   "title": "Pertumbuhan Ekonomi Tahun Depan Diprediksi Masih di Level 5%",
-   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8792703/pertumbuhan-ekonomi-tahun-depan-diprediksi-masih-di-level-5",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-10T15:57:38.000Z"
-  },
-  {
-   "title": "Rystad Sees Global LNG Output Jumping 66 Million Tonnes in 2027",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Rystad-Sees-Global-LNG-Output-Jumping-66-Million-Tonnes-in-2027.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T15:48:00.000Z"
-  },
-  {
-   "title": "Russia’s Baltic Crude Oil Exports Rise 7.3% as Refining Slumps",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Russias-Baltic-Crude-Oil-Exports-Rise-73-as-Refining-Slumps.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T15:30:00.000Z"
-  },
-  {
-   "title": "NYSE picks Clear Street to handle tokenized stock trades in race with Nasdaq",
-   "url": "https://www.coindesk.com/tokenization/2026/12/10/nyse-picks-clear-street-to-handle-tokenized-stock-trades-in-race-with-nasdaq",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-10T15:20:32.000Z"
-  },
-  {
-   "title": "Selling everything is not a security plan",
-   "url": "https://www.coindesk.com/opinion/2026/12/10/selling-everything-is-not-a-security-plan",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-10T15:13:14.000Z"
-  },
-  {
-   "title": "Iran Shuts Down Public Institutions as Energy Crisis Deepens",
-   "url": "https://oilprice.com/Energy/Energy-General/Iran-Shuts-Down-Public-Institutions-as-Energy-Crisis-Deepens.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T15:00:00.000Z"
-  },
-  {
-   "title": "Bybit targets September 2027 for security upgrade against future quantum attacks",
-   "url": "https://www.coindesk.com/tech/2026/12/10/bybit-sets-september-2027-deadline-to-upgrade-its-security-against-future-quantum-attacks",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-10T14:54:14.000Z"
-  },
-  {
-   "title": "BTN Salurkan Pembiayaan 6,2 Juta Rumah dan Tembus Rp550 Triliun",
-   "url": "https://economy.okezone.com/read/2026/12/10/470/3259182/btn-salurkan-pembiayaan-6-2-juta-rumah-dan-tembus-rp550-triliun",
-   "source": "Okezone",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-10T14:41:24.000Z"
-  },
-  {
-   "title": "Tanker Owners Grow Increasingly Wary of Transfers Outside Hormuz",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Owners-Grow-Increasingly-Wary-of-Transfers-Outside-Hormuz.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T14:30:00.000Z"
-  },
-  {
-   "title": "Nasdaq's tokenized stock market gets 2027 launch target with BNY, Kraken parent on board",
-   "url": "https://www.coindesk.com/tokenization/2026/12/10/nasdaq-s-tokenized-stock-market-gets-2027-launch-target-with-bny-kraken-parent-on-board",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-10T13:55:11.000Z"
-  },
-  {
-   "title": "Papuan students stage protests in multiple Indonesian cities, calling for referendum",
-   "url": "https://www.investing.com/news/commodities-news/papuan-students-stage-protests-in-multiple-indonesian-cities-calling-for-referendum-5078515",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-10T13:36:26.000Z"
-  },
-  {
-   "title": "Pengusaha Proyeksi Dolar AS Sentuh Rp 18.700 Tahun Depan",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8792474/pengusaha-proyeksi-dolar-as-sentuh-rp-18-700-tahun-depan",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-10T13:30:12.000Z"
-  },
-  {
-   "title": "China’s Solar Overcapacity Set to Persist into 2027",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Chinas-Solar-Overcapacity-Set-to-Persist-into-2027.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T13:30:00.000Z"
-  },
-  {
-   "title": "Ethereum Foundation sets first Kernel funding review for Q2 2027",
-   "url": "https://cointelegraph.com/news/ethereum-foundation-framework-funding-critical-infrastructure?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-10T13:20:33.000Z"
-  },
-  {
-   "title": "Russian aluminium stays at 97% of LME stocks in November",
-   "url": "https://www.investing.com/news/commodities-news/russian-aluminium-stays-at-97-of-lme-stocks-in-november-93CH-5079345",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-10T13:18:56.000Z"
-  },
-  {
-   "title": "RUPSLB Setujui Pembatalan 168,7 Juta Saham Treasuri Unilever",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8792542/rupslb-setujui-pembatalan-168-7-juta-saham-treasuri-unilever",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-10T13:06:30.000Z"
-  },
-  {
-   "title": "Dolomite’s USD1 pool has less than a cent available for withdrawals",
-   "url": "https://cointelegraph.com/news/dolomite-no-bad-debt-usd1-withdrawal-crunch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-10T12:49:50.000Z"
-  },
-  {
-   "title": "Australia grants Larvotto’s Hillgrove mine major project status",
-   "url": "https://www.mining-technology.com/news/australia-larvottos-hillgrove-major-project-status/",
-   "source": "Mining Technology",
-   "topic": "Commodities",
-   "time": "2026-12-10T12:42:24.000Z"
-  },
-  {
-   "title": "Canada unveils $11bn critical minerals deals with 13 countries",
-   "url": "https://www.mining-technology.com/news/canada-11bn-critical-minerals-deals-13-countries/",
-   "source": "Mining Technology",
-   "topic": "Commodities",
-   "time": "2026-12-10T12:42:16.000Z"
-  },
-  {
-   "title": "Suku Bunga AS Naik, Airlangga Pede Ekonomi RI Tumbuh Sesuai Target",
-   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8792442/suku-bunga-as-naik-airlangga-pede-ekonomi-ri-tumbuh-sesuai-target",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-10T12:30:25.000Z"
-  },
-  {
-   "title": "Cheaper Fuel Likely Pulled U.S. Inflation Down 0.1% in November",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Cheaper-Fuel-Likely-Pulled-US-Inflation-Down-01-in-November.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-10T12:30:00.000Z"
-  },
-  {
-   "title": "Bitcoin traders still have their seat belts on",
-   "url": "https://www.coindesk.com/daybook-us/2026/12/10/bitcoin-traders-still-have-their-seat-belts-on",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-10T12:22:25.000Z"
-  },
-  {
-   "title": "OJK Perbarui Data Pemilik Saham, Bidik Free Float Berkualitas",
-   "url": "https://economy.okezone.com/read/2026/12/10/320/3259112/ojk-perbarui-data-pemilik-saham-bidik-free-float-berkualitas",
-   "source": "Okezone",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-10T12:15:47.000Z"
-  },
-  {
-   "title": "US bill targets anonymous access to foreign AI hacking tools",
-   "url": "https://cointelegraph.com/news/us-bipartisan-trace-act-targets-anonymous-access-ai-hacking-tools?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-10T12:06:40.000Z"
   }
  ]
 }
