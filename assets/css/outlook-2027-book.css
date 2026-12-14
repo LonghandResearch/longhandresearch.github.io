@@ -94,7 +94,6 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
 .page-outlook27book .bk-title span { display: block; font-style: italic; font-weight: 500; font-size: 27px; line-height: 1.2; letter-spacing: 0; color: var(--bk-ink-3); margin-top: 8px; }
 .page-outlook27book .bk-kicker { font-family: var(--bk-hand); font-weight: 700; font-size: 24px; line-height: 1.2; color: var(--bk-navy); margin: 0; letter-spacing: 0; text-transform: none; }
 .page-outlook27book .bk-sub { font-size: 20px; line-height: 1.5; color: var(--bk-ink-2); max-width: 640px; margin: 0 0 14px; }
-.page-outlook27book .bk-draft { font-family: var(--bk-sans); font-stretch: 87.5%; font-size: 14px; color: var(--bk-red); margin: 0 0 20px; }
 .page-outlook27book .bk-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
 .page-outlook27book .bk-dl.bk-ghost { background: transparent; color: var(--bk-navy); box-shadow: inset 0 0 0 1.5px var(--bk-navy); }
 .page-outlook27book .bk-dl.bk-ghost:hover { background: rgb(47 62 110 / .07); color: var(--bk-navy-2); }
@@ -322,13 +321,13 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
 @page {
   size: A4; margin: 20mm 21mm 22mm 21mm; background: #fbf8f1;
   @bottom-left { content: "Longhand Research, Outlook 2027"; font-family: "Archivo", sans-serif; font-stretch: 87.5%; font-size: 8pt; color: #6b675f; }
-  @bottom-center { content: "Draft. Data as of 11 to 12 December 2026"; font-family: "Archivo", sans-serif; font-stretch: 87.5%; font-size: 8pt; color: #6b675f; }
+  @bottom-center { content: "Data as of 11 to 12 December 2026"; font-family: "Archivo", sans-serif; font-stretch: 87.5%; font-size: 8pt; color: #6b675f; }
   @bottom-right { content: counter(page); font-family: "Archivo", sans-serif; font-stretch: 87.5%; font-size: 8pt; color: #6b675f; font-variant-numeric: tabular-nums; }
 }
 @media print {
   html, html body.page-outlook27.page-outlook27book, html[data-theme="dark"] body.page-outlook27.page-outlook27book { background: #fbf8f1 !important; }
   html body.page-outlook27.page-outlook27book, html[data-theme="dark"] body.page-outlook27.page-outlook27book { --o-paper: #fbf8f1; color: var(--bk-ink); }
-  .page-outlook27book :is(.bk-toc, .bk-navbtn, .bk-progress, .bk-dl, .bk-draft, .bk-noscript, .bk-foot) { display: none !important; }
+  .page-outlook27book :is(.bk-toc, .bk-navbtn, .bk-progress, .bk-dl, .bk-noscript, .bk-foot) { display: none !important; }
   .page-outlook27book .reveal, .page-outlook27book :is(.chopen h2, .partdiv h1) { opacity: 1 !important; transform: none !important; transition: none !important; }
   .page-outlook27book svg.draw path { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; transition: none !important; }
   .page-outlook27book .bk-layout { display: block; }
@@ -481,5 +480,5 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
 .page-outlook27book .bk-rpt .o-num { display: none; }
 /* Without the number the head is one column, or its max-content number column would take the title unwrapped. */
 .page-outlook27book .bk-rpt .o-section-head { grid-template-columns: minmax(0, 1fr); }
-/* The report's "still to come" stubs (o-pending) read as finished text in the book, which has no draft banner. */
+/* The report's "still to come" stubs (o-pending) would read as finished text in the book. */
 .page-outlook27book .bk-rpt .o-pending { display: none; }

@@ -360,7 +360,7 @@ const rptFonts = rptHtml.match(/<link href="(https:\/\/fonts\.googleapis\.com\/c
 const fontHref = rptFonts ? rptFonts[1] : esc(fonts);
 const assetVersion = (rel) => (rptHtml.match(new RegExp(`${rel.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\?v=([^"]+)"`)) || [])[1];
 const v = (rel) => `${rel}${assetVersion(rel) ? `?v=${assetVersion(rel)}` : ''}`;
-const BOOK_V = '2026-12-13f';
+const BOOK_V = '2026-12-14a';
 // The Outlook 2027 cover drawn on 9 Dec (assets/img/research/covers/outlook-2027-art.json), with the book's own
 // global deck under the title (scripts/covers/outlook-2027/cover-book.mjs). The print edition carries it as its first
 // page, widened to the A4 shape (outlook-2027-book-cover-a4.jpg). RPT-030 keeps its own cover.
@@ -421,7 +421,6 @@ ${masthead}
 <p class="bk-kicker">Longhand Research, 12 December 2026</p>
 <h1 class="bk-title" id="bk-title">Outlook 2027 <span>The book edition</span></h1>
 <p class="bk-sub">Our own research outlook, built from our scenario model on primary data. Revised edition: one argument from the 2027 view to how every call will be graded.</p>
-<p class="bk-draft"><strong>Draft.</strong> This edition is not published yet.</p>
 <p class="bk-cta"><a class="bk-dl bk-start" href="#part-1">Start reading</a> <a class="bk-dl bk-ghost bk-hero-dl" href="${PRINT}" download="">Download the print edition</a></p>
 </div>
 </section>
@@ -438,7 +437,7 @@ ${body}
 </main>
 </div>
 <noscript><p class="bk-noscript">The text is readable without JavaScript. The exhibits of our market report need it.</p></noscript>
-<footer class="site-footer"><div class="wrap"><div class="footer-inner"><p class="disclaimer">Longhand Outlook 2027, book edition. Draft, not yet published. For research purposes and not personal investment advice.</p><p class="colophon">Longhand Research. Independent research.</p></div></div></footer>
+<footer class="site-footer"><div class="wrap"><div class="footer-inner"><p class="disclaimer">Longhand Outlook 2027, book edition. For research purposes and not personal investment advice.</p><p class="colophon">Longhand Research. Independent research.</p></div></div></footer>
 </body>
 </html>
 `));

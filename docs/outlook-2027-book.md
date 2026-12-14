@@ -366,6 +366,15 @@ every market in its own chapter.
 - The web check's draw test now waits for each chart's own staggered animation. The chart it
   scrolls to became the BOJ chart after the move, whose last group ends at 2.0 s.
 
+## Published (14 Dec 2026)
+
+The owner decided on 14 Dec 2026 to publish final. The draft labels are gone from both pages:
+the book's "Draft. This edition is not published yet." line and its footer sentence, the print
+foot (now "Data as of 11 to 12 December 2026"), the report's draft banner and footer sentence, and
+the report print's foot (now "Data frozen 7 to 12 December 2026"). The report's one unwritten
+stub, the Longhand concentration index, is removed from the page rather than left as "still to
+come". The catalogue date is 12 Dec 2026, the book's byline.
+
 ## Open items
 
 Skipped by instruction, because they need `predictions-model/` or `audit/`, which are not in the
@@ -403,4 +412,4 @@ that source date.
 Copy lint: clean on the whole page since 13 Dec 2026. The formula block uses × and an unspaced
 division slash, which the lint allows.
 
-The book is in the Library as "Outlook 2027: Cheaper Oil, Dearer Money" (catalogue id outlook-2027-2026-12-13, dated 13 Dec 2026, added 14 Dec), with the crayon block art as its card. Both pages are in the sitemap. The report page (`outlook-2027.html`) has no card of its own, because the book carries it in full.
+The book is in the Library as "Outlook 2027: Cheaper Oil, Dearer Money" (catalogue id outlook-2027-2026-12-13, dated 12 Dec 2026 as the book's byline, added 14 Dec), with the crayon block art as its card. Both pages are in the sitemap. The report page (`outlook-2027.html`) has no card of its own, because the book carries it in full.
