@@ -1,0 +1,33 @@
+series,label,value,unit,as_of,source,source_url,kind,tag,note
+now,"Brent, $/bbl",84.9,level,2026-12-11,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,actual,S,
+base,"Brent, $/bbl",76,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 50%
+low,"Brent, $/bbl",62,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 20%
+high,"Brent, $/bbl",100,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 30%
+now,"Gold, $/oz",3727,level,2026-12-11,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,actual,S,
+base,"Gold, $/oz",4200,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 50%
+low,"Gold, $/oz",3400,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 20%
+high,"Gold, $/oz",5000,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 30%
+now,"LME copper, $/t",12270,level,2026-12-10,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,actual,S,
+base,"LME copper, $/t",12800,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 50%
+low,"LME copper, $/t",10500,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 25%
+high,"LME copper, $/t",15000,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 25%
+now,"LME aluminium, $/t",3080,level,2026-12-10,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,actual,S,
+base,"LME aluminium, $/t",2850,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 50%
+low,"LME aluminium, $/t",2450,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 25%
+high,"LME aluminium, $/t",3400,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 25%
+now,"LME nickel, $/t",15240,level,2026-12-10,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,actual,S,
+base,"LME nickel, $/t",15500,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 55%
+low,"LME nickel, $/t",13500,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 25%
+high,"LME nickel, $/t",18000,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 20%
+now,"Newcastle coal, $/t",159.75,level,2026-12-10,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,actual,S,
+base,"Newcastle coal, $/t",135,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 50%
+low,"Newcastle coal, $/t",110,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 25%
+high,"Newcastle coal, $/t",170,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 25%
+now,DXY,105.5,level,2026-12-11,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,actual,S,
+base,DXY,101.0,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 50%
+low,DXY,96.0,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 20%
+high,DXY,109.0,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 30%
+now,"USD/IDR, JISDOR",18423,level,2026-12-11,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,actual,S,
+base,"USD/IDR, JISDOR",18500,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 50%
+low,"USD/IDR, JISDOR",17300,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 20%
+high,"USD/IDR, JISDOR",20000,level,2027-12-31,"Longhand house view table (global chapter); levels from Trading Economics, Bank Indonesia JISDOR, Westmetall",,longhand_call,L,probability 30%

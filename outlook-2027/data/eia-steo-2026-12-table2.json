@@ -1,0 +1,48 @@
+{
+ "source": "US Energy Information Administration, Short-Term Energy Outlook, December 2026, Table 2. Energy Prices",
+ "url": "https://www.eia.gov/outlooks/steo/archives/dec26.pdf",
+ "file": "dec26.pdf",
+ "sha256": "c7ae559c6b1793a3e39ed30a0ffae867df4e5b56a705239eb51d8c2d7adfe2d5",
+ "pdfPage": 33,
+ "release": "December 2026",
+ "modellingCompleted": "December 3, 2026",
+ "readOn": "2026-12-12",
+ "unit": "$/bbl, spot average",
+ "note": "Copied as printed. 2025 and the first three quarters of 2026 are history. The fourth quarter of 2026 and the year 2026 include the December forecast, and 2027 is forecast. The quarterly and annual figures are the EIA's own and are not simple means of the monthly figures in STEO_m.xlsx.",
+ "rows": {
+  "wti": {
+   "2025Q1": 71.85,
+   "2025Q2": 64.63,
+   "2025Q3": 65.78,
+   "2025Q4": 59.64,
+   "2026Q1": 72.74,
+   "2026Q2": 95.48,
+   "2026Q3": 87.02,
+   "2026Q4": 92.23,
+   "2027Q1": 85.32,
+   "2027Q2": 82.66,
+   "2027Q3": 77.03,
+   "2027Q4": 70.94,
+   "2025": 65.4,
+   "2026": 87.0,
+   "2027": 78.85
+  },
+  "brent": {
+   "2025Q1": 75.83,
+   "2025Q2": 68.01,
+   "2025Q3": 69.0,
+   "2025Q4": 63.63,
+   "2026Q1": 81.11,
+   "2026Q2": 102.93,
+   "2026Q3": 95.95,
+   "2026Q4": 105.15,
+   "2027Q1": 91.95,
+   "2027Q2": 88.66,
+   "2027Q3": 83.03,
+   "2027Q4": 76.94,
+   "2025": 69.04,
+   "2026": 96.44,
+   "2027": 85.0
+  }
+ }
+}

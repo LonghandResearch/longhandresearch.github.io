@@ -1,0 +1,197 @@
+{
+ "source": "IDX Quarterly Statistics, 4th Quarter 2023, printed page 253 (PDF page 258), table \"Indonesia Stock Exchange Activity, 1987 - Q4 2023\". File idx_4th-quarter_2023.pdf in the owner's folder.",
+ "sha256": "276e04a059a39f262d81bfa1a820dce3491117bf273db2e93a260617e296e22b",
+ "readMethod": "The text layer of this book is scrambled, so the page was rendered with PyMuPDF at 220 dpi and the yearly rows typed from the image on 8 December 2026. Checked by scripts/outlook-2027-idx-history.py against BI SEKI and the IDX fact sheets.",
+ "note": "Only the yearly rows are used. The quarterly rows of 2023 print 6,752.211 for Q4, which is the end of October 2023, while the yearly row prints 7,272.797, the true year end.",
+ "units": {
+  "jci": "JCI close at year end",
+  "usdRate": "rupiah per US dollar, BI middle rate at year end, as printed by IDX"
+ },
+ "rows": [
+  {
+   "year": 1987,
+   "jci": 82.58,
+   "usdRate": 1650
+  },
+  {
+   "year": 1988,
+   "jci": 305.12,
+   "usdRate": 1729
+  },
+  {
+   "year": 1989,
+   "jci": 399.69,
+   "usdRate": 1800
+  },
+  {
+   "year": 1990,
+   "jci": 417.79,
+   "usdRate": 1901
+  },
+  {
+   "year": 1991,
+   "jci": 247.39,
+   "usdRate": 1994
+  },
+  {
+   "year": 1992,
+   "jci": 274.335,
+   "usdRate": 2062
+  },
+  {
+   "year": 1993,
+   "jci": 588.765,
+   "usdRate": 2110
+  },
+  {
+   "year": 1994,
+   "jci": 469.64,
+   "usdRate": 2200
+  },
+  {
+   "year": 1995,
+   "jci": 513.847,
+   "usdRate": 2307
+  },
+  {
+   "year": 1996,
+   "jci": 637.432,
+   "usdRate": 2382
+  },
+  {
+   "year": 1997,
+   "jci": 401.712,
+   "usdRate": 4650
+  },
+  {
+   "year": 1998,
+   "jci": 398.038,
+   "usdRate": 8068
+  },
+  {
+   "year": 1999,
+   "jci": 676.919,
+   "usdRate": 7100
+  },
+  {
+   "year": 2000,
+   "jci": 416.321,
+   "usdRate": 9380
+  },
+  {
+   "year": 2001,
+   "jci": 392.036,
+   "usdRate": 10345
+  },
+  {
+   "year": 2002,
+   "jci": 424.945,
+   "usdRate": 8905
+  },
+  {
+   "year": 2003,
+   "jci": 691.895,
+   "usdRate": 8447
+  },
+  {
+   "year": 2004,
+   "jci": 1000.233,
+   "usdRate": 9355
+  },
+  {
+   "year": 2005,
+   "jci": 1162.635,
+   "usdRate": 9840
+  },
+  {
+   "year": 2006,
+   "jci": 1805.523,
+   "usdRate": 9025
+  },
+  {
+   "year": 2007,
+   "jci": 2745.826,
+   "usdRate": 9419
+  },
+  {
+   "year": 2008,
+   "jci": 1355.408,
+   "usdRate": 10950
+  },
+  {
+   "year": 2009,
+   "jci": 2534.356,
+   "usdRate": 9433
+  },
+  {
+   "year": 2010,
+   "jci": 3703.512,
+   "usdRate": 8978
+  },
+  {
+   "year": 2011,
+   "jci": 3821.992,
+   "usdRate": 9068
+  },
+  {
+   "year": 2012,
+   "jci": 4316.687,
+   "usdRate": 9670
+  },
+  {
+   "year": 2013,
+   "jci": 4274.177,
+   "usdRate": 12270
+  },
+  {
+   "year": 2014,
+   "jci": 5226.947,
+   "usdRate": 12436
+  },
+  {
+   "year": 2015,
+   "jci": 4593.008,
+   "usdRate": 13794
+  },
+  {
+   "year": 2016,
+   "jci": 5296.711,
+   "usdRate": 13436
+  },
+  {
+   "year": 2017,
+   "jci": 6355.654,
+   "usdRate": 13548
+  },
+  {
+   "year": 2018,
+   "jci": 6194.498,
+   "usdRate": 14542
+  },
+  {
+   "year": 2019,
+   "jci": 6299.539,
+   "usdRate": 13945
+  },
+  {
+   "year": 2020,
+   "jci": 5979.073,
+   "usdRate": 14105
+  },
+  {
+   "year": 2021,
+   "jci": 6581.482,
+   "usdRate": 14269
+  },
+  {
+   "year": 2022,
+   "jci": 6850.619,
+   "usdRate": 15592
+  },
+  {
+   "year": 2023,
+   "jci": 7272.797,
+   "usdRate": 15439
+  }
+ ]
+}

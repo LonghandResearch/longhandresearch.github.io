@@ -1,0 +1,11 @@
+label,value,unit,as_of,kind,source
+Energy (XLE),32.2,% price return,2026-12-11,A,Pluang exchange data via Outlook 2027 p.116 chart
+Health care (XLV),15.0,% price return,2026-12-11,A,Pluang exchange data via Outlook 2027 p.116 chart
+Staples (XLP),14.2,% price return,2026-12-11,A,Pluang exchange data via Outlook 2027 p.116 chart
+Materials (XLB),8.9,% price return,2026-12-11,A,Pluang exchange data via Outlook 2027 p.116 chart
+Technology (XLK),7.4,% price return,2026-12-11,A,Pluang exchange data via Outlook 2027 p.116 chart
+Real estate (XLRE),7.1,% price return,2026-12-11,A,Pluang exchange data via Outlook 2027 p.116 chart
+Utilities (XLU),-2.3,% price return,2026-12-11,A,Pluang exchange data via Outlook 2027 p.116 chart
+Financials (XLF),-2.3,% price return,2026-12-11,A,Pluang exchange data via Outlook 2027 p.116 chart
+Discretionary (XLY),-5.1,% price return,2026-12-11,A,Pluang exchange data via Outlook 2027 p.116 chart
+S&P 500 (SPY),2.6,% price return,2026-12-11,A,Pluang exchange data via Outlook 2027 p.116 chart

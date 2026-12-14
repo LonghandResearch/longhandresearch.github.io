@@ -1,0 +1,13 @@
+series,label,value,unit,as_of,source,source_url,kind,tag,note
+return_2026,Oil and gas,27.2,%,2026-12-10,"STOXX supersector index pages, as read for the first edition on 10 to 11 Dec 2026",https://stoxx.com/index/,actual,A,12 Dec re-read at the 11 Dec close: 28.01
+return_2026,Chemicals,22.3,%,2026-12-10,"STOXX supersector index pages, as read for the first edition on 10 to 11 Dec 2026",https://stoxx.com/index/,actual,A,12 Dec re-read at the 11 Dec close: 23.55
+return_2026,Utilities,16.8,%,2026-12-10,"STOXX supersector index pages, as read for the first edition on 10 to 11 Dec 2026",https://stoxx.com/index/,actual,A,12 Dec re-read at the 11 Dec close: 16.44
+return_2026,Health care,12.4,%,2026-12-10,"STOXX supersector index pages, as read for the first edition on 10 to 11 Dec 2026",https://stoxx.com/index/,actual,A,12 Dec re-read at the 11 Dec close: 13.47
+return_2026,Insurance,11.6,%,2026-12-10,"STOXX supersector index pages, as read for the first edition on 10 to 11 Dec 2026",https://stoxx.com/index/,actual,A,12 Dec re-read at the 11 Dec close: 12.03
+return_2026,Technology,8.9,%,2026-12-10,"STOXX supersector index pages, as read for the first edition on 10 to 11 Dec 2026",https://stoxx.com/index/,actual,A,12 Dec re-read at the 11 Dec close: 9.18
+return_2026,Basic resources,5.1,%,2026-12-10,"STOXX supersector index pages, as read for the first edition on 10 to 11 Dec 2026",https://stoxx.com/index/,actual,A,12 Dec re-read at the 11 Dec close: 5.17
+return_2026,Industrials,4.8,%,2026-12-10,"STOXX supersector index pages, as read for the first edition on 10 to 11 Dec 2026",https://stoxx.com/index/,actual,A,12 Dec re-read at the 11 Dec close: 5.87
+return_2026,Banks,2.8,%,2026-12-10,"STOXX supersector index pages, as read for the first edition on 10 to 11 Dec 2026",https://stoxx.com/index/,actual,A,12 Dec re-read at the 11 Dec close: 3.46
+return_2026,Personal and household goods,-6.7,%,2026-12-10,"STOXX supersector index pages, as read for the first edition on 10 to 11 Dec 2026",https://stoxx.com/index/,actual,A,12 Dec re-read at the 11 Dec close: -6.27
+return_2026,Autos,-23.3,%,2026-12-10,"STOXX supersector index pages, as read for the first edition on 10 to 11 Dec 2026",https://stoxx.com/index/,actual,A,12 Dec re-read at the 11 Dec close: -21.89
+return_2026,STOXX Europe 600,7.97,%,2026-12-11,"STOXX index page, year-to-date change at 643.67",https://www.stoxx.com/index/sxxp/,actual,A,replaces +8.7% computed from Yahoo closes 592.19 to 643.67; STOXX does not show its base close

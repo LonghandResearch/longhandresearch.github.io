@@ -1,0 +1,459 @@
+{
+ "model": "Scenarios for 2027 and the prediction log",
+ "method": "Conditional forecast from the transmission VAR by Gaussian conditioning of the summed twelve month forecast errors on the Nasdaq's twelve month change (Doan, Litterman and Sims 1984, Waggoner and Zha 1999). No drift. US scenarios are the Nasdaq's 10th, 50th and 90th percentiles on the range board. Calls are scored with the Brier score.",
+ "inputs": {
+  "garch-ranges.json": {
+   "file": "outlook-2027/data/models/garch-ranges.json",
+   "sha256": "ff2b6daa6d3ed1cccd36495af49e988b66853a91186497ab226682b03aacc806"
+  },
+  "recession-probit.json": {
+   "file": "outlook-2027/data/models/recession-probit.json",
+   "sha256": "0f9a707cdbbb8946d7a955ea138bde24001b0dae270b08d442f85298d6736f6c"
+  },
+  "sp-bootstrap.json": {
+   "file": "outlook-2027/data/models/sp-bootstrap.json",
+   "sha256": "6a47d064af704f18dc578849a7bf2830d838917a1d55a3880fc133c358c0f443"
+  },
+  "oil-forecast-test.json": {
+   "file": "outlook-2027/data/models/oil-forecast-test.json",
+   "sha256": "6796e0e98a973344335a3361a922087ff041f0e5542bf6c4f8550fc17de49ed6"
+  },
+  "idx-history.json": {
+   "file": "outlook-2027/data/models/idx-history.json",
+   "sha256": "288c4baaa0fe1945c8ff14967ff2a39e825790b66df265aa78e7b6e7b7ae5286"
+  },
+  "series": {
+   "file": "outlook-2027/data/series-2026-12-07.json",
+   "sha256": "0f14b1592b97e724a36aea367e2e83c19fd378b5e68cac8eacef579057b79f89"
+  }
+ },
+ "var": {
+  "sample": [
+   "2010-02",
+   "2026-10"
+  ],
+  "n": 201,
+  "lagsBIC": 1,
+  "units": "log points times 100 over twelve months"
+ },
+ "mapping": {
+  "usEqSd12": 16.638270129540647,
+  "ihsg": {
+   "beta12": 0.27367728481436554,
+   "condSd12": 17.39297053536329,
+   "uncondSd12": 17.979152855662978,
+   "corr12": 0.2532664708741494
+  },
+  "usdidr": {
+   "beta12": -0.08779199692805102,
+   "condSd12": 7.665768529777394,
+   "uncondSd12": 7.803696045811379,
+   "corr12": -0.18718142679131483
+  }
+ },
+ "mappingSP500": {
+  "sample": [
+   "2017-01",
+   "2026-10"
+  ],
+  "usEqSd12": 14.172787409703423,
+  "ihsg": {
+   "beta12": 0.5082692772492109,
+   "condSd12": 18.485701913430677,
+   "uncondSd12": 19.839680412992955,
+   "corr12": 0.36309014376154275
+  },
+  "usdidr": {
+   "beta12": -0.1945956833065869,
+   "condSd12": 7.328085853495467,
+   "uncondSd12": 7.829891670162671,
+   "corr12": -0.352235173426471
+  }
+ },
+ "crossCheckOverlappingOLS": {
+  "ihsg": 0.07582552733128638,
+  "usdidr": -0.03315714407420955
+ },
+ "outOfSample": {
+  "origins": [
+   "2016-12",
+   "2025-10"
+  ],
+  "n": 107,
+  "neweyWestLags": 11,
+  "ihsg": {
+   "oosR2_vsNoChange": -0.248790653011435,
+   "oosR2_vsMean": -0.09150086114651979,
+   "clarkWestT_vsNoChange": 0.6487258779333333
+  },
+  "usdidr": {
+   "oosR2_vsNoChange": -0.30456500462172675,
+   "oosR2_vsMean": -0.5238400167327679,
+   "clarkWestT_vsNoChange": -0.21667422746586762
+  }
+ },
+ "lastLevels": {
+  "nasdaq": 24186.78,
+  "ihsg": 5394.297,
+  "usdidr": 18392.0
+ },
+ "scenarios": [
+  {
+   "name": "bad",
+   "nasdaqLogChange": -13.673705561909044,
+   "nasdaqPct": -12.780046405006583,
+   "nasdaqLevel": 21095.698292123147,
+   "ihsg": {
+    "medianLevel": 5196.162946294127,
+    "medianPct": -3.673028268667311,
+    "p10Level": 4157.943379398436,
+    "p90Level": 6493.621221062993
+   },
+   "usdidr": {
+    "medianLevel": 18614.11579552683,
+    "medianPct": 1.2076761392280977,
+    "p10Level": 16872.404710934432,
+    "p90Level": 20535.620902024482
+   }
+  },
+  {
+   "name": "middle",
+   "nasdaqLogChange": 13.882490620633195,
+   "nasdaqPct": 14.892291311934148,
+   "nasdaqLevel": 27788.745736576624,
+   "ihsg": {
+    "medianLevel": 5603.186802611307,
+    "medianPct": 3.87241938312457,
+    "p10Level": 4483.641816133997,
+    "p90Level": 7002.277084664258
+   },
+   "usdidr": {
+    "medianLevel": 18169.203977265344,
+    "medianPct": -1.2113746342684695,
+    "p10Level": 16469.12301112952,
+    "p90Level": 20044.78155542259
+   }
+  },
+  {
+   "name": "good",
+   "nasdaqLogChange": 41.438686803175415,
+   "nasdaqPct": 51.34425161702969,
+   "nasdaqLevel": 36605.30118125741,
+   "ihsg": {
+    "medianLevel": 6042.093496576884,
+    "medianPct": 12.008914165773298,
+    "p10Level": 4834.852738733984,
+    "p90Level": 7550.776785589561
+   },
+   "usdidr": {
+    "medianLevel": 17734.92637489695,
+    "medianPct": -3.572605617132718,
+    "p10Level": 16075.480490338141,
+    "p90Level": 19565.674177643166
+   }
+  }
+ ],
+ "badScenarioSP500Model": {
+  "name": "bad, S&P 500 version of the model",
+  "nasdaqLogChange": -13.673705561909044,
+  "nasdaqPct": -12.780046405006583,
+  "nasdaqLevel": 21095.698292123147,
+  "ihsg": {
+   "medianLevel": 5032.128421046157,
+   "medianPct": -6.713916177656564,
+   "p10Level": 3970.6874371236177,
+   "p90Level": 6377.312958242836
+  },
+  "usdidr": {
+   "medianLevel": 18887.95142861087,
+   "medianPct": 2.696560616631527,
+   "p10Level": 17194.869066905652,
+   "p90Level": 20747.742118967137
+  }
+ },
+ "badCase": [
+  {
+   "key": "fred.SP500",
+   "label": "S&P 500",
+   "last": 7405.98,
+   "oneIn10": 6489.642731875519,
+   "oneIn20": 6145.401375175089,
+   "oneIn10Pct": -12.372937384714533,
+   "oneIn20Pct": -17.021091399448963
+  },
+  {
+   "key": "fred.NASDAQCOM",
+   "label": "Nasdaq Composite",
+   "last": 24186.78,
+   "oneIn10": 21095.698292123147,
+   "oneIn20": 19510.468352226522,
+   "oneIn10Pct": -12.780046405006583,
+   "oneIn20Pct": -19.334163736443944
+  },
+  {
+   "key": "ihsg",
+   "label": "IHSG (Jakarta Composite)",
+   "last": 5394.297,
+   "oneIn10": 4506.192645602027,
+   "oneIn20": 4153.5696152146875,
+   "oneIn10Pct": -16.46376449791275,
+   "oneIn20Pct": -23.00072437215289
+  },
+  {
+   "key": "usdidr",
+   "label": "Rupiah per US dollar (BI middle rate)",
+   "last": 18392.0,
+   "oneIn10": 19865.46024748714,
+   "oneIn20": 20304.2437573009,
+   "oneIn10Pct": 8.011419353453352,
+   "oneIn20Pct": 10.397149615598632
+  }
+ ],
+ "history": {
+  "nasdaq": {
+   "years": [
+    1972,
+    2025
+   ],
+   "n": 54,
+   "worseThanOneIn10": [
+    1973,
+    1974,
+    1990,
+    2000,
+    2001,
+    2002,
+    2008,
+    2022
+   ],
+   "worseThanOneIn20": [
+    1973,
+    1974,
+    2000,
+    2001,
+    2002,
+    2008,
+    2022
+   ],
+   "worstYear": 2008,
+   "worstPct": -40.54059149109446
+  },
+  "ihsg": {
+   "years": [
+    1988,
+    2025
+   ],
+   "n": 38,
+   "worseThanOneIn10": [
+    1991,
+    1994,
+    1997,
+    2000,
+    2008
+   ],
+   "worseThanOneIn20": [
+    1991,
+    1997,
+    2000,
+    2008
+   ],
+   "worstYear": 2008,
+   "worstPct": -50.64
+  },
+  "nasdaqSource": "fred.NASDAQCOM December closes in the frozen series file",
+  "ihsgSource": "idx-history.json ihsgYears.returnsPct",
+  "ihsgVolTest": {
+   "origins": 90,
+   "first": "2018-06",
+   "last": "2025-11",
+   "meanForecastVolHist": 13.3380390242116,
+   "meanRealisedVol": 15.632078859342364
+  }
+ },
+ "reads": {
+  "cape": {
+   "cape": 38.331392,
+   "oosR2_1y": -0.07034453872598934,
+   "oosR2_10y_since2000": -0.7023798509104633
+  },
+  "bootstrap": {
+   "probLoss": 0.3425,
+   "probLossCape": 0.28475,
+   "crpsSkillCape": -0.018236921471551648
+  },
+  "probit": {
+   "probability": 0.09414458905181267,
+   "targetMonth": "2027-10",
+   "nyfed": 0.124158,
+   "brierSkill": 0.03098661871111663,
+   "dmT": 0.20518618841885414,
+   "baseRate": 0.12010113780025285
+  },
+  "oil": {
+   "eia2027": 85.0,
+   "noChange": 95.66238095238096,
+   "msleRatio12": 0.9832106953302263,
+   "dmT12": -0.11262559183266896
+  },
+  "ihsgSerial": {
+   "rho": -0.087,
+   "p": 0.611,
+   "n": 37,
+   "pairs": "1988 and 1989 to 2024 and 2025"
+  },
+  "growth": {
+   "rho": 0.1148,
+   "p": 0.4926,
+   "n": 38
+  },
+  "momentum": {
+   "months": [
+    "2019-07",
+    "2026-11"
+   ],
+   "n": 89,
+   "neweyWestLags": 5,
+   "longShortMeanMonthlyPct": 1.462,
+   "longShortT": 1.76,
+   "longShortHitRate": 0.596,
+   "longShortCumulativePct": 197.1,
+   "topVsAllMeanMonthlyPct": 0.804,
+   "topVsAllT": 1.67
+  },
+  "link": {
+   "sameMonthR2": 0.06873243164406939,
+   "sameMonthT": 2.6485578573298563,
+   "twelveMonthR2": -0.248790653011435,
+   "twelveMonthSlope": 0.07582552733128638
+  }
+ },
+ "replays": [
+  {
+   "year": 2008,
+   "nasdaqPct": -40.54059149109446,
+   "nasdaqYearEnds": [
+    2652.28,
+    1577.03
+   ],
+   "ihsgModelPct": -13.262020243980388,
+   "ihsgModelBandPct": [
+    -30.59270611862701,
+    8.396059137738021
+   ],
+   "ihsgActualPct": -50.64,
+   "insideVarSample": false
+  },
+  {
+   "year": 2022,
+   "nasdaqPct": -33.10003151172549,
+   "nasdaqYearEnds": [
+    15644.97,
+    10466.48
+   ],
+   "ihsgModelPct": -10.417528941931508,
+   "ihsgModelBandPct": [
+    -28.31655852676874,
+    11.950806991688045
+   ],
+   "ihsgActualPct": 4.09,
+   "insideVarSample": true
+  }
+ ],
+ "calls": [
+  {
+   "id": "us-recession",
+   "call": "The US is in recession in 2027-10, as the NBER dates it",
+   "probability": 0.09414458905181267,
+   "secondOpinion": 0.124158,
+   "resolves": "Yes once the NBER dates a recession that includes 2027-10. No if it has announced no such dates by 31 December 2028",
+   "source": "recession-probit.json, current"
+  },
+  {
+   "id": "sp-fall20",
+   "call": "The S&P 500's December 2027 average is more than 20% below its December 2026 average",
+   "probability": 0.061,
+   "resolves": "January 2028, on Shiller's monthly S&P 500 data",
+   "source": "sp-bootstrap.json, forecastNext12m.unconditional.probFallOver20pct"
+  },
+  {
+   "id": "nasdaq-bad",
+   "call": "The Nasdaq Composite ends at or below 21096, its bad case",
+   "probability": 0.1,
+   "resolves": "Last close on or before 4 December 2027",
+   "source": "garch-ranges.json, Nasdaq 10th percentile"
+  },
+  {
+   "id": "ihsg-fall10",
+   "call": "The IHSG ends November 2027 at least 10% below 5,394.30",
+   "probability": 0.17124418616940745,
+   "resolves": "IDX close on the last trading day of November 2027",
+   "source": "garch-ranges.json, ihsg next12mHistVariance.probFall10pct"
+  },
+  {
+   "call": "The S&P 500 ends inside its range",
+   "probability": 0.8,
+   "range": [
+    6489.642731875519,
+    9532.720894870654
+   ],
+   "unit": "index",
+   "digits": 0,
+   "source": "garch-ranges.json, next12mHistVariance, 10th to 90th percentile",
+   "id": "range-sp",
+   "resolves": "Last close on or before 3 December 2027"
+  },
+  {
+   "call": "The Nasdaq Composite ends inside its range",
+   "probability": 0.8,
+   "range": [
+    21095.698292123147,
+    36605.30118125741
+   ],
+   "unit": "index",
+   "digits": 0,
+   "source": "garch-ranges.json, next12mHistVariance, 10th to 90th percentile",
+   "id": "range-nasdaq",
+   "resolves": "Last close on or before 4 December 2027"
+  },
+  {
+   "call": "The IHSG ends inside its range",
+   "probability": 0.8,
+   "range": [
+    4506.192645602027,
+    8007.088409946239
+   ],
+   "unit": "index",
+   "digits": 0,
+   "source": "garch-ranges.json, next12mHistVariance, 10th to 90th percentile",
+   "id": "range-ihsg",
+   "resolves": "IDX close on the last trading day of November 2027"
+  },
+  {
+   "call": "The rupiah per dollar ends inside its range",
+   "probability": 0.8,
+   "range": [
+    17027.82919629504,
+    19865.46024748714
+   ],
+   "unit": "rupiah",
+   "digits": 0,
+   "source": "garch-ranges.json, next12mHistVariance, 10th to 90th percentile",
+   "id": "range-rupiah",
+   "resolves": "Bank Indonesia's JISDOR rate on the last business day of November 2027"
+  },
+  {
+   "id": "range-brent",
+   "call": "Brent's 2027 average lands inside its range",
+   "probability": 0.8,
+   "range": [
+    72.37279247490932,
+    128.13049639436326
+   ],
+   "unit": "dollars",
+   "digits": 1,
+   "resolves": "January 2028, on the average of daily Brent spot prices (FRED DCOILBRENTEU)",
+   "source": "oil-forecast-test.json, noChangeBand10to90_fromPastNoChangeErrors"
+  }
+ ],
+ "note": "A scenario is a conditional range, not a forecast of the US path. The VAR spread comes from 2010 to 2026, so it is narrower than the board's past year spread for the IHSG. The twelve month translation failed its out of sample test (outOfSample), so the page does not use the IHSG and rupiah scenarios. It uses each market's own board tails (badCase). No drift means the VAR's own twelve month mean is set aside, so these are not the full Waggoner and Zha conditional means."
+}

@@ -1,0 +1,1256 @@
+{
+ "readOn": "2026-12-07",
+ "note": "Single figures read by hand from primary documents for the Outlook 2027 report. Each value was checked against the saved copy of its source on the read date. Statements are paraphrased, not quoted. Time series live in series-2026-12-07.json. Each fact carries `check`, the text exactly as its source prints it. scripts/outlook-2027-verify-facts.py confirms each one is present in the saved source.",
+ "sources": {
+  "iea-energy-ai": {
+   "title": "IEA, Energy and AI, executive summary",
+   "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
+   "published": "2025, exact date not captured in the saved copy"
+  },
+  "wsts-autumn-2026": {
+   "title": "WSTS Autumn 2026 semiconductor market forecast, press release",
+   "url": "https://www.wsts.org/esraCMS/extension/media/f/WST/7884/WSTS-Autumn-FC-Release-2026-12-01-draft.pdf",
+   "page": "https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027",
+   "published": "2026-12-01",
+   "note": "The PDF filename on the WSTS site ends in -draft. Its text matches the release page."
+  },
+  "wsts-q2-2026": {
+   "title": "WSTS Q2 2026 statistics release",
+   "url": "https://www.wsts.org/76/Recent-News-Release",
+   "published": "not captured, before 2026-12-01. Its full-year calculation is superseded by the Autumn 2026 forecast. Only the first-half actuals are kept here."
+  },
+  "ifr-industrial-2026": {
+   "title": "IFR press release, World Robotics 2026 Industrial Robots",
+   "url": "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally",
+   "published": "2026-09-24"
+  },
+  "ifr-service-2026": {
+   "title": "IFR press release, World Robotics 2026 Service Robots",
+   "url": "https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent",
+   "published": "2026-09-30"
+  },
+  "fbi-ic3-2025": {
+   "title": "FBI Internet Crime Complaint Center, 2025 IC3 Annual Report",
+   "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+   "published": "publication date not printed in the report. The PDF file was created on 2026-04-16 (file metadata)"
+  },
+  "kemenkeu-sp172": {
+   "title": "Kemenkeu press release SP-172/KLI/2026, Pemerintah Apresiasi DPR Atas Disahkannya RUU APBN Tahun 2027 Menjadi Undang-Undang",
+   "url": "https://media.kemenkeu.go.id/getmedia/3dcba971-f2cb-4bbc-9dd8-615726bb6283/sp-172?ext=.pdf",
+   "published": "2026-09-29"
+  },
+  "kemenkeu-mediakeuangan-apbn2027": {
+   "title": "Media Keuangan (Kemenkeu), APBN 2027 Disahkan, Ini Kesepakatan DPR RI dan Pemerintah atas Postur RAPBN 2027",
+   "url": "https://mediakeuangan.kemenkeu.go.id/article/show/apbn-2027-disahkan-ini-kesepakatan-dpr-ri-dan-pemerintah-atas-postur-rapbn-2027",
+   "published": "2026-10-01",
+   "retrieved": "2026-12-07",
+   "note": "Kemenkeu official magazine. Macro assumptions as set in the APBN 2027 law. The law text and Nota Keuangan were not read."
+  },
+  "bps-gdp-q3-2026": {
+   "title": "BPS Berita Resmi Statistik, Ekonomi Indonesia Triwulan III-2026 Tumbuh 5,47 Persen (Y-on-Y)",
+   "url": "https://www.bps.go.id/id/pressrelease/2026/11/05/169700/ekonomi-indonesia-triwulan-iii-2026-tumbuh-5-47-persen--y-on-y-.html",
+   "published": "2026-11-05",
+   "retrieved": "2026-12-07"
+  },
+  "bps-gdp-q2-2026": {
+   "title": "BPS Berita Resmi Statistik, Ekonomi Indonesia Triwulan II-2026 Tumbuh 5,29 Persen (Y-on-Y)",
+   "url": "https://www.bps.go.id/id/pressrelease/2026/08/05/169699/ekonomi-indonesia-triwulan-ii-2026-tumbuh-5-29-persen--y-on-y-.html",
+   "published": "2026-08-05",
+   "retrieved": "2026-12-07"
+  },
+  "bps-gdp-q1-2026": {
+   "title": "BPS Berita Resmi Statistik, Ekonomi Indonesia Triwulan I-2026 Tumbuh 5,61 Persen (Y-on-Y)",
+   "url": "https://www.bps.go.id/id/pressrelease/2026/05/05/169698/ekonomi-indonesia-triwulan-i-2026-tumbuh-5-61-persen--y-on-y-.html",
+   "published": "2026-05-05",
+   "retrieved": "2026-12-07"
+  },
+  "bps-gdp-2025": {
+   "title": "BPS Berita Resmi Statistik, Ekonomi Indonesia Tahun 2025 Tumbuh 5,11 Persen",
+   "url": "https://www.bps.go.id/id/pressrelease/2026/02/05/169697/ekonomi-indonesia-tahun-2025-tumbuh-5-11-persen.html",
+   "published": "2026-02-05",
+   "retrieved": "2026-12-07"
+  },
+  "sia-oct-2026": {
+   "title": "SIA, Global Semiconductor Sales Increase 5.9% Month-to-Month in October",
+   "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/",
+   "published": "2026-12-04",
+   "retrieved": "2026-12-07",
+   "note": "Monthly sales are WSTS three-month moving averages."
+  },
+  "sia-q3-2026": {
+   "title": "SIA, Global Semiconductor Sales Increase 24.1% from Q2 2026 to Q3 2026",
+   "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-24-1-from-q2-2026-to-q3-2026/",
+   "published": "2026-11-03",
+   "retrieved": "2026-12-07"
+  },
+  "insg-oct-2026": {
+   "title": "INSG press release, INSG October 2026 Meetings",
+   "url": "https://insg.org/wp-content/uploads/2026/10/pressrel_INSG-Press-Release-October_2026md92nd71j.pdf",
+   "published": "2026-10-13",
+   "retrieved": "2026-12-07"
+  },
+  "wgc-gdt-q3-2026": {
+   "title": "World Gold Council, Gold Demand Trends Q3 2026",
+   "url": "https://www.gold.org/sites/default/files/downloads/2026-11/Gold-Demand-Trends-Q3-2026.pdf",
+   "published": "2026-11 (PDF created 2026-11-02)",
+   "retrieved": "2026-12-07"
+  },
+  "ojk-iasc-2026-12-03": {
+   "title": "OJK siaran pers, OJK Perkuat Kerja Sama Internasional Anti-Scam Hadapi Ancaman Penipuan Daring Global",
+   "url": "https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/OJK-Perkuat-Kerja-Sama-Internasional-Anti-Scam-Hadapi-Ancaman-Penipuan-Daring-Global.aspx",
+   "published": "2026-12-03",
+   "retrieved": "2026-12-08"
+  },
+  "icsg-oct-2026": {
+   "title": "ICSG press release, Copper Market Forecast 2026/2027",
+   "url": "https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/",
+   "archivedCopy": "https://web.archive.org/web/20261015110303/https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/?wpdmdl=9365&refresh=6acf881b31a461791985691",
+   "published": "2026-10-14",
+   "retrieved": "2026-12-08",
+   "note": "icsg.org refused connections on 7 and 8 December 2026. The PDF was taken from the Internet Archive capture of 15 October 2026. PDF metadata: created 2026-10-14."
+  },
+  "bssn-2026-10-13": {
+   "title": "BSSN, Hadapi Ancaman AI, BSSN Dorong Sertifikasi dan Kolaborasi Tutup Celah Strategis Keamanan Siber",
+   "url": "https://www.bssn.go.id/hadapi-ancaman-ai-bssn-dorong-sertifikasi-dan-kolaborasi-tutup-celah-strategis-keamanan-siber/",
+   "published": "2026-10-13",
+   "retrieved": "2026-12-08",
+   "note": "BSSN news release quoting its own monitoring data. The Lanskap Keamanan Siber report itself could not be found on bssn.go.id."
+  },
+  "bssn-2026-10-14": {
+   "title": "BSSN, BSSN Tekankan Penguatan Ketahanan Siber untuk Menjaga Keberlanjutan Ekonomi Digital dan Industri Nasional",
+   "url": "https://www.bssn.go.id/bssn-tekankan-penguatan-ketahanan-siber-untuk-menjaga-keberlanjutan-ekonomi-digital-dan-industri-nasional/",
+   "published": "2026-10-14",
+   "retrieved": "2026-12-08"
+  },
+  "ojk-rdkb-okt-2026": {
+   "title": "OJK SP 219/OJK/DKPU/XI/2026, Siaran Pers RDK Oktober 2026",
+   "url": "https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Documents/Pages/RDKB-Oktober-2026/SP%20219%20-%20Memperkuat%20Ketahanan%20dan%20Penegakan%20Integritas%20Sektor%20Jasa%20Keuangan%20untuk%20Menjaga%20Kepercayaan%20dan%20Stabilitas%20Sektor%20Jasa%20Keuangan%20RDKB%20Oktober%202026.pdf",
+   "published": "2026-11-05",
+   "retrieved": "2026-12-08"
+  },
+  "ojk-rdkb-des-2025": {
+   "title": "OJK SP 05/GKPB/OJK/I/2026, Siaran Pers RDK Desember 2025",
+   "url": "https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Documents/Pages/RDKB-Des-2025/SP%205%20Stabilitas%20Sektor%20Keuangan%20Terjaga%20dalam%20Menghadapi%20Prospek%20Perekonomian%20Tahun%202026%20RDKB%20Des%202025.pdf",
+   "published": "2026-01-09",
+   "retrieved": "2026-12-08",
+   "note": "The last OJK release found that prints the total of losses reported to the IASC. The 2026 monthly releases (May, August, September, October) and the 3 December release do not."
+  },
+  "reuters-icsg-2025-10-27": {
+   "title": "Reuters, Column: Copper Study Group highlights impact of mine supply hits (Andy Home), as republished by MINING.COM",
+   "url": "https://www.mining.com/web/column-copper-study-group-highlights-impact-of-mine-supply-hits/",
+   "published": "2025-10-27",
+   "retrieved": "2026-12-09",
+   "note": "A single reputable outlet, named on the page. ICSG's own October 2025 release could not be opened because icsg.org refused connections."
+  }
+ },
+ "facts": [
+  {
+   "key": "iea.dc.electricity2024",
+   "value": 415,
+   "unit": "TWh",
+   "period": "2024",
+   "statement": "Data centres used about 415 TWh, around 1.5% of world electricity consumption.",
+   "source": "iea-energy-ai",
+   "check": "415 terawatt-hours (TWh)"
+  },
+  {
+   "key": "iea.dc.shareWorld2024",
+   "value": 1.5,
+   "unit": "% of world electricity",
+   "period": "2024",
+   "statement": "Data centres were around 1.5% of world electricity consumption.",
+   "source": "iea-energy-ai",
+   "check": "around 1.5% of the world’s electricity consumption in 2024"
+  },
+  {
+   "key": "iea.dc.shareUS2024",
+   "value": 45,
+   "unit": "% of data centre electricity",
+   "period": "2024",
+   "statement": "The United States had the largest share of data centre electricity use.",
+   "source": "iea-energy-ai",
+   "check": "in 2024 (45%)"
+  },
+  {
+   "key": "iea.dc.shareChina2024",
+   "value": 25,
+   "unit": "% of data centre electricity",
+   "period": "2024",
+   "statement": "China had the second largest share.",
+   "source": "iea-energy-ai",
+   "check": "followed by China (25%)"
+  },
+  {
+   "key": "iea.dc.shareEurope2024",
+   "value": 15,
+   "unit": "% of data centre electricity",
+   "period": "2024",
+   "statement": "Europe had the third largest share.",
+   "source": "iea-energy-ai",
+   "check": "and Europe (15%)"
+  },
+  {
+   "key": "iea.dc.growthSince2017",
+   "value": 12,
+   "unit": "% a year",
+   "period": "2017 to 2024",
+   "statement": "Data centre electricity use grew about 12% a year, more than four times faster than total electricity use.",
+   "source": "iea-energy-ai",
+   "check": "grown by around 12% per year since 2017"
+  },
+  {
+   "key": "iea.dc.electricity2030",
+   "value": 945,
+   "unit": "TWh",
+   "period": "2030, Base Case",
+   "statement": "Data centre electricity use more than doubles to around 945 TWh by 2030.",
+   "source": "iea-energy-ai",
+   "check": "around 945 TWh by 2030"
+  },
+  {
+   "key": "iea.dc.electricity2035",
+   "value": 1200,
+   "unit": "TWh",
+   "period": "2035, Base Case",
+   "statement": "The Base Case reaches around 1,200 TWh by 2035.",
+   "source": "iea-energy-ai",
+   "check": "around 1 200 TWh by 2035"
+  },
+  {
+   "key": "iea.dc.electricity2035Low",
+   "value": 700,
+   "unit": "TWh",
+   "period": "2035, lowest case",
+   "statement": "Across the IEA cases, 2035 demand ranges from 700 TWh.",
+   "source": "iea-energy-ai",
+   "check": "spans from 700 to 1 700 TWh"
+  },
+  {
+   "key": "iea.dc.electricity2035High",
+   "value": 1700,
+   "unit": "TWh",
+   "period": "2035, highest case",
+   "statement": "Across the IEA cases, 2035 demand ranges up to 1,700 TWh.",
+   "source": "iea-energy-ai",
+   "check": "spans from 700 to 1 700 TWh"
+  },
+  {
+   "key": "iea.dc.investment2024",
+   "value": 0.5,
+   "unit": "USD trillion",
+   "period": "2024",
+   "statement": "Global data centre investment was about half a trillion dollars, nearly double 2022.",
+   "source": "iea-energy-ai",
+   "check": "amounted to half a trillion dollars in 2024"
+  },
+  {
+   "key": "iea.dc.projectsAtRisk",
+   "value": 20,
+   "unit": "% of planned projects",
+   "period": "outlook",
+   "statement": "About 20% of planned data centre projects could face delays unless grid risks are dealt with.",
+   "source": "iea-energy-ai",
+   "check": "around 20% of planned data centre projects could be at risk of delays"
+  },
+  {
+   "key": "iea.dc.emissionsNow",
+   "value": 180,
+   "unit": "Mt CO2",
+   "period": "report base year",
+   "statement": "Emissions from data centre electricity use are about 180 Mt.",
+   "source": "iea-energy-ai",
+   "check": "from 180 million tonnes (Mt) today"
+  },
+  {
+   "key": "iea.dc.emissions2035",
+   "value": 300,
+   "unit": "Mt CO2",
+   "period": "2035, Base Case",
+   "statement": "They rise to 300 Mt by 2035 in the Base Case and up to 500 Mt in the Lift-Off Case.",
+   "source": "iea-energy-ai",
+   "check": "to 300 Mt in the Base Case by 2035, and up to 500 Mt"
+  },
+  {
+   "key": "wsts.market2025",
+   "value": 795640,
+   "unit": "USD million",
+   "period": "2025",
+   "statement": "World semiconductor market in 2025, up 26.2%.",
+   "source": "wsts-autumn-2026",
+   "check": "Total World - $M 795,640"
+  },
+  {
+   "key": "wsts.market2026",
+   "value": 1803240,
+   "unit": "USD million",
+   "period": "2026 forecast",
+   "statement": "WSTS forecasts the 2026 market at about USD 1.8 trillion, up 126.6%.",
+   "source": "wsts-autumn-2026",
+   "check": "Total World - $M 795,640 1,803,240"
+  },
+  {
+   "key": "wsts.market2027",
+   "value": 2598558,
+   "unit": "USD million",
+   "period": "2027 forecast",
+   "statement": "WSTS forecasts the 2027 market at about USD 2.6 trillion, up 44.1%.",
+   "source": "wsts-autumn-2026",
+   "check": "1,803,240 2,598,558 26.2 126.6 44.1"
+  },
+  {
+   "key": "wsts.growth2026",
+   "value": 126.6,
+   "unit": "% year on year",
+   "period": "2026 forecast",
+   "statement": "Growth of the world market in 2026.",
+   "source": "wsts-autumn-2026",
+   "check": "26.2 126.6 44.1"
+  },
+  {
+   "key": "wsts.growth2027",
+   "value": 44.1,
+   "unit": "% year on year",
+   "period": "2027 forecast",
+   "statement": "Growth of the world market in 2027.",
+   "source": "wsts-autumn-2026",
+   "check": "26.2 126.6 44.1"
+  },
+  {
+   "key": "wsts.revision2026",
+   "value": 292,
+   "unit": "USD billion",
+   "period": "2026 forecast",
+   "statement": "The 2026 forecast was raised by about USD 292 billion, or 37 points of growth, against the Spring 2026 forecast.",
+   "source": "wsts-autumn-2026",
+   "check": "approximately USD 292 billion, or 37 percentage points"
+  },
+  {
+   "key": "wsts.memory2026",
+   "value": 1023261,
+   "unit": "USD million",
+   "period": "2026 forecast",
+   "statement": "Memory sales pass USD 1 trillion in 2026, up 344.8%.",
+   "source": "wsts-autumn-2026",
+   "check": "Memory 230,042 1,023,261"
+  },
+  {
+   "key": "wsts.memory2027",
+   "value": 1534825,
+   "unit": "USD million",
+   "period": "2027 forecast",
+   "statement": "Memory reaches about USD 1.53 trillion in 2027, up 50.0%.",
+   "source": "wsts-autumn-2026",
+   "check": "1,023,261 1,534,825 39.0 344.8 50.0"
+  },
+  {
+   "key": "wsts.logic2026",
+   "value": 464472,
+   "unit": "USD million",
+   "period": "2026 forecast",
+   "statement": "Logic grows 55.1% in 2026.",
+   "source": "wsts-autumn-2026",
+   "check": "Logic 299,547 464,472"
+  },
+  {
+   "key": "wsts.logic2027",
+   "value": 690697,
+   "unit": "USD million",
+   "period": "2027 forecast",
+   "statement": "Logic grows 48.7% in 2027.",
+   "source": "wsts-autumn-2026",
+   "check": "464,472 690,697 38.8 55.1 48.7"
+  },
+  {
+   "key": "wsts.memory2025",
+   "value": 230042,
+   "unit": "USD million",
+   "period": "2025",
+   "statement": "Memory sales in 2025.",
+   "source": "wsts-autumn-2026",
+   "check": "Memory 230,042"
+  },
+  {
+   "key": "wsts.logic2025",
+   "value": 299547,
+   "unit": "USD million",
+   "period": "2025",
+   "statement": "Logic sales in 2025.",
+   "source": "wsts-autumn-2026",
+   "check": "Logic 299,547"
+  },
+  {
+   "key": "wsts.americas2026",
+   "value": 666497,
+   "unit": "USD million",
+   "period": "2026 forecast",
+   "statement": "Americas sales in 2026, up 159.9%.",
+   "source": "wsts-autumn-2026",
+   "check": "Americas 256,476 666,497 991,006 31.4 159.9 48.7"
+  },
+  {
+   "key": "wsts.asiaPacific2026",
+   "value": 966828,
+   "unit": "USD million",
+   "period": "2026 forecast",
+   "statement": "Asia Pacific sales in 2026, up 119.9%.",
+   "source": "wsts-autumn-2026",
+   "check": "Asia Pacific 439,747 966,828 1,374,801 30.3 119.9 42.2"
+  },
+  {
+   "key": "wsts.americas2027",
+   "value": 991006,
+   "unit": "USD million",
+   "period": "2027 forecast",
+   "statement": "Americas sales in 2027, up 48.7%.",
+   "source": "wsts-autumn-2026",
+   "check": "Americas 256,476 666,497 991,006 31.4 159.9 48.7"
+  },
+  {
+   "key": "wsts.asiaPacific2027",
+   "value": 1374801,
+   "unit": "USD million",
+   "period": "2027 forecast",
+   "statement": "Asia Pacific sales in 2027, up 42.2%.",
+   "source": "wsts-autumn-2026",
+   "check": "Asia Pacific 439,747 966,828 1,374,801 30.3 119.9 42.2"
+  },
+  {
+   "key": "wsts.h1_2026",
+   "value": 702,
+   "unit": "USD billion",
+   "period": "first half 2026, actual",
+   "statement": "The market reached USD 702 billion in the first half of 2026, up 102% year on year. Memory rose 305% and Logic 45%.",
+   "source": "wsts-q2-2026",
+   "check": "702 billion US dollars in the first half of 2026, representing a 102 percent increase"
+  },
+  {
+   "key": "ifr.industrialStock2025",
+   "value": 5000000,
+   "unit": "units",
+   "period": "2025",
+   "statement": "The operational stock of industrial robots rose 9% to a record 5 million.",
+   "source": "ifr-industrial-2026",
+   "check": "surged 9% to a record 5 million units in 2025"
+  },
+  {
+   "key": "ifr.installations2025",
+   "value": 600000,
+   "unit": "units, more than",
+   "period": "2025",
+   "statement": "Factories installed more than 600,000 industrial robots, up 11%.",
+   "source": "ifr-industrial-2026",
+   "check": "installed more than 600,000 new units"
+  },
+  {
+   "key": "ifr.chinaInstallations2025",
+   "value": 354000,
+   "unit": "units",
+   "period": "2025",
+   "statement": "China installed 354,000 industrial robots, up 20%, which is 59% of global installations.",
+   "source": "ifr-industrial-2026",
+   "check": "354,000 industrial robots have been installed in 2025"
+  },
+  {
+   "key": "ifr.chinaDomesticMakers2025",
+   "value": 195000,
+   "unit": "units",
+   "period": "2025",
+   "statement": "Chinese makers installed 195,000 units at home, up 15%, a 55% domestic share against 57% in 2024.",
+   "source": "ifr-industrial-2026",
+   "check": "reaching 195,000 units – a domestic market share of 55% in 2025 compared to 57% in 2024"
+  },
+  {
+   "key": "ifr.japanInstallations2025",
+   "value": 36219,
+   "unit": "units",
+   "period": "2025",
+   "statement": "Japan installed 36,219 units, down 19%, and fell to third place behind the United States.",
+   "source": "ifr-industrial-2026",
+   "check": "36,219 units installed in 2025 – a 19% decrease"
+  },
+  {
+   "key": "ifr.koreaInstallations2025",
+   "value": 30000,
+   "unit": "units",
+   "period": "2025",
+   "statement": "Korea installed 30,000 units, down 1%, and stayed fourth.",
+   "source": "ifr-industrial-2026",
+   "check": "installed 30,000 units in 2025 – down 1%"
+  },
+  {
+   "key": "ifr.indiaInstallations2025",
+   "value": 10500,
+   "unit": "units, almost",
+   "period": "2025",
+   "statement": "India installed almost 10,500 units, up 15%, sixth behind Germany.",
+   "source": "ifr-industrial-2026",
+   "check": "India installed almost 10,500 units in 2025 - up 15%"
+  },
+  {
+   "key": "ifr.professionalService2025",
+   "value": 250000,
+   "unit": "units, almost",
+   "period": "2025",
+   "statement": "Professional service robot sales rose 24% to almost 250,000 units.",
+   "source": "ifr-service-2026",
+   "check": "increased by 24% to almost 250,000 units in 2025"
+  },
+  {
+   "key": "ifr.logistics2025",
+   "value": 117500,
+   "unit": "units",
+   "period": "2025",
+   "statement": "Transport and logistics robots sold 117,500 units, up 21%, a 47% share of professional service robots.",
+   "source": "ifr-service-2026",
+   "check": "117,500 units sold in 2025. This was up 21%, and represents a market share of 47%"
+  },
+  {
+   "key": "ifr.medicalGrowth2025",
+   "value": 19,
+   "unit": "% year on year",
+   "period": "2025",
+   "statement": "Medical robot sales grew 19%.",
+   "source": "ifr-service-2026",
+   "check": "medical robots grew 19%"
+  },
+  {
+   "key": "ifr.consumerGrowth2025",
+   "value": 37,
+   "unit": "% year on year",
+   "period": "2025",
+   "statement": "Consumer service robot sales grew 37%.",
+   "source": "ifr-service-2026",
+   "check": "consumer service robots surged by an impressive 37%"
+  },
+  {
+   "key": "ifr.humanoids2025",
+   "value": 7000,
+   "unit": "units, about",
+   "period": "2025",
+   "statement": "About 7,000 full-size humanoids above 140 cm were sold for commercial and professional use. IFR says most uses remain specialised and often need human teleoperation.",
+   "source": "ifr-service-2026",
+   "check": "about 7,000 units of full-size humanoids (above 140 cm) were sold globally"
+  },
+  {
+   "key": "ic3.complaints2025",
+   "value": 1008597,
+   "unit": "complaints",
+   "period": "2025",
+   "statement": "IC3 received 1,008,597 complaints.",
+   "source": "fbi-ic3-2025",
+   "where": "page 6",
+   "check": "1,008,597 complaints; $20.877 billion in losses"
+  },
+  {
+   "key": "ic3.losses2025",
+   "value": 20.877,
+   "unit": "USD billion",
+   "period": "2025",
+   "statement": "Reported losses were USD 20.877 billion, up 26% on 2024. The average loss was USD 20,699.",
+   "source": "fbi-ic3-2025",
+   "where": "page 6",
+   "check": "$20.877 billion in losses; 26% increase in losses from 2024; $20,699 Average Loss"
+  },
+  {
+   "key": "ic3.lossGrowth2025",
+   "value": 26,
+   "unit": "% year on year",
+   "period": "2025",
+   "statement": "Reported losses rose 26% from 2024.",
+   "source": "fbi-ic3-2025",
+   "where": "page 6",
+   "check": "26% increase in losses from 2024"
+  },
+  {
+   "key": "ic3.cyberFraudLosses2025",
+   "value": 17697074980,
+   "unit": "USD",
+   "period": "2025",
+   "statement": "Cyber-enabled fraud made up 452,868 complaints, 45% of the total, and 85% of losses.",
+   "source": "fbi-ic3-2025",
+   "where": "page 9",
+   "check": "452,868 Complaints $17,697,074,980 Losses 45% of 2025 Complaints 85% of 2025 Losses"
+  },
+  {
+   "key": "ic3.elderLosses2025",
+   "value": 7.748,
+   "unit": "USD billion",
+   "period": "2025",
+   "statement": "People aged 60 and over filed 201,266 complaints, up 37%, and reported USD 7.748 billion of losses, up 59%.",
+   "source": "fbi-ic3-2025",
+   "where": "page 44",
+   "check": "201,266 Complaints 37% FROM 2024 $7.748 Billion in Losses 59% FROM 2024"
+  },
+  {
+   "key": "apbn2027.revenue",
+   "value": 3435.1,
+   "unit": "IDR trillion",
+   "period": "2027 budget law",
+   "statement": "State revenue in the 2027 budget law.",
+   "source": "kemenkeu-sp172",
+   "check": "Rp3.435,1 triliun"
+  },
+  {
+   "key": "apbn2027.spending",
+   "value": 4106.3,
+   "unit": "IDR trillion",
+   "period": "2027 budget law",
+   "statement": "State spending in the 2027 budget law.",
+   "source": "kemenkeu-sp172",
+   "check": "Rp4.106,3 triliun"
+  },
+  {
+   "key": "apbn2027.financing",
+   "value": 671.2,
+   "unit": "IDR trillion",
+   "period": "2027 budget law",
+   "statement": "Financing in the 2027 budget law.",
+   "source": "kemenkeu-sp172",
+   "check": "Rp671,2 triliun"
+  },
+  {
+   "key": "apbn2027.deficitPctGdp",
+   "value": 2.4,
+   "unit": "% of GDP",
+   "period": "2027 budget law",
+   "statement": "The 2027 budget deficit is 2.40% of GDP. The DPR plenary passed the law on 29 September 2026.",
+   "source": "kemenkeu-sp172",
+   "check": "defisit sebesar 2,40 persen"
+  },
+  {
+   "key": "apbn2027.education",
+   "value": 824.0,
+   "unit": "IDR trillion",
+   "period": "2027 budget law",
+   "statement": "Education budget.",
+   "source": "kemenkeu-sp172",
+   "check": "Anggaran Pendidikan sebesar Rp824,0 triliun"
+  },
+  {
+   "key": "apbn2027.socialProtection",
+   "value": 539.7,
+   "unit": "IDR trillion",
+   "period": "2027 budget law",
+   "statement": "Social protection budget.",
+   "source": "kemenkeu-sp172",
+   "check": "Anggaran Perlindungan Sosial sebesar Rp539,7 triliun"
+  },
+  {
+   "key": "apbn2027.foodSecurity",
+   "value": 195.3,
+   "unit": "IDR trillion",
+   "period": "2027 budget law",
+   "statement": "Food security budget.",
+   "source": "kemenkeu-sp172",
+   "check": "Anggaran Ketahanan Pangan sebesar Rp195,3 triliun"
+  },
+  {
+   "key": "apbn2027.transfersToRegions",
+   "value": 735.0,
+   "unit": "IDR trillion",
+   "period": "2027 budget law",
+   "statement": "Transfers to regions.",
+   "source": "kemenkeu-sp172",
+   "check": "Transfer ke Daerah dialokasikan sebesar Rp735,0 triliun"
+  },
+  {
+   "key": "apbn2027.assume.growth",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": 6.0,
+   "unit": "% y/y",
+   "statement": "Economic growth assumed in the APBN 2027.",
+   "check": "Selain pertumbuhan ekonomi 6 persen"
+  },
+  {
+   "key": "apbn2027.assume.inflation",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": 2.5,
+   "unit": "% y/y",
+   "statement": "Inflation assumed in the APBN 2027.",
+   "check": "pemerintah menargetkan inflasi 2,5 persen"
+  },
+  {
+   "key": "apbn2027.assume.sbn10y",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": 6.9,
+   "unit": "%",
+   "statement": "Ten-year government bond yield assumed in the APBN 2027.",
+   "check": "tingkat suku bunga SBN 10 tahun 6,9 persen"
+  },
+  {
+   "key": "apbn2027.assume.usdidr",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": 17500,
+   "unit": "IDR per USD",
+   "statement": "Rupiah exchange rate assumed in the APBN 2027.",
+   "check": "nilai tukar Rp17.500 per dolar AS"
+  },
+  {
+   "key": "apbn2027.assume.icp",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": 75,
+   "unit": "USD per barrel",
+   "statement": "Indonesian crude price (ICP) assumed in the APBN 2027.",
+   "check": "ICP 75 dolar AS per barel"
+  },
+  {
+   "key": "apbn2027.assume.oilLifting",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": 612500,
+   "unit": "barrels per day",
+   "statement": "Oil lifting target.",
+   "check": "Lifting minyak ditargetkan 612.500 barel per hari"
+  },
+  {
+   "key": "apbn2027.assume.gasLifting",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": 954000,
+   "unit": "barrels of oil equivalent per day",
+   "statement": "Gas lifting target.",
+   "check": "lifting gas 954.000 barel setara minyak per hari"
+  },
+  {
+   "key": "apbn2027.target.poverty",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": null,
+   "unit": "%",
+   "statement": "Poverty rate target range.",
+   "check": "kemiskinan ditargetkan berada pada kisaran 6,0–6,5 persen",
+   "range": [
+    6.0,
+    6.5
+   ]
+  },
+  {
+   "key": "apbn2027.target.unemployment",
+   "source": "kemenkeu-mediakeuangan-apbn2027",
+   "period": "2027 budget law",
+   "value": null,
+   "unit": "%",
+   "statement": "Open unemployment rate target range.",
+   "check": "tingkat pengangguran terbuka 4,30–4,87 persen",
+   "range": [
+    4.3,
+    4.87
+   ]
+  },
+  {
+   "key": "bps.gdp.q3_2026.yoy",
+   "source": "bps-gdp-q3-2026",
+   "period": "2026 Q3",
+   "value": 5.47,
+   "unit": "% y/y",
+   "statement": "Real GDP growth, Q3 2026 against Q3 2025.",
+   "check": "tumbuh sebesar 5,47 persen dibanding triwulan III-2025"
+  },
+  {
+   "key": "bps.gdp.q3_2026.qoq",
+   "source": "bps-gdp-q3-2026",
+   "period": "2026 Q3",
+   "value": 1.59,
+   "unit": "% q/q",
+   "statement": "Real GDP growth, Q3 2026 against Q2 2026, not seasonally adjusted.",
+   "check": "tumbuh sebesar 1,59 persen dibanding triwulan II-2026"
+  },
+  {
+   "key": "bps.gdp.q1q3_2026.ctc",
+   "source": "bps-gdp-q3-2026",
+   "period": "2026 Q1 to Q3",
+   "value": 5.45,
+   "unit": "% c-to-c",
+   "statement": "Real GDP growth for the first three quarters of 2026 against the same period of 2025.",
+   "check": "mengalami pertumbuhan sebesar 5,45 persen"
+  },
+  {
+   "key": "bps.gdp.q3_2026.nominal",
+   "source": "bps-gdp-q3-2026",
+   "period": "2026 Q3",
+   "value": 6741.0,
+   "unit": "IDR trillion",
+   "statement": "GDP at current prices, Q3 2026.",
+   "check": "atas dasar harga berlaku mencapai Rp6.741,0 triliun"
+  },
+  {
+   "key": "bps.gdp.q3_2026.real",
+   "source": "bps-gdp-q3-2026",
+   "period": "2026 Q3",
+   "value": 3633.2,
+   "unit": "IDR trillion, 2010 prices",
+   "statement": "GDP at constant 2010 prices, Q3 2026.",
+   "check": "atas dasar harga konstan 2010 mencapai Rp3.633,2 triliun"
+  },
+  {
+   "key": "bps.gdp.q2_2026.yoy",
+   "source": "bps-gdp-q2-2026",
+   "period": "2026 Q2",
+   "value": 5.29,
+   "unit": "% y/y",
+   "statement": "Real GDP growth, Q2 2026 against Q2 2025.",
+   "check": "tumbuh sebesar 5,29 persen dibanding triwulan II-2025"
+  },
+  {
+   "key": "bps.gdp.q1_2026.yoy",
+   "source": "bps-gdp-q1-2026",
+   "period": "2026 Q1",
+   "value": 5.61,
+   "unit": "% y/y",
+   "statement": "Real GDP growth, Q1 2026 against Q1 2025.",
+   "check": "mengalami pertumbuhan sebesar 5,61 persen"
+  },
+  {
+   "key": "bps.gdp.2025.growth",
+   "source": "bps-gdp-2025",
+   "period": "2025",
+   "value": 5.11,
+   "unit": "% y/y",
+   "statement": "Real GDP growth for 2025.",
+   "check": "Ekonomi Indonesia tahun 2025 tumbuh sebesar 5,11 persen"
+  },
+  {
+   "key": "bps.gdp.2025.nominal",
+   "source": "bps-gdp-2025",
+   "period": "2025",
+   "value": 23821.1,
+   "unit": "IDR trillion",
+   "statement": "GDP at current prices for 2025.",
+   "check": "atas dasar harga berlaku mencapai Rp23.821,1 triliun"
+  },
+  {
+   "key": "bps.gdp.2025.perCapitaUsd",
+   "source": "bps-gdp-2025",
+   "period": "2025",
+   "value": 5083.4,
+   "unit": "USD",
+   "statement": "GDP per capita for 2025.",
+   "check": "USD 5.083,4"
+  },
+  {
+   "key": "bps.gdp.q4_2025.yoy",
+   "source": "bps-gdp-2025",
+   "period": "2025 Q4",
+   "value": 5.39,
+   "unit": "% y/y",
+   "statement": "Real GDP growth, Q4 2025 against Q4 2024.",
+   "check": "mengalami pertumbuhan sebesar 5,39 persen"
+  },
+  {
+   "key": "sia.sales.2026_10",
+   "source": "sia-oct-2026",
+   "period": "2026-10",
+   "value": 182.7,
+   "unit": "USD billion, 3-month moving average",
+   "statement": "World semiconductor sales in October 2026.",
+   "check": "$182.7 billion during the month of October 2026"
+  },
+  {
+   "key": "sia.sales.2026_10.yoy",
+   "source": "sia-oct-2026",
+   "period": "2026-10",
+   "value": 149.9,
+   "unit": "% y/y",
+   "statement": "Growth on October 2025 ($73.1bn).",
+   "check": "149.9% more than the October 2025 total of $73.1 billion"
+  },
+  {
+   "key": "sia.sales.2026_10.mom",
+   "source": "sia-oct-2026",
+   "period": "2026-10",
+   "value": 5.9,
+   "unit": "% m/m",
+   "statement": "Growth on September 2026 ($172.6bn).",
+   "check": "an increase of 5.9% compared to the September 2026 total of $172.6 billion"
+  },
+  {
+   "key": "sia.sales.2026_10.americasYoy",
+   "source": "sia-oct-2026",
+   "period": "2026-10",
+   "value": 209.6,
+   "unit": "% y/y",
+   "statement": "Americas sales growth.",
+   "check": "Americas (209.6%)"
+  },
+  {
+   "key": "sia.sales.2026_10.chinaYoy",
+   "source": "sia-oct-2026",
+   "period": "2026-10",
+   "value": 115.1,
+   "unit": "% y/y",
+   "statement": "China sales growth.",
+   "check": "China (115.1%)"
+  },
+  {
+   "key": "sia.sales.2026_10.chinaMom",
+   "source": "sia-oct-2026",
+   "period": "2026-10",
+   "value": -1.3,
+   "unit": "% m/m",
+   "statement": "China was the only region to fall on the month.",
+   "check": "decreased in China (-1.3%)"
+  },
+  {
+   "key": "sia.sales.2026_09",
+   "source": "sia-q3-2026",
+   "period": "2026-09",
+   "value": 172.6,
+   "unit": "USD billion, 3-month moving average",
+   "statement": "World semiconductor sales in September 2026.",
+   "check": "Global sales were $172.6 billion during the month of September 2026"
+  },
+  {
+   "key": "sia.sales.2026_q3",
+   "source": "sia-q3-2026",
+   "period": "2026 Q3",
+   "value": 517.7,
+   "unit": "USD billion",
+   "statement": "World semiconductor sales in Q3 2026, up 24.1% on Q2.",
+   "check": "$517.7 billion during the third quarter of 2026, an increase of 24.1%"
+  },
+  {
+   "key": "insg.production.2026",
+   "source": "insg-oct-2026",
+   "period": "2026 forecast",
+   "value": 3.868,
+   "unit": "Mt",
+   "statement": "World primary nickel production forecast for 2026.",
+   "check": "forecast to reach 3.868Mt in 2026 and 4.071Mt in 2027"
+  },
+  {
+   "key": "insg.production.2027",
+   "source": "insg-oct-2026",
+   "period": "2027 forecast",
+   "value": 4.071,
+   "unit": "Mt",
+   "statement": "World primary nickel production forecast for 2027.",
+   "check": "forecast to reach 3.868Mt in 2026 and 4.071Mt in 2027"
+  },
+  {
+   "key": "insg.usage.2026",
+   "source": "insg-oct-2026",
+   "period": "2026 forecast",
+   "value": 3.849,
+   "unit": "Mt",
+   "statement": "World primary nickel usage forecast for 2026.",
+   "check": "increase to 3.849Mt in 2026 and to 4.002Mt in 2027"
+  },
+  {
+   "key": "insg.usage.2027",
+   "source": "insg-oct-2026",
+   "period": "2027 forecast",
+   "value": 4.002,
+   "unit": "Mt",
+   "statement": "World primary nickel usage forecast for 2027.",
+   "check": "increase to 3.849Mt in 2026 and to 4.002Mt in 2027"
+  },
+  {
+   "key": "insg.balance.2025",
+   "source": "insg-oct-2026",
+   "period": "2025",
+   "value": 299,
+   "unit": "kt surplus",
+   "statement": "Implicit nickel market surplus in 2025.",
+   "check": "surpluses of 116kt in 2024, 299kt in 2025, 19kt in 2026, and 70kt in 2027"
+  },
+  {
+   "key": "insg.balance.2026",
+   "source": "insg-oct-2026",
+   "period": "2026 forecast",
+   "value": 19,
+   "unit": "kt surplus",
+   "statement": "Implicit nickel market surplus forecast for 2026.",
+   "check": "surpluses of 116kt in 2024, 299kt in 2025, 19kt in 2026, and 70kt in 2027"
+  },
+  {
+   "key": "insg.balance.2027",
+   "source": "insg-oct-2026",
+   "period": "2027 forecast",
+   "value": 70,
+   "unit": "kt surplus",
+   "statement": "Implicit nickel market surplus forecast for 2027. INSG flags uncertainty over Indonesian output.",
+   "check": "surpluses of 116kt in 2024, 299kt in 2025, 19kt in 2026, and 70kt in 2027"
+  },
+  {
+   "key": "wgc.demand.q3_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q3",
+   "value": 1369,
+   "unit": "tonnes",
+   "statement": "Total gold demand including OTC, down 1% y/y.",
+   "check": "was 1% lower y/y at 1,369t"
+  },
+  {
+   "key": "wgc.demand.ytd_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q1 to Q3",
+   "value": 3881,
+   "unit": "tonnes",
+   "statement": "Year-to-date demand, level with the 2025 record of 3,884t.",
+   "check": "demand of 3,881t virtually matches the 2025 record (3,884t)"
+  },
+  {
+   "key": "wgc.centralBanks.q3_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q3",
+   "value": 321,
+   "unit": "tonnes",
+   "statement": "Net central bank buying.",
+   "check": "Central bank buying jumped to 321t in Q3"
+  },
+  {
+   "key": "wgc.centralBanks.ytd_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q1 to Q3",
+   "value": 675,
+   "unit": "tonnes",
+   "statement": "Year-to-date central bank buying, up 6% y/y.",
+   "check": "lifting y-t-d demand to 675t (+6% y/y)"
+  },
+  {
+   "key": "wgc.etf.q3_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q3",
+   "value": 211,
+   "unit": "tonnes",
+   "statement": "Gold ETF inflows after Q2 outflows.",
+   "check": "adding 211t in Q3"
+  },
+  {
+   "key": "wgc.jewellery.q3_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q3",
+   "value": 313,
+   "unit": "tonnes",
+   "statement": "Jewellery demand, down 17% y/y, the weakest third quarter in the series.",
+   "check": "Jewellery demand fell 17% y/y to 313t"
+  },
+  {
+   "key": "wgc.mine.q3_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q3",
+   "value": 1071,
+   "unit": "tonnes",
+   "statement": "Mine production, a third-quarter record.",
+   "check": "Gold mine production was up 3% y/y to 1,071t"
+  },
+  {
+   "key": "wgc.price.q3_2026",
+   "source": "wgc-gdt-q3-2026",
+   "period": "2026 Q3",
+   "value": 4262,
+   "unit": "USD per oz",
+   "statement": "Average LBMA PM gold price, up 23% y/y.",
+   "check": "averaged US$4,262/oz in Q3"
+  },
+  {
+   "key": "ojk.iasc.reports",
+   "source": "ojk-iasc-2026-12-03",
+   "period": "2024-11-22 to 2026-11-30",
+   "value": 780706,
+   "unit": "reports",
+   "statement": "Scam reports received by the Indonesia Anti-Scam Centre since it opened.",
+   "check": "IASC telah menerima 780.706 laporan"
+  },
+  {
+   "key": "ojk.iasc.accountsBlocked",
+   "source": "ojk-iasc-2026-12-03",
+   "period": "2024-11-22 to 2026-11-30",
+   "value": 792397,
+   "unit": "accounts",
+   "statement": "Accounts blocked through the IASC.",
+   "check": "pemblokiran 792.397 rekening"
+  },
+  {
+   "key": "ojk.iasc.fundsFrozen",
+   "source": "ojk-iasc-2026-12-03",
+   "period": "2024-11-22 to 2026-11-30",
+   "value": 950.98,
+   "unit": "IDR billion",
+   "statement": "Funds frozen through the IASC.",
+   "check": "membekukan dana sekitar Rp950,98 miliar"
+  },
+  {
+   "key": "ojk.iasc.fundsReturned",
+   "source": "ojk-iasc-2026-12-03",
+   "period": "2024-11-22 to 2026-11-30",
+   "value": 210.89,
+   "unit": "IDR billion",
+   "statement": "Funds returned to victims.",
+   "check": "pengembalian dana kepada korban sebesar Rp210,89 miliar"
+  },
+  {
+   "key": "gasa.indonesia.losses",
+   "source": "ojk-iasc-2026-12-03",
+   "period": "past year, 2026 survey",
+   "value": 100,
+   "unit": "IDR trillion, more than",
+   "statement": "GASA State of Scams Report Indonesia 2026, quoted by OJK: losses of more than Rp100tn, 80% met or suffered a scam. A survey estimate, not reported losses.",
+   "check": "dengan total kerugian lebih dari Rp100 triliun"
+  },
+  {
+   "key": "gasa.global.losses",
+   "source": "ojk-iasc-2026-12-03",
+   "period": "per year, 2026 survey",
+   "value": 358,
+   "unit": "USD billion",
+   "statement": "GASA Global State of Scams 2026, quoted by OJK. A survey estimate.",
+   "check": "358 miliar dolar AS per tahun"
+  },
+  {
+   "key": "icsg.mine.growth2026",
+   "source": "icsg-oct-2026",
+   "period": "2026 forecast",
+   "value": 1.3,
+   "unit": "% y/y",
+   "statement": "World copper mine production growth, cut from 1.6% in April.",
+   "check": "World copper mine production is expected to increase by 1.3% in 2026"
+  },
+  {
+   "key": "icsg.mine.growth2027",
+   "source": "icsg-oct-2026",
+   "period": "2027 forecast",
+   "value": 3.1,
+   "unit": "% y/y",
+   "statement": "World copper mine production growth.",
+   "check": "with growth of about 3.1% forecast in 2027"
+  },
+  {
+   "key": "icsg.refined.growth2026",
+   "source": "icsg-oct-2026",
+   "period": "2026 forecast",
+   "value": 0.4,
+   "unit": "% y/y",
+   "statement": "World refined copper production growth.",
+   "check": "forecast to rise by about 0.4% in 2026 and 3.4% in 2027"
+  },
+  {
+   "key": "icsg.refined.growth2027",
+   "source": "icsg-oct-2026",
+   "period": "2027 forecast",
+   "value": 3.4,
+   "unit": "% y/y",
+   "statement": "World refined copper production growth.",
+   "check": "forecast to rise by about 0.4% in 2026 and 3.4% in 2027"
+  },
+  {
+   "key": "icsg.usage.growth2026",
+   "source": "icsg-oct-2026",
+   "period": "2026 forecast",
+   "value": 1.5,
+   "unit": "% y/y",
+   "statement": "World apparent refined copper usage growth.",
+   "check": "increase by about 1.5% in 2026 and 2.5% in 2027"
+  },
+  {
+   "key": "icsg.usage.growth2027",
+   "source": "icsg-oct-2026",
+   "period": "2027 forecast",
+   "value": 2.5,
+   "unit": "% y/y",
+   "statement": "World apparent refined copper usage growth.",
+   "check": "increase by about 1.5% in 2026 and 2.5% in 2027"
+  },
+  {
+   "key": "icsg.usage.chinaShare",
+   "source": "icsg-oct-2026",
+   "period": "2026",
+   "value": 59,
+   "unit": "% of world",
+   "statement": "China share of world refined copper usage.",
+   "check": "China’s share of world refined copper usage is currently 59%"
+  },
+  {
+   "key": "icsg.balance.2026",
+   "source": "icsg-oct-2026",
+   "period": "2026 forecast",
+   "value": 104000,
+   "unit": "tonnes surplus",
+   "statement": "Refined copper surplus, up from 96,000t in April. China demand is apparent, ignoring unreported stocks.",
+   "check": "surplus of about 104,000 tonnes for 2026"
+  },
+  {
+   "key": "icsg.balance.2026.april",
+   "source": "icsg-oct-2026",
+   "period": "2026, as forecast in April 2026",
+   "value": 96000,
+   "unit": "tonnes surplus",
+   "statement": "ICSG's April 2026 forecast of the 2026 refined copper balance, as its October release restates it.",
+   "check": "slightly higher than the 96,000 tonnes anticipated at the Group’s April 2026 forecast"
+  },
+  {
+   "key": "icsg.balance.2026.oct2025",
+   "source": "reuters-icsg-2025-10-27",
+   "period": "2026, as forecast in October 2025",
+   "value": -150000,
+   "unit": "tonnes, minus means deficit",
+   "statement": "ICSG's October 2025 forecast of the 2026 refined copper balance, as Reuters reported it.",
+   "check": "metal production is projected to fall short by 150,000 metric tons"
+  },
+  {
+   "key": "icsg.balance.2027",
+   "source": "icsg-oct-2026",
+   "period": "2027 forecast",
+   "value": 368000,
+   "unit": "tonnes surplus",
+   "statement": "Refined copper surplus.",
+   "check": "368,000 tonnes for 2027"
+  },
+  {
+   "key": "bssn.anomalies.2025_janNov",
+   "source": "bssn-2026-10-13",
+   "period": "2025-01 to mid-November 2025",
+   "value": 5.2,
+   "unit": "billion",
+   "statement": "Traffic anomalies seen by BSSN monitoring, about 182 potential attacks a second, 94% malware. BSSN says its monitoring reaches less than 10% of national traffic.",
+   "check": "tercatat ada sekitar 5,2 miliar anomali trafik atau setara dengan 182 potensi serangan setiap detik, di mana 94 persen di antaranya merupakan malware"
+  },
+  {
+   "key": "bssn.anomalies.landscape2026",
+   "source": "bssn-2026-10-14",
+   "period": "unclear, see note",
+   "value": 5.5,
+   "unit": "billion",
+   "statement": "Traffic anomalies in the cyber landscape as presented by BSSN on 14 October 2026, more than 180 a second.",
+   "check": "lanskap keamanan siber Indonesia pada 2026 mencatat sekitar 5,5 miliar anomali trafik",
+   "note": "The release does not say which year the count covers. Likely the full year 2025 as published in 2026, but do not state that without the report."
+  },
+  {
+   "key": "ojk.iasc.reports_2026_10_28",
+   "source": "ojk-rdkb-okt-2026",
+   "period": "2024-11-22 to 2026-10-28",
+   "value": 737686,
+   "unit": "reports",
+   "statement": "IASC reports to 28 October 2026.",
+   "check": "Menerima 737.686 laporan"
+  },
+  {
+   "key": "ojk.iasc.fundsFrozen_2026_10_28",
+   "source": "ojk-rdkb-okt-2026",
+   "period": "2024-11-22 to 2026-10-28",
+   "value": 967.5,
+   "unit": "IDR billion",
+   "statement": "Victim funds blocked to 28 October 2026.",
+   "check": "total dana korban yang sudah diblokir sebesar Rp967.5 miliar",
+   "note": "Higher than the Rp950.98bn OJK gave for 30 November 2026 in its 3 December release. OJK does not explain the fall. Use one date and say which."
+  },
+  {
+   "key": "ojk.iasc.reportedLosses_2025_12_23",
+   "source": "ojk-rdkb-des-2025",
+   "period": "2024-11 to 2025-12-23",
+   "value": 9,
+   "unit": "IDR trillion",
+   "statement": "Total losses reported to the IASC to 23 December 2025.",
+   "check": "total kerugian dana yang telah dilaporkan sebesar Rp9 triliun"
+  }
+ ],
+ "notVerified": [
+  "APBN 2027 macro assumptions were read from Media Keuangan, the Kemenkeu magazine, not from the law text or the Nota Keuangan.",
+  "No OJK release from 2026 prints the total of losses reported to the IASC. The latest primary figure is Rp9tn to 23 December 2025. News reports of Rp9.1tn and Rp9.3tn were not traced to an OJK document."
+ ]
+}

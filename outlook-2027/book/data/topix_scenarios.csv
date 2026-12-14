@@ -1,0 +1,7 @@
+label,value,unit,as_of,kind,probability,source
+TOPIX now,3870.89,index level,2026-12-09,A,,Outlook 2027 p.4 and p.8
+Bear,3400,index level end-2027,2027-12-31,L,25%,Outlook 2027 p.12
+Probability-weighted,4180,index level end-2027 (about),2027-12-31,M,,Outlook 2027 p.12
+Base,4350,index level end-2027,2027-12-31,L,55%,Outlook 2027 p.12
+Goldman 12-month target,4500,index level,2026-12-11,C,,Outlook 2027 p.12
+Bull,4700,index level end-2027,2027-12-31,L,20%,Outlook 2027 p.12

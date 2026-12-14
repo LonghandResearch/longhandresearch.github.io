@@ -1,0 +1,9 @@
+series,label,value,unit,as_of,source,source_url,kind,tag,note
+gdp_yoy,2025Q1,5.4,% y/y,2025Q1,National Bureau of Statistics,https://www.stats.gov.cn/sj/zxfb/202601/t20260120_1962349.html,actual,A,
+gdp_yoy,2025Q2,5.2,% y/y,2025Q2,National Bureau of Statistics,https://www.stats.gov.cn/sj/zxfb/202601/t20260120_1962349.html,actual,A,
+gdp_yoy,2025Q3,4.8,% y/y,2025Q3,National Bureau of Statistics,https://www.stats.gov.cn/sj/zxfb/202601/t20260120_1962349.html,actual,A,
+gdp_yoy,2025Q4,4.5,% y/y,2025Q4,National Bureau of Statistics,https://www.stats.gov.cn/sj/zxfb/202601/t20260120_1962349.html,actual,A,
+gdp_yoy,2026Q1,5.0,% y/y,2026Q1,National Bureau of Statistics,https://www.stats.gov.cn/sj/zxfb/202604/t20260417_1963336.html,actual,A,
+gdp_yoy,2026Q2,4.3,% y/y,2026Q2,National Bureau of Statistics,https://www.stats.gov.cn/sj/zxfb/202607/t20260716_1964142.html,actual,A,
+gdp_yoy,2026Q3,4.5,% y/y,2026Q3,National Bureau of Statistics,https://www.stats.gov.cn/sj/zxfb/202610/t20261020_1965658.html,actual,A,
+imf,2027,4.0,% y/y,2026-10,"IMF World Economic Outlook, October 2026",https://www.imf.org/-/media/files/publications/weo/2026/october/english/execsum.pdf.md,forecast,C,

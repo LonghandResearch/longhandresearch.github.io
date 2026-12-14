@@ -1,0 +1,15 @@
+series,label,value,unit,as_of,source,source_url,kind,tag,note
+cpi,2026-01,2.74,% y/y,2026-01,"MoSPI CPI release for October 2026, Annexure IV (combined)",https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf,actual,A,
+cpi,2026-02,3.21,% y/y,2026-02,"MoSPI CPI release for October 2026, Annexure IV (combined)",https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf,actual,A,
+cpi,2026-03,3.4,% y/y,2026-03,"MoSPI CPI release for October 2026, Annexure IV (combined)",https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf,actual,A,
+cpi,2026-04,3.48,% y/y,2026-04,"MoSPI CPI release for October 2026, Annexure IV (combined)",https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf,actual,A,
+cpi,2026-05,3.93,% y/y,2026-05,"MoSPI CPI release for October 2026, Annexure IV (combined)",https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf,actual,A,
+cpi,2026-06,4.38,% y/y,2026-06,"MoSPI CPI release for October 2026, Annexure IV (combined)",https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf,actual,A,
+cpi,2026-07,4.45,% y/y,2026-07,"MoSPI CPI release for October 2026, Annexure IV (combined)",https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf,actual,A,
+cpi,2026-08,4.83,% y/y,2026-08,"MoSPI CPI release for October 2026, Annexure IV (combined)",https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf,actual,A,
+cpi,2026-09,5.54,% y/y,2026-09,"MoSPI CPI release for October 2026, Annexure IV (combined)",https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf,actual,A,
+cpi,2026-10,6.09,% y/y,2026-10,"MoSPI CPI release for October 2026, Annexure IV (combined)",https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf,actual,A,October provisional
+band,RBI target,4,%,,Reserve Bank of India,,actual,A,
+band,RBI upper tolerance,6,%,,Reserve Bank of India,,actual,A,
+event,2026-10-07,5.5,%,2026-10-07,Reserve Bank of India (global chapter text),https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116,actual,A,repo to 5.50%
+event,2026-12-04,6.0,%,2026-12-04,Reserve Bank of India,https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116,actual,A,"repo to 6.00%, 5-1"

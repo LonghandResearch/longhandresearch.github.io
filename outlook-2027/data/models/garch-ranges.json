@@ -1,0 +1,699 @@
+{
+ "model": "GARCH(1,1) volatility ranges",
+ "method": "Bollerslev (1986) GARCH(1,1), zero mean, Student t errors, simulated 12-month return distribution. Out-of-sample QLIKE and MSE against rolling historical variance (Patton 2011), Diebold-Mariano t with Newey-West errors.",
+ "data": [
+  "daily fred.SP500, fred.NASDAQCOM, fred.NASDAQ100, fred.DJIA",
+  "bi.ihsg plus weekly edition closes",
+  "bi.usdidr plus JISDOR for November 2026"
+ ],
+ "results": {
+  "fred.SP500": {
+   "label": "S&P 500",
+   "frequency": "daily",
+   "sample": [
+    "2016-12-06",
+    "2026-12-03"
+   ],
+   "n": 2512,
+   "params": {
+    "omega": 0.01845807914147787,
+    "alpha[1]": 0.14751941854685185,
+    "beta[1]": 0.8486673630574046,
+    "nu": 5.593050916906526
+   },
+   "persistence": 0.9961867816042564,
+   "next12m": {
+    "lastLevel": 7405.98,
+    "logReturn": {
+     "p5": -0.34858561715839237,
+     "p10": -0.24024749435460838,
+     "p25": -0.10909951070118303,
+     "p50": 0.008839268680992694,
+     "p75": 0.1253015194939257,
+     "p90": 0.2640221123149725,
+     "p95": 0.37485615101899317
+    },
+    "level": {
+     "p5": 5226.29265226741,
+     "p10": 5824.308544623152,
+     "p25": 6640.506703025852,
+     "p50": 7471.733625924228,
+     "p75": 8394.60553610155,
+     "p90": 9643.748622489893,
+     "p95": 10774.08736386863
+    },
+    "probFall10pct": 0.25475,
+    "probFall20pct": 0.116,
+    "horizonVolPct": 29.023465464162694
+   },
+   "lastDate": "2026-12-03",
+   "outOfSample": {
+    "QLIKE": {
+     "garchMean": 0.9804881752271093,
+     "histMean": 1.222139750172143,
+     "dmT_negativeFavoursGarch": -2.6414799173145607
+    },
+    "MSE": {
+     "garchMean": 11.234492778826649,
+     "histMean": 11.821656530972545,
+     "dmT_negativeFavoursGarch": -0.7863815951935568
+    },
+    "n": 1256,
+    "start": "2021-12-02"
+   },
+   "horizonTests": [
+    {
+     "horizonDays": 21,
+     "origins": 59,
+     "first": "2021-12-08",
+     "last": "2026-10-16",
+     "qlikeGarch": 4.11043917867923,
+     "qlikeHist": 4.291027819674266,
+     "dmT_negativeFavoursGarch": -1.638311707717826,
+     "meanForecastVolGarch": 19.536815600128026,
+     "meanForecastVolHist": 16.99188134534236,
+     "meanRealisedVol": 17.140836206805453
+    },
+    {
+     "horizonDays": 252,
+     "origins": 48,
+     "first": "2021-12-08",
+     "last": "2025-11-13",
+     "qlikeGarch": 7.042162890259768,
+     "qlikeHist": 6.899623622384454,
+     "dmT_negativeFavoursGarch": 1.121170440137758,
+     "meanForecastVolGarch": 29.926469039461793,
+     "meanForecastVolHist": 17.407018466794593,
+     "meanRealisedVol": 16.673034476603487
+    }
+   ],
+   "next12mHistVariance": {
+    "lastLevel": 7405.98,
+    "horizonVol": 0.15002233052979394,
+    "driftLog": 0.060181050765536016,
+    "probRise": 0.6558441558441559,
+    "driftFrom": "stance.json board['fred.SP500'], base rate 0.6558",
+    "level": {
+     "p5": 6145.401375175089,
+     "p10": 6489.642731875519,
+     "p25": 7108.422214979949,
+     "p50": 7865.364128277546,
+     "p75": 8702.909168792208,
+     "p90": 9532.720894870654,
+     "p95": 10066.706646745695
+    },
+    "probFall10pct": 0.13491672741414223,
+    "probFall20pct": 0.029476107468674212
+   },
+   "next1mGarch": {
+    "lastLevel": 7405.98,
+    "logReturn": {
+     "p5": -0.11788748975043775,
+     "p10": -0.08365094888391907,
+     "p25": -0.04156518843716947,
+     "p50": -0.0008849970041285421,
+     "p75": 0.04022466067234112,
+     "p90": 0.08281870286384702,
+     "p95": 0.11342082551582083
+    },
+    "level": {
+     "p5": 6582.405738194813,
+     "p10": 6811.666698971861,
+     "p25": 7104.458846887432,
+     "p50": 7399.428629286687,
+     "p75": 7709.955706730655,
+     "p90": 8045.448154333125,
+     "p95": 8295.461910380262
+    },
+    "probFall10pct": 0.06175,
+    "probFall20pct": 0.00775,
+    "horizonVolPct": 7.378519636986104
+   }
+  },
+  "fred.NASDAQCOM": {
+   "label": "Nasdaq Composite",
+   "frequency": "daily",
+   "sample": [
+    "1971-02-08",
+    "2026-12-04"
+   ],
+   "n": 14076,
+   "params": {
+    "omega": 0.00937571224352089,
+    "alpha[1]": 0.09871065977434995,
+    "beta[1]": 0.8989998983041018,
+    "nu": 7.586639203815172
+   },
+   "persistence": 0.9977105580784518,
+   "next12m": {
+    "lastLevel": 24186.78,
+    "logReturn": {
+     "p5": -0.4691099066818647,
+     "p10": -0.33685210842837676,
+     "p25": -0.15674824564013662,
+     "p50": 0.009311514282169604,
+     "p75": 0.17896219767898203,
+     "p90": 0.3569823514340849,
+     "p95": 0.5132542851149166
+    },
+    "level": {
+     "p5": 15130.2537083664,
+     "p10": 17269.709906470336,
+     "p25": 20677.744092732504,
+     "p50": 24413.0473584191,
+     "p75": 28926.797093886435,
+     "p90": 34563.16620056467,
+     "p95": 40409.32147854232
+    },
+    "probFall10pct": 0.31875,
+    "probFall20pct": 0.17875,
+    "horizonVolPct": 35.18038321872735
+   },
+   "lastDate": "2026-12-04",
+   "outOfSample": {
+    "QLIKE": {
+     "garchMean": 1.6205022035498986,
+     "histMean": 1.8215021128529942,
+     "dmT_negativeFavoursGarch": -3.069431974911568
+    },
+    "MSE": {
+     "garchMean": 28.531107101893415,
+     "histMean": 29.96881275454202,
+     "dmT_negativeFavoursGarch": -1.0507728220118944
+    },
+    "n": 1260,
+    "start": "2021-11-29"
+   },
+   "horizonTests": [
+    {
+     "horizonDays": 21,
+     "origins": 610,
+     "first": "1976-02-04",
+     "last": "2026-10-28",
+     "qlikeGarch": 4.277852152787686,
+     "qlikeHist": 4.363712013269183,
+     "dmT_negativeFavoursGarch": -3.258407647394611,
+     "meanForecastVolGarch": 20.34042127253856,
+     "meanForecastVolHist": 20.737269099179525,
+     "meanRealisedVol": 20.85874975335765
+    },
+    {
+     "horizonDays": 252,
+     "origins": 599,
+     "first": "1976-02-04",
+     "last": "2025-11-25",
+     "qlikeGarch": 6.984501529004449,
+     "qlikeHist": 6.998113452358807,
+     "dmT_negativeFavoursGarch": -0.18874717383624617,
+     "meanForecastVolGarch": 19.248213456622477,
+     "meanForecastVolHist": 20.747798427285506,
+     "meanRealisedVol": 20.907568859209793
+    }
+   ],
+   "next12mHistVariance": {
+    "lastLevel": 24186.78,
+    "horizonVol": 0.2150221413122157,
+    "driftLog": 0.1388249062063319,
+    "probRise": 0.7407407407407407,
+    "driftFrom": "stance.json board['fred.NASDAQCOM'], base rate 0.7407",
+    "level": {
+     "p5": 19510.468352226522,
+     "p10": 21095.698292123147,
+     "p25": 24037.15789631664,
+     "p50": 27788.745736576624,
+     "p75": 32125.86084191079,
+     "p90": 36605.30118125741,
+     "p95": 39579.49013171592
+    },
+    "probFall10pct": 0.12805589186747968,
+    "probFall20pct": 0.04614875848809626
+   },
+   "next1mGarch": {
+    "lastLevel": 24186.78,
+    "logReturn": {
+     "p5": -0.17221796651030677,
+     "p10": -0.12944591826045507,
+     "p25": -0.06765295542342736,
+     "p50": -0.0008097695836223684,
+     "p75": 0.05950235924400532,
+     "p90": 0.1223457699076885,
+     "p95": 0.16252488985027838
+    },
+    "level": {
+     "p5": 20360.326672966206,
+     "p10": 21250.0720221988,
+     "p25": 22604.5959784572,
+     "p50": 24167.202209049854,
+     "p75": 25669.629514392742,
+     "p90": 27334.563749614015,
+     "p95": 28455.20489666394
+    },
+    "probFall10pct": 0.145,
+    "probFall20pct": 0.0255,
+    "horizonVolPct": 10.524377460043814
+   }
+  },
+  "fred.NASDAQ100": {
+   "label": "Nasdaq 100",
+   "frequency": "daily",
+   "sample": [
+    "1986-01-03",
+    "2026-12-04"
+   ],
+   "n": 10312,
+   "params": {
+    "omega": 0.019218454258874623,
+    "alpha[1]": 0.09031930507916389,
+    "beta[1]": 0.9049600316729761,
+    "nu": 8.286832225894086
+   },
+   "persistence": 0.99527933675214,
+   "next12m": {
+    "lastLevel": 26895.39,
+    "logReturn": {
+     "p5": -0.5163507174903759,
+     "p10": -0.3758551786881943,
+     "p25": -0.17069828566719825,
+     "p50": 0.010147972917178873,
+     "p75": 0.20206681001037402,
+     "p90": 0.40653566817529085,
+     "p95": 0.5548964765190549
+    },
+    "level": {
+     "p5": 16048.320124631928,
+     "p10": 18469.112049448504,
+     "p25": 22674.85521578599,
+     "p50": 27169.713247582884,
+     "p75": 32918.0686619224,
+     "p90": 40386.29782261965,
+     "p95": 46845.332299585156
+    },
+    "probFall10pct": 0.32575,
+    "probFall20pct": 0.2005,
+    "horizonVolPct": 36.47858015289786
+   },
+   "lastDate": "2026-12-04",
+   "outOfSample": {
+    "QLIKE": {
+     "garchMean": 1.6624774608467172,
+     "histMean": 1.8688208344849178,
+     "dmT_negativeFavoursGarch": -3.195570439390001
+    },
+    "MSE": {
+     "garchMean": 30.10874796574654,
+     "histMean": 31.466269376036774,
+     "dmT_negativeFavoursGarch": -1.0541162309563374
+    },
+    "n": 1260,
+    "start": "2021-11-29"
+   },
+   "horizonTests": [
+    {
+     "horizonDays": 21,
+     "origins": 431,
+     "first": "1990-12-27",
+     "last": "2026-11-04",
+     "qlikeGarch": 4.774869433753501,
+     "qlikeHist": 4.905758617075535,
+     "dmT_negativeFavoursGarch": -2.536772721510576,
+     "meanForecastVolGarch": 26.28401288670833,
+     "meanForecastVolHist": 26.674957335799064,
+     "meanRealisedVol": 26.730543977420563
+    },
+    {
+     "horizonDays": 252,
+     "origins": 420,
+     "first": "1990-12-27",
+     "last": "2025-12-03",
+     "qlikeGarch": 7.4932368307079,
+     "qlikeHist": 7.50559481544018,
+     "dmT_negativeFavoursGarch": -0.2006454495688582,
+     "meanForecastVolGarch": 26.472251537840673,
+     "meanForecastVolHist": 26.820948534311288,
+     "meanRealisedVol": 26.793395452635895
+    }
+   ],
+   "next12mHistVariance": {
+    "lastLevel": 26895.39,
+    "horizonVol": 0.23521302985567258,
+    "driftLog": 0.2157658954202965,
+    "probRise": 0.8205128205128205,
+    "driftFrom": "stance.json board['fred.NASDAQ100'], base rate 0.8205",
+    "level": {
+     "p5": 22665.17910451925,
+     "p10": 24687.157403264475,
+     "p25": 28476.295778476502,
+     "p50": 33372.119032700815,
+     "p75": 39109.662906877405,
+     "p90": 45112.45707800622,
+     "p95": 49136.97454571138
+    },
+    "probFall10pct": 0.08608602713778257,
+    "probFall20pct": 0.031020107857034625
+   },
+   "next1mGarch": {
+    "lastLevel": 26895.39,
+    "logReturn": {
+     "p5": -0.18965698856581775,
+     "p10": -0.14083173204786373,
+     "p25": -0.07298010329057994,
+     "p50": -0.0025798139923046805,
+     "p75": 0.06764015984291262,
+     "p90": 0.13782793086737224,
+     "p95": 0.1818216909029744
+    },
+    "level": {
+     "p5": 22249.018780585015,
+     "p10": 23362.289542836334,
+     "p25": 25002.474329884983,
+     "p50": 26826.094319964755,
+     "p75": 28777.53523785418,
+     "p90": 30869.937914625923,
+     "p95": 32258.339125770148
+    },
+    "probFall10pct": 0.16175,
+    "probFall20pct": 0.02975,
+    "horizonVolPct": 11.435936410708177
+   }
+  },
+  "fred.DJIA": {
+   "label": "Dow Jones Industrial Average",
+   "frequency": "daily",
+   "sample": [
+    "2016-12-06",
+    "2026-12-04"
+   ],
+   "n": 2513,
+   "params": {
+    "omega": 0.02508675275324894,
+    "alpha[1]": 0.14158180330261086,
+    "beta[1]": 0.8411093549788626,
+    "nu": 5.575669604941832
+   },
+   "persistence": 0.9826911582814735,
+   "next12m": {
+    "lastLevel": 50760.79,
+    "logReturn": {
+     "p5": -0.2634941244369171,
+     "p10": -0.19362009896527335,
+     "p25": -0.0940014757818663,
+     "p50": 0.007998826597317054,
+     "p75": 0.10927368962588808,
+     "p90": 0.21436878399912643,
+     "p95": 0.2912821765864154
+    },
+    "level": {
+     "p5": 39002.66907950631,
+     "p10": 41825.41241002989,
+     "p25": 46206.603943804985,
+     "p50": 51168.44496431864,
+     "p75": 56622.01661966307,
+     "p90": 62896.65547285151,
+     "p95": 67925.15129868124
+    },
+    "probFall10pct": 0.22575,
+    "probFall20pct": 0.07475,
+    "horizonVolPct": 19.069441345223247
+   },
+   "lastDate": "2026-12-04",
+   "outOfSample": {
+    "QLIKE": {
+     "garchMean": 0.7603955210449936,
+     "histMean": 0.9218177100424476,
+     "dmT_negativeFavoursGarch": -2.1415551701321918
+    },
+    "MSE": {
+     "garchMean": 5.73536561801207,
+     "histMean": 5.975556147898475,
+     "dmT_negativeFavoursGarch": -0.6933533441269509
+    },
+    "n": 1257,
+    "start": "2021-12-02"
+   },
+   "horizonTests": [
+    {
+     "horizonDays": 21,
+     "origins": 59,
+     "first": "2021-12-08",
+     "last": "2026-10-16",
+     "qlikeGarch": 3.8991156182197435,
+     "qlikeHist": 3.988491701655777,
+     "dmT_negativeFavoursGarch": -1.063859152481159,
+     "meanForecastVolGarch": 17.14002831702798,
+     "meanForecastVolHist": 14.826821196300157,
+     "meanRealisedVol": 14.943904618108013
+    },
+    {
+     "horizonDays": 252,
+     "origins": 48,
+     "first": "2021-12-08",
+     "last": "2025-11-13",
+     "qlikeGarch": 6.791295134086481,
+     "qlikeHist": 6.603387282293551,
+     "dmT_negativeFavoursGarch": 1.0053147510524933,
+     "meanForecastVolGarch": 25.725824885813367,
+     "meanForecastVolHist": 14.966530393332308,
+     "meanRealisedVol": 14.615459547488333
+    }
+   ],
+   "next12mHistVariance": {
+    "lastLevel": 50760.79,
+    "horizonVol": 0.14064234625279398,
+    "driftLog": 0.0,
+    "probRise": 0.5,
+    "driftFrom": "none, zero drift",
+    "level": {
+     "p5": 40277.30394736858,
+     "p10": 42388.78349966304,
+     "p25": 46166.867409489365,
+     "p50": 50760.79,
+     "p75": 55811.839659159574,
+     "p90": 60786.31158274648,
+     "p95": 63972.9462724488
+    },
+    "probFall10pct": 0.22688703886964806,
+    "probFall20pct": 0.05630130762082587
+   },
+   "next1mGarch": {
+    "lastLevel": 50760.79,
+    "logReturn": {
+     "p5": -0.07741305331134196,
+     "p10": -0.05765460053830281,
+     "p25": -0.028983266169209248,
+     "p50": -0.0010606170583247073,
+     "p75": 0.02939156334896908,
+     "p90": 0.05610886750541529,
+     "p95": 0.07790755487185791
+    },
+    "level": {
+     "p5": 46979.49137936193,
+     "p10": 47916.9644511412,
+     "p25": 49310.69230520902,
+     "p50": 50706.980780764075,
+     "p75": 52274.87057746042,
+     "p90": 53690.33874372348,
+     "p95": 54873.56721255642
+    },
+    "probFall10pct": 0.02425,
+    "probFall20pct": 0.0015,
+    "horizonVolPct": 5.110154993125144
+   }
+  },
+  "ihsg": {
+   "label": "IHSG (Jakarta Composite)",
+   "frequency": "monthly",
+   "sample": [
+    "2010-02",
+    "2026-11"
+   ],
+   "n": 202,
+   "params": {
+    "omega": 1.4071642666202886,
+    "alpha[1]": 0.19133919633818658,
+    "beta[1]": 0.7614376941517298,
+    "nu": 6.271042378537054
+   },
+   "persistence": 0.9527768904899163,
+   "next12m": {
+    "lastLevel": 5394.297,
+    "logReturn": {
+     "p5": -0.4614983426438207,
+     "p10": -0.3383422251615251,
+     "p25": -0.17175728705947788,
+     "p50": 0.0034720946500260766,
+     "p75": 0.1655408779617403,
+     "p90": 0.3474185752765049,
+     "p95": 0.47696880848481193
+    },
+    "level": {
+     "p5": 3400.23294236995,
+     "p10": 3845.8708229240997,
+     "p25": 4542.988236116945,
+     "p50": 5413.059062734431,
+     "p75": 6365.438756692374,
+     "p90": 7635.136827959681,
+     "p95": 8691.200637616843
+    },
+    "probFall10pct": 0.33375,
+    "probFall20pct": 0.19475,
+    "horizonVolPct": 30.646754961803683
+   },
+   "lastMonth": "2026-11",
+   "outOfSample": {
+    "QLIKE": {
+     "garchMean": 4.414219141088628,
+     "histMean": 4.473554498509223,
+     "dmT_negativeFavoursGarch": -0.2493449693520469
+    },
+    "MSE": {
+     "garchMean": 3057.5149856987928,
+     "histMean": 3249.87875615341,
+     "dmT_negativeFavoursGarch": -1.5048727641620636
+    },
+    "n": 101,
+    "start": "2018-07"
+   },
+   "horizonTests": [
+    {
+     "horizonDays": 12,
+     "origins": 90,
+     "first": "2018-06",
+     "last": "2025-11",
+     "qlikeGarch": 6.953510440566704,
+     "qlikeHist": 7.2186805897325055,
+     "dmT_negativeFavoursGarch": -1.0067307259033673,
+     "meanForecastVolGarch": 13.399134598127,
+     "meanForecastVolHist": 13.3380390242116,
+     "meanRealisedVol": 15.632078859342364
+    }
+   ],
+   "next12mHistVariance": {
+    "lastLevel": 5394.297,
+    "horizonVol": 0.22428851941722874,
+    "driftLog": 0.10754761303778977,
+    "probRise": 0.6842105263157895,
+    "driftFrom": "stance.json board['ihsg'], base rate 0.6842",
+    "level": {
+     "p5": 4153.5696152146875,
+     "p10": 4506.192645602027,
+     "p25": 5163.473902991895,
+     "p50": 6006.7864041919265,
+     "p75": 6987.8309803557095,
+     "p90": 8007.088409946239,
+     "p95": 8686.861241814051
+    },
+    "probFall10pct": 0.17124418616940745,
+    "probFall20pct": 0.07018685945967237
+   },
+   "extendedWith": {
+    "2026-10": {
+     "date": "2026-10-30",
+     "close": 5057.05,
+     "file": "weekly/2026-10-30.json"
+    },
+    "2026-11": {
+     "date": "2026-11-30",
+     "close": 5394.297,
+     "file": "weekly/2026-11-27.json"
+    }
+   }
+  },
+  "usdidr": {
+   "label": "Rupiah per US dollar (BI middle rate)",
+   "frequency": "monthly",
+   "sample": [
+    "2010-02",
+    "2026-11"
+   ],
+   "n": 202,
+   "params": {
+    "omega": 0.8848035511530932,
+    "alpha[1]": 0.40059142371035017,
+    "beta[1]": 0.5244510818703523,
+    "nu": 3.845059651312619
+   },
+   "persistence": 0.9250425055807024,
+   "next12m": {
+    "lastLevel": 18392.0,
+    "logReturn": {
+     "p5": -0.11749504702815415,
+     "p10": -0.08336771992007687,
+     "p25": -0.040771331214967774,
+     "p50": 0.0008187952056764004,
+     "p75": 0.04116267057607498,
+     "p90": 0.0858992261360476,
+     "p95": 0.12010692680985448
+    },
+    "level": {
+     "p5": 16353.153288547916,
+     "p10": 16920.87501272206,
+     "p25": 17657.214550190656,
+     "p50": 18407.06544833955,
+     "p75": 19164.861230655435,
+     "p90": 20041.69820905037,
+     "p95": 20739.13954572401
+    },
+    "probFall10pct": 0.063,
+    "probFall20pct": 0.009,
+    "horizonVolPct": 8.298981713337499
+   },
+   "lastMonth": "2026-11",
+   "outOfSample": {
+    "QLIKE": {
+     "garchMean": 2.5884812974164135,
+     "histMean": 3.204609131789401,
+     "dmT_negativeFavoursGarch": -1.3483337929940058
+    },
+    "MSE": {
+     "garchMean": 469.28642694575876,
+     "histMean": 447.76336784668206,
+     "dmT_negativeFavoursGarch": 0.45188531711679286
+    },
+    "n": 101,
+    "start": "2018-07"
+   },
+   "horizonTests": [
+    {
+     "horizonDays": 12,
+     "origins": 90,
+     "first": "2018-06",
+     "last": "2025-11",
+     "qlikeGarch": 5.554916189632035,
+     "qlikeHist": 5.949511090295544,
+     "dmT_negativeFavoursGarch": -1.1128890733004855,
+     "meanForecastVolGarch": 11.578305272652111,
+     "meanForecastVolHist": 8.674619881214126,
+     "meanRealisedVol": 8.569908288525136
+    }
+   ],
+   "next12mHistVariance": {
+    "lastLevel": 18392.0,
+    "horizonVol": 0.06013552039012266,
+    "driftLog": 0.0,
+    "probRise": 0.5,
+    "driftFrom": "none, zero drift",
+    "level": {
+     "p5": 16659.850425523386,
+     "p10": 17027.82919629504,
+     "p25": 17660.932475429057,
+     "p50": 18392.0,
+     "p75": 19153.329784291705,
+     "p90": 19865.46024748714,
+     "p95": 20304.2437573009
+    },
+    "probFall10pct": 0.0398824950592143,
+    "probFall20pct": 0.00010335245486371169
+   },
+   "extendedWith": {
+    "2026-11": {
+     "date": "2026-11-30",
+     "value": 18392,
+     "file": "weekly/world-2026-12-04.json",
+     "check": "weekly/market-2026-12-04.json"
+    }
+   }
+  }
+ },
+ "decision": "Use GARCH for the one-month read only. For 12-month ranges use next12mHistVariance: in the horizon tests GARCH was no better than the past-year variance over 252 days on the long Nasdaq samples and worse on the ten-year S&P 500 and Dow samples, where it overstated 12-month volatility.",
+ "note": "GARCH ranges (next12m, next1mGarch) describe volatility only, with a zero mean. The board ranges (next12mHistVariance) are centred by the stance model: where a market has a say, the log drift is sigma times the normal quantile of its base rate of up years, so the board gives the same chance of a rise as stance.json. The Dow and the rupiah have no drift. Monthly fits rest on about 200 observations, so their parameters are rough."
+}

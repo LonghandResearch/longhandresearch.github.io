@@ -1,0 +1,307 @@
+{
+ "model": "Real GDP growth against the IHSG in the same year, 1988 to 2025",
+ "inputs": {
+  "gdp": {
+   "file": "outlook-2027/data/indonesia-gdp-2026-12-08.json",
+   "sha256": "bfdc5de6522f335eff16b07d11c4861bc2ee72f22c5dddccc2efa0b909e62e5e"
+  },
+  "ihsg": {
+   "file": "outlook-2027/data/models/idx-history.json",
+   "sha256": "288c4baaa0fe1945c8ff14967ff2a39e825790b66df265aa78e7b6e7b7ae5286"
+  }
+ },
+ "method": "Spearman rank correlation, with Pearson beside it, between real GDP growth and the IHSG price return in the same calendar year. Same year growth assumes perfect foresight, the most generous test.",
+ "pairs": [
+  [
+   1988,
+   5.78,
+   269.48
+  ],
+  [
+   1989,
+   7.457,
+   30.99
+  ],
+  [
+   1990,
+   7.242,
+   4.53
+  ],
+  [
+   1991,
+   6.912,
+   -40.79
+  ],
+  [
+   1992,
+   6.497,
+   10.89
+  ],
+  [
+   1993,
+   6.496,
+   114.62
+  ],
+  [
+   1994,
+   7.54,
+   -20.23
+  ],
+  [
+   1995,
+   8.22,
+   9.41
+  ],
+  [
+   1996,
+   7.818,
+   24.05
+  ],
+  [
+   1997,
+   4.7,
+   -36.98
+  ],
+  [
+   1998,
+   -13.127,
+   -0.91
+  ],
+  [
+   1999,
+   0.791,
+   70.06
+  ],
+  [
+   2000,
+   4.92,
+   -38.5
+  ],
+  [
+   2001,
+   3.643,
+   -5.83
+  ],
+  [
+   2002,
+   4.5,
+   8.39
+  ],
+  [
+   2003,
+   4.78,
+   62.82
+  ],
+  [
+   2004,
+   5.031,
+   44.56
+  ],
+  [
+   2005,
+   5.693,
+   16.24
+  ],
+  [
+   2006,
+   5.501,
+   55.3
+  ],
+  [
+   2007,
+   6.345,
+   52.08
+  ],
+  [
+   2008,
+   6.014,
+   -50.64
+  ],
+  [
+   2009,
+   4.629,
+   86.98
+  ],
+  [
+   2010,
+   6.224,
+   46.13
+  ],
+  [
+   2011,
+   6.17,
+   3.2
+  ],
+  [
+   2012,
+   6.03,
+   12.94
+  ],
+  [
+   2013,
+   5.557,
+   -0.98
+  ],
+  [
+   2014,
+   5.007,
+   22.29
+  ],
+  [
+   2015,
+   4.876,
+   -12.13
+  ],
+  [
+   2016,
+   5.033,
+   15.32
+  ],
+  [
+   2017,
+   5.07,
+   19.99
+  ],
+  [
+   2018,
+   5.174,
+   -2.54
+  ],
+  [
+   2019,
+   5.019,
+   1.7
+  ],
+  [
+   2020,
+   -2.066,
+   -5.09
+  ],
+  [
+   2021,
+   3.703,
+   10.08
+  ],
+  [
+   2022,
+   5.307,
+   4.09
+  ],
+  [
+   2023,
+   5.049,
+   6.16
+  ],
+  [
+   2024,
+   5.033,
+   -2.65
+  ],
+  [
+   2025,
+   5.108,
+   22.13
+  ]
+ ],
+ "sameYear": {
+  "n": 38,
+  "years": [
+   1988,
+   2025
+  ],
+  "spearmanRho": 0.1148,
+  "spearmanP": 0.4926,
+  "pearsonR": 0.0638,
+  "pearsonP": 0.7036,
+  "pearsonWithout1988And1998": {
+   "r": -0.0366,
+   "p": 0.8324,
+   "n": 36
+  }
+ },
+ "fastestGrowthYears": [
+  {
+   "year": 1995,
+   "gdpPct": 8.22,
+   "ihsgPct": 9.41
+  },
+  {
+   "year": 1996,
+   "gdpPct": 7.82,
+   "ihsgPct": 24.05
+  },
+  {
+   "year": 1994,
+   "gdpPct": 7.54,
+   "ihsgPct": -20.23
+  },
+  {
+   "year": 1989,
+   "gdpPct": 7.46,
+   "ihsgPct": 30.99
+  },
+  {
+   "year": 1990,
+   "gdpPct": 7.24,
+   "ihsgPct": 4.53
+  }
+ ],
+ "slowestGrowthYears": [
+  {
+   "year": 1998,
+   "gdpPct": -13.13,
+   "ihsgPct": -0.91
+  },
+  {
+   "year": 2020,
+   "gdpPct": -2.07,
+   "ihsgPct": -5.09
+  },
+  {
+   "year": 1999,
+   "gdpPct": 0.79,
+   "ihsgPct": 70.06
+  },
+  {
+   "year": 2001,
+   "gdpPct": 3.64,
+   "ihsgPct": -5.83
+  },
+  {
+   "year": 2021,
+   "gdpPct": 3.7,
+   "ihsgPct": 10.08
+  }
+ ],
+ "y2026": {
+  "gdpJanToSepPct": 5.45,
+  "ihsgToNovPct": -37.62,
+  "lastFullYearFaster": 2013,
+  "lastFullYearFasterPct": 5.56,
+  "quarterly": [
+   {
+    "period": "2026-Q1",
+    "yoyPct": 5.61,
+    "qoqPct": -0.77,
+    "released": "2026-05-05",
+    "url": "https://www.bps.go.id/en/pressrelease/2026/05/05/2575/indonesia-s-economic-growth-in-q1-2026-was-5-61-percent--y-on-y-.html"
+   },
+   {
+    "period": "2026-Q2",
+    "yoyPct": 5.29,
+    "qoqPct": 3.73,
+    "released": "2026-08-05",
+    "url": "https://www.bps.go.id/en/pressrelease/2026/08/05/2605/indonesia-s-economic-in-q2-2026-was-5-29-percent--y-on-y-.html"
+   },
+   {
+    "period": "2026-Q3",
+    "yoyPct": 5.47,
+    "qoqPct": 1.59,
+    "released": "2026-11-05",
+    "url": "https://www.bps.go.id/en/pressrelease/2026/11/05/169700/indonesia-s-economic-growth-in-q3-2026-was-5-47-percent--y-on-y-.html"
+   }
+  ],
+  "note": "Growth is January to September on the same months of 2025 (BPS). The IHSG return runs to 30 November."
+ },
+ "gdp2025Pct": 5.11
+}

@@ -66,3 +66,57 @@ opener. It builds on `monthly` (`uses: ['monthly']`): the monthly's blocks are r
   mixed or down. Disagreement shows beside the call and lowers the stated confidence.
 - A competing-explanations table whose last column is headed `Fits?` gets its verdicts drawn as
   small stamps. The words stay the same.
+
+## Standalone pages
+
+### ranges (Outlook 2027, `outlook-2027.html`)
+
+A chart book read in ranges. The Outlook is its own page, not a weekly edition, so the style lives
+in `assets/css/outlook-2027.css` (scoped under `.page-outlook27`) and its charts in
+`assets/js/outlook-2027/charts.js` (a small SVG kit with no dependencies) and `page.js`.
+
+- Cool white paper (`#f7f7f4`, dark `#111418`) and one ink. Oxblood (`--o-call`) is kept for
+  Longhand's own call and nothing else.
+- Few lines. The owner found long rules tiring (8 December), so sections open with a short ink bar,
+  notes with a short oxblood bar, tables keep only the header rule and the board keeps only its zero
+  line. Spacing does the rest.
+- Every forecast is a bar from the 10th to the 90th percentile with a notch at the median. The
+  opener's board puts the four US indices, the IHSG, the rupiah and Brent on one percent scale.
+- Type: Besley for display, Source Serif 4 for text, Archivo at 87.5% width for labels and
+  numbers. Chosen on 8 December after the owner rejected the first set as AI-looking. Headlines are
+  upright with no italic accent word, and kickers are plain sentence case, not tracked capitals.
+- Layout: a numbered rail of ten sections beside the text, exhibits numbered in order, each with a
+  "Show the numbers" table and a link to its model file.
+- Charts read the frozen model files in `outlook-2027/data/models/`, redraw when their width changes
+  and when the theme changes, and carry a hover tooltip. On a phone the oil accuracy chart moves its
+  row names above each track and the range bars carry their values above the bar.
+- Series colours are the `--viz-*` slots, validated with the dataviz palette script in light and
+  dark. Motion runs only when the reader has not asked for reduced motion.
+- Crayon marks, at the owner's request on 8 December: exhibits sit on faint squared paper, and bars,
+  areas, lines and dots take the same paper-tooth filters as the crayon weekly editions (`#o-crayon`
+  and `#o-crayon-line`, made in `charts.js`). The line filter covers the whole chart, because a
+  straight level line has a box of zero height and would vanish. Median notches, text and values
+  stay sharp. Print and forced colours drop the grain.
+
+### sketchbook (Outlook 2027 book edition, `outlook-2027-book.html`, 13 December 2026)
+
+The revision pack of 12 December as a book on a crayon canvas. The style lives in
+`assets/css/outlook-2027-book.css` (scoped under `.page-outlook27book`) and
+`assets/js/outlook-2027/book.js`. The page also loads `outlook-2027.css`, because the United States
+and Indonesia chapters carry the RPT-030 sections byte for byte with their own rules.
+
+- Cream paper (`#fbf8f1`) and one navy ink, crayon drawings from
+  `scripts/outlook-2027-book-draw.mjs`, cards and notes on crayon paper. No long table rules: tables
+  keep one rule under the header, as RPT-030 does.
+- Type: the house set. Besley for display, Source Serif 4 for text, Archivo at 87.5% width for
+  labels and numbers, and Gaegu for hand lettering in the drawings and kickers.
+- The first edition's 67 charts are redrawn in crayon from `outlook-2027/book/charts.json`, with
+  their printed titles and values, and draw themselves in when they come into view.
+- A contents panel on the left marks the chapter on screen and becomes a drawer on a phone.
+- The approved cover opens the page at book size beside the title, and settles in once on load.
+- Parts and chapters carry book titles with the plain name under them as a deck in Besley italic.
+  A market chapter's stance takes the card colour (navy overweight, ochre neutral, red
+  underweight), and a qualifier such as "New research" is a hand-lettered tag in Gaegu.
+- The same page prints the book (`scripts/outlook-2027-book-print.mjs`): A4, paper to the edge, a
+  running foot in Archivo, nothing under 8 pt. Reduced motion shows everything at once. The decision
+  log is `docs/outlook-2027-book.md`.

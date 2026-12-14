@@ -1,0 +1,66 @@
+{
+ "about": "Every stock rating in a Longhand report, with the price at the call, the 12 month target and the close on 8 December 2026. Read by scripts/outlook-2027-scorecard.mjs. Prices were read on 9 December 2026 in a browser page on each source's own site.",
+ "markDate": "2026-12-08",
+ "rule": "Interim grade. A BUY or HOLD is right so far if the 8 December close is above the price at the call, a SELL if it is below. This is the sign of each report's own rating key. In every key a BUY expects a positive return and a SELL a negative one. The one HOLD, Micron in The Memory War, was defined there as an expected return of 0% to 25%. Price change only, before dividends.",
+ "sources": {
+  "idx": "IDX stock summary, https://www.idx.co.id/primary/TradingSummary/GetStockSummary?length=9999&start=0&date=YYYYMMDD, Close field, fetched inside an idx.co.id page",
+  "nasdaq": "Nasdaq historical quotes, https://api.nasdaq.com/api/quote/<symbol>/historical?assetclass=stocks, fetched inside a nasdaq.com page",
+  "samsungIr": "Samsung Electronics investor relations share price tool (Euroland), accessible daily view, https://tools.eurolandir.com/sharegraph/accessibility/index.aspx?s=2306&lang=32&mid=10029&viewType=daily",
+  "skhynixIr": "SK hynix investor relations share price tool (Euroland), accessible daily view, https://asia.tools.euroland.com/tools/sharegraph/accessibility/index.aspx?s=2184&lang=32&mid=9599&viewType=daily"
+ },
+ "ratings": [
+  {
+   "stock": "ADRO", "name": "Alamtri Resources Indonesia", "exchange": "IDX", "currency": "IDR",
+   "report": "The Smelter Is the Whole Thesis", "reportId": "adro-2026-09-03",
+   "rating": "BUY", "callDate": "2026-09-03", "callPrice": 2740, "target": 3354,
+   "callPriceCheck": { "source": "idx", "date": "2026-09-03", "close": 2740 },
+   "mark": { "source": "idx", "date": "2026-12-08", "close": 2590 }
+  },
+  {
+   "stock": "MU", "name": "Micron Technology", "exchange": "Nasdaq", "currency": "USD",
+   "report": "The Memory War", "reportId": "sector-2026-09-24",
+   "rating": "HOLD", "callDate": "2026-09-22", "callPrice": 1050, "target": 1250,
+   "callPriceCheck": { "source": "nasdaq", "date": "2026-09-21", "close": 1043.96, "note": "The report rounded its reference to US$1,050 from closes of 21 and 22 September. Nasdaq shows 1,043.96 on 21 September and 1,096.16 on 22 September. We grade from the printed US$1,050." },
+   "mark": { "source": "nasdaq", "date": "2026-12-08", "close": 665.15 }
+  },
+  {
+   "stock": "000660", "name": "SK hynix", "exchange": "KRX", "currency": "KRW",
+   "report": "The Memory War", "reportId": "sector-2026-09-24",
+   "rating": "BUY", "callDate": "2026-09-22", "callPrice": 1840000, "target": 2600000,
+   "callPriceCheck": { "source": "skhynixIr", "date": "2026-09-22", "close": 1840000 },
+   "mark": { "source": "skhynixIr", "date": "2026-12-08", "close": 1270000 }
+  },
+  {
+   "stock": "005930", "name": "Samsung Electronics", "exchange": "KRX", "currency": "KRW",
+   "report": "The Memory War", "reportId": "sector-2026-09-24",
+   "rating": "BUY", "callDate": "2026-09-22", "callPrice": 276500, "target": 390000,
+   "callPriceCheck": { "source": "samsungIr", "date": "2026-09-22", "close": 276500 },
+   "mark": { "source": "samsungIr", "date": "2026-12-08", "close": 187000 },
+   "dividend": { "exDate": "2026-09-29", "totalReturnFactor": 1.016883, "note": "The Euroland total return column marks a dividend on 29 September. On 30 September it shows 273,033 against a price of 268,500, a factor of 1.016883 that holds through 8 December." }
+  },
+  {
+   "stock": "INET", "name": "Sinergi Inti Andalan Prima", "exchange": "IDX", "currency": "IDR",
+   "report": "Priced for a Network Nobody Has Paid For Yet", "reportId": "inet-2026-09-27",
+   "rating": "SELL", "callDate": "2026-09-25", "callPrice": 290, "target": 175,
+   "callPriceCheck": { "source": "idx", "date": "2026-09-25", "close": 290 },
+   "mark": { "source": "idx", "date": "2026-12-08", "close": 172 }
+  },
+  {
+   "stock": "NVDA", "name": "NVIDIA", "exchange": "Nasdaq", "currency": "USD",
+   "report": "Not a Cliff. The Road Goes On.", "reportId": "nvda-2026-10-25",
+   "rating": "BUY", "callDate": "2026-10-23", "callPrice": 210.96, "target": 285,
+   "callPriceCheck": { "source": "nasdaq", "date": "2026-10-23", "close": 210.96 },
+   "mark": { "source": "nasdaq", "date": "2026-12-08", "close": 129.86 }
+  },
+  {
+   "stock": "TSM", "name": "Taiwan Semiconductor Manufacturing, NYSE ADS", "exchange": "NYSE", "currency": "USD",
+   "report": "The Price Arrived Before the Profits.", "reportId": "tsm-2026-11-01",
+   "rating": "SELL", "callDate": "2026-10-30", "callPrice": 406.13, "target": 351,
+   "callPriceCheck": { "source": "nasdaq", "date": "2026-10-30", "close": 406.13 },
+   "mark": { "source": "nasdaq", "date": "2026-12-08", "close": 337.64 },
+   "firstCloseBeyondTarget": "2026-11-20",
+   "closesSinceCall": [["2026-10-30",406.13],["2026-11-02",398.63],["2026-11-03",404.8],["2026-11-04",395.75],["2026-11-05",353.1],["2026-11-06",375.44],["2026-11-09",388.62],["2026-11-10",396.48],["2026-11-11",413.35],["2026-11-12",405.49],["2026-11-13",398.73],["2026-11-16",373.45],["2026-11-17",359.69],["2026-11-18",362.62],["2026-11-19",352.09],["2026-11-20",318.71],["2026-11-23",363.6],["2026-11-24",349.2],["2026-11-25",342.34],["2026-11-27",353.34],["2026-11-30",365.37],["2026-12-01",378.32],["2026-12-02",370.61],["2026-12-03",376.05],["2026-12-04",358.41],["2026-12-07",340.8],["2026-12-08",337.64]]
+  }
+ ],
+ "dividendsChecked": "Checked against company filings on 9 December 2026. Micron declared US$0.15 on 30 September, record date 14 October (8-K 0000723125-26-000018, ex 99.1). NVIDIA US$0.25, record date 2 December (8-K 0001045810-26-000088, ex 99.1). Its earlier US$0.25 had a record date of 10 September, before the call. Each is under 0.2% of the price at the call. TSMC: the Q2 2026 dividend of NT$7.0 goes ex for the ADS on 10 December 2026 and the Q3 dividend of NT$9.0 on 11 March 2027 (6-K 0001046179-26-000536 and 0001046179-26-000797), so none falls in the TSM window to 8 December. ADRO: IDX company profile, dividend table. The FY2025 final dividend went ex on 28 April 2026, before the call. An FY2026 interim cash dividend has its cum date on 8 December and goes ex on 9 December 2026, so the 8 December close still carries it and no dividend falls in the window. The SK hynix total return column shows no dividend in its window. IDX corporate actions show no split, bonus or rights issue for ADRO or INET in their windows, only small INET warrant exercises."
+}

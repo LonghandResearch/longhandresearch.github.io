@@ -1,0 +1,247 @@
+{
+ "source": "IDX Yearly Statistics (equity), printed page 23, Index Performance Report - Headline & Sector",
+ "readOn": "2026-12-08",
+ "method": "Text layer of PDF page 25, checked against the page image. 1Y is the calendar year price return.",
+ "years": {
+  "2024": {
+   "file": "ys_equity_24_r.pdf",
+   "sha256": "72002ff8a6c1c5a01c09474d25c3e95f8ebd5486c910bcf66dcb03f51a2ba6c4",
+   "pdfPage": 25,
+   "printedPage": 23,
+   "indices": {
+    "IDXTRANS": {
+     "name": "IDX Sector Transportation & Logistic",
+     "stocks": 34,
+     "oneYearPct": -18.78,
+     "threeYearPct": -18.67,
+     "fiveYearPct": 13.09,
+     "tenYearPct": null
+    },
+    "COMPOSITE": {
+     "name": "Composite Index",
+     "stocks": 901,
+     "oneYearPct": -2.65,
+     "threeYearPct": 7.57,
+     "fiveYearPct": 12.39,
+     "tenYearPct": 35.45
+    },
+    "LQ45": {
+     "name": "LQ45",
+     "stocks": 45,
+     "oneYearPct": -14.83,
+     "threeYearPct": -11.25,
+     "fiveYearPct": -18.51,
+     "tenYearPct": -8.01
+    },
+    "IDX30": {
+     "name": "Indeks IDX30",
+     "stocks": 30,
+     "oneYearPct": -14.48,
+     "threeYearPct": -14.81,
+     "fiveYearPct": -23.54,
+     "tenYearPct": -8.26
+    },
+    "IDXENERGY": {
+     "name": "IDX Sector Energy",
+     "stocks": 89,
+     "oneYearPct": 28.01,
+     "threeYearPct": 136.0,
+     "fiveYearPct": 226.51,
+     "tenYearPct": null
+    },
+    "IDXBASIC": {
+     "name": "IDX Sector Basic Materials",
+     "stocks": 109,
+     "oneYearPct": -4.25,
+     "threeYearPct": 1.42,
+     "fiveYearPct": 5.58,
+     "tenYearPct": null
+    },
+    "IDXINDUST": {
+     "name": "IDX Sector Industrials",
+     "stocks": 65,
+     "oneYearPct": -5.32,
+     "threeYearPct": -0.11,
+     "fiveYearPct": 16.58,
+     "tenYearPct": null
+    },
+    "IDXNONCYC": {
+     "name": "IDX Sector Consumer Non-Cyclicals",
+     "stocks": 120,
+     "oneYearPct": 0.98,
+     "threeYearPct": 9.84,
+     "fiveYearPct": -18.72,
+     "tenYearPct": null
+    },
+    "IDXCYCLIC": {
+     "name": "IDX Sector Consumer Cyclicals",
+     "stocks": 151,
+     "oneYearPct": 1.64,
+     "threeYearPct": -7.28,
+     "fiveYearPct": -5.74,
+     "tenYearPct": null
+    },
+    "IDXHEALTH": {
+     "name": "IDX Sector Healthcare",
+     "stocks": 34,
+     "oneYearPct": 5.84,
+     "threeYearPct": 2.57,
+     "fiveYearPct": 30.91,
+     "tenYearPct": null
+    },
+    "IDXFINANCE": {
+     "name": "IDX Sector Financials",
+     "stocks": 104,
+     "oneYearPct": -4.51,
+     "threeYearPct": -8.79,
+     "fiveYearPct": 7.97,
+     "tenYearPct": null
+    },
+    "IDXPROPERT": {
+     "name": "IDX Sector Properties & Real Estate",
+     "stocks": 89,
+     "oneYearPct": 5.97,
+     "threeYearPct": -2.1,
+     "fiveYearPct": -40.06,
+     "tenYearPct": null
+    },
+    "IDXTECHNO": {
+     "name": "IDX Sector Technology",
+     "stocks": 40,
+     "oneYearPct": -9.87,
+     "threeYearPct": -55.55,
+     "fiveYearPct": 213.01,
+     "tenYearPct": null
+    },
+    "IDXINFRA": {
+     "name": "IDX Sector Infrastructures",
+     "stocks": 66,
+     "oneYearPct": -5.81,
+     "threeYearPct": 54.17,
+     "fiveYearPct": 53.44,
+     "tenYearPct": null
+    }
+   }
+  },
+  "2025": {
+   "file": "ys_equity_25.pdf",
+   "sha256": "eba37f4c535c85416764a2c4548dac6f43b234e1c4496289c457cc27130c74a0",
+   "pdfPage": 25,
+   "printedPage": 23,
+   "indices": {
+    "COMPOSITE": {
+     "name": "Composite Index",
+     "stocks": 912,
+     "oneYearPct": 22.13,
+     "threeYearPct": 26.22,
+     "fiveYearPct": 44.62,
+     "tenYearPct": 88.26
+    },
+    "LQ45": {
+     "name": "LQ45",
+     "stocks": 45,
+     "oneYearPct": 2.41,
+     "threeYearPct": -9.67,
+     "fiveYearPct": -9.45,
+     "tenYearPct": 6.89
+    },
+    "IDX30": {
+     "name": "Indeks IDX30",
+     "stocks": 30,
+     "oneYearPct": 3.25,
+     "threeYearPct": -10.43,
+     "fiveYearPct": -12.95,
+     "tenYearPct": 5.43
+    },
+    "IDXENERGY": {
+     "name": "IDX Sector Energy",
+     "stocks": 91,
+     "oneYearPct": 65.6,
+     "threeYearPct": 95.36,
+     "fiveYearPct": 468.86,
+     "tenYearPct": null
+    },
+    "IDXBASIC": {
+     "name": "IDX Sector Basic Materials",
+     "stocks": 112,
+     "oneYearPct": 64.4,
+     "threeYearPct": 69.24,
+     "fiveYearPct": 66.93,
+     "tenYearPct": null
+    },
+    "IDXINDUST": {
+     "name": "IDX Sector Industrials",
+     "stocks": 63,
+     "oneYearPct": 108.11,
+     "threeYearPct": 83.51,
+     "fiveYearPct": 132.0,
+     "tenYearPct": null
+    },
+    "IDXNONCYC": {
+     "name": "IDX Sector Consumer Non-Cyclicals",
+     "stocks": 123,
+     "oneYearPct": 9.64,
+     "threeYearPct": 11.61,
+     "fiveYearPct": 1.11,
+     "tenYearPct": null
+    },
+    "IDXCYCLIC": {
+     "name": "IDX Sector Consumer Cyclicals",
+     "stocks": 148,
+     "oneYearPct": 46.89,
+     "threeYearPct": 44.13,
+     "fiveYearPct": 65.08,
+     "tenYearPct": null
+    },
+    "IDXHEALTH": {
+     "name": "IDX Sector Healthcare",
+     "stocks": 38,
+     "oneYearPct": 41.73,
+     "threeYearPct": 31.9,
+     "fiveYearPct": 57.54,
+     "tenYearPct": null
+    },
+    "IDXFINANCE": {
+     "name": "IDX Sector Financials",
+     "stocks": 106,
+     "oneYearPct": 11.31,
+     "threeYearPct": 9.55,
+     "fiveYearPct": 22.98,
+     "tenYearPct": null
+    },
+    "IDXPROPERT": {
+     "name": "IDX Sector Properties & Real Estate",
+     "stocks": 88,
+     "oneYearPct": 54.98,
+     "threeYearPct": 64.91,
+     "fiveYearPct": 22.73,
+     "tenYearPct": null
+    },
+    "IDXTECHNO": {
+     "name": "IDX Sector Technology",
+     "stocks": 40,
+     "oneYearPct": 138.35,
+     "threeYearPct": 84.59,
+     "fiveYearPct": 755.53,
+     "tenYearPct": null
+    },
+    "IDXINFRA": {
+     "name": "IDX Sector Infrastructures",
+     "stocks": 67,
+     "oneYearPct": 80.62,
+     "threeYearPct": 207.5,
+     "fiveYearPct": 209.72,
+     "tenYearPct": null
+    },
+    "IDXTRANS": {
+     "name": "IDX Sector Transportation & Logistic",
+     "stocks": 36,
+     "oneYearPct": 51.15,
+     "threeYearPct": 18.3,
+     "fiveYearPct": 106.25,
+     "tenYearPct": null
+    }
+   }
+  }
+ }
+}

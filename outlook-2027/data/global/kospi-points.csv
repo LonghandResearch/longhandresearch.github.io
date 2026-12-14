@@ -1,0 +1,9 @@
+series,label,value,unit,as_of,source,source_url,kind,tag,note
+peak,June 2026 peak,9385,index,2026-06,"Korea Times, Herald Business and IBTimes closes (global chapter text)",,actual,S,month-end closes not found on KRX or ECOS
+close,11 Dec 2026,5064.32,index,2026-12-11,global chapter text,,actual,S,
+street,Citi,7500,index,2026-12-09,investingLive,https://investinglive.com/stock-market-update/3-banks-one-range-citi-joins-jpmorgan-morgan-stanley-with-a-2027-kospi-target-of-7-500/,forecast,C,end-2027 target
+street,JPMorgan,7200,index,2026-12-09,investingLive,https://investinglive.com/stock-market-update/3-banks-one-range-citi-joins-jpmorgan-morgan-stanley-with-a-2027-kospi-target-of-7-500/,forecast,C,"cut from 12,500"
+street,Morgan Stanley,7000,index,2026-12-09,investingLive,https://investinglive.com/stock-market-update/3-banks-one-range-citi-joins-jpmorgan-morgan-stanley-with-a-2027-kospi-target-of-7-500/,forecast,C,"cut from 9,000"
+scenario,Bull (20%),7000,index,2026-12-11,Longhand house view,,longhand_call,L,
+scenario,Base (50%),5800,index,2026-12-11,Longhand house view,,longhand_call,L,
+scenario,Bear (30%),4000,index,2026-12-11,Longhand house view,,longhand_call,L,

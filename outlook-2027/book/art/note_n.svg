@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="240" height="150" viewBox="0 0 240 150"><defs>
+  <filter id="cr-note_n" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="11" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.25" result="ga"/>
+    <feComposite in="d" in2="ga" operator="in"/>
+  </filter></defs><g filter="url(#cr-note_n)"><path d="M4.4 5.6L232.6 5L235.6 143.4L4.4 143.2" stroke="none" stroke-width="0" fill="#f6ead0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 7.9C53.6 5.9 99.1 5.4 233.6 4.9M5.4 5.8C78.2 6.2 151.7 6.3 233.6 6.9M235.7 5.7C234.4 58.8 233.4 110.6 234.1 145.9M234.5 5.7C232.7 51.2 232.4 99.2 233.1 143.8M232.5 142.8C172.2 144 112.8 143.2 5.9 143.4M233.4 144.9C164.7 144.7 94.1 144.4 6.4 144M6.3 144.8C6 90.3 8.8 40 4.9 6.7M6.5 144.1C5.8 115.8 5.8 87 6.3 7.2" stroke="#a77d22" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

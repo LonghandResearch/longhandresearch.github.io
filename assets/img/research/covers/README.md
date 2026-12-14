@@ -1,5 +1,11 @@
 # Longhand portrait editorial covers
 
+## 9 December 2026: a crayon block cover for Outlook 2027
+
+`outlook-2027-art.webp` is the artwork for Outlook 2027 and `outlook-2027-cover.webp` the full designed cover with its title. A dark crayon block on paper holds three tiers of flat crayon shapes. At the top a columned exchange stands before a Manhattan skyline, beside oil drums, gold bars, an offshore rig and a data centre whose red crane rises out of the block. In the middle are an open-pit mine, our range board and a tanker on a sea lane. Below are a nickel smelter, oil palms, a river with a coal barge, the twin exchange towers above a street of motorbikes, a chip, a wafer, a padlock and a road of date flags. The seven bars are read from the frozen model files when the art is rendered, so they match the page's first exhibit.
+
+The owner asked for the pattern of The Economist's World Ahead covers made into Longhand's own, and for no image model. Claude drew it in code with a dry-media crayon engine: every shape is coloured in with layered directional strokes, light shapes are left as paper and the dark ground is coloured around them. The owner rejected five earlier drafts (a ligne-claire roundel, a sparse crayon cluster, a stick-figure globe, a recoloured chalk block and a flat pixel-filled block) and approved this one on 9 December. The scripts are in `scripts/covers/outlook-2027/` and `outlook-2027-art.json` holds the method, hashes and caption. The art has no lettering. The designed cover sets OUTLOOK 2027 in Archivo and the deck in Source Serif 4. The masthead uses Longhand's own small red square, not The Economist's red box. The cover is not animated and is not yet in `research-art.js`, because the outlook has no catalogue entry yet.
+
 ## 1 November 2026: a TSMC fab cover for the TSMC initiation
 
 `tsmc-fab-art.webp` is the cover for "The Price Arrived Before the Profits." It shows TSMC's Advanced Packaging plant 2 building, a grey tower with a red vertical stripe and the red tsmc wordmark over a wafer emblem, above a row of trees and a grassy hill. A red sports car has already parked by the building while a small truck of crates is still climbing the lane over the hill: the price has arrived, the profits are still on the way. It is conceptual and shows no person.
