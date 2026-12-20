@@ -1,0 +1,99 @@
+forecast_id,category,rule
+E1,Energy,"E calls, the PJM auction, and the oil and coal price targets"
+E2,Energy,"E calls, the PJM auction, and the oil and coal price targets"
+E3,Energy,"E calls, the PJM auction, and the oil and coal price targets"
+E4,Energy,"E calls, the PJM auction, and the oil and coal price targets"
+E5,Energy,"E calls, the PJM auction, and the oil and coal price targets"
+E6,Energy,"E calls, the PJM auction, and the oil and coal price targets"
+E7,Energy,"E calls, the PJM auction, and the oil and coal price targets"
+E8,Energy,"E calls, the PJM auction, and the oil and coal price targets"
+E9,Energy,"E calls, the PJM auction, and the oil and coal price targets"
+E10,Energy,"E calls, the PJM auction, and the oil and coal price targets"
+A1,AI and technology,A and S calls and AI use at work
+A2,Semiconductors,"Chip market, DRAM, TSMC and Nvidia revenue"
+A3,AI and technology,A and S calls and AI use at work
+A4,AI and technology,A and S calls and AI use at work
+A5,AI and technology,A and S calls and AI use at work
+A6,AI and technology,A and S calls and AI use at work
+A7,AI and technology,A and S calls and AI use at work
+A8,AI and technology,A and S calls and AI use at work
+A9,AI and technology,A and S calls and AI use at work
+A10,AI and technology,A and S calls and AI use at work
+A11,AI and technology,A and S calls and AI use at work
+S1,AI and technology,A and S calls and AI use at work
+S2,AI and technology,A and S calls and AI use at work
+S3,AI and technology,A and S calls and AI use at work
+S4,AI and technology,A and S calls and AI use at work
+S5,AI and technology,A and S calls and AI use at work
+S6,AI and technology,A and S calls and AI use at work
+S7,AI and technology,A and S calls and AI use at work
+S8,AI and technology,A and S calls and AI use at work
+S9,AI and technology,A and S calls and AI use at work
+S10,AI and technology,A and S calls and AI use at work
+S11,AI and technology,A and S calls and AI use at work
+S12,AI and technology,A and S calls and AI use at work
+S13,AI and technology,A and S calls and AI use at work
+S14,AI and technology,A and S calls and AI use at work
+X1,Semiconductors,"Chip market, DRAM, TSMC and Nvidia revenue"
+X2,Semiconductors,"Chip market, DRAM, TSMC and Nvidia revenue"
+X3,Semiconductors,"Chip market, DRAM, TSMC and Nvidia revenue"
+X4,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+X5,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+X6,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+X7,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+X8,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+X9,Market and stock-level calls,"Basket and single-stock calls, and Lilly's revenue"
+X10,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+W1,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+W2,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+W3,AI and technology,A and S calls and AI use at work
+W4,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+W5,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+W6,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+I1,Indonesia,"I calls, the rupiah, MSCI Standalone and the IHSG range"
+I2,Indonesia,"I calls, the rupiah, MSCI Standalone and the IHSG range"
+I3,Indonesia,"I calls, the rupiah, MSCI Standalone and the IHSG range"
+I4,Indonesia,"I calls, the rupiah, MSCI Standalone and the IHSG range"
+I5,Indonesia,"I calls, the rupiah, MSCI Standalone and the IHSG range"
+I6,Indonesia,"I calls, the rupiah, MSCI Standalone and the IHSG range"
+I7,Indonesia,"I calls, the rupiah, MSCI Standalone and the IHSG range"
+I8,Indonesia,"I calls, the rupiah, MSCI Standalone and the IHSG range"
+I9,Indonesia,"I calls, the rupiah, MSCI Standalone and the IHSG range"
+U1,Energy,"E calls, the PJM auction, and the oil and coal price targets"
+M1,Market and stock-level calls,"Basket and single-stock calls, and Lilly's revenue"
+M2,Market and stock-level calls,"Basket and single-stock calls, and Lilly's revenue"
+M3,Market and stock-level calls,"Basket and single-stock calls, and Lilly's revenue"
+M4,Market and stock-level calls,"Basket and single-stock calls, and Lilly's revenue"
+M5,Market and stock-level calls,"Basket and single-stock calls, and Lilly's revenue"
+M6,Market and stock-level calls,"Basket and single-stock calls, and Lilly's revenue"
+M7,Market and stock-level calls,"Basket and single-stock calls, and Lilly's revenue"
+M8,Market and stock-level calls,"Basket and single-stock calls, and Lilly's revenue"
+M9,Market and stock-level calls,"Basket and single-stock calls, and Lilly's revenue"
+M10,Market and stock-level calls,"Basket and single-stock calls, and Lilly's revenue"
+G-JP,Global equities,"Regional index targets, the six stances and the US range"
+G-TW,Global equities,"Regional index targets, the six stances and the US range"
+G-KR,Global equities,"Regional index targets, the six stances and the US range"
+G-CN,Global equities,"Regional index targets, the six stances and the US range"
+G-IN,Global equities,"Regional index targets, the six stances and the US range"
+G-EU,Global equities,"Regional index targets, the six stances and the US range"
+G-FED,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+G-UST,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+G-BUND,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+G-JGB,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+G-DXY,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+G-IDR,Indonesia,"I calls, the rupiah, MSCI Standalone and the IHSG range"
+G-BRENT,Energy,"E calls, the PJM auction, and the oil and coal price targets"
+G-GOLD,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+G-CU,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+G-AL,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+G-NI,Macro,"Labour, rates, the dollar, defence budgets and non-energy commodities. The seven categories have no commodity group, so metals, gold, palm oil, lithium and rare earths sit here"
+G-COAL,Energy,"E calls, the PJM auction, and the oil and coal price targets"
+G-MSCI,Indonesia,"I calls, the rupiah, MSCI Standalone and the IHSG range"
+G-S-JP,Global equities,"Regional index targets, the six stances and the US range"
+G-S-TW,Global equities,"Regional index targets, the six stances and the US range"
+G-S-KR,Global equities,"Regional index targets, the six stances and the US range"
+G-S-CN,Global equities,"Regional index targets, the six stances and the US range"
+G-S-IN,Global equities,"Regional index targets, the six stances and the US range"
+G-S-EU,Global equities,"Regional index targets, the six stances and the US range"
+R2-US,Global equities,"Regional index targets, the six stances and the US range"
+R2-ID,Indonesia,"I calls, the rupiah, MSCI Standalone and the IHSG range"

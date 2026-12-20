@@ -1,6 +1,6 @@
 {
   "valuation.py": {
-    "git_commit": "3218efa2093ee9ca21caf662967a0b72c9f742d7",
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
     "inputs": {
       "audit/regional_valuation_2026-11-30.csv": "2341f10ed626277e6c0cea8b0e999012eef98852eb8149575e632b9e08170053",
       "quant/data/processed/monthly_panel.csv": "e5681f2df815f57fe2e302a908b40ac396b6149ecee27071f185400e26fb6f3c",

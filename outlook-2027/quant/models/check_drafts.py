@@ -22,7 +22,8 @@ METHOD = {"10", "12", "0.75", "0.3", "2", "1", "5", "20", "25", "50", "15", "7",
 # Stage 4 and 5 chapters are held to a narrower pool: their own outputs, the stage they lean on, the inputs and the
 # register. A number that only matches an unrelated stage's file does not count as traced.
 NARROW = {"stage4-breadth.md": ["stage4", "stage1", "stage3"], "stage5-liquidity.md": ["stage5", "stage2"],
-          "stage6-inconsistencies.md": ["stage6", "stage1", "stage2", "stage5"]}
+          "stage6-inconsistencies.md": ["stage6", "stage1", "stage2", "stage5"],
+          "stage7-accountability.md": ["stage7", "stage1", "stage6"]}
 
 
 def pool(stages=None):

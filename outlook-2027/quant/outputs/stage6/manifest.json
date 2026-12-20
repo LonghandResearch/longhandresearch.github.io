@@ -13,7 +13,7 @@
     "seed": 2027
   },
   "stage6_calls_pages.py": {
-    "git_commit": "3218efa2093ee9ca21caf662967a0b72c9f742d7",
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
     "inputs": {
       "quant/data/raw/report_inputs/original_edition_index.csv": "a98d1090431e22bec1121df545aec3a41ca49b686f9c225b049848c9144a8987",
       "quant/outputs/stage1/calls_basis.csv": "dbdbde9c10d636332faa6792aed76386869f817e5ea1541501a317246b3a68b7"
@@ -23,7 +23,7 @@
     "seed": 2027
   },
   "stage6_distributions.py": {
-    "git_commit": "3218efa2093ee9ca21caf662967a0b72c9f742d7",
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
     "inputs": {
       "data/global/cross-asset-targets.csv": "b29ee76750b78c2ff4b8526c5306104f42c2b678adc8c79e9912c0a498fd566b",
       "quant/data/processed/monthly_panel.csv": "e5681f2df815f57fe2e302a908b40ac396b6149ecee27071f185400e26fb6f3c",
@@ -36,7 +36,7 @@
     "window_months": 120
   },
   "stage6_gaps.py": {
-    "git_commit": "3218efa2093ee9ca21caf662967a0b72c9f742d7",
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
     "inputs": {
       "quant/data/raw/latest/yahoo_DX_Y_NYB_1y.json": "1380eb76420ab41dd174a9ba1c8d75ff9256631a4a44e807ec2b1a5916623ee0",
       "quant/data/raw/report_inputs/data_gap_register.csv": "f0d7b671cd4430a390dd3ed64e931c5a972fd7c4a8b2bc70ce7421f01a5e203a",
@@ -47,7 +47,7 @@
     "seed": 2027
   },
   "stage6_independence.py": {
-    "git_commit": "3218efa2093ee9ca21caf662967a0b72c9f742d7",
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
     "inputs": {
       "audit/forecast_register_original.csv": "ebe1d628f6745bc55e53f604eb40c60b8eb5c031c8a7c407f455f02271ef98b1",
       "predictions-model/v1_1/inputs_v11.json": "bd763a60052ce1c7a6f1bc55f31c4860008fd450e9067410e5ce3231d003f7e2",
@@ -62,7 +62,7 @@
     "seed": 2027
   },
   "stage6_reconcile.py": {
-    "git_commit": "b22e450845869b6e16636753e6c057314b6a7019",
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
     "inputs": {
       "audit/forecast_register_original.csv": "ebe1d628f6745bc55e53f604eb40c60b8eb5c031c8a7c407f455f02271ef98b1",
       "book/charts.json": "58344c7fa756248b85fe9eedcc35dece9aaf8e71ea2ed12f1a34e3190e448586",
@@ -83,7 +83,7 @@
     "seed": 2027
   },
   "stage6_sources.py": {
-    "git_commit": "b22e450845869b6e16636753e6c057314b6a7019",
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
     "inputs": {
       "book/md/n07.md": "9c11bb203535afb78a2250276cb82bfd431e3b7ccc6509b1d817759d0dd73fdb",
       "book/md/n08.md": "5d1291b47044a412a9878be7bdabb968fdb2b56649214c7bc7976b5871bc50b6",
@@ -96,11 +96,11 @@
       "quant/data/raw/report_inputs/stage6_facts.csv": "1969387196cab7aa56b77ddaaaf41856fb272748534f0c43e0b7b239f9e29620"
     },
     "run_date": "2026-12-20",
-    "script_sha256": "153e455ccd18db45919d13ba493097e308a6fded48ee10492501222c2cc995c1",
+    "script_sha256": "41456c5b5a9098d9f8fe8d30c8e0319fdd20235ee25021bc03b1813f01b1e813",
     "seed": 2027
   },
   "stage6_stocks.py": {
-    "git_commit": "b22e450845869b6e16636753e6c057314b6a7019",
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
     "inputs": {
       "quant/data/raw/report_inputs/stage6_facts.csv": "1969387196cab7aa56b77ddaaaf41856fb272748534f0c43e0b7b239f9e29620",
       "quant/data/raw/report_inputs/stock_consensus_2026-12-20.csv": "a3184b230abb450952adb0c09923e4e41cb9ec49af7deb9a58027099a3bdedcf"

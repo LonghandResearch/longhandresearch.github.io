@@ -18,7 +18,7 @@
         4.75
       ]
     },
-    "git_commit": "3218efa2093ee9ca21caf662967a0b72c9f742d7",
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
     "inputs": {
       "quant/data/processed/monthly_panel.csv": "e5681f2df815f57fe2e302a908b40ac396b6149ecee27071f185400e26fb6f3c",
       "quant/data/raw/fed_excess_bond_premium.csv": "99de1986c02484dbe21e2918f358a8d1a1d59ae4973ed4584b952575629f8d71",

@@ -29,11 +29,13 @@ says so.
 | `models/` | Code only. Every script runs from the command line with seed 2027 |
 | `data/raw/` | Source files as downloaded, listed with URL, dates and SHA-256 in `data/raw/sources.csv`. `report_inputs/` holds the levels and scenarios read from the Outlook's own chapters |
 | `data/processed/` | Built by `models/build_processed.py` only |
-| `outputs/stage1..6/` | Results as CSV, each folder with a `manifest.json` (script and input hashes, seed, git commit and run date) |
+| `outputs/stage1..7/` | Results as CSV, each folder with a `manifest.json` (script and input hashes, seed, git commit and run date) |
 
 The full rerun takes about ten minutes. `calls_basis.py` labels the 71 calls as model-derived or judgment, and `register_updates_r2.py` only appends rows that are not yet in the update log.
 
 Stage 6 (`stage6_*.py`) resolves the first edition's inconsistencies. `page_map.py` and `original_index.py` read the first edition PDF, which is not in the repository, so they are not part of the rerun: pass the path of `Outlook 2027.pdf` (the 104-page file holds Parts A to C) and they write `docs/second-revision/page-map-by-page.csv`, `outputs/stage6/page_map_checks.csv` and `data/raw/report_inputs/original_edition_index.csv`, with the file's SHA-256. The facts the other Stage 6 scripts read were typed in from pages opened on 20 December 2026: `report_inputs/stage6_facts.csv`, `stock_consensus_2026-12-20.csv`, `bi_rate_decisions_2026.csv`, `taiex_month_end_2026.csv`, `world_bank_cmo_oct2026.csv`, `framework_three_cases.csv`, `source_overrides.csv` and `data_gap_register.csv`. Each row names its source and date.
+
+Stage 7 (`accountability.py`) builds the forecast ledger in `outputs/stage7/` from the registers and writes nothing back to them. `score_by_category.py` scores it against `audit/forecast_outcomes.csv` once outcomes exist, and `score_by_category.py --selftest` checks it on synthetic outcomes in a temp folder. The category map and the resolution rules are typed inputs: `report_inputs/forecast_categories.csv` and `resolution_rules.csv`.
 
 The frozen forecast register is `../audit/forecast_register_original.csv`. No script writes to it.
 
