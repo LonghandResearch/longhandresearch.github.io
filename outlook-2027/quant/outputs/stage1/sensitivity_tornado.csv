@@ -1,0 +1,99 @@
+variable,id,unit,assumption,median_before,median_after,median_change_pct,call_pct_before,call_pct_after
+"Copper, end-2027",X5,US$/t,AI bust more likely (+15 points),12671.239,12353.038,-2.511,60.938,55.604
+"Copper, end-2027",X5,US$/t,AI boom more likely (+15 points),12671.239,12917.483,1.943,60.938,59.558
+"Copper, end-2027",X5,US$/t,Oil shock more likely (+15 points),12671.239,12632.245,-0.308,60.938,60.872
+"Copper, end-2027",X5,US$/t,Cheap oil more likely (+15 points),12671.239,12711.490,0.318,60.938,60.909
+"Copper, end-2027",X5,US$/t,High rates more likely (+15 points),12671.239,12671.239,0.000,60.938,60.938
+"Copper, end-2027",X5,US$/t,Low rates more likely (+15 points),12671.239,12671.239,0.000,60.938,60.938
+"Copper, end-2027",X5,US$/t,China demand one s.d. weaker,12671.239,12071.239,-4.735,60.938,56.626
+"Copper, end-2027",X5,US$/t,China demand one s.d. stronger,12671.239,13271.239,4.735,60.938,57.924
+"Copper, end-2027",X5,US$/t,Dollar one s.d. stronger,12671.239,12386.239,-2.249,60.938,59.701
+"Copper, end-2027",X5,US$/t,Dollar one s.d. weaker,12671.239,12956.239,2.249,60.938,60.356
+"Copper, end-2027",X5,US$/t,Scenario values 10% lower,12671.239,11395.457,-10.068,60.938,43.987
+"Copper, end-2027",X5,US$/t,Scenario values 10% higher,12671.239,13949.731,10.090,60.938,46.294
+"Copper, end-2027",X5,US$/t,Forecast error 25% narrower,12671.239,12685.054,0.109,60.938,64.030
+"Copper, end-2027",X5,US$/t,Forecast error 25% wider,12671.239,12659.011,-0.097,60.938,57.479
+"Nickel, highest month-end 2027",X6,US$/t,AI bust more likely (+15 points),16182.264,16121.078,-0.378,23.557,22.140
+"Nickel, highest month-end 2027",X6,US$/t,AI boom more likely (+15 points),16182.264,16244.981,0.388,23.557,25.330
+"Nickel, highest month-end 2027",X6,US$/t,Oil shock more likely (+15 points),16182.264,16182.255,-0.000,23.557,23.558
+"Nickel, highest month-end 2027",X6,US$/t,Cheap oil more likely (+15 points),16182.264,16182.281,0.000,23.557,23.558
+"Nickel, highest month-end 2027",X6,US$/t,High rates more likely (+15 points),16182.264,16182.264,0.000,23.557,23.557
+"Nickel, highest month-end 2027",X6,US$/t,Low rates more likely (+15 points),16182.264,16182.264,0.000,23.557,23.557
+"Nickel, highest month-end 2027",X6,US$/t,China demand one s.d. weaker,16182.264,15482.264,-4.326,23.557,9.518
+"Nickel, highest month-end 2027",X6,US$/t,China demand one s.d. stronger,16182.264,16882.264,4.326,23.557,45.886
+"Nickel, highest month-end 2027",X6,US$/t,Dollar one s.d. stronger,16182.264,15897.264,-1.761,23.557,16.635
+"Nickel, highest month-end 2027",X6,US$/t,Dollar one s.d. weaker,16182.264,16467.264,1.761,23.557,31.868
+"Nickel, highest month-end 2027",X6,US$/t,Scenario values 10% lower,16182.264,14562.264,-10.011,23.557,2.146
+"Nickel, highest month-end 2027",X6,US$/t,Scenario values 10% higher,16182.264,17802.264,10.011,23.557,76.087
+"Nickel, highest month-end 2027",X6,US$/t,Forecast error 25% narrower,16182.264,16182.365,0.001,23.557,20.858
+"Nickel, highest month-end 2027",X6,US$/t,Forecast error 25% wider,16182.264,16182.723,0.003,23.557,25.982
+"Brent, end-2027",E8,US$/bbl,AI bust more likely (+15 points),76.002,76.002,0.000,25.936,25.936
+"Brent, end-2027",E8,US$/bbl,AI boom more likely (+15 points),76.002,76.002,0.000,25.936,25.936
+"Brent, end-2027",E8,US$/bbl,Oil shock more likely (+15 points),76.002,80.532,5.961,25.936,24.240
+"Brent, end-2027",E8,US$/bbl,Cheap oil more likely (+15 points),76.002,72.267,-4.915,25.936,24.590
+"Brent, end-2027",E8,US$/bbl,High rates more likely (+15 points),76.002,76.002,0.000,25.936,25.936
+"Brent, end-2027",E8,US$/bbl,Low rates more likely (+15 points),76.002,76.002,0.000,25.936,25.936
+"Brent, end-2027",E8,US$/bbl,China demand one s.d. weaker,76.002,76.002,0.000,25.936,25.936
+"Brent, end-2027",E8,US$/bbl,China demand one s.d. stronger,76.002,76.002,0.000,25.936,25.936
+"Brent, end-2027",E8,US$/bbl,Dollar one s.d. stronger,76.002,76.002,0.000,25.936,25.936
+"Brent, end-2027",E8,US$/bbl,Dollar one s.d. weaker,76.002,76.002,0.000,25.936,25.936
+"Brent, end-2027",E8,US$/bbl,Scenario values 10% lower,76.002,68.402,-10.000,25.936,24.076
+"Brent, end-2027",E8,US$/bbl,Scenario values 10% higher,76.002,83.602,10.000,25.936,24.911
+"Brent, end-2027",E8,US$/bbl,Forecast error 25% narrower,76.002,77.043,1.370,25.936,30.073
+"Brent, end-2027",E8,US$/bbl,Forecast error 25% wider,76.002,74.592,-1.856,25.936,22.664
+"USD/IDR, 2027 average",IDR,Rp per US$,AI bust more likely (+15 points),18488.538,18476.586,-0.065,,
+"USD/IDR, 2027 average",IDR,Rp per US$,AI boom more likely (+15 points),18488.538,18497.630,0.049,,
+"USD/IDR, 2027 average",IDR,Rp per US$,Oil shock more likely (+15 points),18488.538,18533.506,0.243,,
+"USD/IDR, 2027 average",IDR,Rp per US$,Cheap oil more likely (+15 points),18488.538,18438.822,-0.269,,
+"USD/IDR, 2027 average",IDR,Rp per US$,High rates more likely (+15 points),18488.538,18581.648,0.504,,
+"USD/IDR, 2027 average",IDR,Rp per US$,Low rates more likely (+15 points),18488.538,18404.400,-0.455,,
+"USD/IDR, 2027 average",IDR,Rp per US$,China demand one s.d. weaker,18488.538,18608.538,0.649,,
+"USD/IDR, 2027 average",IDR,Rp per US$,China demand one s.d. stronger,18488.538,18368.538,-0.649,,
+"USD/IDR, 2027 average",IDR,Rp per US$,Dollar one s.d. stronger,18488.538,18577.538,0.481,,
+"USD/IDR, 2027 average",IDR,Rp per US$,Dollar one s.d. weaker,18488.538,18399.538,-0.481,,
+"USD/IDR, 2027 average",IDR,Rp per US$,Scenario values 10% lower,18488.538,16656.047,-9.911,,
+"USD/IDR, 2027 average",IDR,Rp per US$,Scenario values 10% higher,18488.538,20320.160,9.907,,
+"USD/IDR, 2027 average",IDR,Rp per US$,Forecast error 25% narrower,18488.538,18485.404,-0.017,,
+"USD/IDR, 2027 average",IDR,Rp per US$,Forecast error 25% wider,18488.538,18489.311,0.004,,
+Big-four capex 2027,A1,US$ bn,AI bust more likely (+15 points),992.923,959.192,-3.397,64.972,52.326
+Big-four capex 2027,A1,US$ bn,AI boom more likely (+15 points),992.923,1021.928,2.921,64.972,71.526
+Big-four capex 2027,A1,US$ bn,Oil shock more likely (+15 points),992.923,992.441,-0.049,64.972,64.821
+Big-four capex 2027,A1,US$ bn,Cheap oil more likely (+15 points),992.923,993.457,0.054,64.972,65.121
+Big-four capex 2027,A1,US$ bn,High rates more likely (+15 points),992.923,990.115,-0.283,64.972,64.156
+Big-four capex 2027,A1,US$ bn,Low rates more likely (+15 points),992.923,995.948,0.305,64.972,65.756
+Big-four capex 2027,A1,US$ bn,China demand one s.d. weaker,992.923,992.923,0.000,64.972,64.972
+Big-four capex 2027,A1,US$ bn,China demand one s.d. stronger,992.923,992.923,0.000,64.972,64.972
+Big-four capex 2027,A1,US$ bn,Dollar one s.d. stronger,992.923,992.923,0.000,64.972,64.972
+Big-four capex 2027,A1,US$ bn,Dollar one s.d. weaker,992.923,992.923,0.000,64.972,64.972
+Big-four capex 2027,A1,US$ bn,Scenario values 10% lower,992.923,892.925,-10.071,64.972,28.760
+Big-four capex 2027,A1,US$ bn,Scenario values 10% higher,992.923,1092.933,10.072,64.972,81.383
+Big-four capex 2027,A1,US$ bn,Forecast error 25% narrower,992.923,994.384,0.147,64.972,68.193
+Big-four capex 2027,A1,US$ bn,Forecast error 25% wider,992.923,991.516,-0.142,64.972,62.853
+Top-nine cloud capex 2027,A11,US$ tn,AI bust more likely (+15 points),1.472,1.429,-2.904,68.608,55.186
+Top-nine cloud capex 2027,A11,US$ tn,AI boom more likely (+15 points),1.472,1.507,2.389,68.608,74.419
+Top-nine cloud capex 2027,A11,US$ tn,Oil shock more likely (+15 points),1.472,1.472,0.000,68.608,68.608
+Top-nine cloud capex 2027,A11,US$ tn,Cheap oil more likely (+15 points),1.472,1.472,0.000,68.608,68.608
+Top-nine cloud capex 2027,A11,US$ tn,High rates more likely (+15 points),1.472,1.472,0.000,68.608,68.608
+Top-nine cloud capex 2027,A11,US$ tn,Low rates more likely (+15 points),1.472,1.472,0.000,68.608,68.608
+Top-nine cloud capex 2027,A11,US$ tn,China demand one s.d. weaker,1.472,1.472,0.000,68.608,68.608
+Top-nine cloud capex 2027,A11,US$ tn,China demand one s.d. stronger,1.472,1.472,0.000,68.608,68.608
+Top-nine cloud capex 2027,A11,US$ tn,Dollar one s.d. stronger,1.472,1.472,0.000,68.608,68.608
+Top-nine cloud capex 2027,A11,US$ tn,Dollar one s.d. weaker,1.472,1.472,0.000,68.608,68.608
+Top-nine cloud capex 2027,A11,US$ tn,Scenario values 10% lower,1.472,1.324,-10.069,68.608,27.170
+Top-nine cloud capex 2027,A11,US$ tn,Scenario values 10% higher,1.472,1.620,10.064,68.608,84.033
+Top-nine cloud capex 2027,A11,US$ tn,Forecast error 25% narrower,1.472,1.474,0.148,68.608,71.600
+Top-nine cloud capex 2027,A11,US$ tn,Forecast error 25% wider,1.472,1.470,-0.175,68.608,66.330
+"Indonesia data centres, end-2027",I3,MW,AI bust more likely (+15 points),815.191,788.360,-3.291,54.809,46.477
+"Indonesia data centres, end-2027",I3,MW,AI boom more likely (+15 points),815.191,842.997,3.411,54.809,62.451
+"Indonesia data centres, end-2027",I3,MW,Oil shock more likely (+15 points),815.191,815.191,0.000,54.809,54.809
+"Indonesia data centres, end-2027",I3,MW,Cheap oil more likely (+15 points),815.191,815.191,0.000,54.809,54.809
+"Indonesia data centres, end-2027",I3,MW,High rates more likely (+15 points),815.191,815.191,0.000,54.809,54.809
+"Indonesia data centres, end-2027",I3,MW,Low rates more likely (+15 points),815.191,815.191,0.000,54.809,54.809
+"Indonesia data centres, end-2027",I3,MW,China demand one s.d. weaker,815.191,815.191,0.000,54.809,54.809
+"Indonesia data centres, end-2027",I3,MW,China demand one s.d. stronger,815.191,815.191,0.000,54.809,54.809
+"Indonesia data centres, end-2027",I3,MW,Dollar one s.d. stronger,815.191,815.191,0.000,54.809,54.809
+"Indonesia data centres, end-2027",I3,MW,Dollar one s.d. weaker,815.191,815.191,0.000,54.809,54.809
+"Indonesia data centres, end-2027",I3,MW,Scenario values 10% lower,815.191,733.800,-9.984,54.809,28.892
+"Indonesia data centres, end-2027",I3,MW,Scenario values 10% higher,815.191,896.552,9.981,54.809,77.179
+"Indonesia data centres, end-2027",I3,MW,Forecast error 25% narrower,815.191,814.877,-0.039,54.809,55.434
+"Indonesia data centres, end-2027",I3,MW,Forecast error 25% wider,815.191,815.594,0.049,54.809,54.309

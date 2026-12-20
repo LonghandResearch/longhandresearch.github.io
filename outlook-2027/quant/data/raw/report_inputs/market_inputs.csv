@@ -1,0 +1,9 @@
+market,index,level_now,level_as_of,bull,p_bull,base,p_base,bear,p_bear,sigma,eps_growth_longhand,eps_growth_consensus,fx_pair,fx_quote,fx_spot,fx_banks,sources
+United States,S&P 500,7066.17,2026-12-11,,,,,,,0.15002,,17,,,,,"Range board (RPT-030 garch-ranges.json) restarted at the FRED SP500 close of 11 Dec; consensus EPS J.P. Morgan AM p32 (FactSet)"
+Japan,TOPIX,3870.89,2026-12-09,4700,20,4350,55,3400,25,,10,19,USDJPY,local_per_usd,161.4,150,"Japan chapter; consensus J.P. Morgan AM p32; FX stance_usd_check.json"
+Taiwan,TAIEX,36814,2026-12-11,50000,25,44000,55,30000,20,,30,33.4,USDTWD,local_per_usd,33.1,31.9,"Taiwan chapter; consensus J.P. Morgan AM p41"
+Korea,KOSPI,5064,2026-12-11,7000,20,5800,50,4000,30,,30,50.3,USDKRW,local_per_usd,1327.7,1270,"Korea chapter; consensus J.P. Morgan AM p41"
+China,CSI 300,3995.85,2026-12-09,4900,20,4350,55,3500,25,,9,12.9,USDCNY,local_per_usd,6.684,6.48,"China chapter; consensus J.P. Morgan AM p41 (MSCI China)"
+India,Nifty 50,25963.35,2026-12-09,30000,25,27800,55,23000,20,,13,16.4,USDINR,local_per_usd,92.6,93.3,"India chapter; consensus J.P. Morgan AM p41 (MSCI India)"
+Europe,STOXX 600,643.67,2026-12-11,720,20,670,55,570,25,,5,12,EURUSD,usd_per_local,1.0766,1.15,"Euro area chapter; consensus J.P. Morgan AM p32 (MSCI EMU)"
+Indonesia,IHSG,5194.49,2026-12-11,,,,,,,0.22429,,8,USDIDR,local_per_usd,18423,,"Range board (RPT-030) restarted at the IDX close of 11 Dec (5,194.49); consensus J.P. Morgan AM p41 (MSCI Indonesia)"

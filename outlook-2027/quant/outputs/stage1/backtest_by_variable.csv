@@ -1,0 +1,13 @@
+split,method,against,variable,skill_gain,ci_lo,ci_hi,years,forecasts,variables,sources
+test,consensus,rw,sp500,0.283573,0.0865143,0.473714,9,34,1,Livingston
+test,consensus,base_rate,sp500,-0.0710092,-0.183814,0.0672659,9,34,1,Livingston
+test,longhand,base_rate,sp500,-0.0249316,-0.093562,0.0491847,9,34,1,Livingston
+test,longhand,consensus,sp500,0.0460776,-0.0236871,0.0971935,9,34,1,Livingston
+test,consensus,rw,us10y_qavg,0.123646,-0.0771883,0.378697,9,140,1,SPF
+test,consensus,base_rate,us10y_qavg,0.10967,-0.0877462,0.341433,9,140,1,SPF
+test,longhand,base_rate,us10y_qavg,-0.0543318,-0.21157,0.105416,9,140,1,SPF
+test,longhand,consensus,us10y_qavg,-0.164002,-0.412028,0.116686,9,140,1,SPF
+test,consensus,rw,brent,0.00948852,-0.134945,0.13092,9,103,1,EIA STEO
+test,consensus,base_rate,brent,-0.0231792,-0.175598,0.102213,9,103,1,EIA STEO
+test,longhand,base_rate,brent,-0.11777,-0.340308,0.0593488,9,103,1,EIA STEO
+test,longhand,consensus,brent,-0.0945904,-0.237522,0.0250221,9,103,1,EIA STEO

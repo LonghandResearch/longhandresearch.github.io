@@ -1,0 +1,4 @@
+oni_december_years_before_market_year_start,n_years,corr,ci_lo,ci_hi,slope_pct_output_per_degree,first_year,last_year
+0,46,-0.593,-0.756,-0.409,-3.359,1980,2025
+1,47,0.050,-0.097,0.257,0.288,1980,2026
+2,47,0.279,0.099,0.464,1.596,1980,2026

@@ -1,0 +1,72 @@
+id,call,probability,driver,graded_on,p10,p50,p90
+E1,World electricity demand grows 3.0% or more in 2027 (base 3.7%),90,"AI, energy",IEA's latest 2027 estimate by 31 Dec 2027,3.03,3.67,4.31
+E2,Renewables generate more power than coal across 2027,90,Judgment,IEA or Ember full-year 2027 data,,,
+E3,Solar installations in 2027 reach 600 GW DC or more (base 640),85,Energy,BNEF's latest estimate,587.45,641.96,696.31
+E4,Battery storage additions in 2027 reach 230 GW or more (base 222),35,"Energy, AI",BNEF's latest estimate,195.74,222.56,249.45
+E5,US electricity demand grows 2.5% or more in 2027 (base 2.6%),55,AI,"EIA STEO, latest 2027 estimate",1.67,2.56,3.45
+E6,No SMR is in commercial operation in North America or Europe,97,Judgment,"Operator announcements, 31 Dec 2027",,,
+E7,World coal demand in 2027 is within 1.5% of 2026's 8.94 Gt,65,"Energy, China",IEA Coal 2027 (December),-1.46,0.44,2.32
+E8,"Brent closes 2027 within 10% of $76 (framework call, kept at 50% there)",40,Energy,"ICE Brent close, 31 Dec 2027",60.69,78.19,103.42
+E9,World liquids consumption in 2027 is 104.0 mb/d or more,55,Energy,"EIA STEO, December 2027",102.64,104.17,105.73
+E10,EVs are 30% or more of new car sales worldwide in 2027 (base 32%),90,Energy,IEA or Rho Motion full-year data,29.78,32.16,34.51
+A1,"Microsoft, Alphabet, Amazon and Meta report $950bn or more of 2027 capex",65,AI (cluster),"Company annual reports, early 2028",816.3,992.64,1148.5
+A2,Nvidia revenue in the quarter reported in Nov 2027 is $160bn or more,45,AI (cluster),Nvidia Q3 FY2028 release,121.93,158.44,186.26
+A3,METR reports a public model with a 50% time horizon of 150 hours or more,70,Judgment,"METR, by 31 Dec 2027",,,
+A4,A model scores 70% or more on the Remote Labor Index,30,Judgment,Vendor or benchmark report,,,
+A5,The price of fixed AI capability still falls 10x or more a year,65,Judgment,Epoch AI's latest update,,,
+A6,A big-four hyperscaler cuts its 2027 capex guide during 2027,30,AI (cluster),Company earnings calls,,,
+A7,EU high-risk (Annex III) duties start on 2 Dec 2027 with no new delay,60,Judgment,Official Journal of the EU,,,
+A8,Congress enacts federal preemption of state AI laws,15,Judgment,Congress.gov,,,
+A9,An AI data-centre borrower with over $10bn of liabilities defaults or files,20,AI (cluster),"Court filings, rating agencies",,,
+A10,OpenAI or Anthropic prices an IPO,55,AI,Exchange listing,,,
+A11,TrendForce's 2027 top-9 cloud capex estimate stays at $1.4tn or more,70,AI (cluster),"TrendForce, latest 2027 release",1.23,1.47,1.65
+S1,SPARC makes first plasma,55,Judgment,CFS announcement,,,
+S2,"IBM demonstrates its linked 1,040-qubit system",70,Judgment,IBM,,,
+S3,FDA approves CagriSema,80,Judgment,FDA,,,
+S4,FDA approves a drug whose molecule was discovered with AI,30,Judgment,"FDA, company release",,,
+S5,Starship transfers propellant ship to ship in orbit,60,Judgment,"SpaceX, NASA",,,
+S6,Artemis III launches,40,Judgment,NASA,,,
+S7,Vast Haven-1 launches,65,Judgment,Vast,,,
+S8,"Humanoid robot shipments in 2027 reach 100,000 or more",70,Judgment,TrendForce or Counterpoint full-year data,,,
+S9,Waymo announces 1 million paid rides a week,60,Judgment,Waymo,,,
+S10,Tesla customer cars drive unsupervised on public roads anywhere,30,Judgment,"Tesla, regulators",,,
+S11,China's BEST fusion machine is declared complete,50,Judgment,Chinese Academy of Sciences,,,
+S12,14% or more of US adults take a GLP-1 for weight loss,45,Judgment,Gallup's next reading,,,
+S13,Quantinuum launches Sol,60,Judgment,Quantinuum,,,
+S14,SPARC shows Q above 1 in 2027,5,Judgment,"CFS, peer review",,,
+X1,WSTS puts the 2027 chip market at $2.4tn or more (base $2.45tn),60,AI (cluster),WSTS autumn 2027 release,2.07,2.44,2.7
+X2,DRAM contract prices fall quarter on quarter in some quarter of 2027,40,AI (cluster),TrendForce,,,
+X3,TSMC's 2027 revenue grows 30% or more in US dollars,55,AI (cluster),"TSMC full-year results, Jan 2028",16.67,31.31,41.17
+X4,EU-27 defence spending in 2027 is €490bn or more (base €495bn),60,Judgment,EDA defence data,,,
+X5,"LME copper closes 2027 within 10% of $12,800/t (framework call, kept at 50% there)",65,"AI, China","LME cash, 31 Dec 2027",10779.87,12639.48,14368.57
+X6,"LME nickel closes a month at $17,000/t or more",25,China,LME month-end cash,14701.97,16181.09,17664.95
+X7,China lithium carbonate averages CNY 80k to 120k/t,60,Judgment,SMM or Mysteel average,,,
+X8,Kemendag CPO reference price averages US$950/t or more in 2027,65,"El Niño, energy",Kemendag monthly reference prices,856.39,993.98,1131.14
+X9,Lilly's 2027 revenue is $110bn or more,60,Judgment,"Lilly full-year results, early 2028",,,
+X10,China lets its paused extra rare-earth controls take effect,25,Judgment,MOFCOM,,,
+W1,US unemployment for Nov 2027 is 3.8% to 4.6% (base 4.3%),60,"AI, rates","BLS, December 2027 release",3.84,4.38,4.97
+W2,US productivity grows 2.0% or more on the year in Q3 2027,60,AI (cluster),BLS,1.22,2.22,3.15
+W3,60% or more of US employees use AI at work,65,Judgment,Gallup 2027 reading,,,
+W4,"AI-attributed US job cuts reach 200,000 or more in Jan to Nov 2027",75,AI,"Challenger, Gray & Christmas",162.21,243.29,334.3
+W5,"The young, most-exposed workers' gap reaches 22% or more",50,Judgment,Stanford Digital Economy Lab,,,
+W6,Recent graduates' unemployment is 6.0% or more,35,Judgment,"NY Fed, latest 2027 reading",,,
+I1,Indonesia's 2027 coal output is 700 Mt or less (base 690),75,Judgment,ESDM full-year data,,,
+I2,Indonesia's approved 2027 nickel ore quota is 260 Mt or less,70,Judgment,ESDM RKAB approvals,,,
+I3,Indonesia's operating data-centre capacity reaches 800 MW (base 820),55,AI (cluster),Komdigi or IDPRO,658.56,815.19,976.12
+I4,At least 1 GWp of the 100 GW solar programme is operating,15,Judgment,"ESDM, PLN, Danantara",,,
+I5,PLN launches its nuclear tender or partner selection,45,Judgment,PLN,,,
+I6,The Firmus and DayOne AI campus in Batam starts operating,55,AI,Company announcements,,,
+I7,Indonesian CPO output in 2027 is below 2026's,75,Judgment,GAPKI full-year data,,,
+I8,The B50 biodiesel mandate is still in force at end-2027,70,Judgment,ESDM regulation,,,
+I9,BI-Rate is above 6.00% at end-2027,50,Rates,Bank Indonesia,5.69,6.14,6.71
+U1,The next PJM base auction held in 2027 clears at its price cap,70,AI,PJM results,,,
+M1,"Coal basket (ADRO, AADI, PTBA, ITMG) underperforms the IHSG",65,"Energy, China","Total return, calendar 2027",-23.0,-5.18,12.41
+M2,"Nickel ore owners (ANTM, INCO) beat smelters (NCKL, MBMA)",65,China,"Total return, calendar 2027",-10.49,4.96,20.38
+M3,"Palm-oil basket (TAPG, AALI, LSIP) outperforms the IHSG",65,"El Niño, energy","Total return, calendar 2027",-11.68,6.33,24.33
+M4,PGEO outperforms the IHSG,60,"Energy, rates","Total return, calendar 2027",-15.32,4.28,23.97
+M5,"Big-four banks (BBCA, BBRI, BMRI, BBNI) underperform the IHSG in 1H27",60,"MSCI, rates","Total return, Jan to Jun 2027",-11.85,-2.18,7.52
+M6,"US power and grid basket (VST, CEG, GEV, ETN, PWR, VRT) beats the S&P 500",55,AI,"Total return, calendar 2027",-18.6,3.23,25.07
+M7,NVDA underperforms the US power and grid basket,55,AI,"Total return, calendar 2027",-30.79,-2.2,26.27
+M8,MU underperforms the S&P 500,65,AI,"Total return, calendar 2027",-43.36,-8.77,25.79
+M9,XOM and CVX underperform the S&P 500,65,Energy,"Total return, calendar 2027",-21.79,-4.55,12.4
+M10,CRWV ends 2027 below $40.75 (11 Dec 2026 close),60,AI,"Nasdaq close, 31 Dec 2027",-87.56,-12.88,62.39

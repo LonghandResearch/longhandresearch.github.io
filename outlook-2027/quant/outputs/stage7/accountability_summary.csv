@@ -1,0 +1,43 @@
+measure,value
+forecasts in the ledger,98
+"original rows, frozen on 12 Dec 2026",96
+"additions after the freeze, drafts",2
+forecasts with a probability,92
+forecasts with no probability (the six stances),6
+forecasts revised after the freeze,25
+update rows after the freeze,75
+update rows on event definitions,29
+update rows on probabilities,25
+update rows on labels,18
+update rows on central estimates,3
+pre-publication changes logged before the freeze,4
+forecasts whose probability moved,22
+forecasts with a definition flag,98
+definition flags raised,122
+forecasts whose evaluation date is a rule and not a date,73
+forecasts with a history benchmark,17
+forecasts whose only flag is the evaluation date,52
+"forecasts with a gap in the event, source, grading series or probability",46
+forecasts with a dated or monthly event that can settle or move them,25
+"of those, first such event in December 2027 or end-2027",6
+"targets with a history benchmark: mean stated probability, original record",52.647
+"the same, updated record",33.529
+"the same targets: mean history no-view probability, original bands",30.671
+"the same, on the current bands",31.362
+"G-DXY history no-view probability, original band (base 101)",30
+"G-DXY history no-view probability, current band (base 105)",41.667
+expected Brier of the original odds if history were right,0.26127
+expected Brier of the updated odds if history were right (current bands),0.2048
+Brier of the history odds themselves if history were right (original bands),0.1994
+Brier of the history odds themselves if history were right (current bands),0.20139
+"forecasts labelled model-derived, original record",37
+"forecasts labelled analyst judgment, original record",53
+forecasts in the original record with a probability,90
+update rows on event definitions: forecasts touched,15
+forecasts whose event definition differs from the original today,1
+forecasts with a central estimate,58
+forecasts with a central estimate and an 80% range,33
+"forecasts labelled model-derived, current record",54
+"forecasts labelled analyst judgment, current record",38
+"mean stated probability, current",51.109
+"expected hits, current odds",47.02

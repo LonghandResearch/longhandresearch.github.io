@@ -1,0 +1,22 @@
+{
+  "accountability.py": {
+    "git_commit": "baa0395cb12ed6255eac349428cde8fbc24dbfd8",
+    "inputs": {
+      "audit/forecast_register_additions.csv": "1ecbbedbd942064b87ba9f2c5bda78fa1a0df295367eb4a3bac4452b6b94bcf7",
+      "audit/forecast_register_original.csv": "ebe1d628f6745bc55e53f604eb40c60b8eb5c031c8a7c407f455f02271ef98b1",
+      "audit/forecast_register_updates.csv": "c957c60e8414c2eb28b2db1f3dd3d30309a3f82633dcf1869755783b887f3e8d",
+      "audit/forecast_revision_log_prepublication.csv": "25d88a70f427761bc85cf4b053a76c8408b31c5625c566517f994f1b6e71cc3c",
+      "predictions-model/outputs/catalyst_calendar.csv": "16f73a3d7890c0c625a45ed57604fdcf4074d4c4cd3ef77b5a3c9981f31b6346",
+      "predictions-model/v1_1/outputs/calls_v11.csv": "74fc8b2c25f735f4f1be7984bf81f28f4810697f35ebc67c67c3015362e48110",
+      "quant/data/raw/report_inputs/forecast_categories.csv": "5da36c3437a317db34cb4eaf1c23e10fa7e65502965065d5a9cb389fd6b0c8d6",
+      "quant/data/raw/report_inputs/resolution_rules.csv": "918fcc1d4973a5f0d25ca9cc68ac3f429c5ecc423965810417eb2b840032e983",
+      "quant/outputs/stage1/band_odds_original_bands.csv": "be376a7c09a02f7d1c950d76b3de59044c06e35568920659191471cdb0384ebe",
+      "quant/outputs/stage1/calls_basis.csv": "dbdbde9c10d636332faa6792aed76386869f817e5ea1541501a317246b3a68b7"
+    },
+    "joint_py_sha256": "037c107d9c5d9b5a3aae940d76696913c2fdd0607c9a1abb83f9d90dc0e215ee",
+    "n_sims": 200000,
+    "run_date": "2026-12-20",
+    "script_sha256": "43b9869d7827d255d051e5f68d28a84e2c59ec1770832274562fc1f74f7aebc9",
+    "seed": 2027
+  }
+}

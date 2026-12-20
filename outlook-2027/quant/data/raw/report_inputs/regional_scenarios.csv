@@ -1,0 +1,7 @@
+region,series,series_label,level_now,level_as_of,bull,p_bull,base,p_base,bear,p_bear,source_file
+Japan,shares_jp,"OECD Japan share prices (yen)",3870.89,2026-12-09,4700,20,4350,55,3400,25,outlook-2027/book/md/n02.md
+Taiwan,taiex_eom,"TAIEX month-end close",36814,2026-12-11,50000,25,44000,55,30000,20,outlook-2027/book/md/n02.md
+Korea,shares_kr,"OECD Korea share prices",5064,2026-12-11,7000,20,5800,50,4000,30,outlook-2027/book/md/n02.md
+China,shares_cn,"OECD China share prices",3995.85,2026-12-09,4900,20,4350,55,3500,25,outlook-2027/book/md/n02.md
+India,shares_in,"OECD India share prices",25963.35,2026-12-09,30000,25,27800,55,23000,20,outlook-2027/book/md/n02.md
+Euro area,shares_ez,"OECD euro area share prices",643.67,2026-12-11,720,20,670,55,570,25,outlook-2027/book/md/n02.md

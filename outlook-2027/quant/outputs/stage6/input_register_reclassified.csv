@@ -1,0 +1,24 @@
+calls,input,source,first_edition_status,stage6_class,reason,changed
+E1,"World power demand 3.7%, error 0.45pt",IEA Electricity Mid-Year Update 2026 (3.8%) and its one-year misses,Primary,P,first edition status kept,False
+E3,"Solar 640 GW, +20 GW in energy shock",BNEF public outlook (640 GW in 2026),Primary,P,first edition status kept,False
+E4,Storage 222 GW,"BNEF (209 GW, 638 GWh in 2027)",Primary,P,first edition status kept,False
+E5,"US power demand 2.6%, ±0.5pt by AI state",EIA STEO (2.5% for 2027),Primary,P,first edition status kept,False
+E7,Coal +0.3% on the 8.94 Gt record,IEA Coal 2026,Primary,P,first edition status kept,False
+E8,"Brent $62, $76, $100 by energy state, error $8","Global framework, EIA STEO forecast record",Primary,P,first edition status kept,False
+E9,"Liquids 104.3 mb/d, −1.1 in energy shock","EIA STEO, Dec 2026 (104.4)",Primary,P,first edition status kept,False
+E10,EV share 32%,IEA Global EV Outlook 2026,Primary,P,first edition status kept,False
+A1,"Big-four capex $830bn, $1,000bn, $1,150bn",Company 2026 guidance (about $730bn),Primary,S,"The 2026 guidance of about 730 and the analyst estimates are read from a compilation by YieldTheory (updated 25 Nov 2026) with estimates via I/O Fund and MarketScreener, not from the companies' filings",True
+A2,"Nvidia quarter $125bn, $160bn, $185bn",Nvidia guidance ($130bn next quarter),Primary,S,"Nvidia's guidance of 130bn for the next quarter is read from a StockTitan summary of its results, not from Nvidia's release",True
+A11,Top-9 cloud capex $1.48tn,"TrendForce release, 4 Dec 2026",Primary,P,first edition status kept,False
+X1,"Chip market $2.45tn, error $0.1tn",WSTS Autumn 2026 ($2.599tn) and its forecast record,Primary,P,first edition status kept,False
+X3,"TSMC growth 18%, 32%, 40%",TSMC results and calls,Primary,P,first edition status kept,False
+X5,"Copper $12,800",LME data and the global framework (ICSG surplus is news only),Mixed,P and N,first edition status kept,False
+X6,"Nickel peak month $16,200",Global framework and our own model,Model,M,first edition status kept,False
+X8,CPO reference price US$990,"Kemendag reference prices, GAPKI 2027 balance (8 Dec 2026)",Primary,P,first edition status kept,False
+W1,"Unemployment 4.1%, 4.3%, 4.8%","Fed SEP (4.2%), BLS",Primary,P,first edition status kept,False
+W2,"Productivity 1.5%, 2.3%, 2.8%",BLS,Primary,P,first edition status kept,False
+W4,"AI job cuts 210k, 230k, 310k","Challenger, Gray & Christmas",Primary,S,"The 142,393 job cuts attributed to AI are read from CFO Dive's report on Challenger, Gray and Christmas, not from Challenger's own release",True
+"I1, I2","Coal 817.48 Mt in 2025, tighter nickel work plans",ESDM (2027 coal target and ore quota are news only),Mixed,P and N,first edition status kept,False
+I3,"Data centres 700, 820, 950 MW",IDPRO and Komdigi via the press,News only,N,first edition status kept,False
+I9,"BI-Rate 5.75%, 6.00%, 6.50% by Fed state, +0.15pt if Standalone, and rupiah Rp17,950, 18,300, 18,750 by Fed state (I9 and the rupiah estimate)","Bank Indonesia releases and JISDOR, APBN 2027 (Kemenkeu)",Primary,P,first edition status kept,False
+M1 to M10,Prices and valuations,"Pluang exchange data, 11 Dec 2026",Primary,V,"Prices and valuations are Pluang's presentation of exchange data, a broker's app and not the exchange",True

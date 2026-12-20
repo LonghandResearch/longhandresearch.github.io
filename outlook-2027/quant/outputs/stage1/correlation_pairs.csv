@@ -1,0 +1,21 @@
+pair,x,y,lead_months,n_quarters,first,last,corr,ci_lo,ci_hi,corr_before_2013,corr_2013_on,corr_stress,n_stress,corr_calm,slope,reliable
+China demand / copper,china_demand,copper,0,134,1993-06,2026-09,0.386,0.140,0.566,0.437,0.317,0.517,29,0.292,0.033,True
+China demand / aluminium,china_demand,aluminium,0,134,1993-06,2026-09,0.210,-0.048,0.390,0.318,0.043,0.254,29,0.132,0.014,False
+China demand / nickel,china_demand,nickel,0,134,1993-06,2026-09,0.389,0.062,0.609,0.613,-0.035,0.477,29,0.304,0.045,False
+"China demand / copper, 6 months later",china_demand,copper,6,132,1993-06,2026-03,0.414,0.170,0.628,0.491,0.290,0.618,29,0.248,0.035,True
+China demand / semiconductor sales,china_demand,semis_sales,0,134,1993-06,2026-09,0.091,-0.064,0.366,0.291,-0.185,0.191,29,-0.018,0.006,False
+"China demand / semiconductor sales, 6 months later",china_demand,semis_sales,6,132,1993-06,2026-03,0.341,0.226,0.653,0.476,0.151,0.529,29,0.178,0.022,True
+Oil / US inflation,brent,us_inflation_change,0,147,1990-03,2026-09,0.687,0.574,0.783,0.751,0.641,0.779,34,0.610,3.767,True
+Oil / euro-area inflation,brent,euro_inflation_change,0,112,1998-12,2026-09,0.494,0.319,0.674,0.683,0.457,0.585,28,0.425,2.623,True
+Oil / Fed funds,brent,fed_funds,0,147,1990-03,2026-09,0.228,0.010,0.456,0.368,0.079,0.181,34,0.284,0.983,True
+"Oil / Fed funds, 6 months later",brent,fed_funds,6,145,1990-03,2026-03,0.207,-0.012,0.453,0.208,0.321,0.118,34,0.339,0.892,False
+"Oil / ECB rate, 6 months later",brent,ecb_rate,6,108,1999-09,2026-06,0.322,0.001,0.564,0.633,0.121,0.388,27,0.238,0.945,True
+AI capex / semiconductor sales,ai_capex,semis_sales,0,42,2016-03,2026-09,0.675,0.381,0.744,,0.675,,6,0.657,0.763,False
+"AI capex / semiconductor sales, 6 months later",ai_capex,semis_sales,6,40,2016-03,2026-03,0.366,-0.396,0.588,,0.366,,6,0.354,0.441,False
+US 10Y / dollar,us10y,dollar,0,147,1990-03,2026-09,-0.020,-0.241,0.223,-0.180,0.122,0.094,34,-0.079,-0.002,False
+Fed funds / dollar,fed_funds,dollar,0,147,1990-03,2026-09,0.039,-0.179,0.220,-0.111,0.231,0.218,34,-0.066,0.002,False
+Dollar / EM currencies per USD,dollar,em_fx_per_usd,0,147,1990-03,2026-09,0.493,0.408,0.754,0.509,0.751,0.461,34,0.503,0.638,True
+US 10Y / EM currencies per USD,us10y,em_fx_per_usd,0,147,1990-03,2026-09,-0.193,-0.400,0.085,-0.282,0.241,-0.256,34,-0.169,-0.019,False
+Dollar / copper,dollar,copper,0,147,1990-03,2026-09,-0.580,-0.706,-0.461,-0.584,-0.624,-0.600,34,-0.574,-2.316,True
+Dollar / gold,dollar,gold,0,147,1990-03,2026-09,-0.483,-0.641,-0.344,-0.508,-0.508,-0.525,34,-0.477,-1.072,True
+Dollar / oil,dollar,brent,0,147,1990-03,2026-09,-0.473,-0.685,-0.225,-0.523,-0.354,-0.473,34,-0.489,-2.466,True

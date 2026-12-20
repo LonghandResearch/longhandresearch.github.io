@@ -1,0 +1,5 @@
+class,calls,mean_probability_original,pages,share_of_71_pct,first_edition_label_judgment
+A. Analyst judgment: the probability is set directly,34,54.47059,82 to 86,47.88732,34
+"B. Model-derived: sourced central estimate, error spread from the source's own record",21,60.2381,82 to 86,29.57746,0
+"C. Model-derived, but simulated from inputs set by judgment",16,55.3125,83 to 87,22.53521,0
+All calls,71,56.3662,82 to 87,100,34

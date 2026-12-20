@@ -1,0 +1,20 @@
+forecast_id,stated_probability_pct,old_band,history_sd,sd_unit,history_source,old_band_hit_rate_pct,new_band,changed
+G-JP,55,±5%,0.1399,log,MSCI Japan 10Y sd 13.99%,27.3,±10.6%,True
+G-TW,55,±5%,0.2415,log,MSCI Taiwan 10Y sd 24.15%,16.0,±18.2%,True
+G-KR,50,±5%,0.333,log,MSCI Korea 10Y sd 33.30%,11.6,±22.5%,True
+G-CN,55,±5%,0.2405,log,MSCI China 10Y sd 24.05%,16.1,±18.2%,True
+G-IN,55,±5%,0.1962,log,MSCI India 10Y sd 19.62%,19.6,±14.8%,True
+G-EU,55,±5%,0.1624,log,MSCI Europe 10Y sd 16.24%,23.6,±12.3%,True
+G-UST,55,±25bp,87.4779,bp,"FRED GS10 monthly, 2015-12..2026-11",22.5,±66bp,True
+G-BUND,55,±25bp,73.0477,bp,"FRED IRLTLT01DEM156N, 2015-12..2026-10",26.8,±55bp,True
+G-JGB,55,±25bp,36.6699,bp,"FRED IRLTLT01JPM156N, 2015-12..2026-10",50.5,±28bp,True
+G-DXY,50,±3%,0.0458,log,"FRED DTWEXBGS month-ends (broad USD proxy), 2015-12..2026-02",48.2,±3%,False
+G-IDR,50,±3%,0.043,log,"OECD via FRED CCUSSP02IDM650N, 2016-12..2023-12",50.8,±3%,False
+G-BRENT,50,±10%,0.3675,log,"FRED MCOILBRENTEU monthly, 2015-12..2026-11",20.5,±24.8%,True
+G-CU,50,±10%,0.1929,log,"IMF via FRED PCOPPUSDM, 2015-12..2026-10",37.9,±13.0%,True
+G-AL,50,±10%,0.2029,log,"IMF via FRED PALUMUSDM, 2015-12..2026-10",36.1,±13.7%,True
+G-NI,55,±10%,0.236,log,"IMF via FRED PNICKUSDM, 2015-12..2026-10",31.4,±17.8%,True
+G-COAL,50,±10%,0.5856,log,"IMF via FRED PCOALAUUSDM (Australian coal), 2015-12..2026-10",12.9,±39.5%,True
+G-FED,,,,,policy rate moves in 25bp steps; a ±25bp band around a discrete level is not comparable; unchanged,,unchanged,False
+G-GOLD,,,,,no free monthly gold series on FRED/IMF readable here: not found; unchanged pending data,,unchanged,False
+G-MSCI,,,,,"binary event, no band",,unchanged,False

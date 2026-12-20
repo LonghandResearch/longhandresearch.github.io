@@ -1,0 +1,13 @@
+involves,partner,x,y,n_quarters,first,last,corr,ci_lo,ci_hi,corr_before_2013,corr_2013_on,corr_stress,reliable,verdict
+CHINA,AI,semis_sales,china_demand,134,1993-06,2026-09,0.091,-0.063,0.364,0.291,-0.185,0.191,False,no link shown
+CHINA,AI_capex,ai_capex,china_demand,42,2016-03,2026-09,-0.158,-0.652,0.131,,-0.158,,False,no link shown
+CHINA,ELNINO,china_demand,oni,134,1993-06,2026-09,-0.050,-0.335,0.266,0.023,-0.146,0.077,False,no link shown
+CHINA,ENERGY,brent,china_demand,134,1993-06,2026-09,0.231,-0.009,0.420,0.298,0.155,0.263,False,no link shown
+CHINA,RATES,fed_funds,china_demand,134,1993-06,2026-09,0.237,-0.079,0.488,0.304,0.138,0.458,False,no link shown
+CHINA,USD,china_demand,dollar,134,1993-06,2026-09,-0.381,-0.526,-0.264,-0.443,-0.310,-0.354,True,"linked, reliable"
+ELNINO,AI,semis_sales,oni,147,1990-03,2026-09,0.088,-0.193,0.175,0.087,0.063,-0.121,False,no link shown
+ELNINO,AI_capex,ai_capex,oni,42,2016-03,2026-09,-0.187,-0.783,0.169,,-0.187,,False,no link shown
+ELNINO,ENERGY,brent,oni,147,1990-03,2026-09,-0.279,-0.523,-0.090,-0.216,-0.335,-0.244,True,"linked, reliable"
+ELNINO,RATES,fed_funds,oni,147,1990-03,2026-09,0.054,-0.152,0.269,-0.005,0.080,-0.060,False,no link shown
+ELNINO,USD,dollar,oni,147,1990-03,2026-09,0.107,-0.192,0.363,-0.046,0.301,-0.092,False,no link shown
+MSCI,all,Standalone decision,any factor,0,,,,,,,,,,"no history: one decision, due by 30 Jun 2027"

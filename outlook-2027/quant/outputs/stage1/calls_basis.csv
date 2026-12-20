@@ -1,0 +1,72 @@
+id,call,probability_original,probability_v11_published,probability_current,basis,model_type,inputs
+A1,"Big-four 2027 capex, $bn",65,65,65,model-derived,continuous,sourced central estimate by scenario and error spread
+A2,"Nvidia revenue in quarter reported Nov 2027, $bn",45,45,45,model-derived,continuous,sourced central estimate by scenario and error spread
+A3,METR reports a public model with a 50% time horizon of 150 hours or more,70,70,70,analyst judgment,expert,probability set directly
+A4,A model scores 70% or more on the Remote Labor Index,30,30,30,analyst judgment,expert,probability set directly
+A5,The price of fixed AI capability still falls 10x or more a year,65,65,65,analyst judgment,expert,probability set directly
+A6,A big-four hyperscaler cuts its 2027 capex guide during 2027,30,30,30,model-derived,scenario,simulated; conditional probabilities set by judgment
+A7,EU high-risk (Annex III) duties start on 2 Dec 2027 with no new delay,60,60,60,analyst judgment,expert,probability set directly
+A8,Congress enacts federal preemption of state AI laws,15,15,15,analyst judgment,expert,probability set directly
+A9,An AI data-centre borrower with over $10bn of liabilities defaults or files,20,20,20,model-derived,scenario,simulated; conditional probabilities set by judgment
+A10,OpenAI or Anthropic prices an IPO,55,55,55,model-derived,scenario,simulated; conditional probabilities set by judgment
+A11,"TrendForce 2027 top-9 cloud capex, $tn",70,70,70,model-derived,continuous,sourced central estimate by scenario and error spread
+E1,"World electricity demand growth 2027, %",90,90,90,model-derived,continuous,sourced central estimate by scenario and error spread
+E2,Renewables generate more power than coal across 2027,90,90,90,analyst judgment,expert,probability set directly
+E3,"Global solar additions 2027, GW DC",85,85,85,model-derived,continuous,sourced central estimate by scenario and error spread
+E4,"Battery storage additions 2027, GW",35,35,35,model-derived,continuous,sourced central estimate by scenario and error spread
+E5,"US electricity demand growth 2027, %",55,55,55,model-derived,continuous,sourced central estimate by scenario and error spread
+E6,No SMR is in commercial operation in North America or Europe,97,97,97,analyst judgment,expert,probability set directly
+E7,"World coal demand 2027 vs 2026 record, %",65,65,65,model-derived,continuous,sourced central estimate by scenario and error spread
+E8,"Brent at end-2027, $/bbl",40,25,25,model-derived,continuous,sourced central estimate by scenario and error spread
+E9,"World liquids consumption 2027, mb/d",55,55,55,model-derived,continuous,sourced central estimate by scenario and error spread
+E10,"EV share of new car sales 2027, %",90,90,90,model-derived,continuous,sourced central estimate by scenario and error spread
+I1,Indonesia's 2027 coal output is 700 Mt or less (base 690),75,75,75,analyst judgment,expert,probability set directly
+I2,Indonesia's approved 2027 nickel ore quota is 260 Mt or less,70,70,70,analyst judgment,expert,probability set directly
+I3,"Indonesia operating DC capacity end-2027, MW",55,55,55,model-derived,continuous,sourced central estimate by scenario and error spread
+I4,At least 1 GWp of the 100 GW solar programme is operating,15,15,15,analyst judgment,expert,probability set directly
+I5,PLN launches its nuclear tender or partner selection,45,45,45,analyst judgment,expert,probability set directly
+I6,The Firmus and DayOne AI campus in Batam starts operating,55,55,55,model-derived,scenario,simulated; conditional probabilities set by judgment
+I7,Indonesian CPO output in 2027 is below 2026's,75,75,75,analyst judgment,expert,probability set directly
+I8,The B50 biodiesel mandate is still in force at end-2027,70,70,70,analyst judgment,expert,probability set directly
+I9,"BI-Rate at end-2027, %",50,50,50,model-derived,continuous,sourced central estimate by scenario and error spread
+M1,"Coal basket (ADRO, AADI, PTBA, ITMG) underperforms IHSG in 2027",65,65,65,model-derived,market,simulated; drift and loadings set by judgment
+M2,"Ore-owning nickel miners (ANTM, INCO) beat smelters (NCKL, MBMA) in 2027",65,70,70,model-derived,market,simulated; drift and loadings set by judgment
+M3,"Palm-oil basket (TAPG, AALI, LSIP) outperforms IHSG in 2027",65,70,70,model-derived,market,simulated; drift and loadings set by judgment
+M4,PGEO outperforms IHSG in 2027,60,65,65,model-derived,market,simulated; drift and loadings set by judgment
+M5,"Big-four banks (BBCA, BBRI, BMRI, BBNI) underperform IHSG in 1H27",60,65,65,model-derived,market,simulated; drift and loadings set by judgment
+M6,"US power and grid basket (VST, CEG, GEV, ETN, PWR, VRT) beats the S&P 500 in 2027",55,60,60,model-derived,market,simulated; drift and loadings set by judgment
+M7,NVDA underperforms the power and grid basket in 2027,55,55,55,model-derived,market,simulated; drift and loadings set by judgment
+M8,MU underperforms the S&P 500 in 2027,65,65,65,model-derived,market,simulated; drift and loadings set by judgment
+M9,XOM and CVX underperform the S&P 500 in 2027,65,65,65,model-derived,market,simulated; drift and loadings set by judgment
+M10,CRWV ends 2027 below $40.75 (11 Dec 2026 close),60,60,60,model-derived,market,simulated; drift and loadings set by judgment
+S1,SPARC makes first plasma,55,55,55,analyst judgment,expert,probability set directly
+S2,"IBM demonstrates its linked 1,040-qubit system",70,70,70,analyst judgment,expert,probability set directly
+S3,FDA approves CagriSema,80,80,80,analyst judgment,expert,probability set directly
+S4,FDA approves a drug whose molecule was discovered with AI,30,30,30,analyst judgment,expert,probability set directly
+S5,Starship transfers propellant ship to ship in orbit,60,60,60,analyst judgment,expert,probability set directly
+S6,Artemis III launches,40,40,40,analyst judgment,expert,probability set directly
+S7,Vast Haven-1 launches,65,65,65,analyst judgment,expert,probability set directly
+S8,"Humanoid robot shipments in 2027 reach 100,000 or more",70,70,70,analyst judgment,expert,probability set directly
+S9,Waymo announces 1 million paid rides a week,60,60,60,analyst judgment,expert,probability set directly
+S10,Tesla customer cars drive unsupervised on public roads anywhere,30,30,30,analyst judgment,expert,probability set directly
+S11,China's BEST fusion machine is declared complete,50,50,50,analyst judgment,expert,probability set directly
+S12,14% or more of US adults take a GLP-1 for weight loss,45,45,45,analyst judgment,expert,probability set directly
+S13,Quantinuum launches Sol,60,60,60,analyst judgment,expert,probability set directly
+S14,SPARC shows Q above 1 in 2027,5,5,5,analyst judgment,expert,probability set directly
+U1,The next PJM base auction held in 2027 clears at its price cap,70,70,70,model-derived,scenario,simulated; conditional probabilities set by judgment
+W1,"US unemployment Nov 2027, %",60,60,60,model-derived,continuous,sourced central estimate by scenario and error spread
+W2,"US productivity growth Q3 2027 y/y, %",60,60,60,model-derived,continuous,sourced central estimate by scenario and error spread
+W3,60% or more of US employees use AI at work,65,65,65,analyst judgment,expert,probability set directly
+W4,"AI-attributed US job cuts Jan-Nov 2027, thousand",75,75,75,model-derived,continuous,sourced central estimate by scenario and error spread
+W5,"The young, most-exposed workers' gap reaches 22% or more",50,50,50,analyst judgment,expert,probability set directly
+W6,Recent graduates' unemployment is 6.0% or more,35,35,35,analyst judgment,expert,probability set directly
+X1,"WSTS 2027 market (autumn 2027 release), $tn",60,60,60,model-derived,continuous,sourced central estimate by scenario and error spread
+X2,DRAM contract prices fall quarter on quarter in some quarter of 2027,40,40,40,model-derived,scenario,simulated; conditional probabilities set by judgment
+X3,"TSMC 2027 revenue growth in US$, %",55,55,55,model-derived,continuous,sourced central estimate by scenario and error spread
+X4,EU-27 defence spending in 2027 is €490bn or more (base €495bn),60,60,60,analyst judgment,expert,probability set directly
+X5,"LME copper end-2027, $/t",65,60,35,model-derived,continuous,sourced central estimate by scenario and error spread
+X6,"LME nickel max month-end 2027, $/t",25,25,25,model-derived,continuous,sourced central estimate by scenario and error spread
+X7,China lithium carbonate averages CNY 80k to 120k/t,60,60,60,analyst judgment,expert,probability set directly
+X8,"Indonesia CPO export reference price (Kemendag HRP), 2027 average, US$/t",65,65,65,model-derived,continuous,sourced central estimate by scenario and error spread
+X9,Lilly's 2027 revenue is $110bn or more,60,60,60,analyst judgment,expert,probability set directly
+X10,China lets its paused extra rare-earth controls take effect,25,25,25,analyst judgment,expert,probability set directly

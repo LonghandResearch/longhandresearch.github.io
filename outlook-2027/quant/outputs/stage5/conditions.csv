@@ -1,0 +1,14 @@
+indicator,latest,unit,date,change_13w,change_unit,percentile_since,percentile
+10-year real yield (TIPS),2.84,%,2026-12-18,0.16,points,2003,99.16597164303586
+10-year breakeven inflation,2.14,%,2026-12-18,-0.19,points,2003,40.4837364470392
+10-year Treasury yield,4.98,%,2026-12-18,-0.03,points,1962,45.9817576728707
+10-year term premium (Kim-Wright),0.8474,%,2026-12-11,-0.1136,points,1990,54.74951203643461
+Chicago Fed financial conditions (NFCI),-0.422,index,2026-12-04,0.116,points,1971,46.84715558601782
+Chicago Fed adjusted conditions (ANFCI),-0.458,index,2026-12-11,0.055,points,1971,43.4052757793765
+NFCI credit subindex,0.007,index,2026-12-04,0.057,points,1971,61.06922549691569
+NFCI leverage subindex,-0.03,index,2026-12-04,-0.177,points,1971,56.20287868403015
+Baa spread over the 10-year Treasury,1.56,%,2026-12-10,0.05,points,1986,9.70200293111871
+broad dollar index,124.589,index,2026-12-04,5.51861,%,2006,96.87321258341277
+advanced-economies dollar index,117.468,index,2026-12-04,5.12363,%,2006,95.72926596758819
+emerging-market dollar index,133.859,index,2026-12-11,5.86641,%,2006,96.05714285714285
+dollar index (DXY),106.29,index,2026-12-18,6.05667,%,,

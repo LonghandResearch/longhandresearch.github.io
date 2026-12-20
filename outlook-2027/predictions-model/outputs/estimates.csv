@@ -1,0 +1,33 @@
+id,metric,p10,p50,p90,mean,threshold,prob_model,source_status,sources
+A1,"Big-four 2027 capex, $bn",816.3,992.64,1148.5,986.56,950,0.649,primary,"Company filings and calls: 2026 capex guidance about $730bn for Amazon, Microsoft, Alphabet, Meta; 2027 = 2026 guide x scenario growth (bear +14%, base +37%, bull +58%). Analyst sums (about $934bn) are news-only and not an input"
+A2,"Nvidia revenue in quarter reported Nov 2027, $bn",121.93,158.44,186.26,156.21,160,0.471,primary,Nvidia Q4 FY27 guide $130bn
+A11,"TrendForce 2027 top-9 cloud capex, $tn",1.23,1.47,1.65,1.46,1.4,0.684,primary,TrendForce $1.46tn (4 Dec 2026)
+E1,"World electricity demand growth 2027, %",3.03,3.67,4.31,3.67,3.0,0.909,primary,IEA forecast 3.8% (Mid-Year Update 2026); IEA one-year-ahead error about 1.0pp (2024: 3.3 vs 4.3; 2025: 4.0 vs 3.0); SD set at 0.45 for the residual after scenarios
+E3,"Global solar additions 2027, GW DC",587.45,641.96,696.31,641.89,600,0.837,primary,BNEF public outlook page: 640 GW in 2026; 2027 held flat at 640 GW plus a +20 GW energy-shock term. BNEF 2027 client figure (618 GW) is news-only and not an input
+E4,"Battery storage additions 2027, GW",195.74,222.56,249.45,222.58,230,0.362,primary,BNEF public page: 209 GW (638 GWh) storage in 2026; growth term by scenario
+E5,"US electricity demand growth 2027, %",1.67,2.56,3.45,2.56,2.5,0.536,primary,EIA 2.5% for 2027 (Mar 2026 Today in Energy); data-centre load is the swing
+E7,"World coal demand 2027 vs 2026 record, %",-1.46,0.44,2.32,0.44,1.5,0.666,primary,IEA: 8.94 Gt record in 2026; 2027 depends on LNG via Hormuz
+E8,"Brent at end-2027, $/bbl",60.69,78.19,103.42,80.4,68.4-83.6,0.377,primary,Framework cases; EIA Brent forecast MAE about $2.4/bbl outside shock years and $14.6 including 2022 and 2026; SD 8 within scenario
+E9,"World liquids consumption 2027, mb/d",102.64,104.17,105.73,104.18,104.0,0.556,primary,"EIA 104.4 (Dec 2026 STEO); EIA consumption-growth errors +0.9, -0.2, -3.4 mb/d (2023, 2025, 2026)"
+E10,"EV share of new car sales 2027, %",29.78,32.16,34.51,32.15,30.0,0.877,primary,IEA: close to 30% in 2026
+I3,"Indonesia operating DC capacity end-2027, MW",658.56,815.19,976.12,816.26,800,0.548,news-only,News-only: IDPRO about 600 MW ready end-2026; Komdigi 807 MW 2027 target as reported. No official capacity series exists
+I9,"BI-Rate at end-2027, %",5.69,6.14,6.71,6.17,6.125,0.516,primary,"BI rate path to 6.00% (BI releases, May to Nov 2026); BI's own 2027 budget assumes 6%; BI 2027 inflation target 2.5+/-1%; +0.15pt if MSCI moves Indonesia to Standalone (rupiah defence), +0.1pt in the energy-shock state. Threshold 6.125 = a hike to 6.25% or more"
+M1,"Coal basket (ADRO, AADI, PTBA, ITMG) underperforms IHSG in 2027",-22.96,-5.29,12.37,-5.28,0,0.649,primary,"Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+M2,"Ore-owning nickel miners (ANTM, INCO) beat smelters (NCKL, MBMA) in 2027",-10.48,5.01,20.48,5.01,0,0.662,primary,"Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+M3,"Palm-oil basket (TAPG, AALI, LSIP) outperforms IHSG in 2027",-11.68,6.31,24.36,6.35,0,0.674,primary,"Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+M4,PGEO outperforms IHSG in 2027,-15.53,4.24,23.93,4.22,0,0.609,primary,"Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+M5,"Big-four banks (BBCA, BBRI, BMRI, BBNI) underperform IHSG in 1H27",-11.87,-2.17,7.53,-2.17,0,0.612,primary,"Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+M6,"US power and grid basket (VST, CEG, GEV, ETN, PWR, VRT) beats the S&P 500 in 2027",-18.69,3.27,25.15,3.26,0,0.576,primary,"Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+M7,NVDA underperforms the power and grid basket in 2027,-30.81,-2.28,26.23,-2.29,0,0.542,primary,"Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+M8,MU underperforms the S&P 500 in 2027,-43.23,-8.75,25.9,-8.7,0,0.627,primary,"Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+M9,XOM and CVX underperform the S&P 500 in 2027,-21.88,-4.56,12.44,-4.65,0,0.632,primary,"Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+M10,CRWV ends 2027 below $40.75 (11 Dec 2026 close),-87.64,-12.85,62.2,-12.71,0,0.586,primary,"Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+W1,"US unemployment Nov 2027, %",3.84,4.38,4.97,4.39,3.8-4.6,0.607,primary,Fed SEP 4.2%; SEP one-year MAE 0.38pp ex-2020
+W2,"US productivity growth Q3 2027 y/y, %",1.22,2.22,3.15,2.2,2.0,0.614,primary,BLS 2.4% y/y Q3 2026; 2.3% 2025
+W4,"AI-attributed US job cuts Jan-Nov 2027, thousand",162.21,243.29,334.3,245.95,200,0.748,primary,"Challenger 142,393 Jan-Nov 2026 (+160%)"
+X1,"WSTS 2027 market (autumn 2027 release), $tn",2.07,2.44,2.7,2.41,2.4,0.581,primary,"WSTS $2.599tn (Autumn 2026); WSTS next-year growth error MAE 8.3pp, RMSE 10.3pp, 2020-2025"
+X3,"TSMC 2027 revenue growth in US$, %",16.67,31.31,41.17,30.11,30,0.559,primary,TSMC 2026 growth about 44% (TrendForce on Q3 call)
+X5,"LME copper end-2027, $/t",10779.87,12639.48,14368.57,12605.14,11520-14080,0.636,mixed,"LME settlement YTD average $13,395 (Jan-Sep 2026, LME data); framework base $12,800. ICSG 2027 surplus is news-only and used only as a sign check"
+X6,"LME nickel max month-end 2027, $/t",14701.97,16181.09,17664.95,16182.62,17000,0.24,model,"Framework $15,500 end-2027; max of 12 month-ends sits above year-end. Broker averages are news-only and not an input"
+X8,"Indonesia CPO export reference price (Kemendag HRP), 2027 average, US$/t",856.39,993.98,1131.14,993.94,950,0.659,primary,"Kemendag reference price Dec 2026 US$951.18, Nov US$978.90; GAPKI 8 Dec 2026: 2027 output 59.87 Mt (-3.1%), exports 29.73 Mt (-12.3%), biodiesel use 17.4 Mt (+18.5%); tighter export supply supports price, El Nino adds"
+IDR,"Rupiah per US$, 2027 average",17915.55,18488.18,19089.98,18495.98,,,primary,"BI JISDOR Rp18,423 (11 Dec 2026); BI budget assumption 17,800 to 18,200; APBN 2027 17,500 (Kemenkeu). Weaker with higher US rates, oil shocks (net oil importer) and MSCI Standalone outflows; stronger with China demand for coal and nickel"

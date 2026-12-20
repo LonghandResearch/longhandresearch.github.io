@@ -1,0 +1,13 @@
+method,crps_ratio_to_base_rate,chosen_on_validation
+base_rate,1,False
+rw,1.00857,False
+rw_ewma,1.04161,False
+longhand,1.09818,False
+lh_all_normal,1.09963,True
+lh_all_t5,1.1013,False
+ar1,1.11589,False
+consensus,1.1593,False
+lh_none_normal,1.1593,False
+lh_none_t5,1.1644,False
+lh_last10_normal,1.22974,False
+lh_last10_t5,1.23823,False

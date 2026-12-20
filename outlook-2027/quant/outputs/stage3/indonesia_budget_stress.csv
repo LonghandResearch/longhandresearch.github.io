@@ -1,0 +1,5 @@
+case,oil_usd,rupiah,sbn10y_pct,extra_deficit_rp_tn,from_oil_rp_tn,from_rupiah_rp_tn,from_yield_rp_tn,deficit_rp_tn,deficit_pct_gdp,above_3pct_cap
+Budget assumptions,75.00,17500.00,6.90,0.00,0.00,0.00,0.00,671.16,2.40,False
+"Longhand path: oil on the straight line, rupiah 18,500",80.08,18500.00,8.01,93.15,43.17,30.00,19.98,764.31,2.73,False
+"EIA 2027 average: oil $85, rupiah 18,500",85.00,18500.00,8.01,134.98,85.00,30.00,19.98,806.14,2.88,False
+"Stress: oil $100, rupiah 20,000, yield 1 point above market",100.00,20000.00,9.01,325.48,212.50,75.00,37.98,996.64,3.56,True

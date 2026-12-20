@@ -1,0 +1,10 @@
+metric,usd_bn,kind
+"net borrowing, July to September 2026",742,actual
+"net borrowing estimate, October to December 2026",618,consensus
+"cash balance assumed, end December 2026",850,assumption
+"net borrowing estimate, January to March 2027",800,consensus
+"cash balance assumed, end March 2027",1000,assumption
+cash balance rise from the last Wednesday to the March assumption,75.601,model
+total marketable debt,32497.9,actual
+"total marketable debt, growth over 12 months",2299.9,actual
+"the same, average of the previous five years",1911.59,actual

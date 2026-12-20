@@ -1,0 +1,112 @@
+{
+  "page_map.py": {
+    "first_edition_pages": 104,
+    "first_edition_pdf": "Outlook 2027.pdf",
+    "first_edition_sha256": "bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1",
+    "git_commit": "afe863f0670d195d44b6f2e4508b03909ecc63b6",
+    "inputs": {
+      "longhand-outlook-2027-book.pdf": "56e7d86d76ff75625defcf2033bce4193c02a183616c7e5f547d29338437fe0b"
+    },
+    "revised_pages": 185,
+    "run_date": "2026-12-20",
+    "script_sha256": "e464fa841766b081eb9e2061cb6b1723b4e0e709dd7d461d448d70f96d9200c0",
+    "seed": 2027
+  },
+  "stage6_calls_pages.py": {
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
+    "inputs": {
+      "quant/data/raw/report_inputs/original_edition_index.csv": "a98d1090431e22bec1121df545aec3a41ca49b686f9c225b049848c9144a8987",
+      "quant/outputs/stage1/calls_basis.csv": "dbdbde9c10d636332faa6792aed76386869f817e5ea1541501a317246b3a68b7"
+    },
+    "run_date": "2026-12-20",
+    "script_sha256": "6abb1e83fd83e8bff4687e2b823999329cb47634d918d8a4c744812db4eb4e33",
+    "seed": 2027
+  },
+  "stage6_distributions.py": {
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
+    "inputs": {
+      "data/global/cross-asset-targets.csv": "b29ee76750b78c2ff4b8526c5306104f42c2b678adc8c79e9912c0a498fd566b",
+      "quant/data/processed/monthly_panel.csv": "e5681f2df815f57fe2e302a908b40ac396b6149ecee27071f185400e26fb6f3c",
+      "quant/data/raw/report_inputs/framework_three_cases.csv": "7f9a9342fb72aad03a961b0af684a46ad85bbb80823994b42429300cbfdee26a",
+      "quant/data/raw/report_inputs/stage6_facts.csv": "1969387196cab7aa56b77ddaaaf41856fb272748534f0c43e0b7b239f9e29620"
+    },
+    "run_date": "2026-12-20",
+    "script_sha256": "6bab60e788fbfd352b102b2cc2af321b9d59cb477b72a46a14dd83963cb136bb",
+    "seed": 2027,
+    "window_months": 120
+  },
+  "stage6_gaps.py": {
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
+    "inputs": {
+      "quant/data/raw/latest/yahoo_DX_Y_NYB_1y.json": "1380eb76420ab41dd174a9ba1c8d75ff9256631a4a44e807ec2b1a5916623ee0",
+      "quant/data/raw/report_inputs/data_gap_register.csv": "f0d7b671cd4430a390dd3ed64e931c5a972fd7c4a8b2bc70ce7421f01a5e203a",
+      "quant/data/raw/report_inputs/taiex_month_end_2026.csv": "0cdb21bbf8c7494e8a1048359b435ab1f0b08fcd0e217bd53451596f7bd5011c"
+    },
+    "run_date": "2026-12-20",
+    "script_sha256": "51cab48405a0ddf1fd98fde9d86c12cce032343dcfab8d2fcb2db956c9e36ebc",
+    "seed": 2027
+  },
+  "stage6_independence.py": {
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
+    "inputs": {
+      "audit/forecast_register_original.csv": "ebe1d628f6745bc55e53f604eb40c60b8eb5c031c8a7c407f455f02271ef98b1",
+      "predictions-model/v1_1/inputs_v11.json": "bd763a60052ce1c7a6f1bc55f31c4860008fd450e9067410e5ce3231d003f7e2",
+      "quant/outputs/stage1/correlation_commodity_residuals.csv": "02ea0d351d5596ab83c69deb4a6739bceb29b6843b341ee230663589064b3763",
+      "quant/outputs/stage1/correlation_factor_pairs.csv": "e6885c9b3b60a38fff90373e388951232cab3217f8212cccca4659b7107748d8",
+      "quant/outputs/stage1/correlation_scenarios_calls.csv": "eb12aa0290ca934a687c9a8f9ff2ae6947970557dda4737460c03914312ceb11"
+    },
+    "joint_py_sha256": "037c107d9c5d9b5a3aae940d76696913c2fdd0607c9a1abb83f9d90dc0e215ee",
+    "n_sims": 200000,
+    "run_date": "2026-12-20",
+    "script_sha256": "53421ee455a8dcf91319ad6b8a9762bef7d88322427a45ca2667d55596449597",
+    "seed": 2027
+  },
+  "stage6_reconcile.py": {
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
+    "inputs": {
+      "audit/forecast_register_original.csv": "ebe1d628f6745bc55e53f604eb40c60b8eb5c031c8a7c407f455f02271ef98b1",
+      "book/charts.json": "58344c7fa756248b85fe9eedcc35dece9aaf8e71ea2ed12f1a34e3190e448586",
+      "book/md/n01.md": "20b86840b8b7a3501132c3bc1a346ee9fbf678f5434ebc8438b143208d581fa9",
+      "book/md/n02.md": "76ce56c21e84fe949cdb1324e4ffa5390ebd6e93e6aadc2eab89529c798f706b",
+      "book/md/n04.md": "8e24a73952359002cdd7791d9d690281ff637899acd1d53472fdf2f6efdf6db4",
+      "book/md/n05.md": "e5dabe0de6c5beb228ff4db9e65a5a7e7f084f41d99cec65502829d1ff77b728",
+      "book/md/n06.md": "e225efd1f32810b2ba0011bb26bf6db6ceffb72981eb5ffd1318f649e9d4dc6d",
+      "book/md/n07.md": "9c11bb203535afb78a2250276cb82bfd431e3b7ccc6509b1d817759d0dd73fdb",
+      "book/md/n08.md": "5d1291b47044a412a9878be7bdabb968fdb2b56649214c7bc7976b5871bc50b6",
+      "predictions-model/inputs.json": "b35c2a39eb82d9c9bd2c2b0d3c0eed7d2f0e6a08292f35f7cc971202b800eee0",
+      "predictions-model/v1_1/outputs/estimates_v11.csv": "650e0005033488dec65169693d79f2591eceee96b95d1a268bc7010e3b961fe8",
+      "quant/data/raw/report_inputs/bi_rate_decisions_2026.csv": "b549899c1aa6803391dd8f86a351bfb265610d089f29605b07221a202af154ab",
+      "quant/data/raw/report_inputs/stage6_facts.csv": "1969387196cab7aa56b77ddaaaf41856fb272748534f0c43e0b7b239f9e29620"
+    },
+    "run_date": "2026-12-20",
+    "script_sha256": "bbf983b86c8af535ca279a3af3463f278f95166b1edf7396e110bc896a6d8c93",
+    "seed": 2027
+  },
+  "stage6_sources.py": {
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
+    "inputs": {
+      "book/md/n07.md": "9c11bb203535afb78a2250276cb82bfd431e3b7ccc6509b1d817759d0dd73fdb",
+      "book/md/n08.md": "5d1291b47044a412a9878be7bdabb968fdb2b56649214c7bc7976b5871bc50b6",
+      "data/eia-steo-2026-12-table2.json": "03b310c991c624f42cfc66dfefa835e24ba7c9dbd564f1dc3d324dc5c8de75e7",
+      "quant/data/raw/fomc_projections_2026-12-09.csv": "b2325118187ffd5d14aec4df72b2aadaf5fef064230ef309421b26c1bfe092da",
+      "quant/data/raw/fomc_statement_2026-12-09.html": "12b9eda60fc79db94d3d79b99c0bf39606868b9de6d8fef0cddeb25d01b2fa4c",
+      "quant/data/raw/latest/yahoo_JKSE_1y.json": "bd0fbe9788a6a887abd74077576f8bd2e447f9d8702038f041842903a129c4ad",
+      "quant/data/raw/report_inputs/part_c_sources.csv": "d4da26df9d3fcec524c2e4c28f50a1556e1efea76975a62ce9834b4498472574",
+      "quant/data/raw/report_inputs/source_overrides.csv": "2b8174935bff9744009098b3651f15555d0a6c50c3a3ae1a49dd784ba61de298",
+      "quant/data/raw/report_inputs/stage6_facts.csv": "1969387196cab7aa56b77ddaaaf41856fb272748534f0c43e0b7b239f9e29620"
+    },
+    "run_date": "2026-12-20",
+    "script_sha256": "41456c5b5a9098d9f8fe8d30c8e0319fdd20235ee25021bc03b1813f01b1e813",
+    "seed": 2027
+  },
+  "stage6_stocks.py": {
+    "git_commit": "8b36afe52644abb8ca5746fcec0afd6c664409ed",
+    "inputs": {
+      "quant/data/raw/report_inputs/stage6_facts.csv": "1969387196cab7aa56b77ddaaaf41856fb272748534f0c43e0b7b239f9e29620",
+      "quant/data/raw/report_inputs/stock_consensus_2026-12-20.csv": "a3184b230abb450952adb0c09923e4e41cb9ec49af7deb9a58027099a3bdedcf"
+    },
+    "run_date": "2026-12-20",
+    "script_sha256": "10a8d988ab3641d02d234b357287a1a459ce5c142fac73eb6eca4a762b6fa5f2",
+    "seed": 2027
+  }
+}

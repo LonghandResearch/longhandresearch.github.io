@@ -1,0 +1,16 @@
+item,value,unit,source,url
+deficit_rp_tn,671.16,Rp tn,"APBN 2027 as passed 29 Sep 2026 (Kemenkeu Media Keuangan; Katadata)",https://mediakeuangan.kemenkeu.go.id/article/show/apbn-2027-disahkan-ini-kesepakatan-dpr-ri-dan-pemerintah-atas-postur-rapbn-2027
+deficit_pct_gdp,2.4,% of GDP,"APBN 2027 (Kemenkeu)",https://mediakeuangan.kemenkeu.go.id/article/show/apbn-2027-disahkan-ini-kesepakatan-dpr-ri-dan-pemerintah-atas-postur-rapbn-2027
+revenue_rp_tn,3435.1,Rp tn,"APBN 2027 (Kemenkeu)",https://mediakeuangan.kemenkeu.go.id/article/show/apbn-2027-disahkan-ini-kesepakatan-dpr-ri-dan-pemerintah-atas-postur-rapbn-2027
+spending_rp_tn,4106.3,Rp tn,"APBN 2027 (Kemenkeu)",https://mediakeuangan.kemenkeu.go.id/article/show/apbn-2027-disahkan-ini-kesepakatan-dpr-ri-dan-pemerintah-atas-postur-rapbn-2027
+net_sbn_rp_tn,833.7,Rp tn,"Katadata, one press source",https://katadata.co.id/finansial/makro/6ab4e38505440/banggar-dpr-setujui-apbn-2027-belanja-negara-tembus-rp4100-t-defisit-rp671-t
+energy_subsidy_rp_tn,261.5,Rp tn,"Katadata",https://katadata.co.id/finansial/makro/6ab4e38505440/banggar-dpr-setujui-apbn-2027-belanja-negara-tembus-rp4100-t-defisit-rp671-t
+export_duty_target_rp_tn,26.8,Rp tn,"RAPBN 2027 target, press",https://nasional.kontan.co.id/news/pemerintah-belum-pastikan-pengenaan-bea-keluar-batubara-pada-2027
+icp_usd,75,USD/bbl,"APBN 2027 assumption",https://katadata.co.id/finansial/makro/6ab4e38505440/banggar-dpr-setujui-apbn-2027-belanja-negara-tembus-rp4100-t-defisit-rp671-t
+rupiah_per_usd,17500,Rp per USD,"APBN 2027 assumption",https://katadata.co.id/finansial/makro/6ab4e38505440/banggar-dpr-setujui-apbn-2027-belanja-negara-tembus-rp4100-t-defisit-rp671-t
+sbn10y_pct,6.9,%,"APBN 2027 assumption",https://katadata.co.id/finansial/makro/6ab4e38505440/banggar-dpr-setujui-apbn-2027-belanja-negara-tembus-rp4100-t-defisit-rp671-t
+sbn10y_market_pct,8.01,%,"ADB AsianBondsOnline, close of 11 Dec 2026 (8.157% on 17 Dec)",https://asianbondsonline.adb.org/indonesia/
+deficit_per_usd_icp_rp_tn,8.5,Rp tn per USD 1,"Nota Keuangan RAPBN 2027 sensitivity, as reported by Kompas 24 Aug 2026",https://money.kompas.com/read/2026/08/24/170643326/risiko-fiskal-rapbn-2027-menurut-pemerintah-utang-hingga-belanja-wajib
+deficit_per_100_rupiah_rp_tn,3.0,Rp tn per Rp100,"Nota Keuangan RAPBN 2027 sensitivity, as reported by Kompas",https://money.kompas.com/read/2026/08/24/170643326/risiko-fiskal-rapbn-2027-menurut-pemerintah-utang-hingga-belanja-wajib
+deficit_per_0p1_yield_rp_tn,1.8,Rp tn per 0.1 point,"Nota Keuangan RAPBN 2027 sensitivity, as reported by Kompas",https://money.kompas.com/read/2026/08/24/170643326/risiko-fiskal-rapbn-2027-menurut-pemerintah-utang-hingga-belanja-wajib
+household_consumption_q3_yoy_pct,5.04,%,"BPS, 5 Nov 2026, via press",https://ekonomi.bisnis.com/read/20261105/9/2018647/breaking-pertumbuhan-ekonomi-kuartal-iii2026-capai-547

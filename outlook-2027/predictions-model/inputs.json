@@ -1,0 +1,605 @@
+{
+ "as_of": "2026-12-12",
+ "n_sims": 200000,
+ "seed": 2027,
+ "drivers": {
+  "AI": {
+   "states": [
+    "bear",
+    "base",
+    "bull"
+   ],
+   "probs": [
+    0.25,
+    0.55,
+    0.2
+   ],
+   "z": [
+    -1,
+    0,
+    1
+   ],
+   "note": "AI investment regime. Bear = capex cut / financing stress (UBS AI-bust 20%, DBS equity-bust 25%); bull = capex re-accelerates."
+  },
+  "ENERGY": {
+   "states": [
+    "low",
+    "base",
+    "high"
+   ],
+   "probs": [
+    0.2,
+    0.5,
+    0.3
+   ],
+   "z": [
+    -1,
+    0,
+    1
+   ],
+   "note": "Hormuz and oil. Uses the Outlook 2027 global framework Brent cases exactly: $62 (20%), $76 (50%), $100 (30%)."
+  },
+  "RATES": {
+   "states": [
+    "low",
+    "base",
+    "high"
+   ],
+   "base_probs": [
+    0.2,
+    0.55,
+    0.25
+   ],
+   "z": [
+    -1,
+    0,
+    1
+   ],
+   "note": "Fed and dollar, framework cases: Fed upper bound 4.25% (20%), 4.75% (55%), 5.25% (25%). Conditioned on ENERGY and AI below.",
+   "cond_energy": {
+    "low": [
+     0.28,
+     0.57,
+     0.15
+    ],
+    "base": [
+     0.2,
+     0.55,
+     0.25
+    ],
+    "high": [
+     0.12,
+     0.53,
+     0.35
+    ]
+   },
+   "ai_adjust": {
+    "bear": [
+     0.1,
+     -0.05,
+     -0.05
+    ],
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "bull": [
+     -0.05,
+     0,
+     0.05
+    ]
+   }
+  }
+ },
+ "independent_factors": {
+  "CHINA": {
+   "dist": "normal",
+   "note": "China demand surprise, standard normal"
+  },
+  "ELNINO": {
+   "dist": "normal",
+   "note": "El Nino severity for palm oil, standard normal"
+  },
+  "MSCI": {
+   "dist": "bernoulli",
+   "p": 0.55,
+   "note": "MSCI confirms Standalone by 30 Jun 2027: framework call 55%"
+  }
+ },
+ "continuous_calls": {
+  "E1": {
+   "metric": "World electricity demand growth 2027, %",
+   "base": 3.7,
+   "AI": 0.25,
+   "ENERGY": -0.2,
+   "sd": 0.45,
+   "rule": ">=",
+   "threshold": 3.0,
+   "sources": "IEA forecast 3.8% (Mid-Year Update 2026); IEA one-year-ahead error about 1.0pp (2024: 3.3 vs 4.3; 2025: 4.0 vs 3.0); SD set at 0.45 for the residual after scenarios",
+   "source_status": "primary"
+  },
+  "E3": {
+   "metric": "Global solar additions 2027, GW DC",
+   "base": 640,
+   "AI": 0,
+   "ENERGY": 20,
+   "sd": 40,
+   "rule": ">=",
+   "threshold": 600,
+   "sources": "BNEF public outlook page: 640 GW in 2026; 2027 held flat at 640 GW plus a +20 GW energy-shock term. BNEF 2027 client figure (618 GW) is news-only and not an input",
+   "source_status": "primary"
+  },
+  "E4": {
+   "metric": "Battery storage additions 2027, GW",
+   "base": 222,
+   "AI": 4,
+   "ENERGY": 8,
+   "sd": 20,
+   "rule": ">=",
+   "threshold": 230,
+   "sources": "BNEF public page: 209 GW (638 GWh) storage in 2026; growth term by scenario",
+   "source_status": "primary"
+  },
+  "E5": {
+   "metric": "US electricity demand growth 2027, %",
+   "base": 2.6,
+   "AI": 0.5,
+   "ENERGY": -0.1,
+   "sd": 0.6,
+   "rule": ">=",
+   "threshold": 2.5,
+   "sources": "EIA 2.5% for 2027 (Mar 2026 Today in Energy); data-centre load is the swing",
+   "source_status": "primary"
+  },
+  "E7": {
+   "metric": "World coal demand 2027 vs 2026 record, %",
+   "base": 0.3,
+   "AI": 0,
+   "ENERGY": 1.4,
+   "CHINA": 0.6,
+   "sd": 0.9,
+   "rule": "abs<=",
+   "threshold": 1.5,
+   "sources": "IEA: 8.94 Gt record in 2026; 2027 depends on LNG via Hormuz",
+   "source_status": "primary"
+  },
+  "E8": {
+   "metric": "Brent at end-2027, $/bbl",
+   "by_state": {
+    "ENERGY": {
+     "low": 62,
+     "base": 76,
+     "high": 100
+    }
+   },
+   "sd": 8,
+   "rule": "band",
+   "low": 68.4,
+   "high": 83.6,
+   "sources": "Framework cases; EIA Brent forecast MAE about $2.4/bbl outside shock years and $14.6 including 2022 and 2026; SD 8 within scenario",
+   "source_status": "primary"
+  },
+  "E9": {
+   "metric": "World liquids consumption 2027, mb/d",
+   "base": 104.3,
+   "AI": 0.2,
+   "ENERGY": -1.1,
+   "sd": 0.9,
+   "rule": ">=",
+   "threshold": 104.0,
+   "sources": "EIA 104.4 (Dec 2026 STEO); EIA consumption-growth errors +0.9, -0.2, -3.4 mb/d (2023, 2025, 2026)",
+   "source_status": "primary"
+  },
+  "E10": {
+   "metric": "EV share of new car sales 2027, %",
+   "base": 32.0,
+   "AI": 0,
+   "ENERGY": 1.5,
+   "sd": 1.5,
+   "rule": ">=",
+   "threshold": 30.0,
+   "sources": "IEA: close to 30% in 2026",
+   "source_status": "primary"
+  },
+  "A1": {
+   "metric": "Big-four 2027 capex, $bn",
+   "by_state": {
+    "AI": {
+     "bear": 830,
+     "base": 1000,
+     "bull": 1150
+    }
+   },
+   "RATES": -15,
+   "sd": 55,
+   "rule": ">=",
+   "threshold": 950,
+   "sources": "Company filings and calls: 2026 capex guidance about $730bn for Amazon, Microsoft, Alphabet, Meta; 2027 = 2026 guide x scenario growth (bear +14%, base +37%, bull +58%). Analyst sums (about $934bn) are news-only and not an input",
+   "source_status": "primary"
+  },
+  "A2": {
+   "metric": "Nvidia revenue in quarter reported Nov 2027, $bn",
+   "by_state": {
+    "AI": {
+     "bear": 125,
+     "base": 160,
+     "bull": 185
+    }
+   },
+   "sd": 12,
+   "rule": ">=",
+   "threshold": 160,
+   "sources": "Nvidia Q4 FY27 guide $130bn",
+   "source_status": "primary"
+  },
+  "A11": {
+   "metric": "TrendForce 2027 top-9 cloud capex, $tn",
+   "by_state": {
+    "AI": {
+     "bear": 1.25,
+     "base": 1.48,
+     "bull": 1.65
+    }
+   },
+   "sd": 0.07,
+   "rule": ">=",
+   "threshold": 1.4,
+   "sources": "TrendForce $1.46tn (4 Dec 2026)",
+   "source_status": "primary"
+  },
+  "X1": {
+   "metric": "WSTS 2027 market (autumn 2027 release), $tn",
+   "by_state": {
+    "AI": {
+     "bear": 2.1,
+     "base": 2.45,
+     "bull": 2.7
+    }
+   },
+   "sd": 0.1,
+   "rule": ">=",
+   "threshold": 2.4,
+   "sources": "WSTS $2.599tn (Autumn 2026); WSTS next-year growth error MAE 8.3pp, RMSE 10.3pp, 2020-2025",
+   "source_status": "primary"
+  },
+  "X3": {
+   "metric": "TSMC 2027 revenue growth in US$, %",
+   "by_state": {
+    "AI": {
+     "bear": 18,
+     "base": 32,
+     "bull": 40
+    }
+   },
+   "sd": 5,
+   "rule": ">=",
+   "threshold": 30,
+   "sources": "TSMC 2026 growth about 44% (TrendForce on Q3 call)",
+   "source_status": "primary"
+  },
+  "X5": {
+   "metric": "LME copper end-2027, $/t",
+   "by_state": {
+    "AI": {
+     "bear": 11300,
+     "base": 12800,
+     "bull": 13800
+    }
+   },
+   "CHINA": 600,
+   "ENERGY": -200,
+   "sd": 900,
+   "rule": "band",
+   "low": 11520,
+   "high": 14080,
+   "sources": "LME settlement YTD average $13,395 (Jan-Sep 2026, LME data); framework base $12,800. ICSG 2027 surplus is news-only and used only as a sign check",
+   "source_status": "mixed"
+  },
+  "X6": {
+   "metric": "LME nickel max month-end 2027, $/t",
+   "base": 16200,
+   "CHINA": 700,
+   "AI": 300,
+   "sd": 900,
+   "rule": ">=",
+   "threshold": 17000,
+   "sources": "Framework $15,500 end-2027; max of 12 month-ends sits above year-end. Broker averages are news-only and not an input",
+   "source_status": "model"
+  },
+  "X8": {
+   "metric": "Indonesia CPO export reference price (Kemendag HRP), 2027 average, US$/t",
+   "base": 990,
+   "ELNINO": 60,
+   "ENERGY": 35,
+   "sd": 85,
+   "rule": ">=",
+   "threshold": 950,
+   "sources": "Kemendag reference price Dec 2026 US$951.18, Nov US$978.90; GAPKI 8 Dec 2026: 2027 output 59.87 Mt (-3.1%), exports 29.73 Mt (-12.3%), biodiesel use 17.4 Mt (+18.5%); tighter export supply supports price, El Nino adds",
+   "source_status": "primary"
+  },
+  "W1": {
+   "metric": "US unemployment Nov 2027, %",
+   "by_state": {
+    "AI": {
+     "bear": 4.8,
+     "base": 4.3,
+     "bull": 4.1
+    }
+   },
+   "RATES": 0.15,
+   "sd": 0.35,
+   "rule": "band",
+   "low": 3.8,
+   "high": 4.6,
+   "sources": "Fed SEP 4.2%; SEP one-year MAE 0.38pp ex-2020",
+   "source_status": "primary"
+  },
+  "W2": {
+   "metric": "US productivity growth Q3 2027 y/y, %",
+   "by_state": {
+    "AI": {
+     "bear": 1.5,
+     "base": 2.3,
+     "bull": 2.8
+    }
+   },
+   "sd": 0.6,
+   "rule": ">=",
+   "threshold": 2.0,
+   "sources": "BLS 2.4% y/y Q3 2026; 2.3% 2025",
+   "source_status": "primary"
+  },
+  "W4": {
+   "metric": "AI-attributed US job cuts Jan-Nov 2027, thousand",
+   "by_state": {
+    "AI": {
+     "bear": 310,
+     "base": 230,
+     "bull": 210
+    }
+   },
+   "sd": 55,
+   "rule": ">=",
+   "threshold": 200,
+   "sources": "Challenger 142,393 Jan-Nov 2026 (+160%)",
+   "source_status": "primary"
+  },
+  "I3": {
+   "metric": "Indonesia operating DC capacity end-2027, MW",
+   "by_state": {
+    "AI": {
+     "bear": 700,
+     "base": 820,
+     "bull": 950
+    }
+   },
+   "sd": 90,
+   "rule": ">=",
+   "threshold": 800,
+   "sources": "News-only: IDPRO about 600 MW ready end-2026; Komdigi 807 MW 2027 target as reported. No official capacity series exists",
+   "source_status": "news-only"
+  },
+  "I9": {
+   "metric": "BI-Rate at end-2027, %",
+   "by_state": {
+    "RATES": {
+     "low": 5.75,
+     "base": 6.0,
+     "high": 6.5
+    }
+   },
+   "MSCI": 0.15,
+   "ENERGY": 0.1,
+   "sd": 0.25,
+   "rule": ">=",
+   "threshold": 6.125,
+   "source_status": "primary",
+   "sources": "BI rate path to 6.00% (BI releases, May to Nov 2026); BI's own 2027 budget assumes 6%; BI 2027 inflation target 2.5+/-1%; +0.15pt if MSCI moves Indonesia to Standalone (rupiah defence), +0.1pt in the energy-shock state. Threshold 6.125 = a hike to 6.25% or more"
+  }
+ },
+ "scenario_binary_calls": {
+  "A6": {
+   "text": "A big-four hyperscaler guides 2027 capex below its prior guide during 2027",
+   "AI": {
+    "bear": 0.85,
+    "base": 0.12,
+    "bull": 0.03
+   }
+  },
+  "A9": {
+   "text": "AI data-centre borrower with >$10bn liabilities defaults or files",
+   "AI": {
+    "bear": 0.55,
+    "base": 0.12,
+    "bull": 0.05
+   }
+  },
+  "A10": {
+   "text": "OpenAI or Anthropic prices an IPO",
+   "AI": {
+    "bear": 0.25,
+    "base": 0.55,
+    "bull": 0.8
+   }
+  },
+  "X2": {
+   "text": "DRAM contract prices fall q/q in some quarter of 2027",
+   "AI": {
+    "bear": 0.75,
+    "base": 0.35,
+    "bull": 0.15
+   }
+  },
+  "I6": {
+   "text": "Firmus/DayOne Batam AI campus operating",
+   "AI": {
+    "bear": 0.3,
+    "base": 0.55,
+    "bull": 0.75
+   }
+  },
+  "U1": {
+   "text": "Next PJM base auction held in 2027 clears at its cap",
+   "AI": {
+    "bear": 0.5,
+    "base": 0.72,
+    "bull": 0.85
+   }
+  }
+ },
+ "expert_calls": {
+  "E2": 0.9,
+  "E6": 0.97,
+  "A3": 0.7,
+  "A4": 0.3,
+  "A5": 0.65,
+  "A7": 0.6,
+  "A8": 0.15,
+  "S1": 0.55,
+  "S2": 0.7,
+  "S3": 0.8,
+  "S4": 0.3,
+  "S5": 0.6,
+  "S6": 0.4,
+  "S7": 0.65,
+  "S8": 0.7,
+  "S9": 0.6,
+  "S10": 0.3,
+  "S11": 0.5,
+  "S12": 0.45,
+  "S13": 0.6,
+  "S14": 0.05,
+  "X4": 0.6,
+  "X7": 0.6,
+  "X9": 0.6,
+  "X10": 0.25,
+  "W3": 0.65,
+  "W5": 0.5,
+  "W6": 0.35,
+  "I1": 0.75,
+  "I2": 0.7,
+  "I4": 0.15,
+  "I5": 0.45,
+  "I7": 0.75,
+  "I8": 0.7
+ },
+ "market_calls": {
+  "M1": {
+   "text": "Coal basket (ADRO, AADI, PTBA, ITMG) underperforms IHSG in 2027",
+   "drift": -6,
+   "ENERGY": 8,
+   "RATES": -1,
+   "CHINA": 4,
+   "idio": 12,
+   "rule": "<0",
+   "source_status": "primary",
+   "sources": "Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+  },
+  "M2": {
+   "text": "Ore-owning nickel miners (ANTM, INCO) beat smelters (NCKL, MBMA) in 2027",
+   "drift": 5,
+   "CHINA": 1,
+   "idio": 12,
+   "rule": ">0",
+   "source_status": "primary",
+   "sources": "Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+  },
+  "M3": {
+   "text": "Palm-oil basket (TAPG, AALI, LSIP) outperforms IHSG in 2027",
+   "drift": 6,
+   "ELNINO": 7,
+   "ENERGY": 3,
+   "idio": 12,
+   "rule": ">0",
+   "source_status": "primary",
+   "sources": "Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+  },
+  "M4": {
+   "text": "PGEO outperforms IHSG in 2027",
+   "drift": 4,
+   "ENERGY": 4,
+   "RATES": -3,
+   "idio": 15,
+   "rule": ">0",
+   "source_status": "primary",
+   "sources": "Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+  },
+  "M5": {
+   "text": "Big-four banks (BBCA, BBRI, BMRI, BBNI) underperform IHSG in 1H27",
+   "drift": -2,
+   "MSCI": -4,
+   "RATES": -3,
+   "idio": 7,
+   "rule": "<0",
+   "source_status": "primary",
+   "sources": "Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+  },
+  "M6": {
+   "text": "US power and grid basket (VST, CEG, GEV, ETN, PWR, VRT) beats the S&P 500 in 2027",
+   "drift": 4,
+   "AI": 12,
+   "RATES": -3,
+   "idio": 15,
+   "rule": ">0",
+   "source_status": "primary",
+   "sources": "Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+  },
+  "M7": {
+   "text": "NVDA underperforms the power and grid basket in 2027",
+   "drift": -2,
+   "AI": 5,
+   "idio": 22,
+   "rule": "<0",
+   "source_status": "primary",
+   "sources": "Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+  },
+  "M8": {
+   "text": "MU underperforms the S&P 500 in 2027",
+   "drift": -8,
+   "AI": 15,
+   "idio": 25,
+   "rule": "<0",
+   "source_status": "primary",
+   "sources": "Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+  },
+  "M9": {
+   "text": "XOM and CVX underperform the S&P 500 in 2027",
+   "drift": -6,
+   "ENERGY": 12,
+   "AI": -3,
+   "idio": 10,
+   "rule": "<0",
+   "source_status": "primary",
+   "sources": "Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+  },
+  "M10": {
+   "text": "CRWV ends 2027 below $40.75 (11 Dec 2026 close)",
+   "drift": -10,
+   "AI": 45,
+   "RATES": -10,
+   "idio": 50,
+   "rule": "<0",
+   "source_status": "primary",
+   "sources": "Our factor model; prices and valuations from Pluang exchange data, 11 Dec 2026"
+  }
+ },
+ "macro_estimates": {
+  "IDR": {
+   "metric": "Rupiah per US$, 2027 average",
+   "by_state": {
+    "RATES": {
+     "low": 17950,
+     "base": 18300,
+     "high": 18750
+    }
+   },
+   "ENERGY": 150,
+   "MSCI": 250,
+   "CHINA": -120,
+   "sd": 280,
+   "source_status": "primary",
+   "sources": "BI JISDOR Rp18,423 (11 Dec 2026); BI budget assumption 17,800 to 18,200; APBN 2027 17,500 (Kemenkeu). Weaker with higher US rates, oil shocks (net oil importer) and MSCI Standalone outflows; stronger with China demand for coal and nickel"
+  }
+ }
+}

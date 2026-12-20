@@ -1,0 +1,20 @@
+check,claim,printed,found,match,second_source
+1,FOMC vote in favour of the hike,12,12,True,"FOMC statement, 9 Dec (stored)"
+1,"Upper bound of the new range, %",4.25,4.25,True,"FOMC statement, 9 Dec (stored)"
+1,"SEP median for end-2027, %",4.6,4.6,True,Federal Reserve SEP (stored)
+1,Dots at 4.875 for end-2027,8,8,True,"Federal Reserve SEP table, opened 20 Dec"
+1,Dots at 4.625 for end-2027,9,9,True,"Federal Reserve SEP table, opened 20 Dec"
+1,Dots at 3.625 for end-2027,1,1,True,"Federal Reserve SEP table, opened 20 Dec"
+2,"Brent 2026 average, $/b",96.44,96.44,True,EIA STEO December 2026 Table 2 (stored)
+2,"Brent 2027 average, $/b",85,85,True,EIA STEO December 2026 Table 2 (stored)
+2,"WTI 2026 average, $/b",87,87,True,EIA STEO December 2026 Table 2 (stored)
+2,"WTI 2027 average, $/b",78.85,78.85,True,EIA STEO December 2026 Table 2 (stored)
+2,"WTI fourth quarter 2026, $/b",92.23,92.23,True,EIA STEO December 2026 Table 2 (stored)
+5,IHSG close Fri 4 Dec,5410.69,5410.69,True,"Yahoo Finance JKSE daily close (stored), not IDX"
+5,IHSG close Mon 7 Dec,5357.99,5358,True,"Yahoo Finance JKSE daily close (stored), not IDX"
+5,IHSG close Tue 8 Dec,5352.62,5352.62,True,"Yahoo Finance JKSE daily close (stored), not IDX"
+5,IHSG close Wed 9 Dec,5262.6,5262.6,True,"Yahoo Finance JKSE daily close (stored), not IDX"
+5,IHSG close Thu 10 Dec,5312.35,5312.35,True,"Yahoo Finance JKSE daily close (stored), not IDX"
+5,IHSG close Fri 11 Dec,5194.49,5194.49,True,"Yahoo Finance JKSE daily close (stored), not IDX"
+5,"IHSG change on 11 Dec, points",-117.86,-117.86,True,Yahoo Finance JKSE
+5,"IHSG change on the week, %",-4,-4,True,Yahoo Finance JKSE

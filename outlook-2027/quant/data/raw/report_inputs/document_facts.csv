@@ -1,0 +1,54 @@
+value,unit,fact,source,location,url
+680,USD bn,"Debt issued to finance advanced computing, to October 2026","Federal Reserve Financial Stability Report, 13 Nov 2026",page 31 of the file (Box 2.2),https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf
+130,USD bn,"The same, all of 2023","Federal Reserve FSR",page 31,https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf
+31,%,"Advanced-computing share of nonfinancial investment-grade issuance, 2026","Federal Reserve FSR",page 31,https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf
+1,USD tn,"Exposure of the largest US bank holding companies to technology firms, data-centre developers, vehicles, private credit and utilities","Federal Reserve FSR",page 33,https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf
+2.8,USD tn,"Bank credit commitments to other financial institutions, Q2 2026","Federal Reserve FSR",page 44,https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf
+100,bp,"New issue pricing above the debt replaced","Moody's 2027 Outlook, 12 Nov 2026, as cited in the Outlook's credit chapter",n05.md,
+6.3,%,"Fitch US private credit default rate, trailing 12 months to Q3 2026","ABF Journal report of Fitch, 30 Oct 2026",article,https://www.abfjournal.com/fitch-ratings-u-s-private-credit-default-rate-remains-elevated-in-q3/
+10,% of GDP,"Advanced-economy sovereign refinancing 2026 and 2027, lower end","BIS Quarterly Review, 7 Dec 2026",Box A,https://www.bis.org/publications/qr-202612/rising-financing-costs-bite-markets
+40,% of GDP,"The same, upper end","BIS Quarterly Review, 7 Dec 2026",Box A,https://www.bis.org/publications/qr-202612/rising-financing-costs-bite-markets
+3.2,%,"Hyperscaler long-term bond issuance as a share of US government debt issuance, 2026 to date","BIS Quarterly Review, 7 Dec 2026",main text,https://www.bis.org/publications/qr-202612/rising-financing-costs-bite-markets
+36,bp,"Rise in median hyperscaler five-year CDS, 1 Jun to 21 Oct 2026","BIS Quarterly Review, 7 Dec 2026",Box B,https://www.bis.org/publications/qr-202612/rising-financing-costs-bite-markets
+64,bp,"The same for other AI firms","BIS Quarterly Review, 7 Dec 2026",Box B,https://www.bis.org/publications/qr-202612/rising-financing-costs-bite-markets
+19.9,USD bn,"Oracle common stock issued, quarter to 31 Aug 2026","Oracle Form 10-Q (XBRL)",cash flow statement,https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm
+11.4,USD bn,"Oracle customer deposits received, quarter to 31 Aug 2026","Oracle Form 10-Q (XBRL)",cash flow statement,https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm
+15,years,"Oracle lease terms not yet commenced, lower end","Oracle Form 10-Q",leases note,https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm
+19,years,"Upper end","Oracle Form 10-Q",leases note,https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm
+41.5,USD bn,"Meta maximum residual value guarantees to unconsolidated data-centre ventures","Meta Form 10-Q",note on variable interest entities,https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm
+30,%,"CoreWeave revenue from its largest customer, Q3 2026","CoreWeave Form 10-Q",concentration,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm
+24,%,"Second largest customer","CoreWeave Form 10-Q",concentration,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm
+1.3,USD bn,"Anthropic operating loss, nine months to September 2026","Anthropic prospectus 424(b)(4), 19 Nov 2026",results of operations,https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+671.2,Rp tn,"APBN 2027 deficit","Kemenkeu Media Keuangan, 1 Oct 2026",article,https://mediakeuangan.kemenkeu.go.id/article/show/apbn-2027-disahkan-ini-kesepakatan-dpr-ri-dan-pemerintah-atas-postur-rapbn-2027
+3,% of GDP,"Legal ceiling on the central government deficit","Law 17/2003 on State Finance",explanation of article 12,
+5.47,%,"GDP growth Q3 2026","BPS, 5 Nov 2026",press release,https://www.bps.go.id/en/pressrelease/2026/11/05/169700/indonesia-s-economic-growth-in-q3-2026-was-5-47-percent--y-on-y-.html
+5.04,%,"Household consumption growth Q3 2026","BPS via Bisnis, 5 Nov 2026",article,https://ekonomi.bisnis.com/read/20261105/9/2018647/breaking-pertumbuhan-ekonomi-kuartal-iii2026-capai-547
+84.90,USD/bbl,"Brent front-month, 11 Dec 2026","Outlook house view table (Trading Economics)",n01.md,
+76.94,USD/bbl,"EIA STEO December 2026, Q4 2027 Brent average","Outlook chapter text (EIA STEO, Dec)",n01.md,
+85.00,USD/bbl,"EIA STEO December 2026, 2027 Brent average","Outlook chapter text (EIA STEO, Dec)",n01.md,
+5.3,x,"MSCI USA price to book, 30 Nov 2026","MSCI factsheet",audit/regional_valuation_2026-11-30.csv,
+5194.49,index,"IHSG close, 11 Dec 2026","Outlook house view table",n01.md,
+7066.17,index,"S&P 500 close, 11 Dec 2026","FRED SP500",fred_SP500.csv,https://fred.stlouisfed.org/series/SP500
+8.013,%,"Indonesia 10-year government bond yield, close of 11 Dec 2026","ADB AsianBondsOnline",market watch,https://asianbondsonline.adb.org/indonesia/
+42.9,USD bn,"Alphabet common stock issued, nine months to 30 Sep 2026","Alphabet Form 10-Q (XBRL)",cash flow statement,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
+19.1,USD bn,"Alphabet mandatory convertible preferred issued, nine months to 30 Sep 2026","Alphabet Form 10-Q (XBRL)",cash flow statement,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
+10.6,USD bn,"CoreWeave debt classed as current at 30 Sep 2026 (recourse 9.183 plus non-recourse 1.389)","CoreWeave Form 10-Q",balance sheet,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm
+13.4,USD bn,"CoreWeave principal due by end-2027 (2.433 in the rest of 2026 plus 10.974 in 2027)","CoreWeave Form 10-Q",note 10 debt,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm
+0.2,USD bn,"CoreWeave operating income, Q3 2026 (207 million), against debt interest expense of 769 million","CoreWeave Form 10-Q",statement of operations and note 10,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm
+6.2,%,"Fitch US private credit default rate, October 2026","ABF Journal report of Fitch",article,https://www.abfjournal.com/fitch-private-credit-default-rate-eases-to-6-2-in-october
+0.769,USD bn,"CoreWeave interest expense on debt, Q3 2026","CoreWeave Form 10-Q",note 10 debt,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm
+4.5,%,"J.P. Morgan forecast of the US leveraged loan default rate in 2027 (4.75% in 2028, against 1.96% in October 2026)","Bloomberg report of 17 Nov 2026, as carried by EconoTimes 18 Nov 2026",article,https://econotimes.com/JPMorgan-Projects-U-S-Leveraged-Loan-Default-Rate-at-4-5-in-2027-1778921
+862,USD bn,"US leveraged debt due 2027 to 2029, 46% rated B3 or lower","Bloomberg report of 17 Nov 2026, as carried by EconoTimes 18 Nov 2026",article,https://econotimes.com/JPMorgan-Projects-U-S-Leveraged-Loan-Default-Rate-at-4-5-in-2027-1778921
+60,%,"Share of global high-yield bonds maturing in 2027 to 2029 that were issued in 2019 to 2021 (more than)","Moody's 2027 Global Credit Outlook, 12 Nov 2026",article,https://www.moodys.com/web/en/us/insights/credit-risk/outlooks/2027-global-credit-outlook-credit-will-weaken-as-higher-rates-and-energy-costs-offset-the-ai-tailwind.html
+40,%,"Rise in high-yield defaults and downgrades in the United States and euro area from a year earlier (about)","BIS Quarterly Review, December 2026 (S&P data)",bond market section,https://www.bis.org/publ/qtrpdf/r_qt2612.htm
+17,count,"Leveraged-finance defaults in 2026 to 17 Nov, about 30 USD bn in total","Bloomberg report of 17 Nov 2026, as carried by EconoTimes 18 Nov 2026",article,https://econotimes.com/JPMorgan-Projects-U-S-Leveraged-Loan-Default-Rate-at-4-5-in-2027-1778921
+26.82,Rp tn,"Export duty revenue target 2027, 19.03% below the 2026 outlook of Rp33.10tn, the only tax line forecast to fall","DDTCNews on the Nota Keuangan RAPBN 2027",article,https://news.ddtc.co.id/berita/nasional/1821721/target-penerimaan-bea-dan-cukai-2027-turun-ini-strategi-pemerintah
+19.03,%,"Fall in the 2027 export duty target from the 2026 outlook","DDTCNews",article,https://news.ddtc.co.id/berita/nasional/1821721/target-penerimaan-bea-dan-cukai-2027-turun-ini-strategi-pemerintah
+33.10,Rp tn,"Export duty revenue, 2026 outlook","DDTCNews",article,https://news.ddtc.co.id/berita/nasional/1821721/target-penerimaan-bea-dan-cukai-2027-turun-ini-strategi-pemerintah
+120,Rp tn,"Danantara remittance to the state budget expected for 2026 under the previous finance minister, since dropped","Jakarta Post, 1 Sep 2026",article,https://www.thejakartapost.com/business/2026/09/01/soes-to-remit-rp-120t-to-state-budget-this-year-says-purbaya
+0,Rp tn,"Danantara dividends in the 2026 and 2027 budgets, per finance minister Suahasil Nazara, early October 2026 (ANTARA 8 Oct, Jakarta Post 5 Oct)","ANTARA, Jakarta Post",article,https://www.thejakartapost.com/business/2026/10/05/danantara-dividends-not-factored-into-state-budget-suahasil-says
+101.36,USD/bbl,"EIA daily spot Brent, 8 Dec 2026, latest print in FRED","FRED DCOILBRENTEU",fred_DCOILBRENTEU.csv,https://fred.stlouisfed.org/series/DCOILBRENTEU
+7865.4,index,"S&P 500 base published in the first edition (median of the range board, from the 3 Dec close)","RPT-030 range board, outlook-2027/data/models/garch-ranges.json (fred.SP500 next12mHistVariance)",range board,outlook-2027/data/models/garch-ranges.json
+7405.98,index,"S&P 500 close on 3 Dec 2026, the start of the first edition's range","RPT-030 range board",range board,outlook-2027/data/models/garch-ranges.json
+6006.8,index,"IHSG base published in the first edition (median of the range board, from the 30 Nov close)","RPT-030 range board, outlook-2027/data/models/garch-ranges.json (ihsg next12mHistVariance)",range board,outlook-2027/data/models/garch-ranges.json
+5394.297,index,"IHSG close on 30 Nov 2026, the start of the first edition's range","RPT-030 range board",range board,outlook-2027/data/models/garch-ranges.json

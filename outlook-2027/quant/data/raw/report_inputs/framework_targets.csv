@@ -1,0 +1,18 @@
+forecast_id,series,series_label,kind,band,stated_pct,base,level_now,level_as_of,backtest_name
+G-JP,shares_jp,"OECD Japan share prices (yen), proxy for TOPIX",level,0.05,55,4350,3870.89,2026-12-09,japan_shares
+G-TW,taiex_eom,"TAIEX month-end close (TWSE)",level,0.05,55,44000,36814,2026-12-11,
+G-KR,shares_kr,"OECD Korea share prices, proxy for KOSPI",level,0.05,50,5800,5064,2026-12-11,korea_shares
+G-CN,shares_cn,"OECD China share prices, proxy for CSI 300",level,0.05,55,4350,3995.85,2026-12-09,china_shares
+G-IN,shares_in,"OECD India share prices, proxy for Nifty 50",level,0.05,55,27800,25963.35,2026-12-09,india_shares
+G-EU,shares_ez,"OECD euro area share prices, proxy for STOXX 600",level,0.05,55,670,643.67,2026-12-11,euro_shares
+G-UST,ust10_eom,"US 10-year yield, month-end close (FRED DGS10)",rate,0.25,55,4.75,4.92,2026-12-09,us10y
+G-BUND,bund10y,"German 10-year yield (OECD via FRED)",rate,0.25,55,3.00,3.12,2026-12-11,
+G-JGB,jgb10y,"Japanese 10-year yield (OECD via FRED)",rate,0.25,55,2.80,2.54,2026-12-11,
+G-DXY,dxy_proxy,"Advanced-economy dollar index, proxy for DXY",level,0.03,50,101.0,105.5,2026-12-11,dxy_proxy
+G-IDR,usdidr,"USD/IDR monthly average (OECD)",level,0.03,50,18500,18423,2026-12-11,usdidr
+G-BRENT,brent_eom,"Brent spot, month-end close (EIA)",level,0.10,50,76,84.90,2026-12-11,brent
+G-GOLD,gold,"Gold monthly average (World Bank)",level,0.10,50,4200,3727,2026-12-11,gold
+G-CU,copper,"Copper monthly average (World Bank)",level,0.10,50,12800,12270,2026-12-10,copper
+G-AL,aluminium,"Aluminium monthly average (World Bank)",level,0.10,50,2850,3080,2026-12-10,aluminium
+G-NI,nickel,"Nickel monthly average (World Bank)",level,0.10,55,15500,15240,2026-12-10,nickel
+G-COAL,coal_au,"Australian coal monthly average (World Bank), proxy for Newcastle",level,0.10,50,135,159.75,2026-12-10,coal

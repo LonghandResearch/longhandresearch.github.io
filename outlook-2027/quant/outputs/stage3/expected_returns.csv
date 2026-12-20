@@ -1,0 +1,9 @@
+market,index,level_now,base,bull,bear,eps_growth_longhand_pct,eps_growth_consensus_pct,div_yield_pct,price_base_pct,multiple_change_needed_by_base_pct,eps_basis_for_base,local_return_base_pct,local_return_weighted_pct,local_return_bull_pct,local_return_bear_pct,local_return_consensus_eps_flat_multiple_pct,usd_base_longhand_pct,usd_weighted_longhand_pct,usd_bull_longhand_pct,usd_bear_longhand_pct,usd_consensus_eps_flat_multiple_longhand_pct,usd_base_banks_pct,usd_weighted_banks_pct,usd_bull_banks_pct,usd_bear_banks_pct,usd_consensus_eps_flat_multiple_banks_pct
+United States,S&P 500,7066.17,7504.48,9095.33,6191.88,,17.00,1.16,6.20,-9.23,consensus,7.36,8.56,29.88,-11.21,18.16,7.36,8.56,29.88,-11.21,18.16,7.36,8.56,29.88,-11.21,18.16
+Japan,TOPIX,3870.89,4350.00,4700.00,3400.00,10.00,19.00,2.03,12.38,2.16,Longhand,14.41,10.08,23.45,-10.13,21.03,23.10,18.45,32.83,-3.31,30.23,23.10,18.45,32.83,-3.31,30.23
+Taiwan,TAIEX,36814.00,44000.00,50000.00,30000.00,30.00,33.40,1.64,19.52,-8.06,Longhand,21.16,17.63,37.46,-16.87,35.04,21.43,17.89,37.76,-16.68,35.34,25.72,22.05,42.63,-13.74,40.12
+Korea,KOSPI,5064.00,5800.00,7000.00,4000.00,30.00,50.30,1.30,14.53,-11.90,Longhand,15.83,9.91,39.53,-19.71,51.60,16.29,10.34,40.07,-19.40,52.19,21.10,14.90,45.87,-16.06,58.49
+China,CSI 300,3995.85,4350.00,4900.00,3500.00,9.00,12.90,2.69,8.86,-0.13,Longhand,11.55,8.99,25.32,-9.72,15.59,11.67,9.10,25.45,-9.62,15.71,15.06,12.42,29.26,-6.88,19.23
+India,Nifty 50,25963.35,27800.00,30000.00,23000.00,13.00,16.40,1.21,7.07,-5.24,Longhand,8.28,6.70,16.76,-10.20,17.61,8.59,7.00,17.08,-9.95,17.94,7.47,5.90,15.88,-10.88,16.73
+Europe,STOXX 600,643.67,670.00,720.00,570.00,5.00,12.00,2.91,4.09,-0.87,Longhand,7.00,4.67,14.77,-8.54,14.91,7.61,5.27,15.42,-8.01,15.57,14.30,11.81,22.59,-2.30,22.74
+Indonesia,IHSG,5194.49,5784.29,7710.50,4339.28,,8.00,8.46,11.35,3.11,consensus,19.81,22.65,56.90,-8.00,16.46,19.32,22.14,56.24,-8.39,15.98,19.32,22.14,56.24,-8.39,15.98

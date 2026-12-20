@@ -1,0 +1,40 @@
+{
+ "n": 71,
+ "expected_brier_if_calibrated": 0.2117,
+ "expected_logloss_if_calibrated": 0.6093,
+ "naive_50pct_brier": 0.25,
+ "naive_logloss": 0.6931,
+ "expected_brier_skill_vs_50pct": 0.153,
+ "if_true_prob_is_1.0_x_stated_distance_from_50: brier": 0.2117,
+ "if_true_prob_is_1.0_x_stated_distance_from_50: logloss": 0.6093,
+ "if_true_prob_is_1.0_x_stated_distance_from_50: expected_hits": 40.1,
+ "if_true_prob_is_0.75_x_stated_distance_from_50: brier": 0.2309,
+ "if_true_prob_is_0.75_x_stated_distance_from_50: logloss": 0.6572,
+ "if_true_prob_is_0.75_x_stated_distance_from_50: expected_hits": 38.9,
+ "if_true_prob_is_0.5_x_stated_distance_from_50: brier": 0.25,
+ "if_true_prob_is_0.5_x_stated_distance_from_50: logloss": 0.705,
+ "if_true_prob_is_0.5_x_stated_distance_from_50: expected_hits": 37.8,
+ "if_true_prob_is_0.25_x_stated_distance_from_50: brier": 0.2691,
+ "if_true_prob_is_0.25_x_stated_distance_from_50: logloss": 0.7528,
+ "if_true_prob_is_0.25_x_stated_distance_from_50: expected_hits": 36.6,
+ "if_true_prob_is_0.0_x_stated_distance_from_50: brier": 0.2883,
+ "if_true_prob_is_0.0_x_stated_distance_from_50: logloss": 0.8007,
+ "if_true_prob_is_0.0_x_stated_distance_from_50: expected_hits": 35.5,
+ "prob_histogram": {
+  "0.0-0.2": 3,
+  "0.2-0.4": 9,
+  "0.4-0.5": 6,
+  "0.5-0.6": 11,
+  "0.6-0.7": 26,
+  "0.7-0.8": 10,
+  "0.8-1.0": 6
+ },
+ "model_brent_end2027_log_change_sd": 0.202,
+ "model_brent_p10_p50_p90": [
+  60.6,
+  78.2,
+  103.5
+ ],
+ "model_P_brent_within_10pct_of_76": 0.377,
+ "hist_brent_12m_log_change_sd_2016_2026": 0.368
+}

@@ -1,0 +1,13 @@
+month,last_trading_day,taiex_close,source,url,retrieved
+2025-12,2025-12-31,28963.60,Taiwan Stock Exchange daily market highlights,https://www.twse.com.tw/rwd/en/afterTrading/FMTQIK?date=20251201&response=json,2026-12-20
+2026-01,2026-01-30,32063.75,Taiwan Stock Exchange daily market highlights,https://www.twse.com.tw/rwd/en/afterTrading/FMTQIK?date=20260101&response=json,2026-12-20
+2026-02,2026-02-26,35414.49,Taiwan Stock Exchange daily market highlights,https://www.twse.com.tw/rwd/en/afterTrading/FMTQIK?date=20260201&response=json,2026-12-20
+2026-03,2026-03-31,31722.99,Taiwan Stock Exchange daily market highlights,https://www.twse.com.tw/rwd/en/afterTrading/FMTQIK?date=20260301&response=json,2026-12-20
+2026-04,2026-04-30,38926.63,Taiwan Stock Exchange daily market highlights,https://www.twse.com.tw/rwd/en/afterTrading/FMTQIK?date=20260401&response=json,2026-12-20
+2026-05,2026-05-29,44732.94,Taiwan Stock Exchange daily market highlights,https://www.twse.com.tw/rwd/en/afterTrading/FMTQIK?date=20260501&response=json,2026-12-20
+2026-06,2026-06-30,46125.91,Taiwan Stock Exchange daily market highlights,https://www.twse.com.tw/rwd/en/afterTrading/FMTQIK?date=20260601&response=json,2026-12-20
+2026-07,2026-07-31,43119.75,Taiwan Stock Exchange daily market highlights,https://www.twse.com.tw/rwd/en/afterTrading/FMTQIK?date=20260701&response=json,2026-12-20
+2026-08,2026-08-31,46128.47,Taiwan Stock Exchange daily market highlights,https://www.twse.com.tw/rwd/en/afterTrading/FMTQIK?date=20260801&response=json,2026-12-20
+2026-09,2026-09-30,47940.13,Taiwan Stock Exchange daily market highlights,https://www.twse.com.tw/rwd/en/afterTrading/FMTQIK?date=20260901&response=json,2026-12-20
+2026-10,2026-10-30,45211.83,Taiwan Stock Exchange daily market highlights,https://www.twse.com.tw/rwd/en/afterTrading/FMTQIK?date=20261001&response=json,2026-12-20
+2026-11,2026-11-30,41119.55,Taiwan Stock Exchange daily market highlights,https://www.twse.com.tw/rwd/en/afterTrading/FMTQIK?date=20261101&response=json,2026-12-20

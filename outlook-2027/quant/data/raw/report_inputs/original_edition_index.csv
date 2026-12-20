@@ -1,0 +1,72 @@
+call_id,scorecard_page,estimate_page,scorecard_driver_label,how_read,first_edition_file,first_edition_sha256,first_edition_pages
+A1,82,88,AI (cluster),text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+A2,82,88,AI (cluster),text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+A3,83,88,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+A4,83,88,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+A5,83,89,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+A6,83,89,AI (cluster),text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+A7,83,89,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+A8,83,89,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+A9,83,89,AI (cluster),text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+A10,83,89,AI,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+A11,83,89,AI (cluster),text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+E1,82,87,"AI, energy",text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+E2,82,87,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+E3,82,87,Energy,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+E4,82,87,"Energy, AI",text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+E5,82,87,AI,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+E6,82,87,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+E7,82,88,"Energy, China",text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+E8,82,88,Energy,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+E9,82,88,Energy,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+E10,82,88,Energy,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+I1,85,92,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+I2,85,92,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+I3,85,92,AI (cluster),text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+I4,85,92,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+I5,85,92,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+I6,86,93,AI,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+I7,86,93,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+I8,86,93,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+I9,86,93,Rates,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+M1,86,93,"Energy, China",text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+M2,86,93,China,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+M3,86,93,"El Niño, energy",text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+M4,86,94,"Energy, rates",estimate row read by eye from the image of page 94,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+M5,86,94,"MSCI, rates",estimate row read by eye from the image of page 94,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+M6,86,94,AI,estimate row read by eye from the image of page 94,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+M7,86,94,AI,estimate row read by eye from the image of page 94,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+M8,86,94,AI,estimate row read by eye from the image of page 94,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+M9,86,94,Energy,estimate row read by eye from the image of page 94,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+M10,87,94,AI,estimate row read by eye from the image of page 94,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+S1,83,89,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+S2,83,89,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+S3,83,89,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+S4,83,90,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+S5,83,90,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+S6,83,90,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+S7,83,90,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+S8,84,90,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+S9,84,90,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+S10,84,90,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+S11,84,90,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+S12,84,90,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+S13,84,90,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+S14,84,91,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+U1,86,93,AI,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+W1,85,92,"AI, rates",text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+W2,85,92,AI (cluster),text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+W3,85,92,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+W4,85,92,AI,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+W5,85,92,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+W6,85,92,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+X1,84,91,AI (cluster),text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+X2,84,91,AI (cluster),text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+X3,84,91,AI (cluster),text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+X4,84,91,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+X5,84,91,"AI, China",text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+X6,84,91,China,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+X7,84,91,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+X8,85,91,"El Niño, energy",text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+X9,85,91,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104
+X10,85,92,Judgment,text layer,Outlook 2027.pdf,bf6d255166676b353bdc4d545eb0b0222c9d9f978f346de733dd8b2014df9fb1,104

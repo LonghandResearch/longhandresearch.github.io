@@ -1,0 +1,21 @@
+pair,x,y,lead_months,n_quarters,first,last,corr,ci_lo,ci_hi,corr_before_2013,corr_2013_on,corr_stress,n_stress,corr_calm,slope,reliable,factor_a,factor_b
+AI / ENERGY,semis_sales,brent,0,147,1990-03,2026-09,0.438,0.247,0.613,0.449,0.467,0.667,34,0.354,0.750,True,AI,ENERGY
+AI / RATES,semis_sales,fed_funds,0,147,1990-03,2026-09,0.241,-0.162,0.641,0.569,-0.413,0.261,34,0.208,1.775,False,AI,RATES
+AI / CHINA,semis_sales,china_demand,0,134,1993-06,2026-09,0.091,-0.063,0.364,0.291,-0.185,0.191,29,-0.018,1.395,False,AI,CHINA
+AI / USD,semis_sales,dollar,0,147,1990-03,2026-09,-0.338,-0.538,-0.235,-0.408,-0.296,-0.336,34,-0.333,-0.111,True,AI,USD
+AI / ELNINO,semis_sales,oni,0,147,1990-03,2026-09,0.088,-0.193,0.175,0.087,0.063,-0.121,34,0.064,0.367,False,AI,ELNINO
+AI_capex / ENERGY,ai_capex,brent,0,42,2016-03,2026-09,0.391,0.030,0.600,,0.391,,6,0.354,0.658,False,AI_capex,ENERGY
+AI_capex / RATES,ai_capex,fed_funds,0,42,2016-03,2026-09,-0.318,-0.688,0.415,,-0.318,,6,-0.291,-2.283,False,AI_capex,RATES
+AI_capex / CHINA,ai_capex,china_demand,0,42,2016-03,2026-09,-0.158,-0.652,0.131,,-0.158,,6,-0.233,-2.908,False,AI_capex,CHINA
+AI_capex / USD,ai_capex,dollar,0,42,2016-03,2026-09,-0.155,-0.354,0.158,,-0.155,,6,-0.095,-0.038,False,AI_capex,USD
+AI_capex / ELNINO,ai_capex,oni,0,42,2016-03,2026-09,-0.187,-0.783,0.169,,-0.187,,6,-0.208,-0.779,False,AI_capex,ELNINO
+ENERGY / RATES,brent,fed_funds,0,147,1990-03,2026-09,0.228,0.024,0.456,0.368,0.079,0.181,34,0.284,0.983,True,ENERGY,RATES
+ENERGY / CHINA,brent,china_demand,0,134,1993-06,2026-09,0.231,-0.009,0.420,0.298,0.155,0.263,29,0.211,2.135,False,ENERGY,CHINA
+ENERGY / USD,brent,dollar,0,147,1990-03,2026-09,-0.473,-0.685,-0.232,-0.523,-0.354,-0.473,34,-0.489,-0.091,True,ENERGY,USD
+ENERGY / ELNINO,brent,oni,0,147,1990-03,2026-09,-0.279,-0.523,-0.090,-0.216,-0.335,-0.244,34,-0.305,-0.677,True,ENERGY,ELNINO
+RATES / CHINA,fed_funds,china_demand,0,134,1993-06,2026-09,0.237,-0.079,0.488,0.304,0.138,0.458,29,-0.036,0.530,False,RATES,CHINA
+RATES / USD,fed_funds,dollar,0,147,1990-03,2026-09,0.039,-0.189,0.222,-0.111,0.231,0.218,34,-0.066,0.002,False,RATES,USD
+RATES / ELNINO,fed_funds,oni,0,147,1990-03,2026-09,0.054,-0.152,0.269,-0.005,0.080,-0.060,34,0.063,0.031,False,RATES,ELNINO
+CHINA / USD,china_demand,dollar,0,134,1993-06,2026-09,-0.381,-0.526,-0.264,-0.443,-0.310,-0.354,29,-0.404,-0.008,True,CHINA,USD
+CHINA / ELNINO,china_demand,oni,0,134,1993-06,2026-09,-0.050,-0.335,0.266,0.023,-0.146,0.077,29,-0.197,-0.013,False,CHINA,ELNINO
+USD / ELNINO,dollar,oni,0,147,1990-03,2026-09,0.107,-0.192,0.363,-0.046,0.301,-0.092,34,0.211,1.355,False,USD,ELNINO

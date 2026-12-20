@@ -1,0 +1,72 @@
+id,call,scorecard_page,estimate_page,scorecard_driver_label,first_edition_label,basis,model_type,class,probability_original,probability_v11_published,probability_current,label_agrees_with_stage1,how_read
+A1,"Big-four 2027 capex, $bn",82,88,AI (cluster),a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",65,65,65,True,text layer
+A2,"Nvidia revenue in quarter reported Nov 2027, $bn",82,88,AI (cluster),a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",45,45,45,True,text layer
+A3,METR reports a public model with a 50% time horizon of 150 hours or more,83,88,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,70,70,70,True,text layer
+A4,A model scores 70% or more on the Remote Labor Index,83,88,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,30,30,30,True,text layer
+A5,The price of fixed AI capability still falls 10x or more a year,83,89,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,65,65,65,True,text layer
+A6,A big-four hyperscaler cuts its 2027 capex guide during 2027,83,89,AI (cluster),a model driver,model-derived,scenario,"C. Model-derived, but simulated from inputs set by judgment",30,30,30,True,text layer
+A7,EU high-risk (Annex III) duties start on 2 Dec 2027 with no new delay,83,89,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,60,60,60,True,text layer
+A8,Congress enacts federal preemption of state AI laws,83,89,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,15,15,15,True,text layer
+A9,An AI data-centre borrower with over $10bn of liabilities defaults or files,83,89,AI (cluster),a model driver,model-derived,scenario,"C. Model-derived, but simulated from inputs set by judgment",20,20,20,True,text layer
+A10,OpenAI or Anthropic prices an IPO,83,89,AI,a model driver,model-derived,scenario,"C. Model-derived, but simulated from inputs set by judgment",55,55,55,True,text layer
+A11,"TrendForce 2027 top-9 cloud capex, $tn",83,89,AI (cluster),a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",70,70,70,True,text layer
+E1,"World electricity demand growth 2027, %",82,87,"AI, energy",a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",90,90,90,True,text layer
+E2,Renewables generate more power than coal across 2027,82,87,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,90,90,90,True,text layer
+E3,"Global solar additions 2027, GW DC",82,87,Energy,a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",85,85,85,True,text layer
+E4,"Battery storage additions 2027, GW",82,87,"Energy, AI",a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",35,35,35,True,text layer
+E5,"US electricity demand growth 2027, %",82,87,AI,a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",55,55,55,True,text layer
+E6,No SMR is in commercial operation in North America or Europe,82,87,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,97,97,97,True,text layer
+E7,"World coal demand 2027 vs 2026 record, %",82,88,"Energy, China",a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",65,65,65,True,text layer
+E8,"Brent at end-2027, $/bbl",82,88,Energy,a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",40,25,25,True,text layer
+E9,"World liquids consumption 2027, mb/d",82,88,Energy,a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",55,55,55,True,text layer
+E10,"EV share of new car sales 2027, %",82,88,Energy,a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",90,90,90,True,text layer
+I1,Indonesia's 2027 coal output is 700 Mt or less (base 690),85,92,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,75,75,75,True,text layer
+I2,Indonesia's approved 2027 nickel ore quota is 260 Mt or less,85,92,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,70,70,70,True,text layer
+I3,"Indonesia operating DC capacity end-2027, MW",85,92,AI (cluster),a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",55,55,55,True,text layer
+I4,At least 1 GWp of the 100 GW solar programme is operating,85,92,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,15,15,15,True,text layer
+I5,PLN launches its nuclear tender or partner selection,85,92,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,45,45,45,True,text layer
+I6,The Firmus and DayOne AI campus in Batam starts operating,86,93,AI,a model driver,model-derived,scenario,"C. Model-derived, but simulated from inputs set by judgment",55,55,55,True,text layer
+I7,Indonesian CPO output in 2027 is below 2026's,86,93,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,75,75,75,True,text layer
+I8,The B50 biodiesel mandate is still in force at end-2027,86,93,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,70,70,70,True,text layer
+I9,"BI-Rate at end-2027, %",86,93,Rates,a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",50,50,50,True,text layer
+M1,"Coal basket (ADRO, AADI, PTBA, ITMG) underperforms IHSG in 2027",86,93,"Energy, China",a model driver,model-derived,market,"C. Model-derived, but simulated from inputs set by judgment",65,65,65,True,text layer
+M2,"Ore-owning nickel miners (ANTM, INCO) beat smelters (NCKL, MBMA) in 2027",86,93,China,a model driver,model-derived,market,"C. Model-derived, but simulated from inputs set by judgment",65,70,70,True,text layer
+M3,"Palm-oil basket (TAPG, AALI, LSIP) outperforms IHSG in 2027",86,93,"El Niño, energy",a model driver,model-derived,market,"C. Model-derived, but simulated from inputs set by judgment",65,70,70,True,text layer
+M4,PGEO outperforms IHSG in 2027,86,94,"Energy, rates",a model driver,model-derived,market,"C. Model-derived, but simulated from inputs set by judgment",60,65,65,True,estimate row read by eye from the image of page 94
+M5,"Big-four banks (BBCA, BBRI, BMRI, BBNI) underperform IHSG in 1H27",86,94,"MSCI, rates",a model driver,model-derived,market,"C. Model-derived, but simulated from inputs set by judgment",60,65,65,True,estimate row read by eye from the image of page 94
+M6,"US power and grid basket (VST, CEG, GEV, ETN, PWR, VRT) beats the S&P 500 in 2027",86,94,AI,a model driver,model-derived,market,"C. Model-derived, but simulated from inputs set by judgment",55,60,60,True,estimate row read by eye from the image of page 94
+M7,NVDA underperforms the power and grid basket in 2027,86,94,AI,a model driver,model-derived,market,"C. Model-derived, but simulated from inputs set by judgment",55,55,55,True,estimate row read by eye from the image of page 94
+M8,MU underperforms the S&P 500 in 2027,86,94,AI,a model driver,model-derived,market,"C. Model-derived, but simulated from inputs set by judgment",65,65,65,True,estimate row read by eye from the image of page 94
+M9,XOM and CVX underperform the S&P 500 in 2027,86,94,Energy,a model driver,model-derived,market,"C. Model-derived, but simulated from inputs set by judgment",65,65,65,True,estimate row read by eye from the image of page 94
+M10,CRWV ends 2027 below $40.75 (11 Dec 2026 close),87,94,AI,a model driver,model-derived,market,"C. Model-derived, but simulated from inputs set by judgment",60,60,60,True,estimate row read by eye from the image of page 94
+S1,SPARC makes first plasma,83,89,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,55,55,55,True,text layer
+S2,"IBM demonstrates its linked 1,040-qubit system",83,89,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,70,70,70,True,text layer
+S3,FDA approves CagriSema,83,89,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,80,80,80,True,text layer
+S4,FDA approves a drug whose molecule was discovered with AI,83,90,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,30,30,30,True,text layer
+S5,Starship transfers propellant ship to ship in orbit,83,90,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,60,60,60,True,text layer
+S6,Artemis III launches,83,90,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,40,40,40,True,text layer
+S7,Vast Haven-1 launches,83,90,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,65,65,65,True,text layer
+S8,"Humanoid robot shipments in 2027 reach 100,000 or more",84,90,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,70,70,70,True,text layer
+S9,Waymo announces 1 million paid rides a week,84,90,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,60,60,60,True,text layer
+S10,Tesla customer cars drive unsupervised on public roads anywhere,84,90,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,30,30,30,True,text layer
+S11,China's BEST fusion machine is declared complete,84,90,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,50,50,50,True,text layer
+S12,14% or more of US adults take a GLP-1 for weight loss,84,90,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,45,45,45,True,text layer
+S13,Quantinuum launches Sol,84,90,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,60,60,60,True,text layer
+S14,SPARC shows Q above 1 in 2027,84,91,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,5,5,5,True,text layer
+U1,The next PJM base auction held in 2027 clears at its price cap,86,93,AI,a model driver,model-derived,scenario,"C. Model-derived, but simulated from inputs set by judgment",70,70,70,True,text layer
+W1,"US unemployment Nov 2027, %",85,92,"AI, rates",a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",60,60,60,True,text layer
+W2,"US productivity growth Q3 2027 y/y, %",85,92,AI (cluster),a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",60,60,60,True,text layer
+W3,60% or more of US employees use AI at work,85,92,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,65,65,65,True,text layer
+W4,"AI-attributed US job cuts Jan-Nov 2027, thousand",85,92,AI,a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",75,75,75,True,text layer
+W5,"The young, most-exposed workers' gap reaches 22% or more",85,92,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,50,50,50,True,text layer
+W6,Recent graduates' unemployment is 6.0% or more,85,92,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,35,35,35,True,text layer
+X1,"WSTS 2027 market (autumn 2027 release), $tn",84,91,AI (cluster),a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",60,60,60,True,text layer
+X2,DRAM contract prices fall quarter on quarter in some quarter of 2027,84,91,AI (cluster),a model driver,model-derived,scenario,"C. Model-derived, but simulated from inputs set by judgment",40,40,40,True,text layer
+X3,"TSMC 2027 revenue growth in US$, %",84,91,AI (cluster),a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",55,55,55,True,text layer
+X4,EU-27 defence spending in 2027 is €490bn or more (base €495bn),84,91,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,60,60,60,True,text layer
+X5,"LME copper end-2027, $/t",84,91,"AI, China",a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",65,60,35,True,text layer
+X6,"LME nickel max month-end 2027, $/t",84,91,China,a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",25,25,25,True,text layer
+X7,China lithium carbonate averages CNY 80k to 120k/t,84,91,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,60,60,60,True,text layer
+X8,"Indonesia CPO export reference price (Kemendag HRP), 2027 average, US$/t",85,91,"El Niño, energy",a model driver,model-derived,continuous,"B. Model-derived: sourced central estimate, error spread from the source's own record",65,65,65,True,text layer
+X9,Lilly's 2027 revenue is $110bn or more,85,91,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,60,60,60,True,text layer
+X10,China lets its paused extra rare-earth controls take effect,85,92,Judgment,Judgment,analyst judgment,expert,A. Analyst judgment: the probability is set directly,25,25,25,True,text layer

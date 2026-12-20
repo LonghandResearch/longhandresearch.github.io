@@ -1,0 +1,5 @@
+rev_id,forecast_id,date,field,before,after,reason,evidence,author
+R1,I9,2026-12-12,probability_pct,45,50,I9 moved to a continuous BI-Rate model with Fed-state dependence,predictions-model/inputs.json (continuous_calls.I9),Longhand
+R2,X8,2026-12-12,event_definition,(earlier draft definition),"Kemendag CPO reference price, 2027 average >= US$950/t; 65%",re-based on an official Indonesian series,predictions-model/README.md,Longhand
+R3,"U2,S1b",2026-12-12,status,active,retired before publication,duplicated global framework calls / S1b now S14,"scorecard intro, PDF p.80",Longhand
+R4,"E2,E5,X3,X9",2026-12-12,event_definition,(earlier draft),redefined as true-2027 outcomes,calls must settle on 2027 data,"scorecard intro, PDF p.80",Longhand
