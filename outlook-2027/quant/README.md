@@ -39,11 +39,24 @@ Stage 7 (`accountability.py`) builds the forecast ledger in `outputs/stage7/` fr
 
 The frozen forecast register is `../audit/forecast_register_original.csv`. No script writes to it.
 
-## Files that can be dropped before a push
+## Files not in the repository
 
-`yahoo_*.json*`, `latest/yahoo_*` and `ssga_spy_holdings.xlsx` (Stage 4 and 5) hold price and holdings data under their providers' terms. They are in commits of their own, so that they can be dropped before the branch is pushed. Without them `breadth.py` keeps the committed
-`outputs/stage4/` and says so. The daily breadth series in `outputs/stage4/breadth_daily.csv` is the project's own count and does
-not carry any price.
+These files were used for the Stage 1 to 7 figures but are not committed here. Either their providers' terms restrict redistribution,
+or (the saved web pages) their links fail the site's link check. All paths are under `data/raw/`.
+
+- Yahoo Finance: `yahoo_RSP_monthly.json`, `yahoo_SPY_monthly.json`, `yahoo_sp500_close_5y.jsonl.gz`, `latest/yahoo_GSPC_1y.json`, `latest/yahoo_JKSE_1y.json`, `latest/yahoo_DX_Y_NYB_1y.json`
+- State Street: `ssga_spy_holdings.xlsx`
+- ICE BofA spreads from FRED: `fred_BAMLC0A0CM.csv`, `fred_BAMLC0A4CBBB.csv`, `fred_BAMLH0A0HYM2.csv`, `fred_BAMLH0A3HYC.csv`
+- WSTS: `wsts_historical_billings.xlsx`
+- MSCI: `report_inputs/msci_concentration.csv`
+- StockAnalysis (S&P Global consensus): `report_inputs/stock_consensus_2026-12-20.csv`
+- Saved web pages: `wikipedia_sp500.html`, `fomc_statement_2026-12-09.html`, `fomc_implementation_2026-12-09.html`, `treasury_refunding_2026-11-04.html`, `treasury_borrowing_2026-11-02.html`, `latest/bi_jisdor.html`, `latest/bi_rate_release_2026-12-16.html`, `latest/nyfed_treasury_operations.html`
+
+`sources.csv` still lists the downloaded ones with their URL and SHA-256. The scripts that read them (`breadth.py`, `credit.py` and
+others) cannot recompute their outputs until the files are put back; `breadth.py` keeps the committed `outputs/stage4/` and says so.
+The committed `outputs/` and `check_drafts.py` do not need them.
+`outputs/stage4/breadth_daily.csv` is the project's own breadth count, but it also carries two index level columns, `sp500` and
+`sp500_equal_weight`.
 
 ## Not obtained
 
@@ -55,4 +68,4 @@ file), cross-currency basis swap spreads, and the Treasury's own table of maturi
 ## Licences
 
 Raw files keep their providers' terms. FRED's ICE BofA spread series, WSTS billings and MSCI factsheet figures
-restrict redistribution. Check those terms before this folder is pushed to a public repository.
+restrict redistribution, so those files are not in the repository (see above).
