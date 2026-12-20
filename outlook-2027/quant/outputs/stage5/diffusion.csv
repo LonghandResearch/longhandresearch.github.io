@@ -1,0 +1,16 @@
+pillar,indicator,reads_easy
+quantity,Fed total assets up over 26 weeks,1
+quantity,bank reserves up over 26 weeks,0
+quantity,assets less TGA and reverse repo up over 26 weeks,1
+quantity,Treasury cash not planned to rise by March,0
+funding,SOFR at or below the rate on reserves (20-day average),0
+funding,SOFR above the rate on reserves on fewer than half of the last 63 days,1
+funding,reserves at end March above the level where SOFR sat above the rate on reserves most days,0
+price,financial conditions looser than average (NFCI below zero),1
+price,financial conditions loosening over 26 weeks,0
+price,10-year real yield down over 26 weeks,0
+price,dollar index (DXY) down over 26 weeks,0
+price,Baa spread narrower over 26 weeks,0
+quantity,reading: indicators easy out of 4,2
+funding,reading: indicators easy out of 3,1
+price,reading: indicators easy out of 5,1

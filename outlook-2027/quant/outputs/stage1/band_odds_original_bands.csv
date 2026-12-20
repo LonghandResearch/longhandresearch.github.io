@@ -1,0 +1,18 @@
+forecast_id,series_used,band,stated_pct,p_centred_10y,p_centred_from_1990,p_spot_10y,walkforward_hit_pct,n_10y,history_from_long,history_to,proposed_pct
+G-JP,"OECD Japan share prices (yen), proxy for TOPIX",0.1,55,21.0,18.3,19.3,17.3,119,1990-01,2026-10,20
+G-TW,TAIEX month-end close (TWSE),0.1,55,27.5,31.6,27.5,,120,2005-01,2026-11,30
+G-KR,"OECD Korea share prices, proxy for KOSPI",0.1,50,26.1,22.4,12.6,29.6,119,1990-01,2026-10,25
+G-CN,"OECD China share prices, proxy for CSI 300",0.1,55,26.1,18.3,31.9,19.7,119,2000-01,2026-10,25
+G-IN,"OECD India share prices, proxy for Nifty 50",0.1,55,36.1,20.8,33.6,18.1,119,1990-01,2026-10,35
+G-EU,"OECD euro area share prices, proxy for STOXX 600",0.1,55,30.9,23.6,23.6,18.0,110,1990-01,2026-01,30
+G-UST,"US 10-year yield, month-end close (FRED DGS10)",0.2,55,31.7,21.7,16.7,18.5,120,1990-01,2026-11,30
+G-BUND,German 10-year yield (OECD via FRED),0.2,55,42.0,28.7,34.5,,119,1990-01,2026-10,40
+G-JGB,Japanese 10-year yield (OECD via FRED),0.2,55,64.7,49.5,58.0,,119,1990-01,2026-10,65
+G-DXY,"Advanced-economy dollar index, proxy for DXY",0.0,50,46.7,36.8,30.0,42.3,120,1990-01,2026-11,45
+G-IDR,USD/IDR monthly average (OECD),0.0,50,61.3,43.9,51.3,32.3,119,1990-01,2026-10,60
+G-BRENT,"Brent spot, month-end close (EIA)",0.1,50,23.3,30.0,28.3,26.4,120,1990-01,2026-11,25
+G-GOLD,Gold monthly average (World Bank),0.1,50,46.7,51.7,40.0,45.4,120,1990-01,2026-11,45
+G-CU,Copper monthly average (World Bank),0.1,50,36.7,31.4,30.8,28.2,120,1990-01,2026-11,35
+G-AL,Aluminium monthly average (World Bank),0.1,50,33.3,35.7,31.7,30.8,120,1990-01,2026-11,35
+G-NI,Nickel monthly average (World Bank),0.1,55,29.2,26.2,35.8,23.3,120,1990-01,2026-11,30
+G-COAL,"Australian coal monthly average (World Bank), proxy for Newcastle",0.1,50,13.3,33.4,15.8,11.5,120,1990-01,2026-11,15

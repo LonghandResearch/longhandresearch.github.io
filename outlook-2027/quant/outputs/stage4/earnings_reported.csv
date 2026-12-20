@@ -1,0 +1,7 @@
+measure,period,companies,index_weight_covered_pct,aggregate_growth_pct,growth_without_mag7_pct,mag7_growth_pct,mag7_share_of_increase_pct,top10_share_of_increase_pct,companies_for_half_of_increase,median_company_growth_pct,left_out_of_median,share_of_companies_up_pct,top10_contributors
+net income,first nine months of 2024 against 2023,486,97.3303,5.81699,-1.23383,35.3165,117.119,195.087,2,6.06657,34,63.1687,NVDA GOOGL AMZN META MRK MMM BRK.B FIS MSFT MU
+net income,first nine months of 2025 against 2024,490,97.8606,13.6964,9.51614,26.5434,47.5786,87.3844,5,6.78909,27,62.2449,NVDA GOOGL INTC AMZN AAPL BMY AVGO MSFT T JNJ
+net income,first nine months of 2026 against 2025,450,91.5068,45.006,33.036,74.4125,47.8316,67.8108,4,18.2621,30,78.6667,NVDA GOOGL MU AMZN ECHO MSFT SNDK META CVX AAPL
+operating income,first nine months of 2024 against 2023,375,79.3066,11.2912,2.00417,38.9851,86.7077,109.377,3,5.992,27,64.2667,NVDA AMZN GOOGL META MMM MSFT MU AAPL GM NFLX
+operating income,first nine months of 2025 against 2024,377,79.77,10.3695,5.75744,20.5424,61.7969,86.7123,4,8.72781,24,70.8223,NVDA MSFT META GOOGL INTC GILD AVGO AMZN AAPL MU
+operating income,first nine months of 2026 against 2025,343,74.1124,40.162,40.5144,39.5516,36.0478,65.422,6,16.4137,24,82.2157,NVDA MU GOOGL AMZN SNDK MSFT ECHO AAPL VLO MPC

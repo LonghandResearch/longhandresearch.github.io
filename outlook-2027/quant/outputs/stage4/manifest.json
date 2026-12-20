@@ -1,0 +1,25 @@
+{
+  "breadth.py": {
+    "git_commit": "804f4a38a68f7917ef31ecbc696641834a6788a3",
+    "inputs": {
+      "quant/data/raw/report_inputs/factset_chart_reads.csv": "82045449d62818081576f3c9a0a309d0db3474732c968ed628c2f3857ee08b40",
+      "quant/data/raw/report_inputs/factset_insight.csv": "fec9349fc22503e290b89af460c6de3c66e57faa511b701bbaa16352a514e5d3",
+      "quant/data/raw/report_inputs/factset_sectors.csv": "dfabf954b9c3361daa7c5528b7957299fca8d6c31b0d130fca129b791f41d38f",
+      "quant/data/raw/report_inputs/jpm_regional_eps.csv": "41b76e4771be644feae52128e615a202b1968a14c3aadb3513e8bb16184f3025",
+      "quant/data/raw/report_inputs/msci_concentration.csv": "69672d8e0de3e9873c9ba7b81b21c33b75cb96ef8d38c6cda703b4df9dd41a45",
+      "quant/data/raw/sec_NetIncomeLoss.jsonl.gz": "a32a61f36de51d92719d223ff2c2168ece3a0a2ccc17b5388a87dffdd5294330",
+      "quant/data/raw/sec_NetIncomeLossAvailableToCommonStockholdersBasic.jsonl.gz": "ed33b0f9722c6724bc876d7d489fd37e99c85d76ef82e62249537e6aaabb5fdd",
+      "quant/data/raw/sec_NonoperatingIncomeExpense.jsonl.gz": "d594afc6671fc0ae8a13f0cca410b7b9c147834f783d45c7b0577ffc718d6a24",
+      "quant/data/raw/sec_OperatingIncomeLoss.jsonl.gz": "36ad8cd33451bd65b9c60be696b32f159f5490eeaa573d9270e5f0575dc99547",
+      "quant/data/raw/sec_ProfitLoss.jsonl.gz": "43cbd6d1ceb1d39d396b58dd9ec6cf56de14f15ac9ff7ea935d6bd213edb25c7",
+      "quant/data/raw/ssga_spy_holdings.xlsx": "16562e0785ca8b675974f60dcd9179bfacc0596ea5052a63c9df64e953bc47ef",
+      "quant/data/raw/wikipedia_sp500.html": "68873f4360118a49c4c7f3a896861789cfe53305064936dc7b1ef0752eaf35e1",
+      "quant/data/raw/yahoo_RSP_monthly.json": "48f605391808e471713320e4462ec0df8b0f6c78dffe9cb64f0ba0b239948a8b",
+      "quant/data/raw/yahoo_SPY_monthly.json": "6f63b0810478f2a4860b1f7aff4f8a8dc2d353d4b6aef93d3319662ed46db211",
+      "quant/data/raw/yahoo_sp500_close_5y.jsonl.gz": "a963d23f4660b6d5720c0f0005bf754965297e5aa20eb400dee7285be86bf2eb"
+    },
+    "run_date": "2026-12-20",
+    "script_sha256": "294bafa4970eab27258abfd464d09a121a712d06ec704673ca4ab5d562636bc2",
+    "seed": 2027
+  }
+}

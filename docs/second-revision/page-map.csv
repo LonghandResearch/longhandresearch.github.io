@@ -1,0 +1,12 @@
+item,old_pages,topic,first_edition_part,revised_chapter,revised_file,revised_lines
+"Part6-1","4-7, 32","DXY 101 versus 105 assumptions (consistent: 105.5 is the 11 Dec spot, 101 the end-2027 base)","Part A: house view and cross-asset","The shape of 2027 (p4-6); Earnings, not rate cuts (p7); The slow unwind > The dollar (p32)","outlook-2027/book/md/n01.md; n02.md","n01.md:16,52,114,142; n02.md:30,797"
+"Part6-2","4-6","DXY and rate probability distributions","Part A: house view","The shape of 2027 > House view","outlook-2027/book/md/n01.md","n01.md:40-66"
+"Part6-3; F10","11","Tokyo Electron target and valuation","Part A: Japan","Japan: the rate rise that pays > Key stocks","outlook-2027/book/md/n02.md","n02.md:168-172"
+"Part6-4","15","Taiwan stock-level forward valuation","Part A: Taiwan","Taiwan: growth at a markdown > Key stocks","outlook-2027/book/md/n02.md","n02.md:203-308"
+"Part6-5","37","Missing historical and market data","Part A: transmission and data gaps","Indonesia > How the global calls reach IHSG; When the verdicts come in; Appendix D","outlook-2027/book/md/n02.md; n06.md; n07.md","n02.md:785-800; n07.md:534-570"
+"Part6-6","44-47","Correlation and independence assumptions","Part B: method","Appendix B. How a probability is made","outlook-2027/book/md/n07.md","n07.md:241-397"
+"Part6-7","82-94","Model-derived versus analyst-judgment probabilities","Part B: scorecard of every call","Appendix A. Every call, on the record","outlook-2027/book/md/n07.md","n07.md:3-240"
+"Part6-8","95-101","Source reliability and news-only information","Part C: fact checks","Appendix C. Five facts, checked","outlook-2027/book/md/n07.md","n07.md:398-533"
+"F10","52","Chart and text mismatch (electricity and data centres)","Part B: energy","Energy: the year of the electron","outlook-2027/book/md/n04.md","n04.md:28-106"
+"F10","55","Chart and text mismatch (hyperscaler capex)","Part B: AI","AI: higher, but no longer faster","outlook-2027/book/md/n04.md","n04.md:107-171"
+"F10","73","BI date","Part B: Indonesia","Indonesia: priced for a downgrade > Macro links: rupiah, BI and MSCI","outlook-2027/book/md/n02.md","n02.md:820-846"

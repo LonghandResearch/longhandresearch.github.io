@@ -1,0 +1,26 @@
+split,method,against,variable,skill_gain,ci_lo,ci_hi,years,forecasts,variables,sources
+validation,longhand,base_rate,,-0.0947665,-0.12968,-0.0375043,10,234,3,EIA STEO+Livingston+SPF
+validation,longhand,rw,,-0.0633051,-0.140952,0.0122422,10,234,3,EIA STEO+Livingston+SPF
+validation,longhand,consensus,,0.0368837,-0.0640052,0.126353,10,234,3,EIA STEO+Livingston+SPF
+validation,lh_all_normal,base_rate,,-0.0993553,-0.135562,-0.0420146,10,234,3,EIA STEO+Livingston+SPF
+validation,lh_all_normal,rw,,-0.0678939,-0.137611,0.00227855,10,234,3,EIA STEO+Livingston+SPF
+validation,lh_all_normal,consensus,,0.0322949,-0.068978,0.121979,10,234,3,EIA STEO+Livingston+SPF
+validation,consensus,base_rate,,-0.13165,-0.208563,-0.0400178,10,234,3,EIA STEO+Livingston+SPF
+validation,consensus,rw,,-0.100189,-0.230518,0.0463942,10,234,3,EIA STEO+Livingston+SPF
+validation,rw,base_rate,,-0.00554769,-0.0371079,0.02847,10,8887,25,market
+validation,rw_ewma,base_rate,,0.0110473,-0.00964532,0.0313337,10,8887,25,market
+test,longhand,base_rate,,0.118727,0.0078235,0.2732,9,315,6,EIA STEO+Livingston+SEP+SPF
+test,longhand,rw,,0.358558,0.203436,0.549333,9,315,6,EIA STEO+Livingston+SEP+SPF
+test,longhand,consensus,,-0.0589392,-0.121058,0.0395038,9,315,6,EIA STEO+Livingston+SEP+SPF
+test,lh_all_normal,base_rate,,0.116207,0.00296068,0.27507,9,315,6,EIA STEO+Livingston+SEP+SPF
+test,lh_all_normal,rw,,0.356038,0.196584,0.5509,9,315,6,EIA STEO+Livingston+SEP+SPF
+test,lh_all_normal,consensus,,-0.0614589,-0.124979,0.0379822,9,315,6,EIA STEO+Livingston+SEP+SPF
+test,consensus,base_rate,,0.177666,0.0541743,0.297788,9,315,6,EIA STEO+Livingston+SEP+SPF
+test,consensus,rw,,0.417497,0.282815,0.57821,9,315,6,EIA STEO+Livingston+SEP+SPF
+test,consensus,base_rate,,0.0051605,-0.107816,0.128546,9,277,3,EIA STEO+Livingston+SPF
+test,consensus,rw,,0.138903,0.0501719,0.229938,9,277,3,EIA STEO+Livingston+SPF
+test,longhand,base_rate,,-0.0656777,-0.169888,0.0290272,9,277,3,EIA STEO+Livingston+SPF
+test,longhand,rw,,0.0680645,-0.048719,0.181063,9,277,3,EIA STEO+Livingston+SPF
+test,longhand,consensus,,-0.0708381,-0.196025,0.0571319,9,277,3,EIA STEO+Livingston+SPF
+test,rw,base_rate,,-0.0408511,-0.0747904,-0.00765225,9,7977,25,market
+test,rw_ewma,base_rate,,-0.0278164,-0.0671385,0.0100031,9,7977,25,market

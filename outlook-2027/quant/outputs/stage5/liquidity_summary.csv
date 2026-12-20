@@ -1,0 +1,311 @@
+section,metric,value,unit,as_of,kind,source
+plumbing,Federal Reserve total assets,6749.68,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,Federal Reserve total assets: change over 52 weeks,192.818,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,Federal Reserve total assets: change over 13 weeks,3.131,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,Federal Reserve total assets: change over 26 weeks,13.255,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,Treasury securities held by the Federal Reserve,4606.64,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,Treasury securities held by the Federal Reserve: change over 52 weeks,402.456,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,Treasury securities held by the Federal Reserve: change over 13 weeks,52.185,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,Treasury securities held by the Federal Reserve: change over 26 weeks,119.316,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,mortgage-backed securities held by the Federal Reserve,1869.4,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,mortgage-backed securities held by the Federal Reserve: change over 52 weeks,-184.074,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,mortgage-backed securities held by the Federal Reserve: change over 13 weeks,-44.121,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,mortgage-backed securities held by the Federal Reserve: change over 26 weeks,-95.396,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,"bank reserves, Wednesday level",2919.47,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,"bank reserves, Wednesday level: change over 52 weeks",-14.179,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,"bank reserves, Wednesday level: change over 13 weeks",-2.063,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,"bank reserves, Wednesday level: change over 26 weeks",-16.882,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,"bank reserves, weekly average",2995.71,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,"bank reserves, weekly average: change over 52 weeks",36.669,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,"bank reserves, weekly average: change over 13 weeks",-18.081,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,"bank reserves, weekly average: change over 26 weeks",-37.731,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,"Treasury General Account, Wednesday",924.399,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,"Treasury General Account, Wednesday: change over 52 weeks",62.982,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,"Treasury General Account, Wednesday: change over 13 weeks",-67.309,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,"Treasury General Account, Wednesday: change over 26 weeks",-32.103,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,overnight reverse repo,0.468,USD bn,2026-12-18,actual,"FRED, H.4.1"
+plumbing,overnight reverse repo: change over 52 weeks,-2.579,USD bn,2026-12-18,actual,"FRED, H.4.1"
+plumbing,overnight reverse repo: change over 13 weeks,-0.108,USD bn,2026-12-18,actual,"FRED, H.4.1"
+plumbing,overnight reverse repo: change over 26 weeks,0.217,USD bn,2026-12-18,actual,"FRED, H.4.1"
+plumbing,reverse repo with foreign official accounts,329.587,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,reverse repo with foreign official accounts: change over 52 weeks,7.703,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,reverse repo with foreign official accounts: change over 13 weeks,11.159,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,reverse repo with foreign official accounts: change over 26 weeks,0.79,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,currency in circulation,2524.29,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,currency in circulation: change over 52 weeks,98.24,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,currency in circulation: change over 13 weeks,40.076,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,currency in circulation: change over 26 weeks,56.208,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,Treasuries and other securities held in custody for foreign officials,2551.19,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,Treasuries and other securities held in custody for foreign officials: change over 52 weeks,-206.785,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,Treasuries and other securities held in custody for foreign officials: change over 13 weeks,-57.634,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,Treasuries and other securities held in custody for foreign officials: change over 26 weeks,-80.104,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,central bank liquidity swaps,0.114,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,central bank liquidity swaps: change over 52 weeks,0.025,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,central bank liquidity swaps: change over 13 weeks,0.02,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,central bank liquidity swaps: change over 26 weeks,0.065,USD bn,2026-12-16,actual,"FRED, H.4.1"
+plumbing,Fed assets less TGA and overnight reverse repo,5815.41,USD bn,2026-12-16,model,"FRED, market convention"
+plumbing,the same: change over 13 weeks,65.944,USD bn,2026-12-16,model,"FRED, market convention"
+plumbing,the same: change over 26 weeks,42.315,USD bn,2026-12-16,model,"FRED, market convention"
+plumbing,the same: change over 52 weeks,130.326,USD bn,2026-12-16,model,"FRED, market convention"
+reserves,reserves as a share of bank assets,11.056,%,2026-12-16,actual,"FRED, H.4.1 and H.8"
+reserves,the same in the week of the September 2019 repo spike,7.93872,%,2019-09-18,actual,"FRED, H.4.1 and H.8"
+reserves,"the same on 9 December, the last reading inside the book's data cut",11.5235,%,2026-12-09,actual,"FRED, H.4.1 and H.8"
+reserves,"the same, percentile since 2009",20.3842,percentile,2026-12-16,actual,"FRED, H.4.1 and H.8"
+reserves,"reserves above the September 2019 share, in dollars",823.157,USD bn,2026-12-16,actual,"FRED, H.4.1 and H.8"
+reserves,reserves as a share of GDP,8.83185,%,2026-12-16,actual,"FRED, H.4.1 and H.8"
+funding,"SOFR less the rate on reserves, latest",2,bp,2026-12-17,actual,FRED
+funding,"SOFR less the rate on reserves, 20-day average",3.5,bp,2026-12-17,actual,FRED
+funding,"days SOFR was above the rate on reserves, last 63 trading days",46.0317,%,2026-12-17,actual,FRED
+funding,"99th percentile SOFR less the rate on reserves, latest",9,bp,2026-12-17,actual,FRED
+funding,effective federal funds rate less the rate on reserves,-1,bp,2026-12-17,actual,FRED
+funding,"Fed repo operations, largest day in the last 13 weeks",22.75,USD bn,2026-12-17,actual,FRED
+funding,largest SOFR less the rate on reserves in the last 63 trading days,13,bp,2026-11-30,actual,FRED
+funding,99th percentile SOFR less the rate on reserves on that day,20,bp,2026-11-30,actual,FRED
+funding,Fed repo operations on the largest day in the last 13 weeks,22.75,USD bn,2026-11-27,actual,FRED
+funding,"bank reserves, Wednesday level, the Wednesday before that peak",2928.66,USD bn,2026-11-25,actual,"FRED, H.4.1"
+funding,"bank reserves, Wednesday level, the Wednesday after that peak",2911.23,USD bn,2026-12-02,actual,"FRED, H.4.1"
+treasury,"net borrowing, July to September 2026",742,USD bn,2026-11-30,actual,US Treasury
+treasury,"net borrowing estimate, October to December 2026",618,USD bn,2026-11-30,consensus,US Treasury
+treasury,"cash balance assumed, end December 2026",850,USD bn,2026-11-30,assumption,US Treasury
+treasury,"net borrowing estimate, January to March 2027",800,USD bn,2026-11-30,consensus,US Treasury
+treasury,"cash balance assumed, end March 2027",1000,USD bn,2026-11-30,assumption,US Treasury
+treasury,cash balance rise from the last Wednesday to the March assumption,75.601,USD bn,2026-11-30,model,US Treasury
+treasury,total marketable debt,32497.9,USD bn,2026-11-30,actual,US Treasury
+treasury,"total marketable debt, growth over 12 months",2299.9,USD bn,2026-11-30,actual,US Treasury
+treasury,"the same, average of the previous five years",1911.59,USD bn,2026-11-30,actual,US Treasury
+treasury,"Treasury General Account, daily statement closing balance",902.93,USD bn,2026-12-17,actual,"US Treasury, Daily Treasury Statement"
+reserves to March,"Fed buys at the pace of the last 13 weeks, Treasury cash reaches $1.0tn: reserves at end March 2027",2824.84,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed buys at the pace of the last 13 weeks, Treasury cash reaches $1.0tn: share of bank assets",10.4773,%,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed buys at the pace its balance sheet grew over the last year, Treasury cash reaches $1.0tn: reserves at end March 2027",2871.15,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed buys at the pace its balance sheet grew over the last year, Treasury cash reaches $1.0tn: share of bank assets",10.6491,%,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed stops buying, Treasury cash reaches $1.0tn: reserves at end March 2027",2815.53,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed stops buying, Treasury cash reaches $1.0tn: share of bank assets",10.4428,%,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed buys at the pace of the last 13 weeks, Treasury cash stays where it is: reserves at end March 2027",2900.44,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed buys at the pace of the last 13 weeks, Treasury cash stays where it is: share of bank assets",10.7577,%,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed keeps to its announced reserve management purchases of $10bn a month, Treasury cash reaches $1.0tn: reserves at end March 2027",2850.03,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed keeps to its announced reserve management purchases of $10bn a month, Treasury cash reaches $1.0tn: share of bank assets",10.5708,%,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"net Fed purchases needed by end March to hold reserves at $2,900bn",84.4665,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"the same, per month",24.4671,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"net Fed purchases needed by end March to hold reserves at $3,000bn",184.466,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"the same, per month",53.4338,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,Treasury cash rise to the March assumption,75.601,USD bn,2026-12-16,model,"US Treasury, FRED"
+reserves to March,"reserves, Wednesday level",2919.47,USD bn,2026-12-16,actual,"FRED, H.4.1"
+reserves to March,"Treasury General Account, Wednesday",924.399,USD bn,2026-12-16,actual,"FRED, H.4.1"
+reserves to March,"weekly pace of Fed securities holdings, last 13 weeks",0.620308,USD bn,2026-12-16,actual,"FRED, H.4.1"
+reserves to March,"weekly pace of Fed total assets, last 52 weeks",3.70804,USD bn,2026-12-16,actual,"FRED, H.4.1"
+reserves to March,currency growth to end March at its 52-week pace,28.3385,USD bn,2027-03-31,model,Longhand
+reserves to March,weeks from the last reading to end March,15,weeks,2027-03-31,model,Longhand
+reserves to March,"Fed buys at the pace of the last 13 weeks, Treasury cash reaches $1.0tn: reserves at end March 2027 (from 9 December)",2845.07,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed buys at the pace of the last 13 weeks, Treasury cash reaches $1.0tn: share of bank assets (from 9 December)",10.5377,%,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed buys at the pace its balance sheet grew over the last year, Treasury cash reaches $1.0tn: reserves at end March 2027 (from 9 December)",2900.45,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed buys at the pace its balance sheet grew over the last year, Treasury cash reaches $1.0tn: share of bank assets (from 9 December)",10.7428,%,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed stops buying, Treasury cash reaches $1.0tn: reserves at end March 2027 (from 9 December)",2837.74,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed stops buying, Treasury cash reaches $1.0tn: share of bank assets (from 9 December)",10.5106,%,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed buys at the pace of the last 13 weeks, Treasury cash stays where it is: reserves at end March 2027 (from 9 December)",3022.04,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed buys at the pace of the last 13 weeks, Treasury cash stays where it is: share of bank assets (from 9 December)",11.1932,%,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed keeps to its announced reserve management purchases of $10bn a month, Treasury cash reaches $1.0tn: reserves at end March 2027 (from 9 December)",2874.53,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Fed keeps to its announced reserve management purchases of $10bn a month, Treasury cash reaches $1.0tn: share of bank assets (from 9 December)",10.6469,%,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"net Fed purchases needed by end March to hold reserves at $2,900bn, from 9 December",62.2625,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"the same, per month, from 9 December",16.9082,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"net Fed purchases needed by end March to hold reserves at $3,000bn, from 9 December",162.263,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"the same, per month, from 9 December",44.0644,USD bn,2027-03-31,model,Longhand balance sheet arithmetic
+reserves to March,"Treasury cash rise to the March assumption, from 9 December",176.975,USD bn,2026-12-09,model,"US Treasury, FRED"
+reserves to March,"reserves, Wednesday level, from 9 December",3042.91,USD bn,2026-12-09,actual,"FRED, H.4.1"
+reserves to March,"Treasury General Account, Wednesday, from 9 December",823.025,USD bn,2026-12-09,actual,"FRED, H.4.1"
+reserves to March,"weekly pace of Fed securities holdings, last 13 weeks, from 9 December",0.458,USD bn,2026-12-09,actual,"FRED, H.4.1"
+reserves to March,"weekly pace of Fed total assets, last 52 weeks, from 9 December",3.91931,USD bn,2026-12-09,actual,"FRED, H.4.1"
+reserves to March,"currency growth to end March at its 52-week pace, from 9 December",28.1975,USD bn,2027-03-31,model,Longhand
+reserves to March,"weeks from the last reading to end March, from 9 December",16,weeks,2027-03-31,model,Longhand
+reserves to March,Treasury cash change from 9 to 16 December,101.374,USD bn,2026-12-16,actual,"FRED, H.4.1"
+reserves to March,reserves change from 9 to 16 December,-123.437,USD bn,2026-12-16,actual,"FRED, H.4.1"
+fed purchases,"reserve management purchases planned, current monthly period",10,USD bn,2026-12-14,actual,Federal Reserve Bank of New York
+fed purchases,"reinvestment purchases planned, current monthly period",12.4,USD bn,2026-12-14,actual,Federal Reserve Bank of New York
+fed purchases,monthly periods in a row before it with no reserve management purchases,4,count,2026-12-14,actual,Federal Reserve Bank of New York
+reserves to March,separate episodes with reserves under $2.9tn since 2024,6,count,2026-12-17,actual,FRED
+reserves to March,days with reserves under $2.9tn since 2024,46,count,2026-12-17,actual,FRED
+reserves to March,"of those, days SOFR was above the rate on reserves",35,count,2026-12-17,actual,FRED
+reserves to March,lowest weekly reserves since 2024,2827.91,USD bn,2025-10-29,actual,FRED
+reserves to March,share of bank assets at that low,11.5715,%,2025-10-29,actual,FRED
+reserves to March,lowest share of bank assets since 2024,11.056,%,2026-12-16,actual,FRED
+reserves to March,"share of bank assets, latest",11.056,%,2026-12-17,actual,FRED
+reserves to March,days SOFR sat above the rate on reserves when reserves were under $2.9tn,76.087,%,2026-12-17,actual,FRED
+conditions,10-year real yield (TIPS),2.84,%,2026-12-18,actual,FRED
+conditions,10-year real yield (TIPS): change over 13 weeks,0.16,points,2026-12-18,actual,FRED
+conditions,10-year real yield (TIPS): change over 26 weeks,0.63,points,2026-12-18,actual,FRED
+conditions,10-year real yield (TIPS): percentile since 2003,99.166,percentile,2026-12-18,actual,FRED
+conditions,10-year breakeven inflation,2.14,%,2026-12-18,actual,FRED
+conditions,10-year breakeven inflation: change over 13 weeks,-0.19,points,2026-12-18,actual,FRED
+conditions,10-year breakeven inflation: change over 26 weeks,-0.11,points,2026-12-18,actual,FRED
+conditions,10-year breakeven inflation: percentile since 2003,40.4837,percentile,2026-12-18,actual,FRED
+conditions,10-year Treasury yield,4.98,%,2026-12-18,actual,FRED
+conditions,10-year Treasury yield: change over 13 weeks,-0.03,points,2026-12-18,actual,FRED
+conditions,10-year Treasury yield: change over 26 weeks,0.52,points,2026-12-18,actual,FRED
+conditions,10-year Treasury yield: percentile since 1962,45.9818,percentile,2026-12-18,actual,FRED
+conditions,10-year term premium (Kim-Wright),0.8474,%,2026-12-11,actual,FRED
+conditions,10-year term premium (Kim-Wright): change over 13 weeks,-0.1136,points,2026-12-11,actual,FRED
+conditions,10-year term premium (Kim-Wright): change over 26 weeks,0.0803,points,2026-12-11,actual,FRED
+conditions,10-year term premium (Kim-Wright): percentile since 1990,54.7495,percentile,2026-12-11,actual,FRED
+conditions,Chicago Fed financial conditions (NFCI),-0.422,index,2026-12-04,actual,FRED
+conditions,Chicago Fed financial conditions (NFCI): change over 13 weeks,0.116,points,2026-12-04,actual,FRED
+conditions,Chicago Fed financial conditions (NFCI): change over 26 weeks,0.083,points,2026-12-04,actual,FRED
+conditions,Chicago Fed financial conditions (NFCI): percentile since 1971,46.8472,percentile,2026-12-04,actual,FRED
+conditions,Chicago Fed adjusted conditions (ANFCI),-0.458,index,2026-12-11,actual,FRED
+conditions,Chicago Fed adjusted conditions (ANFCI): change over 13 weeks,0.055,points,2026-12-11,actual,FRED
+conditions,Chicago Fed adjusted conditions (ANFCI): change over 26 weeks,0.064,points,2026-12-11,actual,FRED
+conditions,Chicago Fed adjusted conditions (ANFCI): percentile since 1971,43.4053,percentile,2026-12-11,actual,FRED
+conditions,NFCI credit subindex,0.007,index,2026-12-04,actual,FRED
+conditions,NFCI credit subindex: change over 13 weeks,0.057,points,2026-12-04,actual,FRED
+conditions,NFCI credit subindex: change over 26 weeks,0.042,points,2026-12-04,actual,FRED
+conditions,NFCI credit subindex: percentile since 1971,61.0692,percentile,2026-12-04,actual,FRED
+conditions,NFCI leverage subindex,-0.03,index,2026-12-04,actual,FRED
+conditions,NFCI leverage subindex: change over 13 weeks,-0.177,points,2026-12-04,actual,FRED
+conditions,NFCI leverage subindex: change over 26 weeks,-0.299,points,2026-12-04,actual,FRED
+conditions,NFCI leverage subindex: percentile since 1971,56.2029,percentile,2026-12-04,actual,FRED
+conditions,Baa spread over the 10-year Treasury,1.56,%,2026-12-10,actual,FRED
+conditions,Baa spread over the 10-year Treasury: change over 13 weeks,0.05,points,2026-12-10,actual,FRED
+conditions,Baa spread over the 10-year Treasury: change over 26 weeks,0.01,points,2026-12-10,actual,FRED
+conditions,Baa spread over the 10-year Treasury: percentile since 1986,9.702,percentile,2026-12-10,actual,FRED
+conditions,broad dollar index,124.589,index,2026-12-04,actual,FRED
+conditions,broad dollar index: change over 13 weeks,5.51861,%,2026-12-04,actual,FRED
+conditions,broad dollar index: change over 26 weeks,3.75248,%,2026-12-04,actual,FRED
+conditions,broad dollar index: percentile since 2006,96.8732,percentile,2026-12-04,actual,FRED
+conditions,advanced-economies dollar index,117.468,index,2026-12-04,actual,FRED
+conditions,advanced-economies dollar index: change over 13 weeks,5.12363,%,2026-12-04,actual,FRED
+conditions,advanced-economies dollar index: change over 26 weeks,4.2453,%,2026-12-04,actual,FRED
+conditions,advanced-economies dollar index: percentile since 2006,95.7293,percentile,2026-12-04,actual,FRED
+conditions,emerging-market dollar index,133.859,index,2026-12-11,actual,FRED
+conditions,emerging-market dollar index: change over 13 weeks,5.86641,%,2026-12-11,actual,FRED
+conditions,emerging-market dollar index: change over 26 weeks,4.33206,%,2026-12-11,actual,FRED
+conditions,emerging-market dollar index: percentile since 2006,96.0571,percentile,2026-12-11,actual,FRED
+conditions,dollar index (DXY),106.29,index,2026-12-18,actual,"Yahoo Finance, ICE"
+conditions,dollar index (DXY): change over 13 weeks,6.05667,%,2026-12-18,actual,"Yahoo Finance, ICE"
+conditions,dollar index (DXY): change over 26 weeks,5.39415,%,2026-12-18,actual,"Yahoo Finance, ICE"
+conditions,dollar index (DXY): one-year high,106.62,index,2026-12-16,actual,"Yahoo Finance, ICE"
+rates,"federal funds target range, lower limit, from 10 December 2026",4,%,2026-12-09,actual,Federal Reserve
+rates,"federal funds target range, upper limit",4.25,%,2026-12-09,actual,Federal Reserve
+rates,"FOMC median projection, end 2027",4.6,%,2026-12-09,consensus,Federal Reserve
+bank indonesia,BI-Rate after the meeting of 15 and 16 December,6.25,%,2026-12-16,actual,Bank Indonesia
+bank indonesia,BI-Rate increase at that meeting,25,bp,2026-12-16,actual,Bank Indonesia
+bank indonesia,BI Deposit Facility rate,5.5,%,2026-12-16,actual,Bank Indonesia
+bank indonesia,BI Lending Facility rate,7,%,2026-12-16,actual,Bank Indonesia
+dollar credit,"dollar credit to non-banks, outside the US",15.1438,USD tn,2026-Q2,actual,BIS global liquidity indicators
+dollar credit,"dollar credit to non-banks, outside the US: growth over a year",8.052,%,2026-Q2,actual,BIS global liquidity indicators
+dollar credit,"dollar credit to non-banks, outside the US: average growth over 10 years",3.92363,%,2026-Q2,actual,BIS global liquidity indicators
+dollar credit,"dollar credit to non-banks, emerging market economies",4.59864,USD tn,2026-Q2,actual,BIS global liquidity indicators
+dollar credit,"dollar credit to non-banks, emerging market economies: growth over a year",8.713,%,2026-Q2,actual,BIS global liquidity indicators
+dollar credit,"dollar credit to non-banks, emerging market economies: average growth over 10 years",3.32843,%,2026-Q2,actual,BIS global liquidity indicators
+links,pairs tested,35,count,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,pairs with a same-quarter correlation significant at 5%,29,count,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"pairs significant at 5% once 2008, 2009 and 2020 are left out",18,count,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,quantity pairs (net liquidity and reserves) tested,14,count,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"quantity pairs significant at 5% once 2008, 2009 and 2020 are left out",5,count,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,quantity pairs whose sign reverses between 2003 to 2014 and 2015 on,12,count,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"other pairs (conditions, real yield, dollar) tested",21,count,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,other pairs whose sign reverses between the two halves,2,count,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar pairs significant at 5% once 2008, 2009 and 2020 are left out",5,count,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,dollar pairs tested,7,count,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"Fed net liquidity and S&P 500: correlation, same quarter",-0.303806,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"Fed net liquidity and S&P 500: correlation, next quarter",-0.227219,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"Fed net liquidity and S&P 500 multiple (CAPE): correlation, same quarter",-0.214267,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"Fed net liquidity and S&P 500 multiple (CAPE): correlation, next quarter",-0.192421,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"Fed net liquidity and Baa spread: correlation, same quarter",0.477424,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"Fed net liquidity and Baa spread: correlation, next quarter",0.0265387,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"Fed net liquidity and emerging-market dollar index: correlation, same quarter",0.292752,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"Fed net liquidity and emerging-market dollar index: correlation, next quarter",0.16037,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"Fed net liquidity and rupiah per dollar: correlation, same quarter",0.294283,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"Fed net liquidity and rupiah per dollar: correlation, next quarter",0.198768,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"Fed net liquidity and IHSG: correlation, same quarter",-0.376467,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"Fed net liquidity and IHSG: correlation, next quarter",-0.0942596,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"Fed net liquidity and copper: correlation, same quarter",-0.536753,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"Fed net liquidity and copper: correlation, next quarter",0.0392952,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"bank reserves and S&P 500: correlation, same quarter",-0.432745,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"bank reserves and S&P 500: correlation, next quarter",-0.407374,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"bank reserves and S&P 500 multiple (CAPE): correlation, same quarter",-0.345591,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"bank reserves and S&P 500 multiple (CAPE): correlation, next quarter",-0.33728,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"bank reserves and Baa spread: correlation, same quarter",0.527042,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"bank reserves and Baa spread: correlation, next quarter",0.177122,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"bank reserves and emerging-market dollar index: correlation, same quarter",0.355754,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"bank reserves and emerging-market dollar index: correlation, next quarter",0.302648,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"bank reserves and rupiah per dollar: correlation, same quarter",0.308896,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"bank reserves and rupiah per dollar: correlation, next quarter",0.322255,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"bank reserves and IHSG: correlation, same quarter",-0.460968,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"bank reserves and IHSG: correlation, next quarter",-0.205791,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"bank reserves and copper: correlation, same quarter",-0.540176,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"bank reserves and copper: correlation, next quarter",-0.184052,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"financial conditions (NFCI) and S&P 500: correlation, same quarter",-0.673427,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"financial conditions (NFCI) and S&P 500: correlation, next quarter",-0.395932,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"financial conditions (NFCI) and S&P 500 multiple (CAPE): correlation, same quarter",-0.665461,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"financial conditions (NFCI) and S&P 500 multiple (CAPE): correlation, next quarter",-0.407306,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"financial conditions (NFCI) and Baa spread: correlation, same quarter",0.890238,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"financial conditions (NFCI) and Baa spread: correlation, next quarter",0.347176,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"financial conditions (NFCI) and emerging-market dollar index: correlation, same quarter",0.501998,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"financial conditions (NFCI) and emerging-market dollar index: correlation, next quarter",0.281671,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"financial conditions (NFCI) and rupiah per dollar: correlation, same quarter",0.50884,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"financial conditions (NFCI) and rupiah per dollar: correlation, next quarter",0.30272,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"financial conditions (NFCI) and IHSG: correlation, same quarter",-0.572773,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"financial conditions (NFCI) and IHSG: correlation, next quarter",-0.240635,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"financial conditions (NFCI) and copper: correlation, same quarter",-0.65594,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"financial conditions (NFCI) and copper: correlation, next quarter",-0.234157,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"10-year real yield and S&P 500: correlation, same quarter",-0.034296,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"10-year real yield and S&P 500: correlation, next quarter",-0.237275,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"10-year real yield and S&P 500 multiple (CAPE): correlation, same quarter",-0.052729,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"10-year real yield and S&P 500 multiple (CAPE): correlation, next quarter",-0.226864,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"10-year real yield and Baa spread: correlation, same quarter",-0.110825,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"10-year real yield and Baa spread: correlation, next quarter",0.188167,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"10-year real yield and emerging-market dollar index: correlation, same quarter",0.159038,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"10-year real yield and emerging-market dollar index: correlation, next quarter",0.236083,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"10-year real yield and rupiah per dollar: correlation, same quarter",0.243735,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"10-year real yield and rupiah per dollar: correlation, next quarter",0.163896,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"10-year real yield and IHSG: correlation, same quarter",-0.164762,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"10-year real yield and IHSG: correlation, next quarter",-0.197934,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"10-year real yield and copper: correlation, same quarter",-0.158708,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"10-year real yield and copper: correlation, next quarter",-0.120951,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar index and S&P 500: correlation, same quarter",-0.406776,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar index and S&P 500: correlation, next quarter",-0.199475,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar index and S&P 500 multiple (CAPE): correlation, same quarter",-0.397153,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar index and S&P 500 multiple (CAPE): correlation, next quarter",-0.199595,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar index and Baa spread: correlation, same quarter",0.376523,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar index and Baa spread: correlation, next quarter",0.150549,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar index and emerging-market dollar index: correlation, same quarter",0.744693,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar index and emerging-market dollar index: correlation, next quarter",0.178125,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar index and rupiah per dollar: correlation, same quarter",0.4427,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar index and rupiah per dollar: correlation, next quarter",0.150959,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar index and IHSG: correlation, same quarter",-0.444729,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar index and IHSG: correlation, next quarter",-0.23049,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar index and copper: correlation, same quarter",-0.496323,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+links,"dollar index and copper: correlation, next quarter",-0.214435,r,2026-09-30,model,"Longhand, quarterly changes 2003 to 2026"
+transmission,rupiah per dollar: percent move for a 1% rise in the dollar index,0.529504,%,2026-09-30,model,"Longhand regression, quarterly 2003 to 2026"
+transmission,rupiah per dollar: percent move for a 1 point rise in the real yield,1.64795,%,2026-09-30,model,"Longhand regression, quarterly 2003 to 2026"
+transmission,rupiah per dollar: share of quarterly moves explained,21.1985,%,2026-09-30,model,"Longhand regression, quarterly 2003 to 2026"
+transmission,IHSG: percent move for a 1% rise in the dollar index,-1.4436,%,2026-09-30,model,"Longhand regression, quarterly 2003 to 2026"
+transmission,IHSG: percent move for a 1 point rise in the real yield,-1.11363,%,2026-09-30,model,"Longhand regression, quarterly 2003 to 2026"
+transmission,IHSG: share of quarterly moves explained,21.1926,%,2026-09-30,model,"Longhand regression, quarterly 2003 to 2026"
+transmission,"dollar index (DXY), last close",106.29,index,2026-12-18,actual,"Yahoo Finance, ICE"
+transmission,"JISDOR, latest fixing",18423,IDR,2026-12-18,actual,Bank Indonesia
+transmission,dollar index (DXY): change since the close of 11 December,0.739265,%,2026-12-18,actual,"Yahoo Finance, ICE"
+transmission,"JISDOR on the last day of the book's data cut, 11 December",18423,IDR,2026-12-11,actual,Bank Indonesia
+transmission,rupiah sensitivity to the dollar used in Stage 2,0.761,ratio,2026-12-14,model,"Longhand, Stage 2"
+transmission,framework rupiah base after the dollar alone from the last close at DXY 101,17725.2,IDR,2026-12-18,model,Longhand
+transmission,"Indonesia-specific depreciation the framework's 18,500 carries on top of the dollar",4.37096,%,2026-12-18,model,Longhand
+transmission,DXY falls to the original 101: implied rupiah per dollar,17937.5,IDR,2026-12-18,model,"Longhand, from the measured slopes"
+transmission,DXY falls to the original 101: rupiah with the framework's Indonesia-specific pressure kept,18500,IDR,2026-12-18,model,"Longhand, from the measured slopes"
+transmission,DXY falls to the original 101: implied IHSG move from the dollar and real yield alone,7.18474,%,2026-12-18,model,"Longhand, from the measured slopes"
+transmission,DXY at the rebuilt 105: implied rupiah per dollar,18304.6,IDR,2026-12-18,model,"Longhand, from the measured slopes"
+transmission,DXY at the rebuilt 105: rupiah with the framework's Indonesia-specific pressure kept,19050.7,IDR,2026-12-18,model,"Longhand, from the measured slopes"
+transmission,DXY at the rebuilt 105: implied IHSG move from the dollar and real yield alone,1.75205,%,2026-12-18,model,"Longhand, from the measured slopes"
+transmission,DXY at 109: implied rupiah per dollar,18671.7,IDR,2026-12-18,model,"Longhand, from the measured slopes"
+transmission,DXY at 109: rupiah with the framework's Indonesia-specific pressure kept,19601.3,IDR,2026-12-18,model,"Longhand, from the measured slopes"
+transmission,DXY at 109: implied IHSG move from the dollar and real yield alone,-3.68065,%,2026-12-18,model,"Longhand, from the measured slopes"
+transmission,DXY at 109 and the real yield up 0.5 points: implied rupiah per dollar,18823.5,IDR,2026-12-18,model,"Longhand, from the measured slopes"
+transmission,DXY at 109 and the real yield up 0.5 points: implied IHSG move from the dollar and real yield alone,-4.23747,%,2026-12-18,model,"Longhand, from the measured slopes"
+transmission,"advanced-economies dollar index, latest",117.468,index,2026-12-04,actual,FRED
+indonesia flows,"foreign net in IDX shares, 2026 to 11 December",-104.608,IDR tn,2026-12-11,actual,IDX weekly statistics
+indonesia flows,"foreign net in IDX shares, week to 11 December",-3.3461,IDR tn,2026-12-11,actual,IDX weekly statistics
+indonesia flows,"IHSG, last close",5191.5,index,2026-12-18,actual,Yahoo Finance
+indonesia flows,"IHSG, change since the close of 11 December",-0.0575843,%,2026-12-18,actual,Yahoo Finance
+indonesia flows,"IHSG, change over 13 weeks",-19.4012,%,2026-12-18,actual,Yahoo Finance
+indonesia flows,"IHSG, one-year high",9134.7,index,2026-12-18,actual,Yahoo Finance
+indonesia flows,"IHSG, below its one-year high",43.1673,%,2026-12-18,actual,Yahoo Finance
+indonesia flows,"IHSG, rise needed to reach the Stage 3 base",11.4185,%,2026-12-18,model,Yahoo Finance and Stage 3
+indonesia flows,"tradable government securities held by non-residents, January 2026",878.751,IDR tn,2026-01-31,actual,DJPPR
+indonesia flows,"the same, May 2026",863.219,IDR tn,2026-05-31,actual,DJPPR

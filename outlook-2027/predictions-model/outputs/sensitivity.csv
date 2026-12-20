@@ -1,0 +1,8 @@
+shift,change_in_expected_hits,calls_moving_5pts_or_more,calls_moving_10pts_or_more,largest_moves_pts
+AI bear 25% to 35%,-0.46,5,0,A11 -9; A1 -8; A6 +7
+AI bull 20% to 30%,0.22,0,0,A2 +5; I3 +4; M10 -3
+Oil shock 30% to 45%,-0.19,4,0,E9 -8; M9 -8; E8 -8
+Oil low case 20% to 35%,0.02,4,0,E9 +9; M9 +8; M1 +5
+Fed high case +10 pts,0.08,1,0,I9 +8; M5 +3; M4 -2
+MSCI Standalone 55% to 80%,0.09,1,0,M5 +5; I9 +4; A1 +0
+MSCI Standalone 55% to 30%,-0.09,1,0,M5 -5; I9 -4; A1 +0

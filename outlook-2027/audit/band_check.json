@@ -1,0 +1,17 @@
+{
+ "US10Y 12m change sd bp (GS10 monthly avg, 2015-12..2026-11)": 87.5,
+ "Brent 12m log change sd (monthly avg)": 0.368,
+ "Broad USD 12m log change sd (2015-12..2026-02)": 0.046,
+ "P(US10Y within +-25bp of base)": 0.225,
+ "P(Fed funds within +-25bp) n/a": "policy rate is discrete; not tested",
+ "P(Brent within +-10%)": 0.205,
+ "P(DXY within +-3%) using broad USD vol": 0.482,
+ "P(Japan index within +-5% of base), MSCI 10Y sd 13.99%": 0.273,
+ "P(Taiwan index within +-5% of base), MSCI 10Y sd 24.15%": 0.16,
+ "P(Korea index within +-5% of base), MSCI 10Y sd 33.3%": 0.116,
+ "P(China index within +-5% of base), MSCI 10Y sd 24.05%": 0.161,
+ "P(India index within +-5% of base), MSCI 10Y sd 19.62%": 0.196,
+ "P(Europe index within +-5% of base), MSCI 10Y sd 16.24%": 0.236,
+ "P(USA index within +-5% of base), MSCI 10Y sd 15.62%": 0.245,
+ "P(Indonesia index within +-5% of base), MSCI 10Y sd 21.34%": 0.181
+}

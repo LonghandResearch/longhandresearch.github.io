@@ -1,0 +1,32 @@
+{
+  "credit.py": {
+    "framework_levels": {
+      "base": 101.0,
+      "bund10y": [
+        3.12,
+        3.0
+      ],
+      "high": 109.0,
+      "jgb10y": [
+        2.54,
+        2.8
+      ],
+      "low": 96.0,
+      "spot": 105.5,
+      "us10y": [
+        4.92,
+        4.75
+      ]
+    },
+    "git_commit": "804f4a38a68f7917ef31ecbc696641834a6788a3",
+    "inputs": {
+      "quant/data/processed/monthly_panel.csv": "e5681f2df815f57fe2e302a908b40ac396b6149ecee27071f185400e26fb6f3c",
+      "quant/data/raw/fed_excess_bond_premium.csv": "99de1986c02484dbe21e2918f358a8d1a1d59ae4973ed4584b952575629f8d71",
+      "quant/data/raw/report_inputs/ai_commitments.csv": "013eb5c84d40a9edc2b624b19ca274a7bea6f944a9a12cbd9bb7dc5f254efb22",
+      "quant/outputs/stage2/ai_capex_financing.csv": "073af245be088bdb165d46f680794e230f473557defe68867ea7399ada5e2fb5"
+    },
+    "run_date": "2026-12-20",
+    "script_sha256": "a2d3ec0f2ebde5ff5acabcd948811b955c3dd76adee2da95143bceb7b3f3f1f4",
+    "seed": 2027
+  }
+}

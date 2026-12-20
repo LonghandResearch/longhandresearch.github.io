@@ -1,0 +1,19 @@
+{
+  "valuation.py": {
+    "git_commit": "804f4a38a68f7917ef31ecbc696641834a6788a3",
+    "inputs": {
+      "audit/regional_valuation_2026-11-30.csv": "2341f10ed626277e6c0cea8b0e999012eef98852eb8149575e632b9e08170053",
+      "quant/data/processed/monthly_panel.csv": "e5681f2df815f57fe2e302a908b40ac396b6149ecee27071f185400e26fb6f3c",
+      "quant/data/raw/fred_DCOILBRENTEU.csv": "382aad216be76e478fe62edf376d99a28ec19d6e8078e19e60b05abe1b0ad616",
+      "quant/data/raw/report_inputs/indonesia_budget.csv": "df4869d390007dc277b735eb67b01acee70987acefe8054ac0c71510ad87ed3e",
+      "quant/data/raw/report_inputs/jpm_valuation_ranges.csv": "1fca2f58cc04b5f3ff2efac7d843fd3e302397e2209be9a717c38cd4f9dd9447",
+      "quant/data/raw/report_inputs/market_inputs.csv": "3eda5e96e8ee8326f1012ff166d941252e76862cda8ce74bc2bd721e4e4b9cc1",
+      "quant/outputs/stage2/dollar_path.csv": "de65d2d96bf45347a46040bb53dd2c7c48d1ff2e567467b0d4ec24958c1bba7d",
+      "quant/outputs/stage2/em_dollar_test.csv": "fb7e17a8fd5116e573c133f065c3a352535bd4df6b56b65d87de4db18e87f59b",
+      "quant/outputs/stage2/stress_episode_medians.csv": "628db4717ce3b4099d8d0757fbb0f4e42b4a2abb91d858b269bd594801c92246"
+    },
+    "run_date": "2026-12-20",
+    "script_sha256": "d16365abe6af0301df4d8b76ffd3a1d3d9bc0a4edf770163113a66e71231337a",
+    "seed": 2027
+  }
+}

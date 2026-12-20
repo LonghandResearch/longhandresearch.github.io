@@ -1,0 +1,33 @@
+id,metric,p10_v11,p50_v11,p90_v11,mean_v11,p10_v10,p50_v10,p90_v10,mean_v10,threshold,prob_v11_model,prob_v10_model,error_v11,usd_loading_v11
+A1,"Big-four 2027 capex, $bn",817.11,992.49,1149.08,986.75,816.3,992.64,1148.5,986.56,950,0.65,0.649,normal,
+A2,"Nvidia revenue in quarter reported Nov 2027, $bn",121.82,158.54,186.29,156.27,121.93,158.44,186.26,156.21,160,0.472,0.471,normal,
+A11,"TrendForce 2027 top-9 cloud capex, $tn",1.23,1.47,1.65,1.46,1.23,1.47,1.65,1.46,1.4,0.684,0.684,normal,
+E1,"World electricity demand growth 2027, %",3.02,3.67,4.31,3.67,3.03,3.67,4.31,3.67,3.0,0.908,0.909,normal,
+E3,"Global solar additions 2027, GW DC",587.57,641.95,696.25,641.96,587.45,641.96,696.31,641.89,600,0.839,0.837,normal,
+E4,"Battery storage additions 2027, GW",195.77,222.58,249.32,222.53,195.74,222.56,249.45,222.58,230,0.36,0.362,normal,
+E5,"US electricity demand growth 2027, %",1.68,2.56,3.45,2.56,1.67,2.56,3.45,2.56,2.5,0.535,0.536,normal,
+E7,"World coal demand 2027 vs 2026 record, %",-1.47,0.45,2.32,0.44,-1.46,0.44,2.32,0.44,1.5,0.662,0.666,normal,
+E8,"Brent at end-2027, $/bbl",51.42,75.93,113.61,80.39,60.69,78.19,103.42,80.4,68.4-83.6,0.257,0.377,log-space t(df=5),
+E9,"World liquids consumption 2027, mb/d",102.64,104.17,105.73,104.18,102.64,104.17,105.73,104.18,104.0,0.555,0.556,normal,
+E10,"EV share of new car sales 2027, %",29.78,32.16,34.51,32.15,29.78,32.16,34.51,32.15,30.0,0.877,0.877,normal,
+I3,"Indonesia operating DC capacity end-2027, MW",658.54,814.96,976.8,816.26,658.56,815.19,976.12,816.26,800,0.547,0.548,normal,
+I9,"BI-Rate at end-2027, %",5.69,6.14,6.7,6.17,5.69,6.14,6.71,6.17,6.125,0.517,0.516,normal,USD_RESID=0.08
+M1,"Coal basket (ADRO, AADI, PTBA, ITMG) underperforms IHSG in 2027",-21.78,-5.18,11.22,-5.25,-22.96,-5.29,12.37,-5.28,0,0.661,0.649,t(df=5),
+M2,"Ore-owning nickel miners (ANTM, INCO) beat smelters (NCKL, MBMA) in 2027",-8.7,5.02,18.87,5.07,-10.48,5.01,20.48,5.01,0,0.693,0.662,t(df=5),
+M3,"Palm-oil basket (TAPG, AALI, LSIP) outperforms IHSG in 2027",-10.59,6.24,23.08,6.25,-11.68,6.31,24.36,6.35,0,0.688,0.674,t(df=5),
+M4,PGEO outperforms IHSG in 2027,-13.39,4.23,21.82,4.23,-15.53,4.24,23.93,4.22,0,0.63,0.609,t(df=5),
+M5,"Big-four banks (BBCA, BBRI, BMRI, BBNI) underperform IHSG in 1H27",-11.0,-2.2,6.69,-2.16,-11.87,-2.17,7.53,-2.17,0,0.63,0.612,t(df=5),
+M6,"US power and grid basket (VST, CEG, GEV, ETN, PWR, VRT) beats the S&P 500 in 2027",-16.9,3.27,23.61,3.29,-18.69,3.27,25.15,3.26,0,0.585,0.576,t(df=5),
+M7,NVDA underperforms the power and grid basket in 2027,-27.94,-2.34,23.1,-2.34,-30.81,-2.28,26.23,-2.29,0,0.55,0.542,t(df=5),
+M8,MU underperforms the S&P 500 in 2027,-40.4,-8.77,22.75,-8.78,-43.23,-8.75,25.9,-8.7,0,0.646,0.627,t(df=5),
+M9,XOM and CVX underperform the S&P 500 in 2027,-21.13,-4.6,11.63,-4.65,-21.88,-4.56,12.44,-4.65,0,0.64,0.632,t(df=5),
+M10,CRWV ends 2027 below $40.75 (11 Dec 2026 close),-82.81,-12.99,56.98,-12.93,-87.64,-12.85,62.2,-12.71,0,0.597,0.586,t(df=5),
+W1,"US unemployment Nov 2027, %",3.84,4.38,4.97,4.39,3.84,4.38,4.97,4.39,3.8-4.6,0.608,0.607,normal,
+W2,"US productivity growth Q3 2027 y/y, %",1.22,2.22,3.15,2.2,1.22,2.22,3.15,2.2,2.0,0.613,0.614,normal,
+W4,"AI-attributed US job cuts Jan-Nov 2027, thousand",162.31,242.97,334.47,245.96,162.21,243.29,334.3,245.95,200,0.747,0.748,normal,
+X1,"WSTS 2027 market (autumn 2027 release), $tn",2.08,2.44,2.71,2.41,2.07,2.44,2.7,2.41,2.4,0.6,0.581,t(df=5),
+X3,"TSMC 2027 revenue growth in US$, %",16.71,31.29,41.23,30.13,16.67,31.31,41.17,30.11,30,0.56,0.559,normal,
+X5,"LME copper end-2027, $/t",10638.02,12667.76,14463.63,12606.68,10779.87,12639.48,14368.57,12605.14,11520-14080,0.609,0.636,t(df=5),USD=-285
+X6,"LME nickel max month-end 2027, $/t",14714.44,16185.68,17666.19,16187.2,14701.97,16181.09,17664.95,16182.62,17000,0.237,0.24,t(df=5),USD=-285
+X8,"Indonesia CPO export reference price (Kemendag HRP), 2027 average, US$/t",862.99,993.59,1124.21,993.52,856.39,993.98,1131.14,993.94,950,0.669,0.659,t(df=5),USD=-27
+IDR,"Rupiah per US$, 2027 average",17917.01,18487.58,19086.99,18495.07,17915.55,18488.18,19089.98,18495.98,,,,normal,USD_RESID=89

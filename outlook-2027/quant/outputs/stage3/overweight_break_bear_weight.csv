@@ -1,0 +1,13 @@
+market,fx_basis,us_case,stated_bear_pct,bear_weight_that_breaks_overweight_pct
+Japan,banks,Consensus US earnings,25.0,31.0
+Japan,banks,Longhand US range,25.0,52.5
+Japan,banks,Published 3 Dec level held,25.0,41.0
+Japan,longhand,Consensus US earnings,25.0,34.5
+Japan,longhand,Longhand US range,25.0,56.0
+Japan,longhand,Published 3 Dec level held,25.0,44.5
+Taiwan,banks,Consensus US earnings,20.0,32.0
+Taiwan,banks,Longhand US range,20.0,46.0
+Taiwan,banks,Published 3 Dec level held,20.0,38.5
+Taiwan,longhand,Consensus US earnings,20.0,25.0
+Taiwan,longhand,Longhand US range,20.0,39.5
+Taiwan,longhand,Published 3 Dec level held,20.0,32.0

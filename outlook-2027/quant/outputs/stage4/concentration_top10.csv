@@ -1,0 +1,11 @@
+ticker,name,sector,weight
+AAPL,APPLE INC,Information Technology,7.8324
+NVDA,NVIDIA CORP,Information Technology,5.43081
+MSFT,MICROSOFT CORP,Information Technology,5.33474
+AMZN,AMAZON.COM INC,Consumer Discretionary,4.12324
+AVGO,BROADCOM INC,Information Technology,2.9566
+GOOGL,ALPHABET INC CL A,Communication Services,2.63429
+META,META PLATFORMS INC CLASS A,Communication Services,2.49616
+GOOG,ALPHABET INC CL C,Communication Services,2.10473
+TSLA,TESLA INC,Consumer Discretionary,1.76174
+BRK.B,BERKSHIRE HATHAWAY INC CL B,Financials,1.7054

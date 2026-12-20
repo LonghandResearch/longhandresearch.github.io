@@ -1,0 +1,5 @@
+equity_case,local_return_pct,rupiah,usd_return_pct
+"Range board weighted case, rupiah at 19,055 (framework base of 18,500 moved to DXY 105)",22.65,19054.97,18.58
+Range board bear case (1 in 10),-8.00,20000.00,-15.26
+"Credit deterioration, median past episode, with dividend",-17.64,20000.00,-24.13
+"2007 to 2008 repeat, with dividend",-18.19,20000.00,-24.64

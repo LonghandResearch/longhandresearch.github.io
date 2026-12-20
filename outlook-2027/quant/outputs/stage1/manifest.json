@@ -1,0 +1,97 @@
+{
+  "backtest.py": {
+    "chosen_variant": "lh_all_normal",
+    "forecasts_consensus": 5428,
+    "forecasts_market": 51273,
+    "git_commit": "804f4a38a68f7917ef31ecbc696641834a6788a3",
+    "inputs": {
+      "quant/data/processed/consensus.csv": "795046110a48efb8af8e7ca06f4aee2b37edf1da24a713ea035d0785cbcbac2e",
+      "quant/data/processed/monthly_panel.csv": "e5681f2df815f57fe2e302a908b40ac396b6149ecee27071f185400e26fb6f3c"
+    },
+    "run_date": "2026-12-20",
+    "script_sha256": "24322b508b4e27acbac27157fc7f413c0438cd527c5a4b7d4d173059afce4779",
+    "seed": 2027,
+    "test_years": [
+      2018,
+      2026
+    ],
+    "validation_years": [
+      2008,
+      2017
+    ]
+  },
+  "calibration_bands.py": {
+    "git_commit": "804f4a38a68f7917ef31ecbc696641834a6788a3",
+    "inputs": {
+      "predictions-model/v1_1/outputs/estimates_v11.csv": "650e0005033488dec65169693d79f2591eceee96b95d1a268bc7010e3b961fe8",
+      "quant/data/processed/monthly_panel.csv": "e5681f2df815f57fe2e302a908b40ac396b6149ecee27071f185400e26fb6f3c",
+      "quant/data/raw/report_inputs/framework_targets.csv": "8ee66b028cab21c55f8d22e906d35491da773cd0a65c54f9dbcbf664a67e6e45",
+      "quant/data/raw/report_inputs/regional_scenarios.csv": "087afb747adb9d48329e6c5d124553204eb66a57ab037b4e114c1ba7f867350c",
+      "quant/outputs/stage1/backtest_forecasts_consensus.csv": "cab940ce7eae4b51d46f5edd11b21b2904dbff4bf3c686b1fb6d4ab163df7adc",
+      "quant/outputs/stage1/backtest_summary.csv": "046998e2de584f5bc0975cfcd165466bedda74f9e68cee7f1a744ab43f43f6a6"
+    },
+    "run_date": "2026-12-20",
+    "script_sha256": "f9342d4c1ac5da818e5971ba9edf9eb63a3419bf04c6e164d011516159936790",
+    "seed": 2027
+  },
+  "calls_basis.py": {
+    "git_commit": "804f4a38a68f7917ef31ecbc696641834a6788a3",
+    "inputs": {
+      "audit/forecast_register_original.csv": "ebe1d628f6745bc55e53f604eb40c60b8eb5c031c8a7c407f455f02271ef98b1",
+      "predictions-model/v1_1/outputs/calls_v11.csv": "74fc8b2c25f735f4f1be7984bf81f28f4810697f35ebc67c67c3015362e48110"
+    },
+    "run_date": "2026-12-20",
+    "script_sha256": "b5d74ab6ce164779d92708db2e0ee960ea9103f0d46ece202f75555efc23d7c5",
+    "seed": 2027
+  },
+  "correlation_scenarios.py": {
+    "common_loading": 0.775,
+    "expert_calls_linked_in_D": [
+      "A3",
+      "A4",
+      "A5",
+      "S8",
+      "S9",
+      "S10"
+    ],
+    "expert_loading": 0.4,
+    "git_commit": "804f4a38a68f7917ef31ecbc696641834a6788a3",
+    "inputs": {
+      "predictions-model/v1_1/inputs_v11.json": "bd763a60052ce1c7a6f1bc55f31c4860008fd450e9067410e5ce3231d003f7e2",
+      "quant/outputs/stage1/correlation_commodity_residuals.csv": "02ea0d351d5596ab83c69deb4a6739bceb29b6843b341ee230663589064b3763",
+      "quant/outputs/stage1/correlation_factor_pairs.csv": "e6885c9b3b60a38fff90373e388951232cab3217f8212cccca4659b7107748d8"
+    },
+    "joint_py_sha256": "037c107d9c5d9b5a3aae940d76696913c2fdd0607c9a1abb83f9d90dc0e215ee",
+    "n_sims": 200000,
+    "replication_max_gap_pts": 0.457,
+    "run_date": "2026-12-20",
+    "script_sha256": "d4f66d8c9d72a5156b7ea87ae14cf28779928b4b1ad5643637d3745d8616cfe4",
+    "seed": 2027
+  },
+  "correlations.py": {
+    "block_quarters": 8,
+    "bootstrap": 4000,
+    "git_commit": "804f4a38a68f7917ef31ecbc696641834a6788a3",
+    "inputs": {
+      "quant/data/processed/capex_quarterly.csv": "6f2a7e8381d3808c73f9144c94c78754018ba9f68b083d409040868c1f706ba1",
+      "quant/data/processed/monthly_panel.csv": "e5681f2df815f57fe2e302a908b40ac396b6149ecee27071f185400e26fb6f3c",
+      "quant/data/raw/usda_psd_oilseeds.zip": "4f3a1e2f65098632ccbc758727631b61cefa934638e0c53bf5b382945b44d27f"
+    },
+    "run_date": "2026-12-20",
+    "script_sha256": "41070b4d4da1b91f27b3c660080fad52df59511c9d6c7d9eba3a93ce70c67e28",
+    "seed": 2027
+  },
+  "sensitivity.py": {
+    "git_commit": "804f4a38a68f7917ef31ecbc696641834a6788a3",
+    "inputs": {
+      "data/models/garch-ranges.json": "ff2b6daa6d3ed1cccd36495af49e988b66853a91186497ab226682b03aacc806",
+      "predictions-model/v1_1/inputs_v11.json": "bd763a60052ce1c7a6f1bc55f31c4860008fd450e9067410e5ce3231d003f7e2",
+      "quant/data/raw/report_inputs/jpm_valuation_ranges.csv": "1fca2f58cc04b5f3ff2efac7d843fd3e302397e2209be9a717c38cd4f9dd9447",
+      "quant/data/raw/report_inputs/regional_scenarios.csv": "087afb747adb9d48329e6c5d124553204eb66a57ab037b4e114c1ba7f867350c"
+    },
+    "joint_py_sha256": "037c107d9c5d9b5a3aae940d76696913c2fdd0607c9a1abb83f9d90dc0e215ee",
+    "run_date": "2026-12-20",
+    "script_sha256": "7ba242912a207e51f58276780fecd65dc74d545d13404e0e75457ff51ad7efed",
+    "seed": 2027
+  }
+}

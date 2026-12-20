@@ -1,0 +1,12 @@
+ticker,call,stance,pe,pb,roe_pct,ev_ebitda,market_cap_usd_bn,ev_usd_bn,debt_to_equity,source
+VST,M6,favour,17.79,11.66,76.63,8.77,44.67,65.55,5.52,Pluang
+CEG,M6,favour,18.74,2.51,18.57,11.36,81.98,104.77,0.71,Pluang
+GEV,M6,favour,19.47,17.24,103.54,42.82,196.26,182.29,0.25,Pluang
+ETN,M6,favour,31.96,5.93,19.57,20.99,124.29,144.40,1.00,Pluang
+PWR,M6,favour,54.17,8.56,17.77,26.16,90.19,95.39,0.71,Pluang
+VRT,M6,favour,31.86,11.93,46.57,21.25,65.64,65.28,0.61,Pluang
+NVDA,M7,lag,13.49,11.30,117.36,10.79,3010,2980,0.14,Pluang
+MU,M8,lag,9.55,5.82,88.26,7.02,805.54,767.29,0.04,Pluang
+XOM,M9,lag,16.56,2.47,15.44,7.85,656.80,678.89,0.13,Pluang
+CVX,M9,lag,15.42,2.11,14.04,6.67,409.92,430.65,0.17,Pluang
+CRWV,M10,lag,,6.15,-63.95,16.23,24.74,86.77,16.45,Pluang

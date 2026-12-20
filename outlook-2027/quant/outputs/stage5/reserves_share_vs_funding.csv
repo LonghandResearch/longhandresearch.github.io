@@ -1,0 +1,7 @@
+reserves_share_of_bank_assets_band_pct,days,average_sofr_less_iorb_bp,share_of_days_sofr_above_iorb_pct,average_reserves_usd_bn
+under 11.5,74,0.891892,45.9459,2936.16
+11.5 to 12,138,1.84783,45.6522,2958.54
+12 to 12.5,104,-1.01923,31.7308,3036.43
+12.5 to 13,15,-0.333333,40,3167.45
+13 to 14,194,-6.12371,4.12371,3257.56
+14 and over,214,-7.66822,0.934579,3426.03

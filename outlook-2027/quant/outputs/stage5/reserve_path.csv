@@ -1,0 +1,11 @@
+start,case,reserves_start_usd_bn,treasury_cash_start_usd_bn,securities_change_usd_bn,treasury_cash_change_usd_bn,currency_change_usd_bn,reserves_end_march_usd_bn,share_of_bank_assets_pct
+from 16 December,"Fed buys at the pace of the last 13 weeks, Treasury cash reaches $1.0tn",2919.47,924.399,9.30462,75.601,28.3385,2824.84,10.4773
+from 16 December,"Fed buys at the pace its balance sheet grew over the last year, Treasury cash reaches $1.0tn",2919.47,924.399,55.6206,75.601,28.3385,2871.15,10.6491
+from 16 December,"Fed stops buying, Treasury cash reaches $1.0tn",2919.47,924.399,0,75.601,28.3385,2815.53,10.4428
+from 16 December,"Fed buys at the pace of the last 13 weeks, Treasury cash stays where it is",2919.47,924.399,9.30462,0,28.3385,2900.44,10.7577
+from 16 December,"Fed keeps to its announced reserve management purchases of $10bn a month, Treasury cash reaches $1.0tn",2919.47,924.399,34.4969,75.601,28.3385,2850.03,10.5708
+from 9 December,"Fed buys at the pace of the last 13 weeks, Treasury cash reaches $1.0tn",3042.91,823.025,7.328,176.975,28.1975,2845.07,10.5377
+from 9 December,"Fed buys at the pace its balance sheet grew over the last year, Treasury cash reaches $1.0tn",3042.91,823.025,62.7089,176.975,28.1975,2900.45,10.7428
+from 9 December,"Fed stops buying, Treasury cash reaches $1.0tn",3042.91,823.025,0,176.975,28.1975,2837.74,10.5106
+from 9 December,"Fed buys at the pace of the last 13 weeks, Treasury cash stays where it is",3042.91,823.025,7.328,0,28.1975,3022.04,11.1932
+from 9 December,"Fed keeps to its announced reserve management purchases of $10bn a month, Treasury cash reaches $1.0tn",3042.91,823.025,36.7967,176.975,28.1975,2874.53,10.6469

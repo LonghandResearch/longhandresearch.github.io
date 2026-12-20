@@ -1,0 +1,9 @@
+value,unit,fact,source,location,url
+105.50,index,"DXY on 11 Dec 2026","First edition, house view table (Trading Economics)","outlook-2027/book/md/n05.md, cross-asset section",
+98.32,index,"DXY at end-2025","Bank Indonesia infographic, as cited in the first edition","outlook-2027/book/md/n05.md, cross-asset section",
+18423,IDR per USD,"JISDOR on 11 Dec 2026","Bank Indonesia","outlook-2027/book/md/n02.md, Indonesia macro links; outlook-2027/data/ihsg-week-2026-12-11.json",https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx
+16782,IDR per USD,"JISDOR on 30 Dec 2025","Bank Indonesia, via Kontan","outlook-2027/audit/usdidr_jisdor_points_2024-2026.csv",
+13.25,%,"Foreign holdings as a share of tradable SBN, 30 Nov 2026","DJPPR, as cited in the first edition","outlook-2027/book/md/n02.md, Indonesia section",
+13.44,%,"S&P 500 Equal Weight return, 2026 to 30 Nov","S&P Dow Jones Indices, monthly US update, 3 Dec 2026, as cited in the first edition","outlook-2027/book/md/n05.md, The rally broadens",
+7.29,%,"S&P 500 return, 2026 to 30 Nov","S&P Dow Jones Indices, monthly US update, 3 Dec 2026, as cited in the first edition","outlook-2027/book/md/n05.md, The rally broadens",
+5.08,%,"US 10-year Treasury yield, Thursday 3 Dec 2026","Longhand weekly, 30 Nov to 4 Dec 2026","weekly/2026-12-04.json, deck",

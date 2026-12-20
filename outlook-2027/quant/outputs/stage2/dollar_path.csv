@@ -1,0 +1,2 @@
+rate_gap_change_pts,slope_log_per_pt,r_squared,residual_sd_12m,n_quarters,rebuilt_central,range_10pct,range_90pct,p_at_or_below_101,p_within_3pct_of_101,p_within_3pct_of_central,p_at_or_above_109,liq_slope_rate_gap,liq_slope_balance_sheet,liq_r_squared,liq_n_quarters,balance_sheet_growth_12m_pct,rate_and_liquidity_central
+-0.1226,0.0205,0.0325,0.0652,147,105.2347,96.8023,114.4015,0.2643,0.2937,0.3548,0.2948,0.0226,0.0541,0.0500,92,2.5824,105.3536

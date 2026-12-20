@@ -1,0 +1,7 @@
+a,b,residual_corr,ci_lo,ci_hi,residual_corr_stress,n,reliable
+copper,aluminium,0.786,0.714,0.851,0.755,134,True
+copper,nickel,0.444,0.300,0.561,0.494,134,True
+copper,palm_oil,0.235,0.025,0.427,0.020,134,True
+aluminium,nickel,0.497,0.322,0.617,0.503,134,True
+aluminium,palm_oil,0.365,0.151,0.541,0.092,134,True
+nickel,palm_oil,0.115,-0.094,0.306,-0.328,134,False

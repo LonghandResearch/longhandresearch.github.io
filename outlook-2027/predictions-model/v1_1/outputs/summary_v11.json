@@ -1,0 +1,112 @@
+{
+  "version": "v1.1 (updated forecast record; v1.0 published probabilities unchanged)",
+  "as_of": "2026-12-12",
+  "n_calls": 71,
+  "n_sims": 200000,
+  "seed": 2027,
+  "marginals": {
+    "AI": [
+      0.249595,
+      0.55023,
+      0.200175
+    ],
+    "ENERGY": [
+      0.199995,
+      0.5008,
+      0.299205
+    ],
+    "RATES": [
+      0.207015,
+      0.535775,
+      0.25721
+    ]
+  },
+  "factor_construction": {
+    "corr_RATES_z_with_ENERGYhigh_exact": 0.156,
+    "w_RATES_std": 0.2915,
+    "w_ENERGYhigh_std": 0.0545,
+    "w_USD_RESID": 0.9524,
+    "sample_corr_USD_RATES": 0.3,
+    "sample_corr_USD_ENERGYhigh": 0.101,
+    "sample_mean_sd_USD": [
+      -0.001,
+      0.997
+    ],
+    "sample_corr_CHINA_AI": 0.301,
+    "sample_corr_CHINA_ENERGY": 0.001,
+    "sample_mean_sd_CHINA": [
+      -0.0,
+      1.002
+    ]
+  },
+  "brent_check": {
+    "E8_brent_log_sd": 0.3252,
+    "E8_state_means": [
+      61.97,
+      75.95,
+      100.15
+    ],
+    "E8_state_medians": [
+      59.67,
+      73.16,
+      96.35
+    ],
+    "E8_min_max": [
+      15.4,
+      373.26
+    ]
+  },
+  "effective_independent_bets": 50.4,
+  "ai_cluster_abs_corr_ge_0.3": [
+    "A1",
+    "A2",
+    "A6",
+    "A9",
+    "A11",
+    "I3",
+    "M6",
+    "M10",
+    "W2",
+    "X1",
+    "X2",
+    "X3"
+  ],
+  "ai_cluster_effective_bets": 4.8,
+  "expected_hits_published": 40.1,
+  "hits_p10_p50_p90": [
+    34,
+    40,
+    46
+  ],
+  "hits_by_AI_state_mean": [
+    36.0,
+    40.8,
+    42.8
+  ],
+  "expected_brier_if_calibrated": 0.21,
+  "expected_logloss_if_calibrated": 0.6064,
+  "prob_buckets": {
+    "0-9": 1,
+    "10-19": 2,
+    "20-29": 4,
+    "30-39": 6,
+    "40-49": 5,
+    "50-59": 11,
+    "60-69": 24,
+    "70-79": 12,
+    "80-89": 2,
+    "90-99": 4
+  },
+  "definitions": {
+    "expected_hits_published": "sum of published probabilities (as v1.0 summary.json)",
+    "hits_p10_p50_p90": "percentiles of the simulated number of calls that come true; 80% range = p10 to p90 (as v1.0)",
+    "effective_independent_bets": "participation ratio of the eigenvalues of the simulated outcome correlation matrix (as v1.0)",
+    "expected_brier_if_calibrated": "mean of p(1-p) over published probabilities (as v1.0)",
+    "expected_logloss_if_calibrated": "mean of -[p ln p + (1-p) ln(1-p)] over published probabilities (as audit/diag.py)"
+  },
+  "v10_published_recomputed_from_register": {
+    "expected_hits": 40.0,
+    "expected_brier": 0.212,
+    "expected_logloss": 0.6096
+  }
+}

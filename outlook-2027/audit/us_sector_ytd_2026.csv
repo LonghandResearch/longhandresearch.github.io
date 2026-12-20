@@ -1,0 +1,11 @@
+etf,sector,open_29dec2025,close_11dec2026,ytd_price_return_pct,source
+SPY,S&P 500,687.54,705.32,2.6,"Pluang exchange data, weekly candles"
+XLE,Energy,44.51,58.82,32.2,"Pluang exchange data, weekly candles"
+XLV,Health care,156.07,179.46,15.0,"Pluang exchange data, weekly candles"
+XLP,Staples,78.17,89.28,14.2,"Pluang exchange data, weekly candles"
+XLB,Materials,45.77,49.84,8.9,"Pluang exchange data, weekly candles"
+XLK,Technology,145.35,156.05,7.4,"Pluang exchange data, weekly candles"
+XLRE,Real estate,40.69,43.57,7.1,"Pluang exchange data, weekly candles"
+XLU,Utilities,42.8,41.81,-2.3,"Pluang exchange data, weekly candles"
+XLF,Financials,55.59,54.29,-2.3,"Pluang exchange data, weekly candles"
+XLY,Discretionary,121.485,115.27,-5.1,"Pluang exchange data, weekly candles"

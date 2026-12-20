@@ -1,0 +1,21 @@
+indicator,value,unit,as_of,history_from,percentile,low,high,note
+US high-yield spread (ICE BofA OAS),3.760,%,2026-12-10,2023-12-12,97.583,2.590,4.610,FRED keeps about three years
+US investment-grade spread (ICE BofA OAS),0.970,%,2026-12-10,2023-12-12,86.115,0.730,1.210,FRED keeps about three years
+US BBB spread,1.210,%,2026-12-10,2023-12-12,86.132,0.920,1.490,FRED keeps about three years
+US CCC and lower spread,13.810,%,2026-12-10,2023-12-12,99.237,6.900,14.170,FRED keeps about three years
+Moody's Baa less 10-year Treasury,1.560,%,2026-12-10,1986-01-02,10.445,1.160,6.160,
+Gilchrist-Zakrajsek corporate spread,1.085,%,2026-11-01,1973-01-01,18.702,0.564,7.844,
+Excess bond premium,-0.072,%,2026-11-01,1973-01-01,46.677,-1.072,3.419,
+"Banks tightening C&I standards, large firms (net)",1.700,%,2026-10-01,1990-04-01,53.061,-32.400,83.600,
+"Banks tightening C&I standards, small firms (net)",5.100,%,2026-10-01,1990-04-01,61.224,-25.700,74.500,
+Business loan delinquency rate,1.270,%,2026-07-01,1987-01-01,30.189,0.720,6.750,
+Business loan charge-off rate,0.550,%,2026-07-01,1985-01-01,51.497,0.120,2.570,
+Commercial real estate loan delinquency rate,1.480,%,2026-07-01,1991-01-01,39.860,0.630,11.990,
+Bank loans to non-depository financial institutions,2146.370,USD bn,2026-12-02,2015-01-07,100.000,322.723,2146.370,
+Share of bank loans that go to non-depository financial institutions,14.997,%,2026-12-02,2015-01-07,100.000,4.191,14.997,
+"Growth of bank loans to non-depository financial institutions, 12 months",18.803,%,2026-12-02,,,,,weekly H.8 data
+"Largest one-week rise in bank loans to non-depository financial institutions, 2026",40.340,USD bn,2026-04-01,,,,,"a step this size may be a reclassification, which would overstate the 12-month growth"
+US federal debt to GDP,121.188,%,2026-04-01,1966-01-01,97.107,30.603,132.663,
+US federal balance to GDP,-5.753,%,2025-01-01,1929-01-01,14.433,-26.863,4.298,fiscal years
+US federal interest outlays to GDP,3.939,%,2025-01-01,1940-01-01,100.000,0.634,3.939,fiscal years; gross of interest received
+Chicago Fed NFCI,-0.422,index,2026-12-04,1971-01-08,47.121,-1.096,5.230,
