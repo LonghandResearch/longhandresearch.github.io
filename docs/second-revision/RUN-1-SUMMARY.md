@@ -4,7 +4,7 @@ First written 14 December 2026, revised 19 December 2026 after an independent re
 
 ## Review result
 
-A fresh Claude subagent checked the figures on 19 December. It was not Codex and not a human. It failed the first version: 17 errors that would have mis-stated a figure or conclusion, 12 smaller ones, 9 wording points and 6 doubts. All are fixed or answered in the chapters and reports, the pipeline was rerun, and the three chapters were rewritten from the new outputs. The fixes have not been read again by the reviewer. The record is `audits/RPT-031-second-revision-run-1.md`.
+A fresh Claude subagent checked the figures on 19 December. It was not Codex and not a human. It failed the first version: 17 errors that would have mis-stated a figure or conclusion, 12 smaller ones, 9 wording points and 6 doubts. All are fixed or answered in the chapters and reports, the pipeline was rerun, and the three chapters were rewritten from the new outputs. The same reviewer then read the fixes on 20 December and passed them with fixes: all 17 serious errors were fixed or substantially fixed, and it found one serious error left (the first edition's currency base) and five medium new ones. All of those are now fixed too. The third version has not been read again. The record is `audits/RPT-031-second-revision-run-1.md`.
 
 ## Read these
 
@@ -22,8 +22,8 @@ A fresh Claude subagent checked the figures on 19 December. It was not Codex and
 
 1. **No demonstrated forecasting edge.** On 2018 to 2026 the method's correction of consensus forecasts does not beat the raw consensus, and neither clearly beats the historical range. Consensus beats a no-change forecast clearly only on the S&P 500.
 2. **The stated odds of the framework targets were far too high on their own bands, and the odds we replaced them with ran high too.** 15 of 17 are lowered and the original bands restored. TOPIX goes from 55% to 20%, Brent from 50% to 25%. Tested forward from 2008, the history-based odds averaged 33% and 27% came true. They are upper estimates.
-3. **The AI buildout takes nearly all its builders' cash and now needs outside money.** Five hyperscalers spent 95% of operating cash flow on capex, against 41% in 2023, and still kept $33bn of free cash flow. They raised $306bn of net new debt and $90bn of equity, and have $1.3tn of leases not yet started. CoreWeave and Oracle are the weakest.
-4. **The dollar base of 101 had no case from rates.** It is 105 in the updated record. At 105 the rupiah reaches the top of its call band.
+3. **The AI buildout takes nearly all its builders' cash and now needs outside money.** Five hyperscalers spent 95% of operating cash flow on capex, against 41% in 2023, and still kept $33bn of free cash flow. They raised $306bn of net new debt and $87bn of equity, and have $1.3tn of leases not yet started. CoreWeave and Oracle are the weakest.
+4. **The dollar base of 101 rested on a rate case in words and bank forecasts, with no fitted link.** It is 105 in the updated record. At 105 the rupiah reaches the top of its call band.
 5. **No stance changes.** India's underweight holds in all six cases. Japan's and Taiwan's overweights hold but are thin when US earnings match consensus, and Japan's rests on the yen. The euro area is a split decision.
 
 ## What changed in the register

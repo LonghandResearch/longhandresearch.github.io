@@ -15,7 +15,10 @@ import csv, math, datetime, os
 orig = list(csv.DictReader(open('forecast_register_original.csv')))
 # calls added after the freeze (second revision): scored beside the original, which stays untouched
 if os.path.exists('forecast_register_additions.csv'):
-    orig += list(csv.DictReader(open('forecast_register_additions.csv')))
+    adds = list(csv.DictReader(open('forecast_register_additions.csv')))
+    for r in adds:
+        r['_addition'] = '1'
+    orig += adds
 ups = list(csv.DictReader(open('forecast_register_updates.csv')))
 upd = {r['forecast_id']: dict(r) for r in orig}
 for u in ups:
@@ -32,7 +35,7 @@ outc = {}
 if os.path.exists('forecast_outcomes.csv'):
     for r in csv.DictReader(open('forecast_outcomes.csv')):
         outc[r['forecast_id']] = r
-print(f'register {len(orig)} rows (original and additions); {len(ups)} update rows touching {len(changed)} forecasts; {len(outc)} outcomes')
+print(f'register {len(orig)} rows (original and additions, which have no frozen original); {len(ups)} update rows touching {len(changed)} forecasts; {len(outc)} outcomes')
 
 def score(p, o):
     p = float(p) / 100
@@ -50,11 +53,12 @@ for r in orig:
         continue
     o_orig = oc(outc[fid].get('actual_outcome'))
     o_upd = oc(outc[fid].get('actual_outcome_updated')) if outc[fid].get('actual_outcome_updated') else o_orig
-    row = {'forecast_id': fid, 'evaluation_date': outc[fid].get('evaluation_date', ''),
-           'p_original': r['probability_pct'], 'p_updated': upd[fid]['probability_pct'],
+    added = bool(r.get('_addition'))     # calls added after the freeze have no original to score against
+    row = {'forecast_id': fid, 'record': 'addition' if added else 'original', 'evaluation_date': outc[fid].get('evaluation_date', ''),
+           'p_original': '' if added else r['probability_pct'], 'p_updated': upd[fid]['probability_pct'],
            'event_original': r['event_definition'], 'event_updated': upd[fid]['event_definition'],
            'outcome_original': o_orig, 'outcome_updated': o_upd}
-    if r['probability_pct'].strip() and o_orig is not None:
+    if not added and r['probability_pct'].strip() and o_orig is not None:
         row['brier_original'], row['logloss_original'] = score(r['probability_pct'], o_orig)
     if upd[fid]['probability_pct'].strip() and o_upd is not None:
         row['brier_updated'], row['logloss_updated'] = score(upd[fid]['probability_pct'], o_upd)
@@ -64,7 +68,7 @@ if not rows:
     print('no outcomes yet')
 else:
     fn = f'forecast_scores_{datetime.date.today()}.csv'
-    keys = ['forecast_id', 'evaluation_date', 'p_original', 'p_updated', 'event_original', 'event_updated',
+    keys = ['forecast_id', 'record', 'evaluation_date', 'p_original', 'p_updated', 'event_original', 'event_updated',
             'outcome_original', 'outcome_updated', 'brier_original', 'logloss_original', 'brier_updated', 'logloss_updated']
     with open(fn, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=keys, lineterminator='\n'); w.writeheader(); w.writerows(rows)

@@ -1,0 +1,13 @@
+asset,kind,panel_series,now,now_as_of,low,low_pct,base,base_pct,high,high_pct,source
+Fed funds upper bound,rate,fedfunds,4.25,2026-12-09,4.25,20,4.75,55,5.25,25,"First edition page 5 and revised book chapter The shape of 2027, cross-asset targets table"
+US 10Y Treasury,rate,ust10_eom,4.92,2026-12-09,4.10,20,4.75,55,5.40,25,"First edition page 5 and revised book chapter The shape of 2027, cross-asset targets table"
+German 10Y Bund,rate,bund10y,3.12,2026-12-11,2.50,20,3.00,55,3.60,25,"First edition page 5 and revised book chapter The shape of 2027, cross-asset targets table"
+Japan 10Y JGB,rate,jgb10y,2.54,2026-12-11,2.20,20,2.80,55,3.20,25,"First edition page 5 and revised book chapter The shape of 2027, cross-asset targets table"
+DXY,level,dxy_proxy,105.5,2026-12-11,96.0,20,101.0,50,109.0,30,"First edition pages 5 and 6 and outlook-2027/data/global/cross-asset-targets.csv"
+USD/IDR JISDOR,level,usdidr,18423,2026-12-11,17300,20,18500,50,20000,30,"First edition page 6 and outlook-2027/data/global/cross-asset-targets.csv"
+Brent,level,brent_eom,84.90,2026-12-11,62,20,76,50,100,30,"First edition page 6 and outlook-2027/data/global/cross-asset-targets.csv"
+Gold,level,gold,3727,2026-12-11,3400,20,4200,50,5000,30,"First edition page 6 and outlook-2027/data/global/cross-asset-targets.csv"
+LME copper,level,copper,12270,2026-12-10,10500,25,12800,50,15000,25,"First edition page 6 and outlook-2027/data/global/cross-asset-targets.csv"
+LME aluminium,level,aluminium,3080,2026-12-10,2450,25,2850,50,3400,25,"First edition page 6 and outlook-2027/data/global/cross-asset-targets.csv"
+LME nickel,level,nickel,15240,2026-12-10,13500,25,15500,55,18000,20,"First edition page 6 and outlook-2027/data/global/cross-asset-targets.csv"
+Newcastle coal,level,coal_au,159.75,2026-12-10,110,25,135,50,170,25,"First edition page 6 and outlook-2027/data/global/cross-asset-targets.csv"

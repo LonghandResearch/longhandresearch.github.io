@@ -31,6 +31,11 @@ def indicators():
     add("US BBB spread", fred("BAMLC0A4CBBB"), "%", note="FRED keeps about three years")
     add("US CCC and lower spread", fred("BAMLH0A3HYC"), "%", note="FRED keeps about three years")
     add("Moody's Baa less 10-year Treasury", fred("BAA10Y"), "%")
+    baa_m = monthly(fred("BAA10Y"))
+    baa_m = baa_m[baa_m.index <= pd.Period("2026-11", "M")]
+    rows.append({"indicator": "Baa spread, low of the last 12 complete months (monthly average)", "value": float(baa_m.iloc[-12:].min()),
+                 "unit": "%", "as_of": str(baa_m.iloc[-12:].idxmin()), "history_from": "", "percentile": np.nan, "low": np.nan,
+                 "high": np.nan, "note": "the episode trigger is 0.75 above this"})
     ebp = pd.read_csv(lib.RAW / "fed_excess_bond_premium.csv", parse_dates=["date"]).set_index("date")
     add("Gilchrist-Zakrajsek corporate spread", ebp.gz_spread, "%")
     add("Excess bond premium", ebp.ebp, "%")
@@ -111,6 +116,7 @@ def financing():
     fin = pd.read_csv(OUT / "ai_capex_financing.csv", dtype={"year": str})
     c = pd.read_csv(INPUTS / "ai_commitments.csv")
     leases = c[c.item.str.startswith("Lease")].set_index("company").usd_bn
+    offerings = pd.read_csv(INPUTS / "equity_offerings.csv").set_index("company").usd_bn
     name = {"MSFT": "Microsoft", "GOOGL": "Alphabet", "AMZN": "Amazon", "META": "Meta", "ORCL": "Oracle", "CRWV": "CoreWeave"}
     rows = []
     for tic, company in name.items():
@@ -125,7 +131,8 @@ def financing():
             "capex_to_cash_flow_2023_pct": 100 * base.capex_usd_m / base.ocf_usd_m,
             "debt_issued_bn": num(t.debt_issued_usd_m) / 1000,
             "net_new_debt_bn": (num(t.debt_issued_usd_m) - num(t.debt_repaid_usd_m)) / 1000,
-            "equity_raised_bn": (num(t.equity_issued_usd_m) + num(t.pref_issued_usd_m)) / 1000,
+            "stock_issued_cash_flow_bn": (num(t.equity_issued_usd_m) + num(t.pref_issued_usd_m)) / 1000,
+            "equity_offerings_bn": float(offerings.get(company, np.nan)),
             "debt_bn": (t.debt_face_usd_m if pd.notna(t.debt_face_usd_m) and t.debt_face_usd_m > num(t.lt_debt_usd_m)
                         else t.lt_debt_usd_m) / 1000,
             "operating_income_to_interest": t.op_income_usd_m / t.interest_usd_m if t.interest_usd_m else np.nan,
@@ -135,7 +142,7 @@ def financing():
     five = out[out.company != "CoreWeave"]
     total = {"company": "Five hyperscalers", "quarters_to": ""}
     for col in ["capex_bn", "operating_cash_flow_bn", "free_cash_flow_bn", "debt_issued_bn", "net_new_debt_bn", "debt_bn",
-                "leases_not_started_bn", "equity_raised_bn"]:
+                "leases_not_started_bn", "stock_issued_cash_flow_bn", "equity_offerings_bn"]:
         total[col] = five[col].sum()
     total["capex_to_cash_flow_pct"] = 100 * total["capex_bn"] / total["operating_cash_flow_bn"]
     total["capex_to_cash_flow_2023_pct"] = 100 * sum(
@@ -144,7 +151,7 @@ def financing():
     four = out[out.company.isin(["Microsoft", "Alphabet", "Amazon", "Meta"])]
     row = {"company": "The four in call A1", "quarters_to": ""}
     for col in ["capex_bn", "operating_cash_flow_bn", "free_cash_flow_bn", "debt_issued_bn", "net_new_debt_bn", "debt_bn",
-                "leases_not_started_bn", "equity_raised_bn"]:
+                "leases_not_started_bn", "stock_issued_cash_flow_bn", "equity_offerings_bn"]:
         row[col] = four[col].sum()
     row["capex_to_cash_flow_pct"] = 100 * row["capex_bn"] / row["operating_cash_flow_bn"]
     a1 = 1000.0       # base-case 2027 capex of the four in model call A1, US$ bn

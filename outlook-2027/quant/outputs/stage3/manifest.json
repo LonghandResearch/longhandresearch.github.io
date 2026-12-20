@@ -1,6 +1,6 @@
 {
   "valuation.py": {
-    "git_commit": "804f4a38a68f7917ef31ecbc696641834a6788a3",
+    "git_commit": "3218efa2093ee9ca21caf662967a0b72c9f742d7",
     "inputs": {
       "audit/regional_valuation_2026-11-30.csv": "2341f10ed626277e6c0cea8b0e999012eef98852eb8149575e632b9e08170053",
       "quant/data/processed/monthly_panel.csv": "e5681f2df815f57fe2e302a908b40ac396b6149ecee27071f185400e26fb6f3c",
@@ -13,7 +13,7 @@
       "quant/outputs/stage2/stress_episode_medians.csv": "628db4717ce3b4099d8d0757fbb0f4e42b4a2abb91d858b269bd594801c92246"
     },
     "run_date": "2026-12-20",
-    "script_sha256": "d16365abe6af0301df4d8b76ffd3a1d3d9bc0a4edf770163113a66e71231337a",
+    "script_sha256": "92f453303bead0859c3d6ffdaf05c8df22b9d45df527e5ea827b6307d15a5c36",
     "seed": 2027
   }
 }

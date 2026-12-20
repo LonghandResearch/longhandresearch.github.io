@@ -18,7 +18,7 @@
         4.75
       ]
     },
-    "git_commit": "804f4a38a68f7917ef31ecbc696641834a6788a3",
+    "git_commit": "3218efa2093ee9ca21caf662967a0b72c9f742d7",
     "inputs": {
       "quant/data/processed/monthly_panel.csv": "e5681f2df815f57fe2e302a908b40ac396b6149ecee27071f185400e26fb6f3c",
       "quant/data/raw/fed_excess_bond_premium.csv": "99de1986c02484dbe21e2918f358a8d1a1d59ae4973ed4584b952575629f8d71",
@@ -26,7 +26,7 @@
       "quant/outputs/stage2/ai_capex_financing.csv": "073af245be088bdb165d46f680794e230f473557defe68867ea7399ada5e2fb5"
     },
     "run_date": "2026-12-20",
-    "script_sha256": "a2d3ec0f2ebde5ff5acabcd948811b955c3dd76adee2da95143bceb7b3f3f1f4",
+    "script_sha256": "252024b338c2fa13d5ba6d4d1e01410d996168fb20c3656afa23a086ae59c49d",
     "seed": 2027
   }
 }

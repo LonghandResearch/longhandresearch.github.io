@@ -193,12 +193,13 @@ def equities():
         rows.append({"market": name, "published": f"board: {100 * n['probRise']:.0f}% chance of a rise, 1-in-10 fall {100 * (n['level']['p10'] / n['lastLevel'] - 1):+.1f}%",
                      "assumption": "drift (yearly log return) at which a rise is no longer likelier than a fall",
                      "flips_at": f"{100 * n['driftLog']:+.1f}% published; flips at 0% or below"})
-    g = 0.165       # FactSet CY2027 S&P 500 EPS growth, 4 Dec 2026 (book, chapter "The rally broadens")
+    g = float(pd.read_csv(lib.RAW / "report_inputs" / "market_inputs.csv").set_index("market").loc["United States", "eps_growth_consensus"]) / 100
     jpm = pd.read_csv(lib.RAW / "report_inputs" / "jpm_valuation_ranges.csv")
     pe = float(jpm[(jpm.metric == "forward_pe") & (jpm.market == "S&P 500")].latest_printed.iloc[0])    # FactSet via J.P. Morgan AM, 11 Dec 2026
-    rows.append({"market": "S&P 500", "published": f"consensus EPS growth {100 * g:.1f}%, forward P/E {pe}x",
-                 "assumption": "forward P/E at end-2027 that leaves the price flat",
-                 "flips_at": f"{pe / (1 + g):.1f}x"})
+    # the forward P/E rests on 2027 earnings, so on latest full-year (2026) earnings the multiple is pe * (1 + g)
+    rows.append({"market": "S&P 500", "published": f"consensus EPS growth {100 * g:.0f}%, forward P/E {pe}x on 2027 earnings, {pe * (1 + g):.1f}x on 2026 earnings",
+                 "assumption": "multiple on latest full-year earnings at end-2027 that leaves the price flat",
+                 "flips_at": f"{pe:.1f}x, a fall of {100 * (1 - 1 / (1 + g)):.1f}%"})
     return pd.DataFrame(rows)
 
 
@@ -210,7 +211,7 @@ def main():
     lib.write_csv(t, OUT / "sensitivity_tornado.csv", float_format="%.3f")
     lib.write_csv(r, OUT / "sensitivity_reversals.csv", float_format="%.3f")
     lib.write_csv(e, OUT / "sensitivity_equities.csv")
-    lib.manifest(OUT, __file__, [lib.MODEL / "v1_1" / "inputs_v11.json", lib.RAW / "report_inputs" / "regional_scenarios.csv", lib.RAW / "report_inputs" / "jpm_valuation_ranges.csv",
+    lib.manifest(OUT, __file__, [lib.MODEL / "v1_1" / "inputs_v11.json", lib.RAW / "report_inputs" / "regional_scenarios.csv", lib.RAW / "report_inputs" / "jpm_valuation_ranges.csv", lib.RAW / "report_inputs" / "market_inputs.csv",
                                  lib.ROOT.parent / "data" / "models" / "garch-ranges.json"],
                  {"joint_py_sha256": lib.sha256(joint.__file__)})
     pd.set_option("display.width", 220)

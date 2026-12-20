@@ -40,6 +40,28 @@ Some figures the reviewer proposed adding could not be sourced and are not in th
 ## 5. What has not been checked
 
 - The fixes were checked by the author, against the sources and by rerunning the pipeline. The reviewer has not read the revised version. Ask for a second pass before the chapters go into the book.
-- `check_drafts.py` traces each printed number to some file, so it cannot show a number is used in the right place. All 976 numbers trace. That was also true of the first version.
+- `check_drafts.py` traces each printed number to some file, so it cannot show a number is used in the right place. Every number printed in the drafts traces. That was also true of the first version.
 - Search results for the Danantara dividend statement and the export duty target were read through search summaries and press reports, not the original documents.
 - J.P. Morgan's forward P/E is taken as price over 2027 consensus earnings. The guide's definition was not confirmed.
+
+## 6. Second pass, 20 December 2026
+
+The same subagent (resumed, so it knew its own findings) read commits 6a957ce and 3ad7aa4. Verdict: pass with fixes. Of its 17 first-pass serious errors all were fixed or substantially fixed. It found one still not fixed, five new medium errors and a list of small ones.
+
+| Finding | What was done |
+|---|---|
+| The first edition's currency base was described as missing. It converts every region at the median of the three banks' forecasts | Stage 3 text and report now say so, and our own base is described as the addition |
+| "101 had no case from rates" ignored a rate case in words at `n01.md` line 142 | Reworded to a rate case in words with bank forecasts and no fitted link |
+| Net interest "highest since 1940" rested on a FRED series that switches from net to gross in fiscal 2015 | Claim dropped. A net figure of 3.2% of GDP was suggested and could not be confirmed, so it is not used |
+| CoreWeave equity read as zero, and "equity raised" included employee stock plans | New column of equity raised in offerings: $87bn for the five, $3.0bn for CoreWeave. The $90bn of stock issued is footnoted |
+| The S&P 500 flat-price test divided a 12-month-forward P/E by 2027 growth, the same double count fixed for Korea | Rewritten on latest full-year earnings: 19.5x to 16.7x, a fall of 14.5% |
+| Moody's actual defaults (4.3% worldwide, 5.2% US at end-October) were dropped | Reinstated with the first edition's own citation, Moody's via First Trust, 24 Nov |
+| Fed's investment-grade wording ("listed companies") and its bond-default finding | Corrected to publicly traded nonfinancial firms, and the finding added |
+| CAPE at the 3 Dec price | Rebased to the 11 Dec close: 36.6, 96th percentile |
+| Baa low 1.47% | 1.46% in the monthly average. The 2.2% trigger is unchanged |
+| X5 label and `calls_basis.csv` current probability, `score_register.py` counting additions as original | Label row U075, `calls_basis.py` reads the update log, the scorer marks additions |
+| Brent spot gap mixed dates, copper and Brent spreads used different windows, Japan's lowest break was on the banks' base, others | Reworded in the chapters |
+
+Not fixed, by choice: the Japanese 10-year odds of 65% reflect a yield-curve-control period and are kept at the stated 55%. The same band gave 54% on five years of history and 49% on three.
+
+The third version has not been read by the reviewer. The reviewer could not open the Jakarta Post, Bisnis or CBO pages, and its live FRED and ADB checks were refused, so the Danantara statement, the Indonesian 10-year yield on 11 December (8.013%) and the Brent and S&P levels after 8 and 11 December rest on press reports and the files we hold.

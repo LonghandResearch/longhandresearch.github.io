@@ -27,17 +27,19 @@ First run 14 December 2026, revised 19 December 2026 after an independent review
 | Export duties (review) | "Mostly palm oil" | Removed. Quoted as Rp26.8tn, 19% below the 2026 outlook of Rp33.1tn (DDTC) |
 | Brent and EIA (review) | "On the same basis they are close at year end" | The bases differ: front-month futures against EIA spot. EIA's spot was $101.36 on 8 December against a front-month of $84.90 on 11 December. Stated as not comparable |
 | Energy subsidy claim (first edition p.36) | "Within budget" | No source found. The claim is removed. The budget's $75 is below both price paths |
-| Currency base (review) | "The first edition set no currency base" | The first edition cited bank forecasts for some currencies and kept no single base |
+| Currency base (review) | "The first edition set no currency base" | The first edition converted every region at the median of the MUFG, OCBC and Scotiabank forecasts. That is the banks base. We add a base tied to our own dollar path |
 | Valuation table (review) | No trailing P/E or earnings yield | Both added, with the P/BV source labelled (MSCI 30 Nov against J.P. Morgan 11 Dec) |
 | China row (review) | MSCI China only | Footnote for the graded CSI 300 (China A): 11.7x forward, 42% of its range |
 | Downside proxies (review) | Not disclosed | Disclosed. The euro-area series ends in January 2026 |
-| S&P 500 forward P/E in the sensitivity (review) | 17.5x (4 Dec) | 16.7x (11 Dec). Flat-price P/E 14.3x |
+| S&P 500 forward P/E in the sensitivity (review) | 17.5x (4 Dec) | 16.7x (11 Dec) on 2027 earnings, 19.5x on 2026 earnings. Flat price needs a 14.5% fall in the multiple on latest full-year earnings |
+| CAPE (second review) | 38.3, 98th percentile, at the 3 Dec price | 36.6 at the 11 Dec close, 96th percentile |
+| Brent spot gap (second review) | "$16 above" | About $16 above, with the dates stated as different (spot 8 Dec, front-month 11 Dec) |
 | Lede (review) | "Japan and Taiwan lead" and "Korea needs a multiple lower than any in 15 years" | Japan and Taiwan stay ahead in every case but by only about two points on consensus US earnings. The Korea claim is gone |
 
 ## 3. Which original conclusions changed
 
 - No stance changed and no stance update was appended. Japan and Taiwan overweight hold in all six cases. India underweight (12 December) holds in all six, and the original neutral fails in four.
-- The euro area is a split decision, five of six for the original underweight and four of six for the updated neutral. The 12 December move to neutral is no better supported than what it replaced. We flag it and leave the record as it was, because the answer turns on EUR/USD.
+- The euro area is a split decision, five of six for the original underweight and four of six for the updated neutral. The 12 December move to neutral is slightly less supported than what it replaced. We flag it and leave the record as it was, because the answer turns on EUR/USD.
 - Japan's overweight depends on the yen: it fails above USD/JPY 162 on our US range, 157 if the first edition's US level holds and 153 if US earnings match consensus.
 - Korea and China neutral miss only on our currency base with consensus US earnings.
 - The S&P 500 range implies the multiple falls about 9% if consensus earnings arrive. The first edition's US chapter did not say this.

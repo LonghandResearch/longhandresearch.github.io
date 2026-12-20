@@ -8,7 +8,8 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 STEPS = ["build_processed", "backtest", "calibration_bands", "correlations", "correlation_scenarios", "sensitivity", "calls_basis",
-         "credit", "register_updates_r2", "valuation", "breadth", "liquidity", "check_drafts"]
+         "credit", "register_updates_r2", "valuation", "breadth", "liquidity", "stage6_stocks", "stage6_distributions",
+         "stage6_independence", "stage6_calls_pages", "stage6_sources", "stage6_reconcile", "stage6_gaps", "check_drafts"]
 
 for name in STEPS:
     script = HERE / "models" / f"{name}.py"

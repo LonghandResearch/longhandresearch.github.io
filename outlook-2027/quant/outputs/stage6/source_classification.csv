@@ -1,0 +1,119 @@
+source_no,line,text,class,rule
+1,15,"Federal Reserve, FOMC statement, 9 Dec 2026, and Summary of Economic Projections",P,publisher named as the source
+2,16,"Bank of Japan, meeting schedule",P,publisher named as the source
+3,17,"Cabinet Office, Q3 2026 GDP second estimate",P,publisher named as the source
+4,18,"MOF Japan, FY2026 supplementary budget",P,publisher named as the source
+5,19,"ECB, 2027 meeting calendar",P,publisher named as the source
+6,20,"Eurostat, HICP flash, 1 Sep 2026",P,publisher named as the source
+7,21,"Reserve Bank of India, policy statement, 4 Dec 2026",P,publisher named as the source
+8,22,"MoSPI, CPI release for October 2026",P,publisher named as the source
+9,23,"NBS China, Q3 2026 GDP and November 2026 CPI and PPI",P,publisher named as the source
+10,24,"DGBAS Taiwan, 27 Nov 2026 release",P,publisher named as the source
+11,25,"CBC, 17 Sep 2026 decision",P,publisher named as the source
+12,26,"Bank Indonesia, JISDOR and 18 Nov 2026 decision",P,publisher named as the source
+13,27,"ESDM, HBA for December 2026",P,publisher named as the source
+14,31,"IMF, World Economic Outlook, October 2026",P,publisher named as the source
+15,32,"OECD, December 2026 figures via StockAnalysis",S,"read through another publisher (via, citing, summary or press)"
+16,33,"EIA, Short-Term Energy Outlook, December 2026, Table 2 and global oil",P,publisher named as the source
+17,34,"IEA, Oil Market Report, December 2026",P,publisher named as the source
+18,35,"World Bank, Commodity Markets Outlook, October 2026",P,publisher named as the source
+19,36,"World Gold Council, Gold Demand Trends Q3 2026",P,publisher named as the source
+20,37,"INSG, October 2026",P,publisher named as the source
+21,38,"USGS, nickel 2026",P,publisher named as the source
+22,39,"TrendForce, DRAM outlook, 27 Nov 2026",P,publisher named as the source
+23,40,"TrendForce, AI servers, 4 Dec 2026",P,publisher named as the source
+24,41,"TrendForce, foundry, 10 Dec 2026",P,publisher named as the source
+25,42,"MSCI, Indonesia consultation, October 2026",P,publisher named as the source
+26,46,"J.P. Morgan Asset Management, Guide to the Markets Asia, data as of 9 Dec 2026",P,publisher named as the source
+27,47,"FRED, 10Y, 2Y, 10Y TIPS and 10Y breakeven",V,database or data vendor named
+28,48,"Westmetall, LME copper, aluminium and nickel",V,database or data vendor named
+29,49,"Trading Economics, DXY, Bund, JGB, Brent, gold and Newcastle coal",V,database or data vendor named
+30,50,"NSE, Index Dashboard, November 2026",P,publisher named as the source
+31,51,"Yahoo Finance, histories for the Nikkei and STOXX 600",V,database or data vendor named
+32,56,Reuters BOJ poll via FXStreet,S,"read through another publisher (via, citing, summary or press)"
+33,57,Goldman on TOPIX via investingLive,S,"read through another publisher (via, citing, summary or press)"
+34,58,Eastspring via The Star,S,"read through another publisher (via, citing, summary or press)"
+35,60,"Focus Taiwan, 11 Dec",S,listed by the book under its heading of strategist views and news
+36,61,Goldman on Taiwan via BigGo,S,"read through another publisher (via, citing, summary or press)"
+37,62,KOSPI targets via investingLive,S,listed by the book under its heading of strategist views and news
+38,63,"Korea Times, BOK hike",S,listed by the book under its heading of strategist views and news
+39,65,Morgan Stanley via Longbridge,S,"read through another publisher (via, citing, summary or press)"
+40,66,Goldman and Morgan Stanley via SCMP,S,"read through another publisher (via, citing, summary or press)"
+41,67,CEWC readout via Orient Ink,S,listed by the book under its heading of strategist views and news
+42,69,Goldman via Business Today,S,"read through another publisher (via, citing, summary or press)"
+43,70,Morgan Stanley via Business Today,S,"read through another publisher (via, citing, summary or press)"
+44,72,Reuters STOXX poll via Euronext,S,listed by the book under its heading of strategist views and news
+45,73,Goldman via investingLive,S,"read through another publisher (via, citing, summary or press)"
+46,74,"Euronews, November HICP",S,listed by the book under its heading of strategist views and news
+47,76,"Al Jazeera on Hormuz, 4 Dec",S,listed by the book under its heading of strategist views and news
+48,77,Goldman on Brent via BOE Report,S,"read through another publisher (via, citing, summary or press)"
+49,78,UBS targets via ROIC,S,"read through another publisher (via, citing, summary or press)"
+50,79,JPMorgan metals via Tiger Brokers,S,listed by the book under its heading of strategist views and news
+51,80,Kontan on Indonesian coal output,S,listed by the book under its heading of strategist views and news
+52,82,"IHSG close, 11 Dec",S,listed by the book under its heading of strategist views and news
+53,83,Foreign flows via Bisnis,S,listed by the book under its heading of strategist views and news
+54,84,"MSCI impact, Reuters via WHBL",S,"read through another publisher (via, citing, summary or press)"
+55,85,APBN 2027 energy subsidy via Katadata,S,listed by the book under its heading of strategist views and news
+56,113,"Credit spreads: FRED, ICE BofA US High Yield OAS (BAMLH0A0HYM2) and US Corporate OAS (BAMLC0A0CM), to 10 Dec 2026.",V,database or data vendor named
+57,114,Fed balance sheet and conditions: FRED WALCL to 9 Dec and NFCI to 4 Dec.,V,database or data vendor named
+58,115,"History used for the band check: FRED GS10, MCOILBRENTEU and DTWEXBGS.",V,database or data vendor named
+59,116,"Fed plumbing: Federal Reserve H.4.1, 10 Dec 2026 (data 9 Dec), and implementation note, 9 Dec 2026.",P,publisher named as the source
+60,117,"Bank lending: Federal Reserve SLOOS, October 2026.",P,publisher named as the source
+61,118,"Treasury supply: US Treasury marketable borrowing estimates, 2 Nov 2026.",P,publisher named as the source
+62,120,"BIS, Financing the AI infrastructure boom, 16 Mar 2026.",P,publisher named as the source
+63,121,"BNEF, Financing compute, 19 Nov 2026.",P,publisher named as the source
+64,122,"Global liquidity: BIS, global liquidity commentary, data to end-June 2026.",P,publisher named as the source
+65,123,"Credit outlook: Moody's, 2027 Global Credit Outlook, 12 Nov 2026.",P,publisher named as the source
+66,124,"Credit survey (press): Bloomberg Markets Pulse via The Star, 3 Dec 2026 [S].",S,tagged [S] in the book
+67,125,"US earnings: FactSet, Earnings Insight, 4 Dec 2026.",P,publisher named as the source
+68,126,"Regional valuations: MSCI index factsheets, 30 Nov 2026, for the USA, Japan, Taiwan, Korea, China, India, Europe and Indonesia.",P,publisher named as the source
+69,127,"US sector prices: Pluang exchange data, weekly candles, 29 Dec 2025 to 11 Dec 2026.",V,database or data vendor named
+70,128,"Longhand audit workings: the grading-band check, the model diagnostics, month-end credit spreads, regional valuations of 30 Nov 2026, US sector returns for 2026 and the forecast register.",P,publisher named as the source
+71,133,"Moody's via First Trust Factoid, 24 Nov 2026 [S].",S,tagged [S] in the book
+72,134,"J.P. Morgan via ROIC.ai, 17 Nov 2026 [S].",S,tagged [S] in the book
+73,135,"S&P Global Ratings, This Week in Credit, about 7 Dec 2026.",P,publisher named as the source
+74,136,"World valuation: MSCI ACWI index factsheet, 30 Nov 2026.",P,publisher named as the source
+75,138,"GuruFocus, 1 Dec 2026 [S].",S,tagged [S] in the book
+76,139,"CFA Institute Enterprising Investor, 18 Nov 2026 [S].",S,tagged [S] in the book
+77,140,"Equal weight: S&P Dow Jones Indices, monthly US update, 3 Dec 2026.",P,publisher named as the source
+78,142,"MUFG Research, 1 Dec 2026.",P,publisher named as the source
+79,143,"OCBC FX Weekly, 7 Dec 2026.",P,publisher named as the source
+80,144,"Scotiabank FX Outlook, 5 Nov 2026.",P,publisher named as the source
+81,145,Spot rates of 11 Dec are from the framework.,unclassified,"no rule matched, for a person to read"
+82,146,"Rupiah: OECD via FRED (CCUSSP02IDM650N, CCUSMA02IDM618N) and Bank Indonesia JISDOR.",V,primary figure read through a named database or vendor
+83,148,"Trading Economics, 11 Dec 2026 [S].",S,tagged [S] in the book
+84,149,LBMA market report Q4 2025.,P,publisher named as the source
+85,150,"World Bank via Kitco, TD Securities via FXStreet and Metals Focus via SMM [S].",S,tagged [S] in the book
+86,152,"CoinDesk, 12 Dec 2026 [S].",S,tagged [S] in the book
+87,153,"Bitcoin Magazine, 31 Dec 2025 [S].",S,tagged [S] in the book
+88,154,"Trading Economics, 11 Dec 2026 [S].",S,tagged [S] in the book
+89,155,"Bank Indonesia infographic, 2 Jan 2026 [S].",S,tagged [S] in the book
+90,156,"Brent backtest: EIA Short-Term Energy Outlook, December archives 2015 to 2025, and FRED MCOILBRENTEU.",V,database or data vendor named
+91,157,"Longhand predictions model v1.1, with its change notes and outputs.",P,publisher named as the source
+92,165,"Longhand scenario model v1.0: input register, estimates, calls, sensitivity runs and the catalyst calendar.",P,publisher named as the source
+93,166,"IEA Electricity Mid-Year Update 2026, IEA Coal 2026 and IEA Global EV Outlook 2026. https://www.iea.org/",P,publisher named as the source
+94,167,"EIA Short-Term Energy Outlook, December 2026. https://www.eia.gov/outlooks/steo/archives/dec26.pdf",P,publisher named as the source
+95,168,BNEF solar outlook (8 Jul 2026). https://about.bnef.com/?p=26373,P,publisher named as the source
+96,169,BNEF energy storage outlook (22 Oct 2026). https://about.bnef.com/insights/clean-energy/energy-storage-growth-surge-goes-global-three-things-to-know/,P,publisher named as the source
+97,170,WSTS Autumn 2026 forecast and earlier releases. https://www.wsts.org/,P,publisher named as the source
+98,171,"Federal Reserve projections, 9 Dec 2026. https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",P,publisher named as the source
+99,172,"BLS productivity release, 8 Dec 2026. https://www.bls.gov/news.release/archives/prod2_12082026.htm",P,publisher named as the source
+100,173,Moore et al. 2016 and Mellers et al. on forecaster calibration. https://www.stat.berkeley.edu/~aldous/157/Papers/moore_swift.pdf,P,publisher named as the source
+101,174,"Pluang exchange data: prices and valuations at the 11 Dec 2026 close (IDX P/B and ROE, US EV/EBITDA and P/E)",V,database or data vendor named
+102,175,APBN 2027 macro assumptions (Kemenkeu). https://www.kemenkeu.go.id/,P,publisher named as the source
+103,179,GAPKI 2027 palm oil balance (8 Dec 2026). https://gapki.id/news/2026/12/08/gapki-proyeksikan-produksi-sawit-2027-turun-2-juta-ton/,P,publisher named as the source
+104,180,"Kemendag CPO reference price, December 2026. https://www.kemendag.go.id/berita/pojok-media/kemendag-harga-referensi-cpo-desember-turun-283-persen",P,publisher named as the source
+105,181,ESDM: B50 start and biodiesel allocation (18 Jun 2026). https://www.esdm.go.id/id/media-center/arsip-berita/targetkan-stop-impor-solar-menteri-bahlil-b50-dimulai-1-juli,P,publisher named as the source
+106,182,ESDM Minerba performance report 2025 (coal 817.48 Mt). https://www.esdm.go.id/assets/media/content/content-laporan-kinerja-ditjen-mineral-dan-batubara-tahun-2025.pdf,P,publisher named as the source
+107,183,"ESDM HBA, December 2026. https://esdm.go.id/en/media-center/news-archives/awali-desember-2026-harga-batu-bara-acuan-menguat-jadi-usd-13601-per-ton",P,publisher named as the source
+108,184,ESDM nickel work plans (3 Nov 2026). https://www.esdm.go.id/id/media-center/arsip-berita/pasokan-nikel-berlebih-bahlil-siapkan-pengetatan-rkab-untuk-jaga-harga,P,publisher named as the source
+109,185,Bank Indonesia 2027 projections (27 Nov 2026). https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825726.aspx,P,publisher named as the source
+110,186,Bank Indonesia JISDOR reference rate. https://www.bi.go.id/en/statistik/informasi-kurs/jisdor/Default.aspx,P,publisher named as the source
+111,187,Setkab: 100 GWp solar programme (25 Aug 2026). https://setkab.go.id/presiden-prabowo-luncurkan-program-plts-100-gwp-targetkan-pembangunan-dalam-tiga-tahun/,P,publisher named as the source
+112,188,ESDM: CATL cell plant in Karawang. https://www.esdm.go.id/id/media-center/arsip-berita/rampung-1-tahun-5-bulan-sejak-groundbreaking-pabrik-baterai-catib-di-karawang-diresmikan-presiden-prabowo,P,publisher named as the source
+113,192,Takeda: zasocitinib Priority Review (14 Sep 2026). https://www.takeda.com/newsroom/newsreleases/2026/fda-priority-review-zasocitinib-psoriasis/,P,publisher named as the source
+114,193,Lilly: retatrutide phase 3 (21 May 2026). https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-powerful-weight-loss,P,publisher named as the source
+115,194,Waymo: Tokyo in 2027 (14 Sep 2026). https://waymo.com/blog/2026/09/opening-tokyo-in-2027-with-nihon-kotsu-go/,P,publisher named as the source
+116,195,BMVg: 2027 defence budget adopted. https://www.bmvg.de/de/themen/verteidigungshaushalt/verteidigungsetat-2027-beschlossen-6176878,P,publisher named as the source
+117,196,PJM 2028/29 capacity auction results (14 Jul 2026). https://www.pjm.com/,P,publisher named as the source
+118,197,"NASA, SIPRI, EDA, Gallup, Challenger, Stanford Digital Economy Lab and NY Fed are linked in the predictions chapters (first edition's predictions).",P and S,"a bundle of publishers that includes Challenger, whose figure the book read through the press"

@@ -1,6 +1,6 @@
 {
   "liquidity.py": {
-    "git_commit": "804f4a38a68f7917ef31ecbc696641834a6788a3",
+    "git_commit": "3218efa2093ee9ca21caf662967a0b72c9f742d7",
     "inputs": {
       "quant/data/processed/monthly_panel.csv": "e5681f2df815f57fe2e302a908b40ac396b6149ecee27071f185400e26fb6f3c",
       "quant/data/raw/bis_gli_usd_eme.csv": "654d1ecf777ce3233ae7d3fe9a7c3adcf946d02a865aff905600225790f99dee",

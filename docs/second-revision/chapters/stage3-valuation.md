@@ -5,7 +5,7 @@ We put eight markets on one frame, all measured from closes of 9 to 11 December.
 :::
 
 :::keyfigures
-- 98% | Share of months since 1881 with a lower S&P 500 cyclically adjusted P/E than today's 38.3
+- 96% | Share of months since 1881 with a lower S&P 500 cyclically adjusted P/E than at the 11 Dec close (36.6)
 - 3.0x | MSCI Korea forward P/E on 11 Dec, the lowest in 15 years
 - 18.4% and 17.9% | Weighted US-dollar return for Japan and Taiwan, against 8.6% for the US on our range (13.7% if the 3 Dec level holds)
 :::
@@ -27,7 +27,7 @@ We put eight markets on one frame, all measured from closes of 9 to 11 December.
 Forward P/E, average, range and consensus growth from J.P. Morgan AM, Guide to the Markets Asia, data to 11 Dec (US is the S&P 500, Europe MSCI Europe for valuation and MSCI EMU for growth). Position is where today's figure sits between the 15-year low and high, and it is no percentile. Trailing P/E, earnings yield (the inverse of MSCI's forward P/E), P/BV, ROE (P/BV over trailing P/E) and yield come from MSCI factsheets of 30 Nov. MSCI's P/BV differs from J.P. Morgan's: Taiwan is 4.8 against 4.3, the US 5.3 against 4.8. The China row is MSCI China. The graded CSI 300 is J.P. Morgan's China A, at 11.7x forward earnings and 42% of its range. Data: outputs/stage3/valuation_table.csv.
 :::
 
-Long-history percentiles exist only for the US here. The cyclically adjusted P/E is higher than in 98% of months since 1881, and the trailing P/E of 26.0x in September was higher than in 93%. We found no free long history of forward multiples or CAPE for the other seven.
+Long-history percentiles exist only for the US here. The cyclically adjusted P/E is 36.6 at the 11 December close, higher than in 96% of months since 1881 (the Shiller file's own early-December price of 7,406 gives 38.3 and 98%), and the trailing P/E of 26.0x in September was higher than in 93%. We found no free long history of forward multiples or CAPE for the other seven.
 
 ### Expected returns
 
@@ -48,11 +48,11 @@ Expected total return is earnings growth, compounded with the change in the mult
 US multiple change on consensus growth of 17% and Indonesia's on 8%, the others on our growth. Indonesia's figures include MSCI's 8.5% yield, which is unusually high. Index levels are those of 9 to 11 Dec (Japan, China and India on 9 Dec). Data: outputs/stage3/expected_returns.csv.
 :::
 
-The US line is the one to notice. Consensus earnings at an unchanged multiple would give about 18%. Our range gives 8.6%, which means we expect the multiple to fall by about a tenth. The first edition's published base of 7,865 was set from the 3 December close of 7,406. Held as it is, it would give 13.7% from the 11 December close of 7,066.
+The US line is the one to notice. Consensus earnings at an unchanged multiple would give about 18%. Our range gives 8.6%, which means it implies the multiple falls by about a tenth. That comes from the index's own record of rising years, not from a valuation view. The first edition's published base of 7,865 was set from the 3 December close of 7,406. Held as it is, it would give 13.7% from the 11 December close of 7,066.
 
 ### The currency under each market
 
-The first edition graded stances in US dollars. It cited bank forecasts for some currencies but kept no single currency base. We now run two. The first follows the rebuilt dollar at DXY 105, with each currency moved by its measured sensitivity to the dollar, and keeps the yen at the 150 that the Japan chapter already assumes. The second uses the bank forecasts of MUFG, OCBC and Scotiabank.
+The first edition converted every region to US dollars at the median end-2027 forecast of MUFG, OCBC and Scotiabank. That is the second of our two bases. We now run it beside a first base that follows our own dollar path. The first follows the rebuilt dollar at DXY 105, with each currency moved by its measured sensitivity to the dollar, and keeps the yen at the 150 that the Japan chapter already assumes. The rupiah uses the framework's own base of 18,500, and the sensitivity method would give about 18,357.
 
 | Pair | 11 Dec | Longhand, end-2027 | Banks, end-2027 | Dollar return to a US investor, ours and banks |
 |---|---|---|---|---|
@@ -78,7 +78,7 @@ Korea's base is less extreme than it first looks. A base of 5,800 with earnings 
 | Euro area, neutral (updated) | 570, 670, 720 | 5% EPS growth, euro | P/BV at the top of its 15-year range | EUR/USD ending below 1.075 on our US range, 1.11 if the 3 Dec US level holds, or 1.14 if US earnings match consensus |
 
 :::footnote
-Triggers not marked with a number from this stage are those of the first edition. Index levels are year-end 2027.
+Triggers not marked with a number from this stage are those of the first edition. Index levels are year-end 2027. Break levels hold the stand-in's return at its value in each case.
 :::
 
 For each market the severe case is worse than its bear. A 1 in 20 year has meant a fall of 19% for the US, 21% for Taiwan, 24% for India, 27% for Europe, 28% for China, 29% for Indonesia, 30% for Japan and 33% for Korea, in local currency. A repeat of 2007 to 2008 would take 22% to 53% off these indices.
@@ -100,9 +100,9 @@ We rank each stance against a stand-in for MSCI ACWI: the US at 64.66% and the s
 | India, neutral then underweight | 2 | 6 | The underweight holds in every case. The original neutral fails in four |
 | Euro area, underweight then neutral | 5 | 4 | A split decision that turns on EUR/USD |
 
-We change no stance and append no stance update. India's underweight is confirmed. The 12 December move of the euro area to neutral is no better supported than the original underweight, and the choice depends on EUR/USD. Neutral stops being right at 1.075 on our US range, against our end-2027 base of 1.083 and the banks' 1.15.
+We change no stance and append no stance update. India's underweight is confirmed. The 12 December move of the euro area to neutral is slightly less supported than the original underweight, and the choice depends on EUR/USD. Neutral stops being right at 1.075 on our US range, against our end-2027 base of 1.083 and the banks' 1.15.
 
-The overweights are thinner than the table suggests. The bear weight at which Japan stops beating the stand-in is 31% to 56% against our 25%, and for Taiwan 25% to 46% against our 20%. The lowest figures are with consensus US earnings and our currency base.
+The overweights are thinner than the table suggests. The bear weight at which Japan stops beating the stand-in is 31% to 56% against our 25%, and for Taiwan 25% to 46% against our 20%. The lowest figures come with consensus US earnings. For Taiwan they are on our currency base, and for Japan, at 31%, on the banks' base.
 
 ### New calls for the US and Indonesia
 
@@ -117,7 +117,7 @@ The first edition's range board gave 7,865 and 6,007, from starts of 3 December 
 
 ### Oil
 
-The first edition's $76 is a year-end level of the ICE front-month contract, from $84.90 on 11 December. EIA's figures are spot prices, and EIA's daily spot Brent was $101.36 on 8 December, the latest print, $16 above the front-month figure we start from. The two are different instruments on different dates, and we could not put them on one basis. Their year-end values are close, $76 against EIA's $76.94 for the fourth quarter, but that agreement may reflect the spot premium and not a shared view. On an annual average they differ: a straight path from $84.90 to $76 averages $80, against EIA's $85.
+The first edition's $76 is a year-end level of the ICE front-month contract, from $84.90 on 11 December. EIA's figures are spot prices, and EIA's daily spot Brent was $101.36 on 8 December, the latest print, about $16 above the front-month figure we start from, though the dates differ (spot on 8 December, front-month on 11 December). The two are different instruments, and we could not put them on one basis. Their year-end values are close, $76 against EIA's $76.94 for the fourth quarter, but that agreement may reflect the spot premium and not a shared view. On an annual average they differ: a straight path from $84.90 to $76 averages $80, against EIA's $85.
 
 We found no source for the first edition's line that oil keeps the energy subsidy within budget, so we remove it. The budget assumes $75 for the Indonesian crude price and both price paths are above that. The call that Brent ends within 10% of $76 has 25% odds in model v1.1 and now 25% on the original framework band.
 

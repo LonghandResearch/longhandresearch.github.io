@@ -1,4 +1,4 @@
 basis,longhand_usd,eia_usd,eia_measure
-latest print (2026-12-08),84.90,101.36,"EIA daily spot via FRED, against the ICE front-month of 11 Dec"
+latest print (2026-12-08),84.90,101.36,"EIA daily spot via FRED against the ICE front-month of 11 Dec, so the dates differ"
 end of 2027,76.00,76.94,"Q4 2027 average, spot"
 2027 average,80.08,85.00,"2027 average, spot"

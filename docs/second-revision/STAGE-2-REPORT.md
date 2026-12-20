@@ -15,19 +15,19 @@ First run 14 December 2026, revised 19 December 2026 after an independent review
 
 | Item | Was | Now |
 |---|---|---|
-| DXY base for end-2027 | 101.0, with no case from rates | 105.0 in the updated record (rows U068 to U070, decision R2-F6). The frozen original keeps 101.0. The first edition did cite bank euro forecasts. The odds on a ±3% band stay at the F4 figure of 45%. The rate model's own spread would give 35%. The label now reads model-derived for the base and for the odds separately (row U073) |
+| DXY base for end-2027 | 101.0, with a rate case in words (gaps trimmed by about 25bp) and bank euro forecasts but no fitted link | 105.0 in the updated record (rows U068 to U070, decision R2-F6). The frozen original keeps 101.0. The first edition did cite bank euro forecasts. The odds on a ±3% band stay at the F4 figure of 45%. The rate model's own spread would give 35%. The label now reads model-derived for the base and for the odds separately (row U073) |
 | DXY 105.5 against 101 | Read as a possible inconsistency | Consistent. 105.5 is the 11 December spot and 101 the end-2027 base |
 | Credit coverage | The audit section quoted HY and IG spreads over three years | Adds long-history series, which show broad credit still cheap, and the CCC tail, which is not |
 | Meta net new debt (review) | $29.9bn | $54.8bn. The first run lost the Q2 2026 debt issue in the quarter arithmetic |
 | Meta interest cover (review) | 37x | 30x |
-| Alphabet financing (review) | Equity omitted | $61.9bn raised in nine months: $42.9bn common stock and $19.1bn mandatory convertible preferred. Oracle's convertible preferred of $5.0bn is added too |
-| Five hyperscalers' equity (review) | Not shown | $90bn |
+| Alphabet financing (review) | Equity omitted | $61.9bn raised in nine months: $42.9bn common stock and $19.1bn mandatory convertible preferred |
+| Five hyperscalers' equity (review) | Not shown | $87bn raised in offerings (Alphabet $61.9bn, Oracle $24.9bn). The cash flow statements show $90bn of stock issued, because they include employee plans. The second review caught this. CoreWeave sold $3.0bn in private placements, which the first pipeline read as zero |
 | CoreWeave maturities (review) | $11.0bn "due within 12 months" | $10.6bn classed as current, and $13.4bn of principal due by end-2027. Operating income of $207m in Q3 covered 27% of the $769m interest on debt |
 | Narrative that the buildout "stopped paying for itself" (review) | Stated | Replaced. The five kept $33bn of free cash flow between them. Amazon and Oracle were negative. The money raised is $306bn of debt and $90bn of equity |
-| Federal interest burden (review) | "Net interest 3.9% of GDP, the most on record" | Gross interest outlays, 3.9% of GDP in fiscal 2025, the highest in the FRED series, which starts in 1940 |
+| Federal interest burden (review) | "Net interest 3.9% of GDP, the most on record" | Gross interest outlays, 3.9% of GDP in fiscal 2025. The FRED series switches from net to gross interest in fiscal 2015 (1.3% to 2.2%), so it cannot rank the level against earlier years. The first fix claimed "the highest since 1940" and the second review showed that was wrong |
 | Episode count and medians (review) | 9 deterioration episodes, with the 2000 and 2001 episodes counted twice | 8 deterioration and 1 systemic. Overlapping episodes are merged |
 | Scenario cards (review) | Said chip and equipment shares lead the fall and foreign money leaves Indonesia | Rewritten from the medians. Neither claim had a source |
-| Baa trigger (review) | 2.3% | 2.2%, which is 0.75 points above the 12-month low of 1.47% |
+| Baa trigger (review) | 2.3% | 2.2%, which is 0.75 points above the 12-month low of 1.46% in the monthly average |
 | Wording (review) | BIS and Fed statements as findings | BIS says issuance "could intensify" competition. The Fed says exposure "may be" larger than balance sheets show |
 | Emerging-market returns under a stronger dollar (review) | A table of US-dollar returns built on hand-typed local returns | Removed. The table now gives only each currency's sensitivity and move. Stage 3 holds the dollar returns |
 | Prospectus date | 19 Nov | Dated 18 Nov, filed 19 Nov |
@@ -43,6 +43,7 @@ First run 14 December 2026, revised 19 December 2026 after an independent review
 
 ## 4. Which data remains unavailable
 
+- Net interest as a share of GDP over a long history: not obtained. The FRED series is gross from 2015 and net before.
 - Company-level maturity schedules for data-centre special-purpose vehicles: not public.
 - Size of private-credit lending to data centres: the Fed's debt count excludes private placements.
 - A primary S&P table of 2027 and 2028 maturities: not found (searched S&P Global Ratings and news coverage). A Moody's default-rate forecast by year, a Bloomberg survey of expected defaults and a BNEF count of data-centre debt were looked for on Moody's own page and on the web, and not found. None is quoted.

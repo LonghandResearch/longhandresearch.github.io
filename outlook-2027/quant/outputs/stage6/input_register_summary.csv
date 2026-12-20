@@ -1,0 +1,5 @@
+measure,value
+rows in the input register,23
+rows whose source class changed,4
+rows now secondary (S),3
+rows now vendor data (V),1

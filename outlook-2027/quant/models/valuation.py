@@ -78,8 +78,12 @@ def valuation_table(m):
     sh = shiller()          # the full file, from 1871
     cape = sh.spx_cape.dropna()
     tpe = (sh.spx_avg / sh.spx_eps).dropna()
+    us_close = float(m.loc["United States", "level_now"])
+    rebased = float(cape.iloc[-1]) * us_close / float(sh.spx_avg.dropna().iloc[-1])      # same earnings, price of the 11 Dec close
     pctl = {"cape_latest": float(cape.iloc[-1]), "cape_from": str(cape.index[0]),
             "cape_percentile": 100 * float(np.mean(cape <= cape.iloc[-1])),
+            "spx_in_shiller_file": float(sh.spx_avg.dropna().iloc[-1]), "cape_at_11dec_close": rebased,
+            "cape_at_11dec_close_percentile": 100 * float(np.mean(cape <= rebased)),
             "trailing_pe_latest": float(tpe.iloc[-1]), "trailing_pe_month": str(tpe.index[-1]),
             "trailing_pe_percentile": 100 * float(np.mean(tpe <= tpe.iloc[-1]))}
     return out, pctl
@@ -103,7 +107,9 @@ def fx_bases(m):
         else:
             longhand = spot * np.exp(beta * move) if per_usd else spot * np.exp(-beta * move)
         ret = lambda end: 100 * ((spot / end - 1) if per_usd else (end / spot - 1))  # noqa: E731
+        by_beta = spot * np.exp(beta * move) if per_usd else spot * np.exp(-beta * move)
         rows.append({"market": name, "pair": r.fx_pair, "spot_11dec": spot, "longhand_end2027": longhand,
+                     "end2027_by_dollar_sensitivity": by_beta,
                      "banks_end2027": r.fx_banks, "fx_return_longhand_pct": ret(longhand),
                      "fx_return_banks_pct": ret(r.fx_banks) if np.isfinite(r.fx_banks) else np.nan,
                      "beta_to_dollar": beta})
@@ -264,7 +270,7 @@ def brent_basis():
     spot = pd.read_csv(lib.RAW / "fred_DCOILBRENTEU.csv").dropna().iloc[-1]
     return pd.DataFrame([
         {"basis": f"latest print ({spot.iloc[0]})", "longhand_usd": spot_now, "eia_usd": float(spot.iloc[1]),
-         "eia_measure": "EIA daily spot via FRED, against the ICE front-month of 11 Dec"},
+         "eia_measure": "EIA daily spot via FRED against the ICE front-month of 11 Dec, so the dates differ"},
         {"basis": "end of 2027", "longhand_usd": end, "eia_usd": 76.94, "eia_measure": "Q4 2027 average, spot"},
         {"basis": "2027 average", "longhand_usd": path_avg, "eia_usd": 85.00, "eia_measure": "2027 average, spot"},
     ])

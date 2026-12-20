@@ -72,13 +72,13 @@ We then tested the rule as it would have been used. At each month from 2008 it t
 | 50% to 65% | 221 | 43% |
 | Above 65% | 176 | 53% |
 
-The gap is widest at the top. On 14 of the 17 targets the odds ran high, among them Taiwan (39% against 20%), Korea (30% against 16%), copper (35% against 20%) and coal (27% against 11%). On three they ran low: USD/IDR, India and the euro area. We did not re-tune the odds on this result. Each target has about 18 independent years of tests, which is too few to tune 17 odds one by one. Read the odds in the table as upper estimates.
+The gap is widest at the top. On 14 of the 17 targets the odds ran high, among them Taiwan (39% against 20%), Korea (30% against 16%), copper (35% against 20%) and coal (27% against 11%). On three they ran low: USD/IDR, India and the euro area. We did not re-tune the odds on this result. Each target has about 18 independent years of tests, which is too few to tune 17 odds one by one. Read the odds in the table as upper estimates. The history behind most targets is smoother than the closing levels they are graded on. Only the US 10-year yield, Brent and TAIEX are month-end closes. The rest are monthly averages from the OECD, the World Bank or FRED, which move less than a closing level and so push the odds up.
 
 :::footnote
 Overlapping monthly origins are heavily correlated, so the cases overstate the evidence. Data: outputs/stage1/band_odds_walkforward.csv and band_odds_walkforward_by_target.csv.
 :::
 
-Two framework targets repeat a call made elsewhere in the book. The Brent target now carries 25% and the Brent prediction E8 carries the same 25%. Copper did not match. The copper prediction X5 gave 60% in v1.1 (65% in the frozen original) to the same event, a close within 10% of $12,800, and the framework target gives 35%. The model behind X5 uses a spread of 0.12 in log terms, narrower than the 0.19 that copper's own 12-month moves have shown over the last ten years. The Brent spread (0.31) is also narrower than Brent's history (0.36). The history-based 35% for copper is the safer reading, so the updated record now sets X5 to 35% (row U074). The frozen original keeps its figure.
+Two framework targets repeat a call made elsewhere in the book. The Brent target now carries 25% and the Brent prediction E8 carries the same 25%. Copper did not match. The copper prediction X5 gave 60% in v1.1 (65% in the frozen original) to the same event, a close within 10% of $12,800, and the framework target gives 35%. The model behind X5 uses a spread of 0.12 in log terms, narrower than the 0.19 that copper's own 12-month moves have shown over the last ten years. The Brent spread (0.31) is also narrower than its last ten years (0.41). The history-based 35% for copper is the safer reading, so the updated record now sets X5 to 35% (row U074). The frozen original keeps its figure.
 
 ### Are the bases optimistic?
 
@@ -128,7 +128,7 @@ We then ran all 71 calls under four assumptions. A keeps the added factors indep
 | C stress | 40.1 | 48.3 | 19.5 | 4.84 |
 | D extreme | 40.0 | 43.0 | 17.7 | 4.70 |
 
-No single probability moves by more than 1.4 points under B, 3.4 under C or 11.4 under D (copper). Correlation changes how calls fail together. In the worst tenth of the D worlds, expected hits fall from 40 to 36. The odds of big-four capex above $950bn fall from 65% to 14%, copper inside its band from 65% to 15%, and TSMC growth above the threshold from 56% to 13%. The odds of a BI-Rate hit rise from 52% to 96%, a CRWV fall from 59% to 87% and a hyperscaler capex cut from 28% to 72%.
+No single probability moves by more than 1.4 points under B, 3.4 under C or 11.4 under D (copper). Correlation changes how calls fail together. In the worst tenth of the D worlds, expected hits fall from 40 to 36. The odds of big-four capex above $950bn fall from 65% to 14%, copper inside its band from 65% to 15% in the model (the updated record carries 35%), and TSMC growth above the threshold from 56% to 13%. The odds of a BI-Rate hit rise from 52% to 96%, a CRWV fall from 59% to 87% and a hyperscaler capex cut from 28% to 72%.
 
 The 50 independent bets overstate the spread of risk. The 34 judgment calls are drawn independently by construction. The 12 AI calls behave like 4.8 bets under every scenario, and in 24% of simulated years four or fewer of them come true.
 
@@ -147,7 +147,7 @@ Scenario D is an assumption for stress testing. The other three leave the model'
 | Japan's weighted return is positive | The bear weight rises from 25% to 55% |
 | Taiwan's weighted return is positive | The bear weight rises from 20% to 57% |
 | Korea's weighted return is positive | The bear weight rises from 30% to 50% |
-| The S&P 500 rises on consensus earnings | The forward P/E falls from 16.7 times to 14.3 times (11 December) |
+| The S&P 500 rises on consensus earnings | The multiple on latest full-year earnings falls 14.5%, from 19.5 times to 16.7 times (11 December) |
 | The S&P 500 is likelier to rise than fall (board: 66%) | The yearly drift falls from +6.0% to zero or below |
 | The Nasdaq is likelier to rise than fall (board: 74%) | The yearly drift falls from +13.9% to zero or below |
 | IHSG is likelier to rise than fall (board: 68%) | The yearly drift falls from +10.8% to zero or below |

@@ -4,6 +4,7 @@ US investment-grade spread (ICE BofA OAS),0.970,%,2026-12-10,2023-12-12,86.115,0
 US BBB spread,1.210,%,2026-12-10,2023-12-12,86.132,0.920,1.490,FRED keeps about three years
 US CCC and lower spread,13.810,%,2026-12-10,2023-12-12,99.237,6.900,14.170,FRED keeps about three years
 Moody's Baa less 10-year Treasury,1.560,%,2026-12-10,1986-01-02,10.445,1.160,6.160,
+"Baa spread, low of the last 12 complete months (monthly average)",1.461,%,2026-10,,,,,the episode trigger is 0.75 above this
 Gilchrist-Zakrajsek corporate spread,1.085,%,2026-11-01,1973-01-01,18.702,0.564,7.844,
 Excess bond premium,-0.072,%,2026-11-01,1973-01-01,46.677,-1.072,3.419,
 "Banks tightening C&I standards, large firms (net)",1.700,%,2026-10-01,1990-04-01,53.061,-32.400,83.600,

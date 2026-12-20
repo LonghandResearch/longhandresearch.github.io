@@ -177,9 +177,62 @@ def copper_reconciliation():
     print(f"appended {row['update_id']}: X5 {row['original_value']} to {row['updated_value']}")
 
 
+def copper_label():
+    """X5 now carries the history-based 35%, so its label changes from model output to model-derived (historical dispersion)."""
+    author = "Longhand second revision (copper label)"
+    log_path = lib.AUDIT / "forecast_register_updates.csv"
+    log = read(log_path)
+    if any(r["author"] == author for r in log):
+        print("copper label already in the log; nothing added")
+        return
+    old = next(r["label"] for r in read(lib.AUDIT / "forecast_register_original.csv") if r["forecast_id"] == "X5")
+    row = {"update_id": f"U{max(int(r['update_id'][1:]) for r in log) + 1:03d}", "forecast_id": "X5", "update_date": COPPER_DATE,
+           "field_changed": "label", "original_value": old, "updated_value": "model-derived (historical dispersion)",
+           "reason": "The odds now come from ten years of copper's 12-month moves, as for the framework target (row U074)",
+           "evidence_source": "quant/outputs/stage1/model_spread_vs_history.csv", "author": author}
+    with open(log_path, "a", encoding="utf-8", newline="") as fh:
+        csv.DictWriter(fh, fieldnames=list(log[0]), lineterminator="\n").writerow(row)
+    print(f"appended {row['update_id']}: X5 label")
+
+
+STAGE6_DATE = "2026-12-20"
+STAGE6 = [
+    ("R2-S6-PARTC", STAGE6_DATE,
+     "Drop Part C (the five fact checks) from the published edition and keep it in the repository as a record",
+     "Appendix C leaves the book at Stage 8. The Fed decision and the EIA December figures it carries were matched to primary files, and the IHSG closes to a second source. The record is docs/second-revision/records/part-c-fact-checks-2026-12-11.md. No call or probability changes",
+     "none", "Fix F10 of the owner's fix list of 14 Dec 2026, applied by Longhand second revision (Stage 6). Not yet applied to the book"),
+    ("R2-S6-SRC", STAGE6_DATE,
+     "Reclassify the source of the input register rows A1, A2 and W4 as secondary (read through YieldTheory, StockTitan and CFO Dive) and M1 to M10 as vendor data (Pluang)",
+     "Labels only. No probability, estimate or call changes. The first edition's status for these rows was Primary",
+     "none", "Part 6 item 8 of the second-revision assignment, applied by Longhand second revision (Stage 6). Not yet applied to the book"),
+    ("R2-S6-NOCHANGE", STAGE6_DATE,
+     "Stage 6 changes no call, probability, estimate, stance or target",
+     "The frozen original and the updates log are unchanged by Stage 6. The DXY and rates distributions, the independence assumptions and the Tokyo Electron figures are documented, not re-set",
+     "none", "Longhand second revision (Stage 6)"),
+]
+
+
+def stage6_decisions():
+    """Stage 6 appends decisions only. It adds no register row."""
+    path = lib.AUDIT / "decision_log.csv"
+    log = read(path)
+    have = {r["decision_id"] for r in log}
+    new = [dict(zip(["decision_id", "date", "decision", "effect", "register_rows", "decided_by"], row)) for row in STAGE6 if row[0] not in have]
+    if not new:
+        print("Stage 6 decisions already in the log; nothing added")
+        return
+    with open(path, "a", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(log[0]), lineterminator="\n")
+        for row in new:
+            w.writerow(row)
+    print("appended decisions:", ", ".join(r["decision_id"] for r in new))
+
+
 if __name__ == "__main__":
     main()
     if (lib.OUTPUTS / "stage2" / "dollar_path.csv").exists():
         dollar_update()
     review_fixes()
     copper_reconciliation()
+    copper_label()
+    stage6_decisions()

@@ -1,6 +1,6 @@
 {
   "breadth.py": {
-    "git_commit": "804f4a38a68f7917ef31ecbc696641834a6788a3",
+    "git_commit": "3218efa2093ee9ca21caf662967a0b72c9f742d7",
     "inputs": {
       "quant/data/raw/report_inputs/factset_chart_reads.csv": "82045449d62818081576f3c9a0a309d0db3474732c968ed628c2f3857ee08b40",
       "quant/data/raw/report_inputs/factset_insight.csv": "fec9349fc22503e290b89af460c6de3c66e57faa511b701bbaa16352a514e5d3",

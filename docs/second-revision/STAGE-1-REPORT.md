@@ -24,7 +24,11 @@ First run 14 December 2026, revised 19 December 2026 after an independent review
 | Chapter claim that band odds "held up" (first run) | Based on a test of stated against realised odds that was not run forward | Withdrawn. The walk-forward test from 2008 shows the odds ran high: 33% stated, 27% realised. The chapter says so |
 | Chapter claim that "no earlier forecast exists" | Stated | Withdrawn. Longhand's weekly stances (4 of 9 right) and stock ratings (2 of 7 right by 8 December) are a record, though not one that tests the model's inputs |
 | Brent reversal point | 50% oil-shock weight, tested on the mean | 60%, tested on the median as copper is |
-| S&P 500 reversal point | Forward P/E 17.5 to 15.0 (4 Dec) | 16.7 to 14.3 (11 Dec, J.P. Morgan AM) |
+| S&P 500 reversal point | Forward P/E 17.5 to 15.0 (4 Dec) | The multiple on latest full-year earnings falls 14.5%, from 19.5x to 16.7x (11 Dec, J.P. Morgan AM). The 16.7x already rests on 2027 earnings, so the second review caught a repeat of the Korea double count |
+| Band history (second review) | Not said that most series are monthly averages | Stated: only the US 10-year, Brent and TAIEX are month-end closes, so the other odds are pushed up |
+| X5 label (second review) | model output | model-derived (historical dispersion), row U075 |
+| `calls_basis.csv` (second review) | Showed X5 at 60 | Reads the update log, so it shows 35 |
+| `score_register.py` (second review) | Counted the two new calls inside the frozen original | Scores them as additions with no original |
 | Backtest benchmark horizon | Left out the publication lag | Includes it. Pooled results moved by up to 0.02 |
 | Scale of scenario shifts | "16 to 53 points" | "15 to 53 points" |
 
@@ -47,6 +51,7 @@ F2 count: the fix list says the register labels 29 calls as analyst judgment. Th
 - First-release vintages of unemployment and PCE inflation: latest revisions used.
 - A history of AI capex financing with more than one regime: none exists, so the capex and financing link is not estimable.
 - Brent is graded on the ICE close. The history used is EIA spot month-end closes.
+- A semiconductor equity series: not obtained. Chip sales stand in.
 
 ## 5. Which assumptions remain uncertain
 
