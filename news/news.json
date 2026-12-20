@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-20T06:28:00.252Z",
+ "updated": "2026-12-20T13:27:00.005Z",
  "items": [
+  {
+   "title": "Here’s what happened in crypto today",
+   "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-20T12:15:00.000Z"
+  },
+  {
+   "title": "Microsoft accelerates post-quantum encryption development: Reuters",
+   "url": "https://cointelegraph.com/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-20T11:53:00.000Z"
+  },
+  {
+   "title": "IHSG dan Kapitalisasi Pasar BEI Turun Sepekan Terakhir, Nilai Transaksi Harian Naik",
+   "url": "https://ekonomi.republika.co.id/berita/tqc3ss416/ihsg-dan-kapitalisasi-pasar-bei-turun-sepekan-terakhir-nilai-transaksi-harian-naik",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-20T10:00:00.000Z"
+  },
+  {
+   "title": "China records first shipment of gallium to the US since 2023",
+   "url": "https://www.investing.com/news/commodities-news/china-records-first-shipment-of-gallium-to-the-us-since-2023-5096944",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-20T09:30:20.000Z"
+  },
+  {
+   "title": "Ethereum wallets should be quantum-safe without moving funds in 2027",
+   "url": "https://cointelegraph.com/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-20T09:05:00.000Z"
+  },
+  {
+   "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
+   "url": "https://cointelegraph.com/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-20T07:43:00.000Z"
+  },
+  {
+   "title": "Ekonom Indef Soroti Paradoks Ekonomi 2026, Ruang Fiskal Kian Menyempit",
+   "url": "https://ekonomi.republika.co.id/berita/tqc23j370/ekonom-indef-soroti-paradoks-ekonomi-2026-ruang-fiskal-kian-menyempit",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-20T07:28:31.000Z"
+  },
   {
    "title": "MIND ID Gandeng BRIN untuk Memperkuat Hilirisasi Mineral dan Batu Bara",
    "url": "https://ekonomi.republika.co.id/berita/tqbjh2522/mind-id-gandeng-brin-untuk-memperkuat-hilirisasi-mineral-dan-batu-bara",
@@ -255,13 +306,6 @@
    "source": "Cointelegraph",
    "topic": "Crypto",
    "time": "2026-12-18T22:05:48.000Z"
-  },
-  {
-   "title": "Here’s what happened in crypto today",
-   "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-18T21:58:56.000Z"
   },
   {
    "title": "Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’",
@@ -1723,49 +1767,6 @@
    "topic": "Markets",
    "lang": "id",
    "time": "2026-12-17T00:04:54.000Z"
-  },
-  {
-   "title": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
-   "url": "https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html",
-   "source": "CNBC",
-   "topic": "Macro",
-   "time": "2026-12-17T00:01:01.000Z"
-  },
-  {
-   "title": "Global Masih Gonjang-ganjing Bikin BI Kerek Suku Bunga Lagi",
-   "url": "https://finance.detik.com/moneter/d-8801478/global-masih-gonjang-ganjing-bikin-bi-kerek-suku-bunga-lagi",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-17T00:00:38.000Z"
-  },
-  {
-   "title": "Six Weeks That Will Decide Namibia's Oil Future",
-   "url": "https://oilprice.com/Energy/Crude-Oil/Six-Weeks-That-Will-Decide-Namibias-Oil-Future.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-17T00:00:00.000Z"
-  },
-  {
-   "title": "Why China’s $4bn Push Into the World’s Largest Gas Field Isn’t Paying Off",
-   "url": "https://oilprice.com/Energy/Natural-Gas/Why-Chinas-4bn-Push-Into-the-Worlds-Largest-Gas-Field-Isnt-Paying-Off.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-17T00:00:00.000Z"
-  },
-  {
-   "title": "US, Colombia tie up trade deal easing tariffs on key exports",
-   "url": "https://www.investing.com/news/commodities-news/us-colombia-tie-up-trade-deal-easing-tariffs-on-key-exports-5091303",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-16T23:54:56.000Z"
-  },
-  {
-   "title": "Robinhood joins crypto firms seeking US national bank charters",
-   "url": "https://cointelegraph.com/news/robinhood-joins-crypto-firms-seeking-us-national-bank-charters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-16T23:54:23.000Z"
   }
  ]
 }
