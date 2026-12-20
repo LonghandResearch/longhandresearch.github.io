@@ -44,7 +44,7 @@ The frozen forecast register is `../audit/forecast_register_original.csv`. No sc
 These files were used for the Stage 1 to 7 figures but are not committed here. Either their providers' terms restrict redistribution,
 or (the saved web pages) their links fail the site's link check. All paths are under `data/raw/`.
 
-- Yahoo Finance: `yahoo_RSP_monthly.json`, `yahoo_SPY_monthly.json`, `yahoo_sp500_close_5y.jsonl.gz`, `latest/yahoo_GSPC_1y.json`, `latest/yahoo_JKSE_1y.json`, `latest/yahoo_DX_Y_NYB_1y.json`
+- Yahoo Finance: `yahoo_RSP_monthly.json`, `yahoo_SPY_monthly.json`, `yahoo_sp500_close_5y.jsonl.gz`, `latest/yahoo_GSPC_1y.json`, `latest/yahoo_JKSE_1y.json`, `latest/yahoo_DX_Y_NYB_1y.json`, and `outputs/stage4/breadth_daily.csv` (the project's own daily breadth counts, removed because it also carried two Yahoo index level columns, `sp500` and `sp500_equal_weight`)
 - State Street: `ssga_spy_holdings.xlsx`
 - ICE BofA spreads from FRED: `fred_BAMLC0A0CM.csv`, `fred_BAMLC0A4CBBB.csv`, `fred_BAMLH0A0HYM2.csv`, `fred_BAMLH0A3HYC.csv`
 - WSTS: `wsts_historical_billings.xlsx`
@@ -55,8 +55,7 @@ or (the saved web pages) their links fail the site's link check. All paths are u
 `sources.csv` still lists the downloaded ones with their URL and SHA-256. The scripts that read them (`breadth.py`, `credit.py` and
 others) cannot recompute their outputs until the files are put back; `breadth.py` keeps the committed `outputs/stage4/` and says so.
 The committed `outputs/` and `check_drafts.py` do not need them.
-`outputs/stage4/breadth_daily.csv` is the project's own breadth count, but it also carries two index level columns, `sp500` and
-`sp500_equal_weight`.
+Running `breadth.py` writes `outputs/stage4/breadth_daily.csv` again. Do not commit it.
 
 ## Not obtained
 
