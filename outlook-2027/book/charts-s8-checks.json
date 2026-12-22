@@ -1,0 +1,205 @@
+{
+ "about": "Charts of the retained audit chapters, corrected in the second revision (Stage 8).",
+ "charts": {
+  "f-125-072": {
+   "type": "rows",
+   "title": "Wider oil risk cuts the Brent call to 25%, and copper falls to 35%",
+   "sub": "Published probability, %: original record and updated record of 20 December, calls moving 5 points or more",
+   "legend": [
+    {
+     "label": "Original",
+     "c": "grey",
+     "k": "dot"
+    },
+    {
+     "label": "Updated",
+     "c": "blue",
+     "k": "dot"
+    }
+   ],
+   "axis": {
+    "min": 20,
+    "max": 80,
+    "ticks": [
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80
+    ],
+    "fmt": "{}%"
+   },
+   "labRight": true,
+   "rowH": 32,
+   "vlines": [
+    {
+     "v": 50,
+     "c": "faint"
+    }
+   ],
+   "rows": [
+    {
+     "label": "E8 Brent within $68-84",
+     "bold": true,
+     "right": "40 to 25",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 25,
+       "v1": 40,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 40,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 25,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "X5 Copper within $11.5-14.1k",
+     "right": "65 to 35",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 35,
+       "v1": 65,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 65,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 35,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "M2 ANTM/INCO beat NCKL/MBMA",
+     "right": "65 to 70",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 65,
+       "v1": 70,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 65,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 70,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "M3 Palm-oil basket beats IHSG",
+     "right": "65 to 70",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 65,
+       "v1": 70,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 65,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 70,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "M4 PGEO beats IHSG",
+     "right": "60 to 65",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 60,
+       "v1": 65,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 60,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 65,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "M5 Big-four banks lag IHSG 1H27",
+     "right": "60 to 65",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 60,
+       "v1": 65,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 60,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 65,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "M6 US grid basket beats S&P",
+     "right": "55 to 60",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 55,
+       "v1": 60,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 55,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 60,
+       "c": "blue"
+      }
+     ]
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/audit/forecast_register_updates.csv",
+    "printed": "first-edition chart, X5 updated by U074"
+   }
+  }
+ }
+}

@@ -5,6 +5,10 @@ file. The pack's final PDF (`web/Outlook-2027-revised.pdf`, 166 pages) is the re
 number. The United States and Indonesia chapters carry the RPT-030 sections of `outlook-2027.html`
 byte for byte. RPT-030's own page and its 43-page print edition are not changed.
 
+**Second revision, 22 December 2026.** Seven chapters replace or join the ones described below, `n05.md` and `n06.md` are
+split, and the appendices carry plain titles. See `second-revision/STAGE-8-REPORT.md`. The rest of this file records the
+build of 13 and 14 December.
+
 This file is the decision log for the build. Every change to the pack's text is listed with its
 reason. No call, probability, target, stance, rating, date, source or label was changed.
 

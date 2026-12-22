@@ -48,29 +48,9 @@ So the target is not a basis error. It is 80% above the 27 November price. On 18
 
 SMBC Nikko and Morgan Stanley cut targets in December, and Morgan Stanley also moved to Hold. Bernstein's entry reads 79,300 to 16,300, which mixes share bases, since 79,300 over five is 15,860. We keep 14,800 yen as a consensus figure and do not use it as a return estimate. Japan stays overweight, and the sector table already rates semiconductor equipment neutral.
 
-### Taiwan and Korea, stock by stock
+### The missing stock multiples
 
-The first edition said forward multiples and targets for the Taiwan and Korea stocks were not found. The earnings and targets below are S&P Global Market Intelligence consensus as of 18 December, read through StockAnalysis, so they come from one vendor. We set them against the 11 December close, Taiwan first and then Korea.
-
-| Stock | Close, 11 Dec (NT$) | EPS growth, 2027 | P/E on 2026 | P/E on 2027 | Mean target (NT$) | Above close |
-|---|---|---|---|---|---|---|
-| TSMC | 2,010 | 35.5% | 18.2 | 13.4 | 3,423 | 70% |
-| MediaTek | 3,485 | 111.5% | 47.7 | 22.5 | 6,126 | 76% |
-| Delta Electronics | 955 | 58.4% | 25.2 | 15.9 | 2,142 | 124% |
-| Hon Hai | 206 | 25.9% | 10.4 | 8.3 | 337 | 64% |
-| ASE Technology | 490 | 59.7% | 23.1 | 14.4 | 830 | 69% |
-
-| Stock | Close, 11 Dec (won) | EPS growth, 2027 | P/E on 2026 | P/E on 2027 | Mean target (won) | Above close |
-|---|---|---|---|---|---|---|
-| Samsung Electronics | 175,900 | 58.8% | 3.7 | 2.3 | 422,389 | 140% |
-| SK hynix | 1,165,000 | 47.7% | 3.2 | 2.2 | 2,719,845 | 133% |
-| HD Hyundai Electric | 511,000 | 31.1% | 21.2 | 16.1 | 802,682 | 57% |
-| KB Financial | 143,400 | 6.9% | 7.6 | 7.1 | 215,000 | 50% |
-| Hyundai Motor | 271,500 | 11.8% | 7.6 | 6.8 | 476,369 | 75% |
-
-:::footnote
-Korea's 2025 and 2027 earnings per share were read from figures rounded to thousands.
-:::
+The first edition said forward multiples and targets for its Taiwan and Korea stocks were not found. We have them now for ten stocks, and each market's chapter carries its own table. The figures are S&P Global Market Intelligence consensus as of 18 December, read through StockAnalysis, so they come from one vendor. We set them against the 11 December close.
 
 TSMC, the largest weight in the TAIEX, trades at 13.4 times 2027 earnings, close to the 12.9 times that J.P. Morgan shows for Taiwan on 11 December. The two Korean memory makers trade at about 2 times 2027 earnings. The caveat is the targets. They sit 50% to 140% above the close for all ten names, and the Taiwan ones sit 64% to 124% above in a market that closed 23% below its September month-end. We treat them as a record of what analysts expect and not as a return forecast.
 
@@ -101,7 +81,7 @@ The one tie the published model imposes does matter for copper. Tying China dema
 
 ### Model or judgment, call by call
 
-The first edition said every probability comes from one model. It does not. Of the 71 calls, 34 are analyst judgment, set directly. The scorecard in Appendix A shows it, since it labels exactly 34 calls Judgment in its Driver column (pages 82 to 87 of the first edition).
+The first edition said every probability comes from one model. It does not. Of the 71 calls, 34 are analyst judgment, set directly. The scorecard in "Every call, on the record" shows it, since it labels exactly 34 calls Judgment in its Driver column (pages 82 to 87 of the first edition).
 
 | Class | Calls | Share | Mean original probability |
 |---|---|---|---|
@@ -109,13 +89,13 @@ The first edition said every probability comes from one model. It does not. Of t
 | B. Model-derived from a sourced estimate and the source's own error | 21 | 30% | 60% |
 | C. Model-derived, but simulated from inputs set by judgment | 16 | 23% | 55% |
 
-Classes B and C are both model output, and only B rests on a measured spread. In class C the inputs are our own judgment, so the simulation carries our assumptions through and adds nothing to them. Appendix B describes how each class is made.
+Classes B and C are both model output, and only B rests on a measured spread. In class C the inputs are our own judgment, so the simulation carries our assumptions through and adds nothing to them. "How a probability is made" describes how each class is made.
 
 ### Which sources carry the weight
 
-We class each source by what we actually read. P is the publisher's own page or file. V is a primary figure read through a database or vendor, such as FRED, Trading Economics, StockAnalysis, Yahoo or Pluang. S is a press report or broker summary of a document we did not read in full. N is news only, a figure found nowhere else. M is our own model or judgment. A written rule assigns each class, and a person can overrule the rule. Appendix B applies them to each model input, and the source list applies them to each numbered source.
+We class each source by what we actually read. P is the publisher's own page or file. V is a primary figure read through a database or vendor, such as FRED, Trading Economics, StockAnalysis, Yahoo or Pluang. S is a press report or broker summary of a document we did not read in full. N is news only, a figure found nowhere else. M is our own model or judgment. A written rule assigns each class, and a person can overrule the rule. "How a probability is made" applies them to each model input, and the source list applies them to each numbered source.
 
-Of the 118 numbered sources in the first edition's list, 69 are P, 36 are S and 11 are V. None is N or M. One is a bundle of publishers that includes Challenger, whose figure we read through the press, and one could not be classified by rule. The input register in Appendix B had four labels, Primary, Mixed, News only and Model. Four of its 23 rows change. A1 and A2 were read through YieldTheory and a StockTitan summary, and W4 through CFO Dive's report on Challenger, so these are S. M1 to M10 were read through Pluang's app, so these are V. Press-only flags appear on 49 lines of the first edition's text, 14 of them in the predictions chapters, 14 in the appendices and 13 in the source list.
+Of the 118 numbered sources in the first edition's list, 69 are P, 36 are S and 11 are V. None is N or M. One is a bundle of publishers that includes Challenger, whose figure we read through the press, and one could not be classified by rule. The input register in "How a probability is made" had four labels, Primary, Mixed, News only and Model. Four of its 23 rows change. A1 and A2 were read through YieldTheory and a StockTitan summary, and W4 through CFO Dive's report on Challenger, so these are S. M1 to M10 were read through Pluang's app, so these are V. Press-only flags appear on 49 lines of the first edition's text, 14 of them in the predictions chapters, 14 in the appendices and 13 in the source list.
 
 Some comparisons the first edition drew were weaker than they looked. The 25% equity-bust case that we set beside our own AI weights comes from The Standard's report of 1 December on DBS's chief economist. We searched the full text of DBS's CIO report, dated 4 December on DBS's web page, and did not find it. It describes a bust from a US regulatory backlash on AI and not a capex cut, so it is a loose comparison with our 25% bear case, and we no longer say the two match. UBS's 20% AI-bust weight reaches us only through ROIC's coverage of its release of 18 November. DBS's report does give a terminal BI-Rate of 6.5% with hikes through the first quarter of 2027, earlier than the first edition's mid-2027. The Economist's World Ahead we read through press coverage only.
 
@@ -133,7 +113,7 @@ Three of its checks carry numbers the Outlook uses elsewhere, so we checked them
 | Storage, Longhand 2027 bar | 215 GW | 222 GW | Corrected in this book's chart |
 | A1 probability in the chart note | 60% | 65% | Corrected. The register and scorecard say 65% |
 | Top-9 capex growth in the chart title | 55% | 53% | Corrected. The chart's own bars give 52.6%. TrendForce states 55% on its own 2026 base |
-| Solar bar for 2026 | 584 GW | BNEF's own figure is 640 GW | The 584 and the 618 for 2027 are client-report figures that only the press carries, so they are not comparable with BNEF's public 640. Each bar needs its vintage labelled, since 640 then 618 would draw a fall in 2027 under a title that says solar recovers |
+| Solar bar for 2026 | 584 GW | BNEF's own figure is 640 GW | The 584 and the 618 for 2027 are client-report figures that only the press carries, so they are not comparable with BNEF's public 640. The chart now labels where each bar comes from, and its title no longer says solar recovers |
 | Big-four capex, model centre | About 985, 993 and 1,000 in three places | 993 median, 987 mean, 1,000 base-state input | Three statistics were quoted as one number. The median is 993 |
 | TrendForce top-9 estimate, input register | 1.48 trillion dollars | 1.46 trillion dollars | 1.48 is the model's base state, not TrendForce's figure |
 | Palm oil starting point | 990, said to sit between the two reference prices | 990 is above both, at 978.90 and 951.18. The midpoint is 965.04 | Wording error. The median is 994, and 995 is that rounded to 5 |
@@ -164,4 +144,4 @@ We split the gaps listed on page 37 of the first edition into 28 items. Eleven a
 
 The 11 include the World Bank's own October forecasts for 2027, which give coal at 130 dollars a tonne, copper at 13,000, aluminium at 3,100 and nickel at 17,250. The aluminium and nickel figures match what we first read from a secondary site. They include the OECD's December outlook, with US growth of 2.4% in 2027 as the first edition said, and the TAIEX's month-end closes for 2026, from 28,964 at the end of 2025 to 47,940 in September and 41,120 in November. Germany's 2027 defence budget is closed too. Page 37 said it was not found, and the first edition's own source list cites the ministry page that holds it.
 
-Still missing are month-end TOPIX and KOSPI series, the Japanese FY2027 budget, which the Cabinet has not yet approved, Indonesia's final 2027 coal and nickel quotas and year-to-date returns for the key stocks. The dollar index's month-end closes are only partly filled, from a vendor series that is not a source of record. Appendix C lists what remains unverified.
+Still missing are month-end TOPIX and KOSPI series, the Japanese FY2027 budget, which the Cabinet has not yet approved, Indonesia's final 2027 coal and nickel quotas and year-to-date returns for the key stocks. The dollar index's month-end closes are only partly filled, from a vendor series that is not a source of record. "What we could not verify" lists what remains unverified.

@@ -297,7 +297,7 @@
     "fmt": "{}%"
    },
    "rowH": 38,
-   "colHead": "Multiple change",
+   "colHead": "Multiple",
    "rows": [
     {
      "label": "Korea",
@@ -573,7 +573,7 @@
      "a": "middle"
     }
    ],
-   "colHead": "Cases right",
+   "colHead": "Right in",
    "rows": [
     {
      "label": "Japan, overweight",

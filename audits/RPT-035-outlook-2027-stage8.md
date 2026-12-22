@@ -102,3 +102,18 @@ No asset was changed, so no cache tag was bumped (`page.js?v=2026-12-12a`, the s
   paragraph renders unchanged.
 
 Self audit only. The change is one sentence and one guard, and no second reader checked it.
+
+## 2. The book, 22 December 2026
+
+Self-audit by the writer. See `docs/second-revision/STAGE-8-REPORT.md` for the change log.
+
+| Check | Result |
+| --- | --- |
+| Numbers in s1 to s7 against their stages' outputs | 272, 223, 415, 350, 430, 373 and 169 numbers, 0 not traced |
+| Assumptions page, ten rows | Read against n01, s1, s2, s3 and the update log. The yen break is 162.2, the capex cut weight 25%, A9 20% and 55% |
+| Framework odds table (n06b) | Read against U024 to U075 |
+| Leaks in the built page (stage names, paths, decision ids, appendix letters) | None |
+| Frozen register hash | ebe1d628f674..., unchanged |
+| Market report page trace | 527 claims, 0 untraced |
+
+Not checked: no second reader has read the assembled book. Press sources were not reopened in this stage.

@@ -148,7 +148,7 @@ The first edition's sensitivity test shifted the scenario weights and left the d
 
 ### Model or judgment
 
-Of the 71 calls, 34 are analyst judgment set directly. The other 37 are model-derived: 21 from a sourced central estimate with an error spread, and 16 (six scenario calls and ten market calls) simulated from inputs that are themselves judgment. The first edition's line that every probability comes from one model was wrong. Appendix A lists every call, and Appendix B describes how a probability is made. The 15 framework targets whose odds we reset come from ten years of each series, so the updated record labels them model-derived and not analyst judgment.
+Of the 71 calls, 34 are analyst judgment set directly. The other 37 are model-derived: 21 from a sourced central estimate with an error spread, and 16 (six scenario calls and ten market calls) simulated from inputs that are themselves judgment. The first edition's line that every probability comes from one model was wrong. "Every call, on the record" lists every call, and "How a probability is made" describes how a probability is made. The 15 framework targets whose odds we reset come from ten years of each series, so the updated record labels them model-derived and not analyst judgment.
 
 ### What we could not get
 

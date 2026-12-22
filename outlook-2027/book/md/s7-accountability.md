@@ -50,7 +50,7 @@ Each forecast sits in one of seven categories. None is a commodity group, so met
 | All forecasts | 98 | 92 | 54, 38 | 47.0 | 41 to 53 | 0.210 |
 
 :::footnote
-The six stances in Global equities carry no odds. A coin scores 0.25. The ranges come from 200,000 draws of the model (Appendix B) for the 71 calls, of which 70 use the model's draw and X5 is drawn at its stated 35%. The framework targets and the two added calls are drawn independently, at their stated odds, so ranges for categories with many targets are narrower than the truth. The Brent and copper pairs are each drawn together.
+The six stances in Global equities carry no odds. A coin scores 0.25. The ranges come from 200,000 draws of the model ("How a probability is made") for the 71 calls, of which 70 use the model's draw and X5 is drawn at its stated 35%. The framework targets and the two added calls are drawn independently, at their stated odds, so ranges for categories with many targets are narrower than the truth. The Brent and copper pairs are each drawn together.
 :::
 
 Only the pooled set can show skill. If our odds are exactly right, the pooled score clearly beats a coin in 81% of simulated years. Energy does it in 59%, AI and technology in 50%, and no other category in more than 38%. A category that scores badly in December 2027 will most often be noise, and one that scores well will not prove much. The most extreme case in "Marked against history" shifts these shares by less than a point.

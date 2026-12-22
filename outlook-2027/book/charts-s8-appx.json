@@ -1,0 +1,141 @@
+{
+ "about": "Appendix charts corrected in the second revision (Stage 8).",
+ "charts": {
+  "s8-appx-model-flow": {
+   "type": "graph",
+   "title": "How 37 of the 71 calls are priced: sources are corrected, then simulated together",
+   "sub": "The other 34 are our judgment. Their odds are set directly and drawn on their own",
+   "h": 300,
+   "nodes": [
+    {
+     "id": "src",
+     "x": 0,
+     "y": 4,
+     "w": 210,
+     "h": 70,
+     "title": "Source forecasts",
+     "sub": [
+      "IEA, EIA, BNEF,",
+      "WSTS, companies"
+     ]
+    },
+    {
+     "id": "fix",
+     "x": 255,
+     "y": 4,
+     "w": 210,
+     "h": 70,
+     "title": "Base-rate fix",
+     "sub": [
+      "each source has a known",
+      "bias and error"
+     ]
+    },
+    {
+     "id": "link",
+     "x": 0,
+     "y": 114,
+     "w": 210,
+     "h": 70,
+     "title": "Linked drivers",
+     "sub": "AI capex, energy, rates"
+    },
+    {
+     "id": "ind",
+     "x": 0,
+     "y": 224,
+     "w": 210,
+     "h": 70,
+     "title": "Drawn separately",
+     "sub": "China, El Niño, MSCI"
+    },
+    {
+     "id": "mc",
+     "x": 255,
+     "y": 114,
+     "w": 210,
+     "h": 70,
+     "title": "Monte Carlo",
+     "sub": [
+      "200,000 simulated",
+      "versions of 2027"
+     ],
+     "hl": true
+    },
+    {
+     "id": "p71",
+     "x": 510,
+     "y": 114,
+     "w": 210,
+     "h": 70,
+     "title": "37 model odds",
+     "sub": [
+      "share of draws where",
+      "each call is true"
+     ]
+    },
+    {
+     "id": "score",
+     "x": 510,
+     "y": 4,
+     "w": 210,
+     "h": 70,
+     "title": "Scorecard",
+     "sub": [
+      "graded Dec 2027,",
+      "Brier score"
+     ]
+    },
+    {
+     "id": "checks",
+     "x": 510,
+     "y": 224,
+     "w": 210,
+     "h": 70,
+     "title": "Checks",
+     "sub": [
+      "effective bets,",
+      "spread of odds"
+     ]
+    }
+   ],
+   "edges": [
+    [
+     "src",
+     "fix"
+    ],
+    [
+     "fix",
+     "mc",
+     "down"
+    ],
+    [
+     "link",
+     "mc"
+    ],
+    [
+     "ind",
+     "mc"
+    ],
+    [
+     "mc",
+     "p71"
+    ],
+    [
+     "p71",
+     "score",
+     "up"
+    ],
+    [
+     "p71",
+     "checks",
+     "down"
+    ]
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage1/calls_basis.csv",
+    "printed": "structure of the first-edition chart f-042-020"
+   }
+  }
+ }
+}

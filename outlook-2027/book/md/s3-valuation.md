@@ -127,9 +127,9 @@ Japan's lead also rests on the yen. At the 11 December spot of 161.4, the overwe
 
 {{fig s3-yen-breaks | Longhand calculation on the same inputs, USD/JPY spot of 11 Dec 2026 · break levels for end-2027 || Data in s3_yen_breaks.csv}}
 
-### New calls for the US and Indonesia
+### Two calls the first edition left out
 
-The first edition gave both markets a range and no call. We add one each, beside the original record, at the odds their own range implies. Both start from the 11 December close. They come after the freeze of 12 December, so they are scored beside the original record and replace nothing in it. Appendix A lists them.
+The first edition gave both markets a range and no call. We add one each, beside the original record, at the odds their own range implies. Both start from the 11 December close. They come after the freeze of 12 December, so they are scored beside the original record and replace nothing in it. "Every call, on the record" lists them.
 
 | Call | 11 Dec close | Base | Bear and bull (1 in 10) | Odds of ending within 5% of base |
 |---|---|---|---|---|
