@@ -131,7 +131,7 @@ before changing the text.
 
 | Finding | Check | Change |
 | --- | --- | --- |
-| "At DXY 109 most emerging-market calls break" had no test. A first-edition claim | New script `quant/models/dollar_109_stances.py`, output `outputs/stage2/dollar_109_stances.csv` | Withdrawn. At 109 the rupiah leaves its band and the euro area's neutral fails in all three US cases. Japan, Taiwan and India hold in all three, China in two, Korea in one |
+| "At DXY 109 most emerging-market calls break" had no test. A first-edition claim | New script `quant/models/dollar_109_stances.py`, output `outputs/stage2/dollar_109_stances.csv` | Withdrawn. At 109 the rupiah leaves its band and the euro area's neutral fails in all three US cases. The first version of the script inverted a currency convention and put Korea in one case. Section 4 corrects it |
 | Rupiah break condition on the assumptions page contradicted two chapters | `s5-liquidity.md`: the call depends on Indonesia-specific pressure | Rewritten |
 | Chart f-074-049 still said 6.00% was today's BI-Rate | Bank Indonesia, 16 December | Corrected spec |
 | I9 "now too low" was too strong | Same section said a cut to 6% was likely | "may now be low", and the conflict is named |
@@ -142,3 +142,20 @@ before changing the text.
 
 The reviewer did not open the sources of the Reuters polls, the $935bn estimate or the FactSet and J.P. Morgan figures.
 The fixes were not read a second time.
+
+## 4. Second independent check, 22 December 2026
+
+A second longhand-fact-checker subagent, on the Opus model at the owner's request, read only the changes of section 3.
+It passed them with fixes and found two errors that the fixes themselves had brought in. Both were confirmed by the writer.
+
+| Finding | Cause | Change |
+| --- | --- | --- |
+| Korea at DXY 109 was said to hold in one case | `credit.py` stores minus the dollar's rise against a currency. The new script used it as the currency's own return | Script and output corrected. Korea holds in two cases, as at 105, the second by 0.09 points. No emerging-market stance changes grade between 105 and 109 |
+| Rupiah break "well above 105" | With the 4.4% pressure kept, the band edge is reached at 105.0. At 106.3 the rupiah is about Rp19,234 | "above 105 while the pressure lasts" |
+| The euro area's neutral was said to break at 109 | It breaks from 105.8 on our US range and already at 105 in the other two cases | Break level restated as 105 to 106 |
+| "It is wrong" claimed too much for a currency-only test | Local returns are held fixed and the IHSG is left out | Reworded, limits stated, Japan's yen assumption stated |
+| BOJ dates skipped 17 to 18 March | BOJ 2027 schedule | Added |
+| Currency table in the credit chapter read as currency losses | It shows the dollar's rise | Columns and footnote relabelled |
+| Smaller points | | Probability rule, triggers, sources (OECD and four budgets), gap list, DBS label, wording |
+
+Not verified by either reviewer: the Reuters polls, the $935bn estimate, and the FactSet and J.P. Morgan figures at source.

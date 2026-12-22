@@ -4,7 +4,8 @@ The first edition said that at 109 most emerging-market calls break. No test sto
 US-dollar returns of Stage 3 on our own currency base (outputs/stage3/stance_test.csv, a DXY of 105) and applies the
 further currency move from 105 to 109 that Stage 2 measured (outputs/stage2/em_dollar_test.csv). The stand-in is the
 US at 64.66% and the simple average of the six other markets, and the grading rule is Stage 3's: an overweight must
-beat it, an underweight must lag it and a neutral must land within 5 points.
+beat it, an underweight must lag it and a neutral must land within 5 points. Local-currency returns are held fixed, so
+this moves currencies only. It leaves out the index targets and the IHSG.
 
     python outlook-2027/quant/models/dollar_109_stances.py
 """
@@ -32,7 +33,8 @@ for case in dict.fromkeys(r["us_case"] for r in base):
     new = {}
     for m, ret in old.items():
         a, b = move[m]
-        new[m] = ((1 + ret / 100) * (1 + b / 100) / (1 + a / 100) - 1) * 100
+        # Stage 2 stores minus the rise of the dollar against the currency, so the currency's own value is its inverse.
+        new[m] = ((1 + ret / 100) * (1 - a / 100) / (1 - b / 100) - 1) * 100
     acwi_105 = float(group[0]["acwi_pct"])
     acwi_109 = acwi_105 + (1 - US_WEIGHT) * (sum(new.values()) - sum(old.values())) / len(old)
     for r in group:

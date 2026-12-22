@@ -1,19 +1,19 @@
 us_case,market,usd_return_at_105_pct,usd_return_at_109_pct,stand_in_at_109_pct,gap_at_105_pts,gap_at_109_pts,stance,right_at_105,right_at_109,original_stance,original_right_at_109
-Longhand US range,Japan,18.45,15.0,8.49,8.90,6.51,OW,True,True,OW,True
-Longhand US range,Taiwan,17.89,15.74,8.49,8.34,7.24,OW,True,True,OW,True
-Longhand US range,Korea,10.34,6.68,8.49,0.79,-1.81,N,True,True,N,True
-Longhand US range,China,9.1,8.17,8.49,-0.44,-0.32,N,True,True,N,True
-Longhand US range,India,7.0,4.51,8.49,-2.54,-3.98,UW,True,True,N,True
-Longhand US range,Europe,5.27,-0.03,8.49,-4.28,-8.52,N,True,False,UW,True
-Published 3 Dec level held,Japan,18.45,15.0,11.83,5.56,3.17,OW,True,True,OW,True
-Published 3 Dec level held,Taiwan,17.89,15.74,11.83,5.00,3.9,OW,True,True,OW,True
-Published 3 Dec level held,Korea,10.34,6.68,11.83,-2.55,-5.15,N,True,False,N,False
-Published 3 Dec level held,China,9.1,8.17,11.83,-3.78,-3.66,N,True,True,N,True
-Published 3 Dec level held,India,7.0,4.51,11.83,-5.88,-7.32,UW,True,True,N,False
-Published 3 Dec level held,Europe,5.27,-0.03,11.83,-7.62,-11.86,N,False,False,UW,True
-Consensus US earnings,Japan,18.45,15.0,14.69,2.70,0.31,OW,True,True,OW,True
-Consensus US earnings,Taiwan,17.89,15.74,14.69,2.14,1.04,OW,True,True,OW,True
-Consensus US earnings,Korea,10.34,6.68,14.69,-5.41,-8.01,N,False,False,N,False
-Consensus US earnings,China,9.1,8.17,14.69,-6.65,-6.52,N,False,False,N,False
-Consensus US earnings,India,7.0,4.51,14.69,-8.75,-10.18,UW,True,True,N,False
-Consensus US earnings,Europe,5.27,-0.03,14.69,-10.48,-14.72,N,False,False,UW,True
+Longhand US range,Japan,18.45,15.28,8.59,8.90,6.69,OW,True,True,OW,True
+Longhand US range,Taiwan,17.89,15.85,8.59,8.34,7.26,OW,True,True,OW,True
+Longhand US range,Korea,10.34,7.01,8.59,0.79,-1.57,N,True,True,N,True
+Longhand US range,China,9.1,8.2,8.59,-0.44,-0.39,N,True,True,N,True
+Longhand US range,India,7.0,4.68,8.59,-2.54,-3.91,UW,True,True,N,True
+Longhand US range,Europe,5.27,0.66,8.59,-4.28,-7.92,N,True,False,UW,True
+Published 3 Dec level held,Japan,18.45,15.28,11.93,5.56,3.35,OW,True,True,OW,True
+Published 3 Dec level held,Taiwan,17.89,15.85,11.93,5.00,3.92,OW,True,True,OW,True
+Published 3 Dec level held,Korea,10.34,7.01,11.93,-2.55,-4.91,N,True,True,N,True
+Published 3 Dec level held,China,9.1,8.2,11.93,-3.78,-3.73,N,True,True,N,True
+Published 3 Dec level held,India,7.0,4.68,11.93,-5.88,-7.25,UW,True,True,N,False
+Published 3 Dec level held,Europe,5.27,0.66,11.93,-7.62,-11.26,N,False,False,UW,True
+Consensus US earnings,Japan,18.45,15.28,14.79,2.70,0.49,OW,True,True,OW,True
+Consensus US earnings,Taiwan,17.89,15.85,14.79,2.14,1.06,OW,True,True,OW,True
+Consensus US earnings,Korea,10.34,7.01,14.79,-5.41,-7.77,N,False,False,N,False
+Consensus US earnings,China,9.1,8.2,14.79,-6.65,-6.59,N,False,False,N,False
+Consensus US earnings,India,7.0,4.68,14.79,-8.75,-10.11,UW,True,True,N,False
+Consensus US earnings,Europe,5.27,0.66,14.79,-10.48,-14.12,N,False,False,UW,True

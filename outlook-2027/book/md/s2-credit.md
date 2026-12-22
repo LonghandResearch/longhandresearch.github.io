@@ -120,9 +120,9 @@ The fit is weak. It explains about 5% of past moves, so 105 is a base near the 1
 
 The odds are a separate matter. The first edition gave 50% to a close within 3% of the base. When we checked every stated probability against ten years of history, the updated record lowered it to 45% (see "Marked against history" and "How a probability is made"). That is the ten-year share of 12-month moves that fall within 3% of the median, and the rebuild leaves it at 45%. The rate model's own spread around 105 would give 35%.
 
-A stronger dollar weakens each of these currencies. The table shows how much weaker each is at the rebuilt and high dollar than in the framework's DXY 101 world, from each currency's measured sensitivity to the dollar since 2000. "Priced for what" restates the stance returns in US dollars.
+A stronger dollar weakens each of these currencies. The table shows how much more of each a dollar buys at the rebuilt and high dollar than in the framework's DXY 101 world, from each currency's measured sensitivity to the dollar since 2000. "Priced for what" restates the stance returns in US dollars.
 
-| Currency | Sensitivity to the dollar | Weaker at DXY 105 | Weaker at DXY 109 |
+| Currency | Sensitivity to the dollar | Dollar's gain at DXY 105 | Dollar's gain at DXY 109 |
 |---|---|---|---|
 | Euro | 1.20 | 4.8% | 9.6% |
 | Korean won | 0.82 | 3.2% | 6.4% |
@@ -133,7 +133,7 @@ A stronger dollar weakens each of these currencies. The table shows how much wea
 | Chinese yuan | 0.22 | 0.9% | 1.7% |
 
 :::footnote
-Sensitivity is the slope of each currency's 12-month change on the 12-month change in the dollar, measured on quarterly readings since 2000 (107 quarters). The dollar is an advanced-economy index used as a proxy for the DXY. The moves are against the framework's DXY of 101.
+Sensitivity is the slope of each currency's 12-month change on the 12-month change in the dollar, measured on quarterly readings since 2000 (107 quarters). The dollar is an advanced-economy index used as a proxy for the DXY. The moves are the dollar's rise against each currency from the framework's DXY of 101. The currency's own loss is a little smaller, 8.7% for the euro at 109 against the 9.6% shown.
 :::
 
 The euro moves most. Applied to the framework's base of Rp18,500, the same sensitivity gives Rp19,055 at DXY 105 and Rp19,605 at 109. The first is exactly the top of the band of the USD/IDR call (±3% of 18,500), so a dollar at our rebuilt base puts that call on its edge. We have not changed the call, and the Indonesian stress test in "Priced for what" uses Rp20,000. "The price of money, measured" tests the rupiah again at the latest dollar.
