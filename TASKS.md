@@ -1,7 +1,7 @@
 # Shared Task Board
 
 GitHub issues and pull requests remain the detailed record. This file is the
-quick handoff board for Codex, Claude, and the repository owner.
+quick handoff board for Claude, Codex, Antigravity and the repository owner.
 
 | ID | Task | Owner | Branch | Status | Pull request |
 | --- | --- | --- | --- | --- | --- |
@@ -25,8 +25,7 @@ quick handoff board for Codex, Claude, and the repository owner.
 
 ## Next tasks, split evenly
 
-Four for each agent. Figures are always checked by the agent that did not
-write the report, and the weekly IHSG Update alternates owner each week.
+Any agent the owner is using can take any of these.
 
 | ID | Task | Owner | Branch | Status | Pull request |
 | --- | --- | --- | --- | --- | --- |
@@ -151,6 +150,7 @@ takeover authorization while Claude is unavailable.
 | RPT-035 | Outlook 2027 second revision, Stage 8: Stages 1 to 7 into the book edition as seven new chapters with 26 charts, a one-page list of assumptions, the updated call record beside the original, text corrections, the fact-check appendix removed, print edition rebuilt | Claude | `claude/outlook-stage8` | Done | Merged in PR #160 on 22 December 2026 (merge commit 7860d7a) and live. A follow-up adds the central bank decisions of 16 to 18 December and the fixes of an independent review of the assembled book. Reviews by Claude subagents, not Codex. Change log in docs/second-revision/STAGE-8-REPORT.md, record in audits/RPT-035-outlook-2027-stage8.md | |
 | RPT-036 | Publish the IHSG weekly edition for 7 to 11 December 2026, on Jakarta and Wall Street, with the neutral call of 4 December graded, the SOHO block, the bank sell-off and the Fed. Written on 22 December, after the week that followed it had closed, so its calls stay out of the score. The owner has no Codex subscription, so Claude writes and audits | Claude | `claude/weekly-dec11-dec18` | Done | Merged in PR #163 on 22 December 2026 (merge commit ccba013) on the owner's instruction and live. See `audits/RPT-036-2026-12-11.md`. |
 | RPT-037 | Publish the IHSG weekly edition for 14 to 18 December 2026, on Jakarta and Wall Street, with the call of 11 December graded, the Friday rebound, the bank dividends, BREN and five central bank rate rises. Written on 22 December. Its calls count. The owner has no Codex subscription, so Claude writes and audits | Claude | `claude/weekly-dec11-dec18` | Done | Merged in PR #163 on 22 December 2026 (merge commit ccba013) on the owner's instruction and live. See `audits/RPT-037-2026-12-18.md`. |
+| OPS-009 | Add Antigravity and cut the shared rules down to a few safety points, so any agent the owner uses can take any task | Claude | `claude/three-agent-rules` | Review | |
 
 ## Status values
 

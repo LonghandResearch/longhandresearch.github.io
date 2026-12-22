@@ -20,8 +20,7 @@ Before changing files, read:
 - Keep public URLs, filenames, and links case-correct.
 - Treat report facts, financial figures, dates, and sources as accuracy-critical.
   Do not invent or silently change research claims.
-- Follow the shared workflow in `AI_COLLABORATION.md` when handing work to
-  Codex or requesting review.
+- Follow `AI_COLLABORATION.md`, which is shared with Codex and Antigravity.
 
 ## Validation
 
