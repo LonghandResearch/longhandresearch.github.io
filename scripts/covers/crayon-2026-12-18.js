@@ -44,7 +44,7 @@ function figure(x, feet, h, body) {
 const STREET = 1340, BLOCK = 572, TOP = 736, U = 3.5;                 // design units per index point
 const yOf = (c) => TOP + (closes[0] - c) * U;
 // a muted city behind the crane
-[[640, 1090, 56, C.grey], [764, 1010, 62, C.grey], [826, 1080, 50, C.red2], [876, 980, 60, C.grey], [936, 1060, 40, C.grey2]].forEach(([x, y, w, c]) => {
+[[640, 1090, 56, C.grey], [764, 1010, 62, C.grey], [826, 1080, 50, C.grey2], [876, 980, 60, C.grey], [936, 1060, 40, C.grey2]].forEach(([x, y, w, c]) => {
   fr(x, y, w, STREET - y, c);
   for (let yy = y + 14; yy < STREET - 140; yy += 20) for (let xx = x + 9; xx < x + w - 8; xx += 15) if (rnd() < 0.6) fr(xx, yy, 6, 8, mix(C.cream, c, 0.4));
 });
@@ -59,19 +59,20 @@ const BX = 74, BW = 110;
 });
 { // Thursday's roof is a street stall
   const x = BX + 4 * BW, y = yOf(closes[4]);
-  for (let k = 0; k < 6; k++) poly([[x - 6 + k * 20, y + 13], [x + 14 + k * 20, y + 13], [x + 10 + k * 21, y + 46], [x - 12 + k * 21, y + 46]], k % 2 ? C.cream : C.red);
+  const s = (BW - 2) / 7; for (let k = 0; k < 7; k++) poly(rect(x - 2 + k * s, y + 13, s, 34), k % 2 ? C.cream : C.red);
   fr(x + 8, y + 62, BW - 22, STREET - y - 98, C.ground); fr(x, STREET - 38, BW - 6, 10, C.ochre);
 }
 // one careful person at the top, a few on the way down
 figure(BX + 62, yOf(closes[0]), 74, C.ochre);
-line([[BX + 74, yOf(closes[0]) - 46], [BX + 80, yOf(closes[0]) - 112]], 4, C.cream);
+line([[BX + 70, yOf(closes[0]) - 54], [BX + 80, yOf(closes[0]) - 62]], 7, C.ochre);
+line([[BX + 80, yOf(closes[0]) - 48], [BX + 80, yOf(closes[0]) - 112]], 4, C.cream);
 poly([[BX + 28, yOf(closes[0]) - 96], [BX + 42, yOf(closes[0]) - 126], [BX + 80, yOf(closes[0]) - 142], [BX + 118, yOf(closes[0]) - 126], [BX + 132, yOf(closes[0]) - 96]], C.red);
 figure(BX + BW + 56, yOf(closes[1]), 62, C.blue); figure(BX + 2 * BW + 50, yOf(closes[2]), 62, C.red); figure(BX + 3 * BW + 52, yOf(closes[3]), 62, C.blue);
 figure(BX + 4 * BW + 34, yOf(closes[4]), 58, C.ochre); figure(BX + 4 * BW + 74, yOf(closes[4]), 54, C.blue);
 
 // the crane, out of the top of the block
 const m = 690, J = 524;
-for (const x of [m, m + 26]) line([[x, STREET], [x, J]], 7, C.red);
+for (const x of [m, m + 26]) { line([[x, STREET], [x, J]], 7, C.red); line([[x, BLOCK + 4], [x, J]], 9, C.red); }
 for (let y = STREET; y > J + 40; y -= 38) line([[m, y], [m + 26, y - 38]], 3.4, C.red);
 fr(m - 34, STREET - 18, 94, 18, C.cream);
 fr(m - 84, J - 8, 424, 17, C.red); fr(m - 84, J + 9, 46, 34, C.ink);
@@ -81,13 +82,13 @@ fr(m + 34, J + 9, 36, 42, C.red2); fr(m + 44, J + 17, 18, 16, C.cream);
 // the load: four bundles on a pallet, level with Friday's close
 const yF = yOf(closes[5]), PXPT = 2.6, bw = 54, lx = 742, hook = lx + 2 * bw + 3;
 fr(lx - 8, yF - 12, 4 * bw + 22, 12, C.ochre2);
-const load = [['BMRI', C.ochre], ['BBCA', C.blue], ['BBRI', C.red], ['TLKM', C.cream]];
+const load = [['BMRI', C.ochre], ['BBCA', C.blue], ['BBRI', C.red], ['TLKM', C.red2]];
 const tallest = Math.max(...load.map(([t]) => friday(t) * PXPT));
 load.forEach(([t, c], i) => {
   const h = friday(t) * PXPT, x = lx + i * (bw + 2), y = yF - 12 - h;
   fr(x, y, bw, h, c);
   if (t !== 'TLKM') { fr(x + bw / 2 - 7, y, 14, h, mix(c, C.cream, 0.75)); for (let yy = y + 8; yy < y + h - 3; yy += 9) { fr(x + 3, yy, 14, 2, mix(c, C.ground, 0.45)); fr(x + bw - 17, yy, 14, 2, mix(c, C.ground, 0.45)); } }
-  else for (const r of [10, 19]) line(Array.from({ length: 12 }, (_, k) => [x + bw / 2 + Math.cos(Math.PI + k * Math.PI / 11) * r, y + h - 6 + Math.sin(Math.PI + k * Math.PI / 11) * r]), 3, C.red);
+  else for (const r of [10, 19]) line(Array.from({ length: 12 }, (_, k) => [x + bw / 2 + Math.cos(Math.PI + k * Math.PI / 11) * r, y + h - 6 + Math.sin(Math.PI + k * Math.PI / 11) * r]), 3, C.cream);
 });
 const eye = Math.max(BLOCK + 14, yF - 12 - tallest - 34);
 line([[hook, J + 9], [hook, BLOCK]], 3.4, C.ink); line([[hook, BLOCK], [hook, eye]], 3.4, C.cream); fc(hook, eye, 8, C.ochre);

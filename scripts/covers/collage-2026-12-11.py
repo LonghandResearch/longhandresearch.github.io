@@ -10,7 +10,7 @@ people, no photograph and no generative model. Every size is a measured quantity
 - BRPT, already a cracked red block on last week's cover, and ASII are still falling, on the same scale.
 - A brass spirit level lies across the pit with its bubble dead centre. It is our neutral call.
 - One coin for each of the 520 IHSG stocks: 58 that rose in gold above the rule, then 82 unchanged as
-  rings and 380 that fell in pale red below it. The two cream coins are the median pair.
+  rings and 380 that fell in pale red below it.
 
 Every value is read from weekly/idx-week-stocks-2026-12-11.csv.
 Run from the repository root: python -I scripts/covers/collage-2026-12-11.py <out.png>
@@ -47,7 +47,7 @@ up, down = sum(v > 0 for v in move), sum(v < 0 for v in move)
 flat = len(rows) - up - down
 assert (len(rows), up, down, flat) == (520, 58, 380, 82) and abs(loss - 216.2) < 0.01, loss
 
-RULE, FLOOR = 1310, 2950
+RULE, FLOOR = 1310, 2790
 PX = (FLOOR - RULE) / loss
 PIT0, PIT1 = 210, 1000
 DX, DY = 96, -56
@@ -122,13 +122,8 @@ def tex_benzene(box, base):
     return t
 
 
-# ----- a pale sun going down behind the rule, then the rock -----
+# ----- the rock -----
 d = ImageDraw.Draw(img)
-sx, sr = 655, 290
-d.ellipse((sx - sr, RULE - sr, sx + sr, RULE + sr), fill=hexc('#f5dfa8'))
-for k in range(1, 7):
-    d.ellipse((sx - sr + k * 32, RULE - sr + k * 32, sx + sr - k * 32, RULE + sr - k * 32), outline=hexc('#efd394'), width=3)
-
 strata = ['#24344a', '#1e2c3f', '#2a3b52', '#1a2637', '#233247', '#18222f', '#202d40']
 xs = np.linspace(0, W, 40)
 edge = lambda i: [(x, RULE if i == 0 else H + 10 if i == len(strata) else RULE + (H - RULE) * i / len(strata) + 22 * math.sin(x / 260 + i * 1.7)) for x in xs]
@@ -141,7 +136,7 @@ for vy in (1640, 2140, 2600, 2980):
     d.line([(x, vy + 40 * math.sin(x / 190 + vy) + 15 * math.sin(x / 47)) for x in np.linspace(0, W, 60)], fill=hexc('#5d6f86'), width=4)
 
 # ----- the pit: paper shows through the torn rock, darker with depth -----
-ys = np.arange(RULE, FLOOR, 74)
+ys = np.arange(RULE - 10, FLOOR, 74)
 left = [(PIT0 + (0 if k == 0 else rng.uniform(-26, 20)), y) for k, y in enumerate(ys)] + [(PIT0, FLOOR)]
 right = [(PIT1 + (0 if k == 0 else rng.uniform(-20, 26)), y) for k, y in enumerate(ys)] + [(PIT1, FLOOR)]
 pit = left + right[::-1]
@@ -165,27 +160,23 @@ for t in order5[:5]:
     y -= h
 
 # ----- BRPT and ASII, still falling -----
-for t, cx, cy, deg, seed in (('ASII', 640, 1960, -13, 5), ('BRPT', 560, 1650, 17, 9)):
+for t, cx, cy, deg, seed in (('ASII', 630, 1905, -13, 5), ('BRPT', 560, 1620, 17, 9)):
     h, w = -pts[t] * PX, 460
     box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
     r = np.random.default_rng(seed)
     d = ImageDraw.Draw(img)
-    for k in range(4):
+    for k in range(3 if t == 'ASII' else 4):
         sx_, sy_ = rot([(box[0] + 70 + k * 120, box[1] + DY)], (cx, cy), deg)[0]
         d.line([(sx_, sy_ - 36), (sx_, sy_ - 36 - r.uniform(50, 90))], fill=INK, width=6)
     block(box, Image.new('RGB', (W, H), RED), RED, deg)
     d = ImageDraw.Draw(img)
     crack = [(cx + 40 + (-14 if k % 2 else 14) + r.uniform(-5, 5), box[1] + h * k / 5) for k in range(6)]
     d.line(rot(crack, (cx, cy), deg), fill=INK, width=6, joint='curve')
-    for k in range(5):
-        p = rot([(box[2] + r.uniform(20, 90), box[1] + r.uniform(-60, 60))], (cx, cy), deg)[0]
-        s = r.uniform(14, 28)
-        d.polygon(rot([p, (p[0] + s, p[1] + s * .3), (p[0] + s * .4, p[1] + s)], p, r.uniform(0, 90)), fill=RED, outline=INK)
 
 # ----- last week's close, broken over the pit -----
 d = ImageDraw.Draw(img)
-d.rectangle((0, RULE - 10, PIT0 + 14, RULE + 10), fill=INK)
-d.rectangle((PIT1 - 14, RULE - 10, W, RULE + 10), fill=INK)
+d.rectangle((0, RULE - 10, PIT0 + 4, RULE + 10), fill=INK)
+d.rectangle((PIT1 - 4, RULE - 10, W, RULE + 10), fill=INK)
 
 # ----- the spirit level, bubble dead centre -----
 bx0, bx1, by0, by1 = 96, 1060, RULE - 148, RULE - 10
@@ -222,13 +213,12 @@ def coin(cx, cy, base):
 
 for i in range(up):  # stacked up from the rule
     coin(gx0 + (i % cols) * pitch + pitch / 2, RULE - 38 - (i // cols) * pitch, GOLD)
-median = {len(rows) // 2 - 1 - up, len(rows) // 2 - up}  # sorted: risers, unchanged, fallers by size of loss
 for i in range(flat + down):
     cx, cy = gx0 + (i % cols) * pitch + pitch / 2, RULE + 56 + (i // cols) * pitch
     if i < flat:
         d.ellipse((cx - R, cy - R, cx + R, cy + R), outline=hexc('#8fa0b5'), width=4)
     else:
-        coin(cx, cy, hexc('#fffaf0') if i in median else PALE_RED)
+        coin(cx, cy, PALE_RED)
 
 # ----- print grain and a slight paper vignette -----
 arr = np.asarray(img, dtype=np.float32) + rng.normal(0, 6, (H, W, 1)).astype(np.float32)
