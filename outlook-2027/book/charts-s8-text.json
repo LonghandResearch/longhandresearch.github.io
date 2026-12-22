@@ -545,6 +545,55 @@
     "file": "outlook-2027/data/global/policy-rates.csv",
     "printed": "first-edition chart, four rows updated with the decisions of 16 to 18 Dec 2026"
    }
+  },
+  "f-055-029": {
+   "type": "bars",
+   "title": "Big-four capex would climb another 28% in 2027 on estimates made in August",
+   "sub": "US$bn. Grey = 2026 guidance midpoint (total 730), blue = 2027 analyst estimate of 5 Aug 2026 (total 935)",
+   "cats": [
+    "Microsoft",
+    "Alphabet",
+    "Amazon",
+    "Meta"
+   ],
+   "series": [
+    {
+     "c": "grey",
+     "values": [
+      170,
+      200,
+      220,
+      140
+     ],
+     "labels": [
+      "170",
+      "200",
+      "220",
+      "140"
+     ]
+    },
+    {
+     "c": "blue",
+     "values": [
+      208,
+      285,
+      257,
+      186
+     ],
+     "labels": [
+      "208",
+      "285",
+      "257",
+      "186"
+     ]
+    }
+   ],
+   "note": "Our Call A1: the four report at least $950bn of 2027 capex (65%).",
+   "trace": {
+    "printed": "all values",
+    "corrected": "A1 at 65%, as in the text and the scorecard (the first edition printed 60%; pack ERRORS, text-chart item 2)",
+    "dated": "estimate date from YieldTheory, read 22 Dec 2026"
+   }
   }
  }
 }

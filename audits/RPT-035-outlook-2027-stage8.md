@@ -159,3 +159,22 @@ It passed them with fixes and found two errors that the fixes themselves had bro
 | Smaller points | | Probability rule, triggers, sources (OECD and four budgets), gap list, DBS label, wording |
 
 Not verified by either reviewer: the Reuters polls, the $935bn estimate, and the FactSet and J.P. Morgan figures at source.
+
+## 5. Third read and the open sources, 22 December 2026
+
+A third longhand-fact-checker run (Opus) read the fixes of section 4: no figure wrong, two sentences to make clearer, two
+small points. All four are fixed. Its recomputation of the dollar test matches all 18 gaps.
+
+The sources that both earlier reviewers had left open were then read by the writer:
+
+| Figure | Where read | Result |
+| --- | --- | --- |
+| Reuters ECB poll | Global Banking and Finance reprint, 9 Dec (web-fetch tool) | The book quoted the November poll (71 and 46). Updated to 7 to 9 December: 73 economists, 38 see 3.00% next quarter, 34 see December as the last. 2027 inflation 2.9%, growth 1.2% |
+| Reuters BOJ poll | investingLive, 10 Dec | 70 economists and the 2.0% median hold. Added 47 of 65 for 1.75% by end-March |
+| Fubon and SinoPac on the CBC | Focus Taiwan, 2 Dec | Hold. Ten unchanged quarters confirmed (Focus Taiwan, 17 Dec) |
+| $935bn for four companies | YieldTheory (13 Dec) and I/O Fund (5 Aug) | The sum holds ($934.5bn), and it is an estimate of 5 August. The book now dates it and gives newer, wider counts: $1.1tn (Bloomberg, cited by J.P. Morgan AM, as reported by YieldTheory) and $1.2tn for six companies (Morningstar, 16 Dec) |
+| FactSet 2027 growth | FactSet's 18 December edition, through a search summary of the document | 16.4%, and 9.5% without NVIDIA and Micron. Hold. The sector rates were not reread |
+| OECD, India, China, Korea and Taiwan budgets | Publisher pages named in `n08.md` | All hold |
+
+Still from one reading only: the J.P. Morgan guide figures, which Stage 3 and 4 extracted by script from the document.
+Print: two charts in the Korea and India chapters moved to the text they belong to, which had left loose pages.
