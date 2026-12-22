@@ -321,7 +321,7 @@ html[data-theme="light"] body.page-outlook27book.page-outlook27.grove-chrome.v2-
 @page {
   size: A4; margin: 20mm 21mm 22mm 21mm; background: #fbf8f1;
   @bottom-left { content: "Longhand Research, Outlook 2027"; font-family: "Archivo", sans-serif; font-stretch: 87.5%; font-size: 8pt; color: #6b675f; }
-  @bottom-center { content: "Data as of 11 to 12 December 2026"; font-family: "Archivo", sans-serif; font-stretch: 87.5%; font-size: 8pt; color: #6b675f; }
+  @bottom-center { content: "Data as of 11 to 18 December 2026"; font-family: "Archivo", sans-serif; font-stretch: 87.5%; font-size: 8pt; color: #6b675f; }
   @bottom-right { content: counter(page); font-family: "Archivo", sans-serif; font-stretch: 87.5%; font-size: 8pt; color: #6b675f; font-variant-numeric: tabular-nums; }
 }
 @media print {
