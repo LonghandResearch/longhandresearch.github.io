@@ -1,0 +1,10 @@
+driver,outcome,corr_2003_to_2014,corr_2015_on,corr_without_2008_2009_and_2020
+Fed net liquidity,S&P 500,-0.511377,0.250748,0.246073
+bank reserves,S&P 500,-0.591445,0.286275,0.256983
+Fed net liquidity,rupiah per dollar,0.468275,-0.220914,0.0452938
+Fed net liquidity,IHSG,-0.545124,-0.116784,-0.0132323
+10-year real yield,S&P 500 multiple (CAPE),0.122717,-0.288711,-0.0877816
+dollar index,S&P 500,-0.506249,-0.267969,-0.219105
+dollar index,IHSG,-0.568267,-0.196773,-0.278728
+dollar index,rupiah per dollar,0.484601,0.371708,0.275115
+financial conditions (NFCI),S&P 500,-0.680873,-0.826732,-0.592897

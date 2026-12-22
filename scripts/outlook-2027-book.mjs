@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Builds the book edition of Longhand Outlook 2027 as one page, outlook-2027-book.html.
 //
-//   Text     outlook-2027/book/md/n01.md to n08.md (no n03 since the region split of 13 Dec 2026), the chapters of
-//            the revision pack of 12 Dec 2026
+//   Text     outlook-2027/book/md/n*.md, the chapters of the revision pack of 12 Dec 2026, and s1 to s7, the chapters of
+//            the second revision (Stage 8, 22 Dec 2026), in the order of ORDER below
 //   Drawings outlook-2027/book/art/*.svg, from scripts/outlook-2027-book-draw.mjs
 //   Charts   outlook-2027/book/charts.json, the first edition's 67 charts redrawn in crayon with the
 //            same titles and values by scripts/outlook-2027-book-charts.mjs (the first edition's PNGs
@@ -17,23 +17,26 @@
 // tags (sup, a, span) pass through. The same page prints the book: see outlook-2027-book-print.mjs.
 //
 // Usage: node scripts/outlook-2027-book.mjs
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderChart } from './outlook-2027-book-charts.mjs';
 
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const BOOK = 'outlook-2027/book';
-const PAGE = 'outlook-2027-book.html';
+// BOOK_OUT and BOOK_ORDER are for checking one file on its own while the others are being written (Stage 8, 21 Dec 2026).
+const PAGE = process.env.BOOK_OUT || 'outlook-2027-book.html';
 const PRINT = 'outlook-2027/longhand-outlook-2027-book.pdf';
-const ORDER = ['n01', 'n02', 'n04', 'n05', 'n06', 'n07', 'n08'];
-const PART_ART = { 'The 2027 view': 'part_A', 'The regions': 'part_regions', 'The United States and Indonesia': 'part_usid', 'The 2027 predictions': 'part_B', 'Checks on the view': 'part_checks', 'How we will be graded': 'part_graded', Appendices: 'part_appx', Sources: 'part_sources' };
+const ORDER = process.env.BOOK_ORDER ? process.env.BOOK_ORDER.split(',') : ['n01', 'n02', 'n04', 'n05a', 's2-credit', 's5-liquidity', 's3-valuation', 's4-breadth', 'n05b', 'n06a', 's6-loose-ends', 's1-validation', 's7-accountability', 'n06b', 'n07', 'n08'];
+const PART_ART = { 'The 2027 view': 'part_A', 'The regions': 'part_regions', 'The United States and Indonesia': 'part_usid', 'The 2027 predictions': 'part_B', 'Checks on the view': 'part_checks', 'How we will be graded': 'part_graded', 'Full lists and method': 'part_appx', Sources: 'part_sources' };
 const CHAPTER_ART = { fuji: 'ill_fuji', yen_bond: 'ill_yen_bond', calendar: 'ill_calendar' };
 const TAGCLS = { overweight: 'ow', neutral: 'n', underweight: 'uw' };
 const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
 // How many parts the book has, for the "Part 2 of 7" line on each part's title page.
-const PARTS = ORDER.reduce((n, f) => n + (read(`${BOOK}/md/${f}.md`).match(/^# /gm) || []).length, 0);
-const CHARTS = JSON.parse(read(`${BOOK}/charts.json`)).charts;
+const PARTS = !process.env.BOOK_ORDER ? ['n01', 'n02', 'n04', 'n05a', 's2-credit', 's5-liquidity', 's3-valuation', 's4-breadth', 'n05b', 'n06a', 's6-loose-ends', 's1-validation', 's7-accountability', 'n06b', 'n07', 'n08'].reduce((n, f) => n + (read(`${BOOK}/md/${f}.md`).match(/^# /gm) || []).length, 0) : 1;
+// charts.json holds the first edition's redraws. The second revision's charts (Stage 8) sit in charts-s*.json, one file
+// per stage, so the stages can be written side by side. A spec with "retired" set is kept as a record and not drawn.
+const CHARTS = Object.assign({}, ...['charts.json', ...readdirSync(path.join(root, BOOK)).filter((f) => /^charts-s\d.*\.json$/.test(f)).sort()].map((f) => JSON.parse(read(`${BOOK}/${f}`)).charts));
 
 /* ---------- RPT-030, byte for byte ---------- */
 const rptHtml = read('outlook-2027.html');
@@ -360,14 +363,14 @@ const rptFonts = rptHtml.match(/<link href="(https:\/\/fonts\.googleapis\.com\/c
 const fontHref = rptFonts ? rptFonts[1] : esc(fonts);
 const assetVersion = (rel) => (rptHtml.match(new RegExp(`${rel.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\?v=([^"]+)"`)) || [])[1];
 const v = (rel) => `${rel}${assetVersion(rel) ? `?v=${assetVersion(rel)}` : ''}`;
-const BOOK_V = '2026-12-14a';
+const BOOK_V = '2026-12-22a';
 // The Outlook 2027 cover drawn on 9 Dec (assets/img/research/covers/outlook-2027-art.json), with the book's own
 // global deck under the title (scripts/covers/outlook-2027/cover-book.mjs). The print edition carries it as its first
 // page, widened to the A4 shape (outlook-2027-book-cover-a4.jpg). RPT-030 keeps its own cover.
 const COVER = 'assets/img/research/covers/outlook-2027-book-cover';
 // The contents note of the 12 Dec 2026 print edition (revision pack build.py), with the semicolon split into two
 // sentences, "the 133-page PDF" said without the word PDF, and one sentence on where the RPT-030 sections sit.
-const TOCNOTE = 'This edition revises the wording, layout and order of the report of 12 December 2026. The first edition ran in four parts, in the order the work was done: a global framework, the predictions, fact checks and an audit. This edition reads as one argument, from the 2027 view through the regions, the predictions and the tests of the view to how every call will be graded, with appendices and one list of sources at the end. References to the framework, the predictions, the fact checks and the audit point to those four parts, and page references marked “first edition” to its 133 pages. Calls, probabilities, targets, stances and sources are unchanged, and factual corrections are noted where they apply. Our market report of 12 December runs through the book in full. Each of its sections sits with the subject it covers and keeps its own exhibit and table numbers. Parts and chapters carry titles of their own. Where a title does not name its subject, the line beneath it does.';
+const TOCNOTE = 'This is the second revision of the report of 12 December 2026, which we call the first edition. It adds seven chapters: who pays for the AI buildout, liquidity, valuation, market breadth, the errors we found in our own work, a test of our method on past years, and the record every forecast is graded on. The first edition\u2019s calls, targets and stances are frozen as published. Where we have since changed one, the page prints the original and the update side by side, with the date. The assumptions behind the whole view are on one page, near the front. Our market report of 12 December runs through the book in full, and each of its sections sits with the subject it covers. Page references marked “first edition” are to the report of 12 December.';
 
 // Digits in the hand-lettered lines are set in Archivo, as in the charts: Gaegu's 1 reads as a capital I.
 const HAND = /(<p class="(?:bk-kicker|bk-from[^"]*|ctag|tlabel|bk-tochead)"[^>]*>)([\s\S]*?)(<\/p>)/g;
@@ -418,22 +421,22 @@ ${masthead}
 <section class="bk-hero" aria-labelledby="bk-title">
 <figure class="bk-cover"><img src="${COVER}-640.webp?v=${BOOK_V}" srcset="${COVER}-320.webp?v=${BOOK_V} 320w, ${COVER}-640.webp?v=${BOOK_V} 640w, ${COVER}.webp?v=${BOOK_V} 1024w" sizes="(max-width: 1000px) min(78vw, 380px), (max-width: 1240px) 360px, 430px" width="640" height="960" fetchpriority="high" alt="The Outlook 2027 cover: a dark crayon block with a stock exchange, a crane, an oil rig, a port, a mine, factories, palm trees, office towers, a chip and a road with flags, under the title OUTLOOK 2027"></figure>
 <div class="bk-hero-text">
-<p class="bk-kicker">Longhand Research, 12 December 2026</p>
+<p class="bk-kicker">Longhand Research, 12 December 2026, second revision 22 December 2026</p>
 <h1 class="bk-title" id="bk-title">Outlook 2027 <span>The book edition</span></h1>
-<p class="bk-sub">Our own research outlook, built from our scenario model on primary data. Revised edition: one argument from the 2027 view to how every call will be graded.</p>
+<p class="bk-sub">Our own research outlook, built from our scenario model on primary data. Second revision: what we assume, what we expect, what would prove us wrong and how every call will be graded.</p>
 <p class="bk-cta"><a class="bk-dl bk-start" href="#part-1">Start reading</a> <a class="bk-dl bk-ghost bk-hero-dl" href="${PRINT}" download="">Download the print edition</a></p>
 </div>
 </section>
 <aside class="bk-about reveal" aria-label="About this edition"><p class="tlabel">About this edition</p><p>${TOCNOTE}</p></aside>
 <section class="bk-printtoc" aria-label="Contents with page numbers">
-<p class="bk-kicker">Longhand Research, 12 December 2026</p>
-<p class="bk-sub">Our own research outlook, built from our scenario model on primary data. Revised edition: one argument from the 2027 view to how every call will be graded.</p>
+<p class="bk-kicker">Longhand Research, 12 December 2026, second revision 22 December 2026</p>
+<p class="bk-sub">Our own research outlook, built from our scenario model on primary data. Second revision: what we assume, what we expect, what would prove us wrong and how every call will be graded.</p>
 <h2>Contents</h2>
 <ul>${printItems}</ul>
 <p class="tocnote">${TOCNOTE}</p>
 </section>
 ${body}
-<footer class="bk-foot"><p>Longhand Research, Outlook 2027. For research purposes and not personal investment advice. Data as of 11 to 12 Dec 2026, and frozen from 7 to 12 December 2026 in our market report.</p></footer>
+<footer class="bk-foot"><p>Longhand Research, Outlook 2027. For research purposes and not personal investment advice. Data to 11 and 12 Dec 2026 in the market and prediction chapters, to 18 Dec 2026 in the liquidity and breadth chapters, and frozen from 7 to 12 December 2026 in our market report.</p></footer>
 </main>
 </div>
 <noscript><p class="bk-noscript">The text is readable without JavaScript. The exhibits of our market report need it.</p></noscript>
@@ -443,6 +446,6 @@ ${body}
 `));
 writeFileSync(path.join(root, PAGE), html);
 const counts = { parts: partNo, chapters: chapNo, rpt030: [...body.matchAll(/data-rpt030="([^"]+)"/g)].map((x) => x[1]).join(' | '), crayon: (body.match(/<figure class="fig chart crayon reveal"/g) || []).length, charts: (body.match(/<figure class="fig chart reveal">/g) || []).length };
-const unused = Object.keys(CHARTS).filter((id) => !usedCharts.has(id));
-if (unused.length) throw new Error(`Charts in charts.json the text never places: ${unused.join(', ')}`);
+const unused = Object.keys(CHARTS).filter((id) => !usedCharts.has(id) && !CHARTS[id].retired);
+if (unused.length && !process.env.BOOK_ORDER) throw new Error(`Charts in the chart files the text never places: ${unused.join(', ')}`);
 console.log(`Wrote ${PAGE}: ${counts.parts} parts, ${counts.chapters} chapters, ${counts.crayon} crayon redraws of first-edition charts, ${counts.charts} drawn charts. RPT-030 slots: ${counts.rpt030}.`);

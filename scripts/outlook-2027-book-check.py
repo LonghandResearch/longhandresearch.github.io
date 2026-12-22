@@ -136,8 +136,11 @@ def squash(text):
 def check_figures(path):
     doc = pymupdf.open(path)
     texts = [squash(p.get_text()) for p in doc]
-    charts = json.loads((ROOT / 'outlook-2027' / 'book' / 'charts.json').read_text(encoding='utf-8'))['charts']
-    md = '\n'.join(f.read_text(encoding='utf-8') for f in sorted((ROOT / 'outlook-2027' / 'book' / 'md').glob('n0*.md')))
+    # charts.json, then the second revision's charts-s*.json, in the order the builder reads them
+    charts = {}
+    for f in [ROOT / 'outlook-2027' / 'book' / 'charts.json', *sorted((ROOT / 'outlook-2027' / 'book').glob('charts-s*.json'))]:
+        charts.update(json.loads(f.read_text(encoding='utf-8'))['charts'])
+    md = '\n'.join(f.read_text(encoding='utf-8') for f in sorted((ROOT / 'outlook-2027' / 'book' / 'md').glob('*.md')))
     figs = []
     for m in re.finditer(r'\{\{fig ([^|}]+)\|([^}]*)\}\}', md):
         figs.append((m.group(1).strip(), charts[m.group(1).strip()]['title'], m.group(2)))

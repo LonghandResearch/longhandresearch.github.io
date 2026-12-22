@@ -1,0 +1,346 @@
+{
+ "about": "Stage 8, text chapters n01 and n04. Corrected copies of three first-edition chart specs. Each keeps the first edition id and replaces the spec of that id in charts.json. The trace of each spec says what changed, why, and where the value comes from.",
+ "charts": {
+  "f-031-014": {
+   "type": "rows",
+   "title": "Base case: gold and copper rise, while oil, coal and aluminium fall",
+   "sub": "Change from the 10-11 Dec 2026 level to our end-2027 base (dot), low and high cases (whiskers)",
+   "axis": {
+    "min": -40,
+    "max": 40,
+    "ticks": [
+     -40,
+     -30,
+     -20,
+     -10,
+     0,
+     10,
+     20,
+     30,
+     40
+    ],
+    "fmt": "{}%"
+   },
+   "labRight": true,
+   "vlines": [
+    {
+     "v": 0,
+     "c": "axis",
+     "dash": false
+    }
+   ],
+   "rows": [
+    {
+     "label": "Gold",
+     "right": "3,727 to 4,200 (+12.7%)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -8.8,
+       "v1": 34.2,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 12.7,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "LME copper",
+     "right": "12,270 to 12,800 (+4.3%)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -14.4,
+       "v1": 22.2,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 4.3,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "LME nickel",
+     "right": "15,240 to 15,500 (+1.7%)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -11.4,
+       "v1": 18.1,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 1.7,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "USD/IDR (up = weaker rupiah)",
+     "right": "18,423 to 18,500 (+0.4%)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -6.1,
+       "v1": 8.6,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 0.4,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "DXY",
+     "right": "105.5 to 105 (−0.5%)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -9,
+       "v1": 3.3,
+       "c": "grey"
+      },
+      {
+       "k": "ring",
+       "v": -4.3,
+       "c": "grey",
+       "label": "101",
+       "pos": "below"
+      },
+      {
+       "k": "dot",
+       "v": -0.5,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "LME aluminium",
+     "right": "3,080 to 2,850 (−7.5%)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -20.5,
+       "v1": 10.4,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": -7.5,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "Brent",
+     "right": "84.9 to 76 (−10.5%)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -27,
+       "v1": 17.8,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": -10.5,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "Newcastle coal",
+     "right": "159.8 to 135 (−15.5%)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -31.1,
+       "v1": 6.4,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": -15.5,
+       "c": "blue"
+      }
+     ]
+    }
+   ],
+   "trace": {
+    "printed": "all rows except DXY, as in the first edition",
+    "corrected": "DXY row: the updated record (row U068, 14 Dec 2026) sets the base to 105.0, so the dot moves from −4.3% to −0.5% against the 11 Dec level of 105.5, and the original base of 101 stays as a ring. The whiskers are the first edition values.",
+    "file": "outlook-2027/audit/forecast_register_updates.csv"
+   },
+   "legend": [
+    {
+     "k": "dot",
+     "c": "blue",
+     "label": "Base case"
+    },
+    {
+     "k": "line",
+     "c": "grey",
+     "label": "Low to high case"
+    },
+    {
+     "k": "ring",
+     "c": "grey",
+     "label": "Original DXY base, 101"
+    }
+   ]
+  },
+  "f-052-026": {
+   "type": "bars",
+   "title": "Solar dips in 2026 on both BNEF readings, and storage keeps setting records",
+   "sub": [
+    "Annual additions. Grey = BNEF public figures, light grey = BNEF client-report figures that only the press carries, blue = Longhand call"
+   ],
+   "panels": [
+    {
+     "head": "Solar PV, GW DC",
+     "cats": [
+      "2025",
+      [
+       "2026",
+       "public"
+      ],
+      [
+       "2026",
+       "press"
+      ],
+      [
+       "2027",
+       "press"
+      ],
+      [
+       "2027",
+       "Longhand"
+      ]
+     ],
+     "series": [
+      {
+       "c": "grey",
+       "colors": [
+        "grey",
+        "grey",
+        "lgrey",
+        "lgrey",
+        "blue"
+       ],
+       "values": [
+        655,
+        640,
+        584,
+        618,
+        640
+       ],
+       "labels": [
+        "655",
+        "640",
+        "584",
+        "618",
+        "640"
+       ]
+      }
+     ]
+    },
+    {
+     "head": "Battery storage, GW",
+     "cats": [
+      "2025",
+      "2026",
+      "2027",
+      [
+       "2027",
+       "Longhand"
+      ]
+     ],
+     "series": [
+      {
+       "c": "grey",
+       "colors": [
+        "grey",
+        "grey",
+        "grey",
+        "blue"
+       ],
+       "values": [
+        130,
+        188,
+        209,
+        222
+       ],
+       "labels": [
+        "130",
+        "188",
+        "209",
+        "222"
+       ]
+      }
+     ]
+    }
+   ],
+   "trace": {
+    "printed": "655, 584, 618, 188, 209 and the storage 130 as in the first edition",
+    "corrected": "Solar 2026 shows both vintages: BNEF public article 8 Jul 2026, 640 GW (outputs/stage6/f10_reconciliation.csv, row Solar 2026 bar against BNEF), and the client-report 584 and 618 GW that only the press carries. The Longhand bars stay at 640 and 222. The storage bars are all BNEF public (22 Oct 2026), so their light grey is now grey, which keeps one meaning per colour. Title changed because 640 for 2026 followed by 640 for 2027 is no recovery.",
+    "file": "outlook-2027/quant/outputs/stage6/f10_reconciliation.csv"
+   }
+  },
+  "f-067-042": {
+   "type": "bars",
+   "title": "US job cuts blamed on AI rise again, to about 243,000 in 2027",
+   "sub": "Announced US job cuts that employers attribute to AI, thousands. Small next to 160m US jobs. Blue = Longhand model median (the base state is 230k)",
+   "cats": [
+    "2023-24",
+    [
+     "2025",
+     "Jan-Nov"
+    ],
+    [
+     "2026",
+     "Jan-Nov"
+    ],
+    [
+     "2027",
+     "Longhand"
+    ]
+   ],
+   "series": [
+    {
+     "c": "grey",
+     "colors": [
+      "grey",
+      "grey",
+      "grey",
+      "blue"
+     ],
+     "values": [
+      17.1,
+      54.8,
+      142.4,
+      243
+     ],
+     "labels": [
+      "17.1k",
+      "54.8k",
+      "142.4k",
+      "243k"
+     ]
+    }
+   ],
+   "trace": {
+    "printed": "17.1, 54.8 and 142.4 as in the first edition",
+    "corrected": "2027 bar set to the model median 243k (243.29, outputs/stage6/f10_reconciliation.csv, row W4 model centre). The first edition drew 230, the input for the base AI state, with the bull state at 210 and the bear state at 310. The 142.4k for 2026 is read through press reports of Challenger.",
+    "file": "outlook-2027/quant/outputs/stage6/f10_reconciliation.csv"
+   }
+  }
+ }
+}

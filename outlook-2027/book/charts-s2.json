@@ -1,0 +1,811 @@
+{
+ "about": "Charts of the credit chapter of the second revision (Stage 2), 'Who pays for the machines'. Values are read from outlook-2027/quant/outputs/stage2 by .build/make_s2_charts.py. Plotted series are copied to outlook-2027/book/data/s2_*.csv.",
+ "charts": {
+  "s2-capex-cash": {
+   "type": "rows",
+   "title": "The five builders now spend 95% of their operating cash on capital, against 41% in 2023",
+   "sub": "Capital spending as a share of operating cash flow, % (100% = all of it). Hollow = 2023, blue = year to Q3 2026. Right column = capital spending in the latest year",
+   "colHead": "Capex",
+   "axis": {
+    "min": 0,
+    "max": 450,
+    "ticks": [
+     0,
+     100,
+     200,
+     300,
+     400
+    ],
+    "fmt": "{}%"
+   },
+   "rowH": 38,
+   "vlines": [
+    {
+     "v": 100,
+     "label": "All operating cash",
+     "a": "start"
+    }
+   ],
+   "rows": [
+    {
+     "label": "The five together",
+     "bold": true,
+     "right": "$691.0bn",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 40.84,
+       "v1": 95.48,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 40.84,
+       "c": "grey",
+       "label": "41%",
+       "pos": "left"
+      },
+      {
+       "k": "dot",
+       "v": 95.48,
+       "c": "blue",
+       "label": "95%",
+       "pos": "right",
+       "bold": true
+      }
+     ]
+    },
+    {
+     "label": "Microsoft",
+     "bold": false,
+     "right": "$135.9bn",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 34.29,
+       "v1": 69.39,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 34.29,
+       "c": "grey",
+       "label": "34%",
+       "pos": "left"
+      },
+      {
+       "k": "dot",
+       "v": 69.39,
+       "c": "blue",
+       "label": "69%",
+       "pos": "right",
+       "bold": false
+      }
+     ]
+    },
+    {
+     "label": "Alphabet",
+     "bold": false,
+     "right": "$159.8bn",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 31.7,
+       "v1": 89.0,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 31.7,
+       "c": "grey",
+       "label": "32%",
+       "pos": "left"
+      },
+      {
+       "k": "dot",
+       "v": 89.0,
+       "c": "blue",
+       "label": "89%",
+       "pos": "right",
+       "bold": false
+      }
+     ]
+    },
+    {
+     "label": "Amazon",
+     "bold": false,
+     "right": "$215.2bn",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 62.07,
+       "v1": 127.86,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 62.07,
+       "c": "grey",
+       "label": "62%",
+       "pos": "left"
+      },
+      {
+       "k": "dot",
+       "v": 127.86,
+       "c": "blue",
+       "label": "128%",
+       "pos": "right",
+       "bold": false
+      }
+     ]
+    },
+    {
+     "label": "Meta",
+     "bold": false,
+     "right": "$104.4bn",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 38.03,
+       "v1": 78.47,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 38.03,
+       "c": "grey",
+       "label": "38%",
+       "pos": "left"
+      },
+      {
+       "k": "dot",
+       "v": 78.47,
+       "c": "blue",
+       "label": "78%",
+       "pos": "right",
+       "bold": false
+      }
+     ]
+    },
+    {
+     "label": "Oracle, to Aug",
+     "bold": false,
+     "right": "$75.7bn",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 40.7,
+       "v1": 161.18,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 40.7,
+       "c": "grey",
+       "label": "41%",
+       "pos": "left"
+      },
+      {
+       "k": "dot",
+       "v": 161.18,
+       "c": "blue",
+       "label": "161%",
+       "pos": "right",
+       "bold": false
+      }
+     ]
+    },
+    {
+     "label": "CoreWeave",
+     "bold": false,
+     "right": "$27.6bn",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 316.55,
+       "v1": 383.74,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 316.55,
+       "c": "grey",
+       "label": "317%",
+       "pos": "left"
+      },
+      {
+       "k": "dot",
+       "v": 383.74,
+       "c": "blue",
+       "label": "384%",
+       "pos": "right",
+       "bold": false
+      }
+     ]
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage2/ai_financing_summary.csv",
+    "printed": "capex_to_cash_flow_2023_pct and capex_to_cash_flow_pct at 0 decimals, capex_bn at 1 decimal"
+   }
+  },
+  "s2-financing": {
+   "type": "hbars",
+   "title": "Alphabet and Amazon raised the most new money, and the leases still to start are far larger",
+   "sub": "Net new debt and equity raised in offerings in the year to Q3 2026, $bn. Right columns: free cash flow and leases signed but not started",
+   "legend": [
+    {
+     "label": "Net new debt",
+     "c": "dgrey"
+    },
+    {
+     "label": "Equity raised in offerings",
+     "c": "green"
+    }
+   ],
+   "series": [
+    {
+     "c": "dgrey"
+    },
+    {
+     "c": "green"
+    }
+   ],
+   "axis": {
+    "min": -22,
+    "max": 175,
+    "ticks": [
+     0,
+     50,
+     100,
+     150
+    ],
+    "fmt": "{}"
+   },
+   "rowH": 46,
+   "barH": 15,
+   "cols": [
+    {
+     "head": "Free cash flow",
+     "vals": [
+      "$19.8bn",
+      "−$46.9bn",
+      "−$28.7bn",
+      "$28.6bn",
+      "−$20.4bn",
+      "$60.0bn"
+     ]
+    },
+    {
+     "head": "Leases not started",
+     "vals": [
+      "$130.5bn",
+      "$164.9bn",
+      "$288.0bn",
+      "$355.7bn",
+      "$47.4bn",
+      "$364.6bn"
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "label": "Alphabet",
+     "vals": [
+      96.57,
+      61.93
+     ],
+     "texts": [
+      "$96.6bn",
+      "$61.9bn"
+     ]
+    },
+    {
+     "label": "Amazon",
+     "vals": [
+      126.01,
+      0.0
+     ],
+     "texts": [
+      "$126.0bn",
+      "none"
+     ]
+    },
+    {
+     "label": "Oracle, to Aug",
+     "vals": [
+      36.0,
+      24.85
+     ],
+     "texts": [
+      "$36.0bn",
+      "$24.9bn"
+     ]
+    },
+    {
+     "label": "Meta",
+     "vals": [
+      54.82,
+      0.0
+     ],
+     "texts": [
+      "$54.8bn",
+      "none"
+     ]
+    },
+    {
+     "label": "CoreWeave",
+     "vals": [
+      23.38,
+      2.98
+     ],
+     "texts": [
+      "$23.4bn",
+      "$3.0bn"
+     ]
+    },
+    {
+     "label": "Microsoft",
+     "vals": [
+      -7.85,
+      0.0
+     ],
+     "texts": [
+      "−$7.8bn",
+      "none"
+     ]
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage2/ai_financing_summary.csv",
+    "printed": "net_new_debt_bn, equity_offerings_bn, free_cash_flow_bn and leases_not_started_bn at 1 decimal"
+   }
+  },
+  "s2-credit-standing": {
+   "type": "hbars",
+   "title": "The weakest credits trade near their three-year highs, while Baa debt is cheaper than on 90% of days since 1986",
+   "sub": "Where each reading stands in its own history, as a percentile (100 = the highest reading in the series). Light blue = three years of data only, dark blue = full history",
+   "legend": [
+    {
+     "label": "Three-year window",
+     "c": "lblue"
+    },
+    {
+     "label": "Full history",
+     "c": "blue"
+    }
+   ],
+   "axis": {
+    "min": 0,
+    "max": 100,
+    "ticks": [
+     0,
+     25,
+     50,
+     75,
+     100
+    ],
+    "fmt": "{}"
+   },
+   "rowH": 33,
+   "barH": 17,
+   "cols": [
+    {
+     "head": "Latest",
+     "vals": [
+      "13.81%",
+      "3.76%",
+      "0.97%",
+      "5.1% net",
+      "1.7% net",
+      "−0.42",
+      "−0.07%",
+      "1.27%",
+      "1.56%"
+     ]
+    },
+    {
+     "head": "History from",
+     "vals": [
+      "Dec 2023",
+      "Dec 2023",
+      "Dec 2023",
+      "1990",
+      "1990",
+      "1971",
+      "1973",
+      "1987",
+      "1986"
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "label": "CCC and lower spread",
+     "v": 99.237,
+     "c": "lblue",
+     "text": "99th"
+    },
+    {
+     "label": "High-yield spread",
+     "v": 97.583,
+     "c": "lblue",
+     "text": "98th"
+    },
+    {
+     "label": "Investment-grade spread",
+     "v": 86.115,
+     "c": "lblue",
+     "text": "86th"
+    },
+    {
+     "label": "Banks tightening, small firms",
+     "v": 61.224,
+     "c": "blue",
+     "text": "61st"
+    },
+    {
+     "label": "Banks tightening, large firms",
+     "v": 53.061,
+     "c": "blue",
+     "text": "53rd"
+    },
+    {
+     "label": "Chicago Fed conditions index",
+     "v": 47.121,
+     "c": "blue",
+     "text": "47th"
+    },
+    {
+     "label": "Excess bond premium",
+     "v": 46.677,
+     "c": "blue",
+     "text": "47th"
+    },
+    {
+     "label": "Business loan delinquency",
+     "v": 30.189,
+     "c": "blue",
+     "text": "30th"
+    },
+    {
+     "label": "Baa less 10-year Treasury",
+     "v": 10.445,
+     "c": "blue",
+     "text": "10th"
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage2/credit_indicators.csv",
+    "printed": "percentile at 0 decimals, latest values as printed in the Latest column"
+   }
+  },
+  "s2-scenarios": {
+   "type": "hbars",
+   "title": "In the one systemic episode every equity market fell 22% to 53%, while a median credit scare cost the S&P 500 4%",
+   "sub": [
+    "Median change from the low to the high of the Baa spread in past episodes since 1990, %. This is history, not a forecast",
+    "For the rupiah and the won, up means a weaker currency"
+   ],
+   "legend": [
+    {
+     "label": "Credit deterioration, median of 8 episodes",
+     "c": "orange"
+    },
+    {
+     "label": "Systemic stress, 2007 to 2008",
+     "c": "red"
+    }
+   ],
+   "series": [
+    {
+     "c": "orange"
+    },
+    {
+     "c": "red"
+    }
+   ],
+   "axis": {
+    "min": -66,
+    "max": 54,
+    "ticks": [
+     -60,
+     -40,
+     -20,
+     0,
+     20,
+     40
+    ],
+    "fmt": "{}%"
+   },
+   "rowH": 36,
+   "barH": 12,
+   "rows": [
+    {
+     "label": "S&P 500",
+     "vals": [
+      -4.03,
+      -39.26
+     ],
+     "texts": [
+      "−4%",
+      "−39%"
+     ]
+    },
+    {
+     "label": "Nasdaq Composite",
+     "vals": [
+      -1.37,
+      -34.73
+     ],
+     "texts": [
+      "−1%",
+      "−35%"
+     ]
+    },
+    {
+     "label": "Chip sales",
+     "vals": [
+      -7.79,
+      -11.94
+     ],
+     "texts": [
+      "−8%",
+      "−12%"
+     ]
+    },
+    {
+     "label": "Japan shares",
+     "vals": [
+      -18.58,
+      -52.98
+     ],
+     "texts": [
+      "−19%",
+      "−53%"
+     ]
+    },
+    {
+     "label": "Korea shares",
+     "vals": [
+      -14.92,
+      -22.27
+     ],
+     "texts": [
+      "−15%",
+      "−22%"
+     ]
+    },
+    {
+     "label": "Taiwan shares",
+     "vals": [
+      -5.29,
+      -41.9
+     ],
+     "texts": [
+      "−5%",
+      "−42%"
+     ]
+    },
+    {
+     "label": "India shares",
+     "vals": [
+      -13.01,
+      -32.87
+     ],
+     "texts": [
+      "−13%",
+      "−33%"
+     ]
+    },
+    {
+     "label": "Euro area shares",
+     "vals": [
+      -16.29,
+      -46.62
+     ],
+     "texts": [
+      "−16%",
+      "−47%"
+     ]
+    },
+    {
+     "label": "Indonesia shares",
+     "vals": [
+      -26.1,
+      -26.65
+     ],
+     "texts": [
+      "−26%",
+      "−27%"
+     ]
+    },
+    {
+     "label": "China shares",
+     "vals": [
+      -5.98,
+      -31.73
+     ],
+     "texts": [
+      "−6%",
+      "−32%"
+     ]
+    },
+    {
+     "label": "Brent",
+     "vals": [
+      -14.27,
+      -30.59
+     ],
+     "texts": [
+      "−14%",
+      "−31%"
+     ]
+    },
+    {
+     "label": "Copper",
+     "vals": [
+      -15.69,
+      -45.88
+     ],
+     "texts": [
+      "−16%",
+      "−46%"
+     ]
+    },
+    {
+     "label": "Gold",
+     "vals": [
+      0.23,
+      22.71
+     ],
+     "texts": [
+      "0%",
+      "+23%"
+     ]
+    },
+    {
+     "label": "Rupiah per dollar",
+     "vals": [
+      9.02,
+      24.18
+     ],
+     "texts": [
+      "+9%",
+      "+24%"
+     ]
+    },
+    {
+     "label": "Won per dollar",
+     "vals": [
+      4.32,
+      45.33
+     ],
+     "texts": [
+      "+4%",
+      "+45%"
+     ]
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage2/stress_episode_medians.csv",
+    "printed": "credit deterioration and systemic stress medians at 0 decimals"
+   }
+  },
+  "s2-dollar-path": {
+   "type": "rows",
+   "title": "Rates and liquidity put the dollar near 105, and the chance of 101 or lower is 26%",
+   "sub": "DXY at the end of 2027. Grey = first edition (base, with low and high cases). Blue = updated record (rebuilt central with its 80% range). Dashed line = spot on 11 Dec 2026. Right column = odds on a close within 3% of the base",
+   "legend": [
+    {
+     "label": "First edition",
+     "c": "grey",
+     "k": "dot"
+    },
+    {
+     "label": "Updated record",
+     "c": "blue",
+     "k": "dot"
+    }
+   ],
+   "colHead": "Odds",
+   "axis": {
+    "min": 92,
+    "max": 118,
+    "ticks": [
+     92,
+     96,
+     100,
+     104,
+     108,
+     112,
+     116
+    ],
+    "fmt": "{}"
+   },
+   "rowH": 64,
+   "vlines": [
+    {
+     "v": 105.5,
+     "label": "Spot 105.5",
+     "a": "start"
+    }
+   ],
+   "rows": [
+    {
+     "label": "First edition, 12 Dec",
+     "sub": "base 101, cases 96 and 109",
+     "right": "50%",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 96.0,
+       "v1": 109.0,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 96.0,
+       "c": "grey",
+       "label": "96",
+       "pos": "left"
+      },
+      {
+       "k": "ring",
+       "v": 109.0,
+       "c": "grey",
+       "label": "109",
+       "pos": "right"
+      },
+      {
+       "k": "dot",
+       "v": 101.0,
+       "c": "grey",
+       "label": "101",
+       "pos": "above"
+      }
+     ]
+    },
+    {
+     "label": "Updated record, 14 Dec",
+     "sub": "central 105, 80% range 97 to 114",
+     "bold": true,
+     "right": "45%",
+     "marks": [
+      {
+       "k": "range",
+       "v0": 96.8023,
+       "v1": 114.4015,
+       "c": "lblue",
+       "h": 12
+      },
+      {
+       "k": "dot",
+       "v": 105.2347,
+       "c": "blue",
+       "label": "105",
+       "pos": "above",
+       "bold": true
+      },
+      {
+       "k": "label",
+       "v": 96.8023,
+       "label": "97",
+       "pos": "left"
+      },
+      {
+       "k": "label",
+       "v": 114.4015,
+       "label": "114",
+       "pos": "right"
+      }
+     ]
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage2/dollar_path.csv",
+    "printed": "rebuilt_central, range_10pct and range_90pct at 0 decimals, p_at_or_below_101 at 0 decimals. The levels 96, 101, 109 and 105.5 are the framework_levels in outlook-2027/quant/outputs/stage2/manifest.json and the original register. The odds of 50% and 45% are in the original register and the update log (rows U049 and U068)"
+   }
+  }
+ }
+}

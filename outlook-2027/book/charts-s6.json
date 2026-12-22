@@ -1,0 +1,185 @@
+{
+ "about": "Charts of the Loose ends, tied chapter (Stage 6 of the second revision, run 20 Dec 2026). Values are rounded to whole percent and equal the rounded values of the stage's output files. trace names the file. Plotted series are copied to outlook-2027/book/data/s6_*.csv. Rendered by scripts/outlook-2027-book-charts.mjs.",
+ "charts": {
+  "s6-odds-history": {
+   "type": "bars",
+   "title": "On three of four rate series, history puts 20% to 45% on the base case, where we state 55%",
+   "sub": "Share of twelve-month changes that fall in the base-case bin, %. Our stated weight against history read two ways",
+   "legend": [
+    {
+     "label": "Our stated base weight",
+     "c": "blue"
+    },
+    {
+     "label": "History, base as the median",
+     "c": "grey"
+    },
+    {
+     "label": "History, from today's level",
+     "c": "orange"
+    }
+   ],
+   "cats": [
+    "Fed funds",
+    "US 10-year",
+    "German 10-year",
+    "Japan 10-year",
+    "Dollar index"
+   ],
+   "y": {
+    "min": 0,
+    "max": 70,
+    "ticks": [
+     0,
+     20,
+     40,
+     60
+    ],
+    "fmt": "{}%"
+   },
+   "series": [
+    {
+     "c": "blue",
+     "values": [
+      55,
+      55,
+      55,
+      55,
+      50
+     ],
+     "labels": [
+      "55",
+      "55",
+      "55",
+      "55",
+      "50"
+     ]
+    },
+    {
+     "c": "grey",
+     "values": [
+      20,
+      41,
+      45,
+      65,
+      48
+     ],
+     "labels": [
+      "20",
+      "41",
+      "45",
+      "65",
+      "48"
+     ]
+    },
+    {
+     "c": "orange",
+     "values": [
+      16,
+      18,
+      41,
+      65,
+      31
+     ],
+     "labels": [
+      "16",
+      "18",
+      "41",
+      "65",
+      "31"
+     ]
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage6/distribution_check.csv",
+    "printed": "stated_base_pct, centred_base_pct and spot_base_pct for the Fed funds, US 10-year, Bund, JGB and DXY rows, rounded to whole percent"
+   }
+  },
+  "s6-fed-dots": {
+   "type": "bars",
+   "title": "Half of the Fed's participants sit on our base case, and none sit on our low or high case",
+   "sub": "Share of the 18 participants' end-2027 projections, against our case weights, %. Upper bound of the federal funds rate",
+   "legend": [
+    {
+     "label": "Our case weights",
+     "c": "blue"
+    },
+    {
+     "label": "Fed participants",
+     "c": "grey"
+    }
+   ],
+   "cats": [
+    [
+     "3.75%"
+    ],
+    [
+     "4.25%",
+     "our low case"
+    ],
+    [
+     "4.75%",
+     "our base case"
+    ],
+    [
+     "5.00%"
+    ],
+    [
+     "5.25%",
+     "our high case"
+    ]
+   ],
+   "y": {
+    "min": 0,
+    "max": 60,
+    "ticks": [
+     0,
+     20,
+     40,
+     60
+    ],
+    "fmt": "{}%"
+   },
+   "series": [
+    {
+     "c": "blue",
+     "values": [
+      0,
+      20,
+      55,
+      0,
+      25
+     ],
+     "labels": [
+      "none",
+      "20",
+      "55",
+      "none",
+      "25"
+     ]
+    },
+    {
+     "c": "grey",
+     "values": [
+      6,
+      0,
+      50,
+      44,
+      0
+     ],
+     "labels": [
+      "6",
+      "none",
+      "50",
+      "44",
+      "none"
+     ]
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage6/fed_dots_vs_framework.csv",
+    "printed": "share_pct rounded to whole percent (5.6, 0, 50, 44.4, 0). Our case weights 20, 55 and 25 are stated_low_pct, stated_base_pct and stated_high_pct of the Fed funds row in distribution_check.csv in the same folder"
+   }
+  }
+ }
+}
