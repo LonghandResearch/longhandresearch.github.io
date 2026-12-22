@@ -1,0 +1,5784 @@
+{
+ "schemaVersion": 1,
+ "weekEnding": "2026-12-11",
+ "published": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "period": "7 to 11 December 2026",
+ "title": "Jakarta Fell 4% and Our Neutral Call Did Not Warn You. We Turn Cautious.",
+ "titleLead": "Jakarta fell 4% and our neutral call did not warn you.",
+ "titleEmphasis": "We turn cautious.",
+ "deck": "The IHSG fell to 5,194.490, with 380 of its 520 stocks lower and four banks taking 41% of the points. IDX counted Rp3,346bn of foreign selling, but one private deal in SOHO shares was Rp1,834bn of that. In regular trading we estimate Rp1,511bn, twice the week before. The S&P 500 lost 3.16% after the Fed raised its rate and pointed to more. We turn cautious on Jakarta and stay neutral on Wall Street, leaning cautious.",
+ "description": "Longhand weekly for 7 to 11 December 2026, on Jakarta and Wall Street. The IHSG's 4% fall, what our neutral call missed, foreign flow with and without the SOHO block, banks and Barito stocks, Asia's sell-off, the vice president, the Fed's rate rise and projections, US inflation, credit spreads, the stopgap, the rupiah and what would change our view.",
+ "presentation": "refined",
+ "style": "barometer",
+ "stats": [
+  {
+   "label": "IHSG, 4 to 11 Dec",
+   "value": "5,194.490",
+   "note": "−4.00%, or 216.199 points. Friday took 117.865 of them"
+  },
+  {
+   "label": "Foreign net, regular trading",
+   "value": "−Rp1,511bn",
+   "note": "Our estimate. The official −Rp3,346bn includes one SOHO block of Rp1,834bn"
+  },
+  {
+   "label": "S&P 500, 4 to 11 Dec",
+   "value": "7,066.17",
+   "note": "−3.16%. Thursday alone was −2.91%, the day after the Fed"
+  },
+  {
+   "label": "JISDOR, Rp per USD",
+   "value": "18,423",
+   "note": "0.03% weaker over the week, with no new record"
+  }
+ ],
+ "sources": {
+  "weekly": {
+   "label": "IDX Weekly Statistics, 7 to 11 December 2026",
+   "url": "https://www.idx.co.id/en/market-data/statistical-reports/statistics",
+   "note": "Owner-supplied ws_261211. Tables read from the page images: activity and range, foreign flow and investor pairs, breadth, index movers, sector indices and the global comparison."
+  },
+  "daily": {
+   "label": "IDX Daily Statistics, 7 to 11 December 2026",
+   "url": "https://www.idx.co.id/en/market-data/statistical-reports/statistics",
+   "note": "Read inside the idx.co.id page on 22 December. Page 1 closes, range, market values and the USD/IDR BI rate. Page 2 the foreign net."
+  },
+  "observations": {
+   "label": "Frozen week, 7 to 11 December",
+   "url": "https://longhandresearch.github.io/weekly/market-2026-12-11.json",
+   "note": "Daily and weekly figures with the checks that passed, our daily regular-market estimate and the SOHO trade."
+  },
+  "pagesRead": {
+   "label": "Frozen readings of the weekly statistics pages",
+   "url": "https://longhandresearch.github.io/weekly/idx-week-pages-2026-12-11.json",
+   "note": "Breadth, index movers, indices, the global table and investor pairs."
+  },
+  "pagesNext": {
+   "label": "Frozen readings of the weekly statistics pages, 14 to 18 December",
+   "url": "https://longhandresearch.github.io/weekly/idx-week-pages-2026-12-18.json",
+   "note": "The final 11 December closes of markets that shut after IDX prints its table."
+  },
+  "stockSummary": {
+   "label": "IDX stock summary, 7 to 11 December 2026",
+   "url": "https://www.idx.co.id/en/market-data/trading-summary/stock-summary",
+   "note": "Read on idx.co.id on 22 December. Each day's stock points add to IDX's own index change."
+  },
+  "stocksWeek": {
+   "label": "Frozen stock file for the week",
+   "url": "https://longhandresearch.github.io/weekly/idx-week-stocks-2026-12-11.csv",
+   "note": "Every IHSG member: points over the week and by day, closes and estimated foreign net."
+  },
+  "flowless": {
+   "label": "Frozen foreign-flow export by stock and sector",
+   "url": "https://longhandresearch.github.io/weekly/flowless-2026-12-11.json",
+   "note": "Liquid large caps, regular market only. Foreign value is foreign shares times each day's close."
+  },
+  "worldFile": {
+   "label": "Frozen United States and world file",
+   "url": "https://longhandresearch.github.io/weekly/world-2026-12-11.json",
+   "note": "FRED and Treasury readings, sector fund and stock closes, the Fed projections, the inflation report and the budget figures."
+  },
+  "moves": {
+   "label": "Frozen weekly moves of the IHSG in 2026",
+   "url": "https://longhandresearch.github.io/weekly/ihsg-weekly-moves-2026.json",
+   "note": "Every weekly change since January from IDX closes, with the percentiles used for the band."
+  },
+  "prior": {
+   "label": "Longhand weekly, 30 November to 4 December 2026",
+   "url": "https://longhandresearch.github.io/ihsg-weekly.html?week=2026-12-04",
+   "note": "Last week's calls and signposts."
+  },
+  "priorFlow": {
+   "label": "Frozen foreign-flow export, 30 November to 4 December",
+   "url": "https://longhandresearch.github.io/weekly/flowless-2026-12-04.json",
+   "note": "The same estimate for the week before."
+  },
+  "soho": {
+   "label": "IDX ownership reports on SOHO, 16 and 17 December 2026",
+   "url": "https://www.idx.co.id/en/listed-companies/announcement",
+   "note": "LK-16122026-1318-00, LK-16122026-6415-00 and LK-17122026-9299-00. Seller, buyer, shares, prices and holdings before and after."
+  },
+  "kontan": {
+   "label": "Kontan, IHSG falls 2.22% with foreign net selling of Rp2.85tn, 11 December 2026",
+   "url": "https://pusatdata.kontan.co.id/news/ihsg-ambruk-222-disertai-net-sell-asing-rp-285-triliun-hari-ini-1112",
+   "note": "Splits Friday's foreign net into regular and negotiated markets and links the fall to the choice of vice president."
+  },
+  "cnbcFlow": {
+   "label": "CNBC Indonesia, a jumbo deal in the negotiated market, 12 December 2026",
+   "url": "https://www.cnbcindonesia.com/market/20261212130523-17-793585/asing-buang-saham-rp285-t-ada-transaksi-jumbo-di-pasar-nego",
+   "note": "The same split, and SOHO as the negotiated trade."
+  },
+  "cnbcVp": {
+   "label": "CNBC Indonesia, the vice president announcement and foreign flows, 14 December 2026",
+   "url": "https://www.cnbcindonesia.com/market/20261214054210-17-793777/pengumuman-wapres-dana-asing-kabur-rp28-t-asing-lepas-10-saham-ini",
+   "note": "Says Friday's fall coincided with the MPR session."
+  },
+  "mpr": {
+   "label": "MPR RI, Andi Amran Sulaiman named vice president, 11 December 2026",
+   "url": "https://www.mpr.go.id/berita/mpr-tetapkan-andi-amran-sulaiman-wakil-presiden",
+   "note": "The decision and the remaining term."
+  },
+  "antaraVp": {
+   "label": "ANTARA, Andi Amran Sulaiman sworn in as vice president, 11 December 2026",
+   "url": "https://kl.antaranews.com/berita/49879/andi-amran-sulaiman-resmi-jadi-wakil-presiden-ri",
+   "note": "The swearing-in on the same day."
+  },
+  "jisdor": {
+   "label": "Bank Indonesia JISDOR",
+   "url": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx",
+   "note": "Read 22 December 2026. Equal to the USD/IDR BI line in each IDX daily file."
+  },
+  "biCalendar": {
+   "label": "Bank Indonesia, 2026 board meeting schedule, press release No. 27/308/DKom",
+   "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2730825.aspx",
+   "note": "December meeting on 15 and 16 December."
+  },
+  "fred": {
+   "label": "FRED daily series SP500, NASDAQCOM, NASDAQ100, DJIA, NIKKEI225, VIXCLS and BAMLH0A0HYM2",
+   "url": "https://fred.stlouisfed.org/series/SP500",
+   "note": "Read on 22 December."
+  },
+  "officeUs": {
+   "label": "Yahoo Finance closes for SPDR sector funds and large US stocks, as stored in the owner's Longhand Office",
+   "url": "https://finance.yahoo.com/",
+   "note": "Unadjusted closes. The S&P 500 in the same store equals FRED."
+  },
+  "treasuryCurve": {
+   "label": "US Treasury, Daily Treasury Par Yield Curve Rates, December 2026",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+   "note": "Read on 22 December."
+  },
+  "fedStatement": {
+   "label": "Federal Reserve, FOMC statement, 9 December 2026",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "note": "Target range raised to 4% to 4.25%, by 12 votes to 0."
+  },
+  "fedProjections": {
+   "label": "Federal Reserve, Summary of Economic Projections, 9 December 2026",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+   "note": "Median federal funds rate for each year, with the September medians."
+  },
+  "bls": {
+   "label": "US Bureau of Labor Statistics, Consumer Price Index, November 2026",
+   "url": "https://www.bls.gov/news.release/cpi.nr0.htm",
+   "note": "Released 10 December."
+  },
+  "apMon": {
+   "label": "AP on KRMG, how major US stock indexes fared, 7 December 2026",
+   "url": "https://krmg.com/2026/12/07/how-major-us-stock-indexes-fared-monday-12-7-2026/",
+   "note": "Nvidia and Tesla."
+  },
+  "apTue": {
+   "label": "AP on KRMG, how major US stock indexes fared, 8 December 2026",
+   "url": "https://krmg.com/2026/12/08/how-major-us-stock-indexes-fared-tuesday-12-8-2026/",
+   "note": "Microsoft and Apple."
+  },
+  "apWed": {
+   "label": "AP on KRMG, how major US stock indexes fared, 9 December 2026",
+   "url": "https://krmg.com/2026/12/09/how-major-us-stock-indexes-fared-wednesday-12-9-2026/",
+   "note": "The Fed decision and the swing after it."
+  },
+  "apThu": {
+   "label": "AP on BNN Bloomberg, the S&P 500 sinks 2.9%, 10 December 2026",
+   "url": "https://www.bnnbloomberg.ca/markets/2026/12/10/the-sp-500-tumbles-2-and-the-dow-drops-1300-points-in-a-near-wipeout-on-wall-street/",
+   "note": "Breadth, Broadcom, Nvidia, the inflation report and the Fed."
+  },
+  "apFri": {
+   "label": "AP on KRMG, how major US stock indexes fared, 11 December 2026",
+   "url": "https://krmg.com/2026/12/11/how-major-us-stock-indexes-fared-friday-12-11-2026/",
+   "note": "The pause after a worldwide slide, and oil."
+  },
+  "oil": {
+   "label": "The Nation, Thailand, Brent falls 6% after a US House vote on the Iran war, December 2026",
+   "url": "https://www.nationthailand.com/news/world/40074539",
+   "note": "Brent settlement and week, the House vote and the change of government in Israel."
+  },
+  "npr": {
+   "label": "NPR, the Senate passes a stopgap bill, 11 December 2026",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote",
+   "note": "The votes and the date the funding now runs to."
+  },
+  "treasuryMts": {
+   "label": "US Treasury, Monthly Treasury Statement table 1, November 2026",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_1?filter=record_date:eq:2026-11-30",
+   "note": "Fiscal Data API, read on 22 December."
+  },
+  "ecb": {
+   "label": "European Central Bank, monetary policy decision, 17 December 2026",
+   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+   "note": "Used here for the meeting date only."
+  },
+  "cbc": {
+   "label": "Central Bank of the Republic of China (Taiwan), monetary policy decision, fourth quarter 2026",
+   "url": "https://www.cbc.gov.tw/en/cp-448-197377-c4caa-2.html",
+   "note": "Used here for the meeting date only."
+  },
+  "boj": {
+   "label": "Bank of Japan, statement on monetary policy, 18 December 2026",
+   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+   "note": "Used here for the meeting date only."
+  },
+  "biRate": {
+   "label": "Bank Indonesia press release No.28/254/DKom, board meeting of 17 and 18 November 2026",
+   "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
+   "note": "BI-Rate at 6.00%."
+  }
+ },
+ "observations": {
+  "closes": [
+   {
+    "date": "2026-12-04",
+    "close": 5410.689,
+    "label": "4 Dec"
+   },
+   {
+    "date": "2026-12-07",
+    "close": 5357.995,
+    "label": "7 Dec"
+   },
+   {
+    "date": "2026-12-08",
+    "close": 5352.618,
+    "label": "8 Dec"
+   },
+   {
+    "date": "2026-12-09",
+    "close": 5262.599,
+    "label": "9 Dec"
+   },
+   {
+    "date": "2026-12-10",
+    "close": 5312.355,
+    "label": "10 Dec"
+   },
+   {
+    "date": "2026-12-11",
+    "close": 5194.49,
+    "label": "11 Dec"
+   }
+  ],
+  "foreignFlow": [
+   {
+    "date": "2026-12-07",
+    "netBn": -71.06,
+    "label": "7 Dec"
+   },
+   {
+    "date": "2026-12-08",
+    "netBn": 39.22,
+    "label": "8 Dec"
+   },
+   {
+    "date": "2026-12-09",
+    "netBn": -197.7,
+    "label": "9 Dec"
+   },
+   {
+    "date": "2026-12-10",
+    "netBn": -261.76,
+    "label": "10 Dec"
+   },
+   {
+    "date": "2026-12-11",
+    "netBn": -2854.8,
+    "label": "11 Dec"
+   }
+  ],
+  "jisdor": [
+   {
+    "date": "2026-12-04",
+    "rate": 18417
+   },
+   {
+    "date": "2026-12-07",
+    "rate": 18404
+   },
+   {
+    "date": "2026-12-08",
+    "rate": 18380
+   },
+   {
+    "date": "2026-12-09",
+    "rate": 18391
+   },
+   {
+    "date": "2026-12-10",
+    "rate": 18387
+   },
+   {
+    "date": "2026-12-11",
+    "rate": 18423
+   }
+  ],
+  "days": [
+   {
+    "date": "2026-12-07",
+    "label": "7 Dec",
+    "weekday": "Monday",
+    "close": 5357.995,
+    "changePct": -0.97,
+    "high": 5420.57,
+    "low": 5337.274,
+    "netBn": -71.06,
+    "valueTn": 6.45,
+    "jisdor": 18404,
+    "ffTn": 0.99
+   },
+   {
+    "date": "2026-12-08",
+    "label": "8 Dec",
+    "weekday": "Tuesday",
+    "close": 5352.618,
+    "changePct": -0.1,
+    "high": 5394.83,
+    "low": 5328.1,
+    "netBn": 39.22,
+    "valueTn": 5.62,
+    "jisdor": 18380,
+    "ffTn": 0.97
+   },
+   {
+    "date": "2026-12-09",
+    "label": "9 Dec",
+    "weekday": "Wednesday",
+    "close": 5262.599,
+    "changePct": -1.68,
+    "high": 5352.221,
+    "low": 5251.768,
+    "netBn": -197.7,
+    "valueTn": 5.96,
+    "jisdor": 18391,
+    "ffTn": 1.1
+   },
+   {
+    "date": "2026-12-10",
+    "label": "10 Dec",
+    "weekday": "Thursday",
+    "close": 5312.355,
+    "changePct": 0.95,
+    "high": 5319.522,
+    "low": 5237.884,
+    "netBn": -261.76,
+    "valueTn": 5.44,
+    "jisdor": 18387,
+    "ffTn": 0.89
+   },
+   {
+    "date": "2026-12-11",
+    "label": "11 Dec",
+    "weekday": "Friday",
+    "close": 5194.49,
+    "changePct": -2.22,
+    "high": 5277.771,
+    "low": 5189.997,
+    "netBn": -2854.8,
+    "valueTn": 6.62,
+    "jisdor": 18423,
+    "ffTn": 1.36,
+    "note": "Seoul fell 5.36%, Taipei 5.31%. One block of SOHO shares was Rp1,833.75bn of the foreign figure"
+   }
+  ],
+  "bridge": {
+   "unit": "IHSG points",
+   "start": {
+    "label": "4 Dec",
+    "value": 5410.689
+   },
+   "end": {
+    "label": "11 Dec",
+    "value": 5194.49
+   },
+   "steps": [
+    {
+     "name": "BBRI",
+     "v": -35.686
+    },
+    {
+     "name": "BMRI",
+     "v": -23.404
+    },
+    {
+     "name": "BBCA",
+     "v": -19.998
+    },
+    {
+     "name": "TPIA",
+     "v": -15.269
+    },
+    {
+     "name": "BBNI",
+     "v": -10.55
+    },
+    {
+     "name": "58 others",
+     "sub": "added",
+     "v": 12.997,
+     "count": 58
+    },
+    {
+     "name": "375 others",
+     "sub": "took away",
+     "v": -124.289,
+     "count": 375
+    }
+   ]
+  },
+  "movers": [
+   {
+    "ticker": "UNTR",
+    "points": 3.92
+   },
+   {
+    "ticker": "INDF",
+    "points": 1.64
+   },
+   {
+    "ticker": "AMMN",
+    "points": 1.02
+   },
+   {
+    "ticker": "KLBF",
+    "points": 0.82
+   },
+   {
+    "ticker": "NATO",
+    "points": 0.73
+   },
+   {
+    "ticker": "ADRO",
+    "points": -5.68
+   },
+   {
+    "ticker": "BRMS",
+    "points": -8.96
+   },
+   {
+    "ticker": "ASII",
+    "points": -9.39
+   },
+   {
+    "ticker": "BRPT",
+    "points": -10.53
+   },
+   {
+    "ticker": "BBNI",
+    "points": -10.55
+   },
+   {
+    "ticker": "TPIA",
+    "points": -15.27
+   },
+   {
+    "ticker": "BBCA",
+    "points": -20
+   },
+   {
+    "ticker": "BMRI",
+    "points": -23.4
+   },
+   {
+    "ticker": "BBRI",
+    "points": -35.69
+   }
+  ],
+  "sectors": [
+   {
+    "name": "Health care",
+    "weekly": 0.14
+   },
+   {
+    "name": "Consumer non-cyclicals",
+    "weekly": -1.53
+   },
+   {
+    "name": "Infrastructure",
+    "weekly": -2.04
+   },
+   {
+    "name": "Financials",
+    "weekly": -3.01
+   },
+   {
+    "name": "Consumer cyclicals",
+    "weekly": -3.04
+   },
+   {
+    "name": "Industrials",
+    "weekly": -3.27
+   },
+   {
+    "name": "Transport and logistics",
+    "weekly": -4.34
+   },
+   {
+    "name": "Property",
+    "weekly": -4.53
+   },
+   {
+    "name": "Basic materials",
+    "weekly": -5.33
+   },
+   {
+    "name": "Energy",
+    "weekly": -6.02
+   },
+   {
+    "name": "Technology",
+    "weekly": -6.29
+   }
+  ],
+  "globalWeek": [
+   {
+    "name": "India, Sensex",
+    "weekly": 0.96
+   },
+   {
+    "name": "Philippines, PSEi",
+    "weekly": 0.54
+   },
+   {
+    "name": "China, Shanghai",
+    "weekly": 0.29
+   },
+   {
+    "name": "Vietnam, VN-Index",
+    "weekly": 0.03
+   },
+   {
+    "name": "Hong Kong, Hang Seng",
+    "weekly": -0.2
+   },
+   {
+    "name": "France, CAC 40",
+    "weekly": -1.4
+   },
+   {
+    "name": "UK, FTSE 100",
+    "weekly": -1.69
+   },
+   {
+    "name": "Canada, TSX",
+    "weekly": -2.11
+   },
+   {
+    "name": "Thailand, SET",
+    "weekly": -2.13
+   },
+   {
+    "name": "Germany, DAX",
+    "weekly": -2.32
+   },
+   {
+    "name": "Brazil, Ibovespa",
+    "weekly": -3
+   },
+   {
+    "name": "Australia, All Ords",
+    "weekly": -3.06
+   },
+   {
+    "name": "United States, S&P 500",
+    "weekly": -3.16
+   },
+   {
+    "name": "Malaysia, KLCI",
+    "weekly": -3.2
+   },
+   {
+    "name": "South Korea, KOSPI",
+    "weekly": -3.38
+   },
+   {
+    "name": "Japan, Nikkei 225",
+    "weekly": -3.97
+   },
+   {
+    "name": "Indonesia, IHSG",
+    "weekly": -4
+   },
+   {
+    "name": "Singapore, STI",
+    "weekly": -4.61
+   },
+   {
+    "name": "Taiwan, TAIEX",
+    "weekly": -10.13
+   }
+  ],
+  "usCloses": [
+   {
+    "date": "2026-12-04",
+    "label": "4 Dec",
+    "close": 7297.07
+   },
+   {
+    "date": "2026-12-07",
+    "label": "7 Dec",
+    "close": 7222.54
+   },
+   {
+    "date": "2026-12-08",
+    "label": "8 Dec",
+    "close": 7257.08
+   },
+   {
+    "date": "2026-12-09",
+    "label": "9 Dec",
+    "close": 7258.07
+   },
+   {
+    "date": "2026-12-10",
+    "label": "10 Dec",
+    "close": 7046.57
+   },
+   {
+    "date": "2026-12-11",
+    "label": "11 Dec",
+    "close": 7066.17
+   }
+  ],
+  "usSectors": [
+   {
+    "name": "Real estate",
+    "fund": "XLRE",
+    "weekly": -1.78
+   },
+   {
+    "name": "Technology",
+    "fund": "XLK",
+    "weekly": -2.95
+   },
+   {
+    "name": "Health care",
+    "fund": "XLV",
+    "weekly": -3.19
+   },
+   {
+    "name": "Consumer staples",
+    "fund": "XLP",
+    "weekly": -3.61
+   },
+   {
+    "name": "Financials",
+    "fund": "XLF",
+    "weekly": -3.79
+   },
+   {
+    "name": "Consumer discretionary",
+    "fund": "XLY",
+    "weekly": -3.9
+   },
+   {
+    "name": "Materials",
+    "fund": "XLB",
+    "weekly": -5.19
+   },
+   {
+    "name": "Utilities",
+    "fund": "XLU",
+    "weekly": -5.85
+   },
+   {
+    "name": "Energy",
+    "fund": "XLE",
+    "weekly": -6.5
+   }
+  ],
+  "sankey": {
+   "unit": "Rp tn",
+   "columns": [
+    "Seller",
+    "Who traded with whom",
+    "Buyer"
+   ],
+   "measure": "Value traded",
+   "description": "Ribbons show the week's trading value, from the seller's side, through the type of pair, to the buyer's side.",
+   "keys": [
+    {
+     "tone": "hsc",
+     "label": "Foreign side"
+    },
+    {
+     "tone": "other",
+     "label": "Local side"
+    }
+   ],
+   "unitNote": "Figures are value traded from 7 to 11 December, in Rp tn",
+   "calculation": "IDX's weekly page 2 gives value by seller and buyer type for each day. Foreign buying is foreign to foreign plus local to foreign. Foreign selling is foreign to foreign plus foreign to local.",
+   "nodes": [
+    {
+     "id": "fsell",
+     "label": "Foreign sellers",
+     "col": 0,
+     "tone": "hsc"
+    },
+    {
+     "id": "dsell",
+     "label": "Local sellers",
+     "col": 0,
+     "tone": "other"
+    },
+    {
+     "id": "ff",
+     "label": "Foreign to foreign",
+     "col": 1,
+     "tone": "hsc"
+    },
+    {
+     "id": "fd",
+     "label": "Foreign to local",
+     "col": 1
+    },
+    {
+     "id": "df",
+     "label": "Local to foreign",
+     "col": 1
+    },
+    {
+     "id": "dd",
+     "label": "Local to local",
+     "col": 1,
+     "tone": "other"
+    },
+    {
+     "id": "fbuy",
+     "label": "Foreign buyers",
+     "col": 2,
+     "tone": "hsc"
+    },
+    {
+     "id": "dbuy",
+     "label": "Local buyers",
+     "col": 2,
+     "tone": "other"
+    }
+   ],
+   "links": [
+    {
+     "source": "fsell",
+     "target": "ff",
+     "value": 5.311,
+     "tone": "hsc"
+    },
+    {
+     "source": "fsell",
+     "target": "fd",
+     "value": 8.861,
+     "tone": "hsc"
+    },
+    {
+     "source": "dsell",
+     "target": "df",
+     "value": 5.514,
+     "tone": "other"
+    },
+    {
+     "source": "dsell",
+     "target": "dd",
+     "value": 16.949,
+     "tone": "other"
+    },
+    {
+     "source": "ff",
+     "target": "fbuy",
+     "value": 5.311,
+     "tone": "hsc"
+    },
+    {
+     "source": "df",
+     "target": "fbuy",
+     "value": 5.514,
+     "tone": "hsc"
+    },
+    {
+     "source": "fd",
+     "target": "dbuy",
+     "value": 8.861,
+     "tone": "other"
+    },
+    {
+     "source": "dd",
+     "target": "dbuy",
+     "value": 16.949,
+     "tone": "other"
+    }
+   ]
+  },
+  "flowSplit": [
+   {
+    "name": "7 Dec",
+    "officialBn": -71.06,
+    "regularBn": -87.09
+   },
+   {
+    "name": "8 Dec",
+    "officialBn": 39.22,
+    "regularBn": 11.68
+   },
+   {
+    "name": "9 Dec",
+    "officialBn": -197.7,
+    "regularBn": -217.2
+   },
+   {
+    "name": "10 Dec",
+    "officialBn": -261.76,
+    "regularBn": -180.08
+   },
+   {
+    "name": "11 Dec",
+    "officialBn": -2854.8,
+    "regularBn": -1038.51
+   }
+  ],
+  "weekMoves": {
+   "week": "2026-12-11",
+   "p10": -6.95,
+   "p90": 3.78,
+   "current": -4,
+   "moves": [
+    {
+     "week": "2026-01-02",
+     "label": "2 Jan",
+     "pct": 2.46
+    },
+    {
+     "week": "2026-01-09",
+     "label": "9 Jan",
+     "pct": 2.16
+    },
+    {
+     "week": "2026-01-15",
+     "label": "15 Jan",
+     "pct": 1.55
+    },
+    {
+     "week": "2026-01-23",
+     "label": "23 Jan",
+     "pct": -1.37
+    },
+    {
+     "week": "2026-01-30",
+     "label": "30 Jan",
+     "pct": -6.94
+    },
+    {
+     "week": "2026-02-06",
+     "label": "6 Feb",
+     "pct": -4.73
+    },
+    {
+     "week": "2026-02-13",
+     "label": "13 Feb",
+     "pct": 3.49
+    },
+    {
+     "week": "2026-02-20",
+     "label": "20 Feb",
+     "pct": 0.72
+    },
+    {
+     "week": "2026-02-27",
+     "label": "27 Feb",
+     "pct": -0.44
+    },
+    {
+     "week": "2026-03-06",
+     "label": "6 Mar",
+     "pct": -7.89
+    },
+    {
+     "week": "2026-03-13",
+     "label": "13 Mar",
+     "pct": -5.91
+    },
+    {
+     "week": "2026-03-17",
+     "label": "17 Mar",
+     "pct": -0.43
+    },
+    {
+     "week": "2026-03-27",
+     "label": "27 Mar",
+     "pct": -0.14
+    },
+    {
+     "week": "2026-04-02",
+     "label": "2 Apr",
+     "pct": -0.99
+    },
+    {
+     "week": "2026-04-10",
+     "label": "10 Apr",
+     "pct": 6.14
+    },
+    {
+     "week": "2026-04-17",
+     "label": "17 Apr",
+     "pct": 2.35
+    },
+    {
+     "week": "2026-04-24",
+     "label": "24 Apr",
+     "pct": -6.61
+    },
+    {
+     "week": "2026-04-30",
+     "label": "30 Apr",
+     "pct": -2.42
+    },
+    {
+     "week": "2026-05-08",
+     "label": "8 May",
+     "pct": 0.18
+    },
+    {
+     "week": "2026-05-13",
+     "label": "13 May",
+     "pct": -3.53
+    },
+    {
+     "week": "2026-05-22",
+     "label": "22 May",
+     "pct": -8.35
+    },
+    {
+     "week": "2026-05-29",
+     "label": "29 May",
+     "pct": -0.56
+    },
+    {
+     "week": "2026-06-05",
+     "label": "5 Jun",
+     "pct": -8.69
+    },
+    {
+     "week": "2026-06-12",
+     "label": "12 Jun",
+     "pct": 7.38
+    },
+    {
+     "week": "2026-06-19",
+     "label": "19 Jun",
+     "pct": 2.82
+    },
+    {
+     "week": "2026-06-26",
+     "label": "26 Jun",
+     "pct": -4.55
+    },
+    {
+     "week": "2026-07-03",
+     "label": "3 Jul",
+     "pct": -0.35
+    },
+    {
+     "week": "2026-07-10",
+     "label": "10 Jul",
+     "pct": 0.83
+    },
+    {
+     "week": "2026-07-17",
+     "label": "17 Jul",
+     "pct": 4.24
+    },
+    {
+     "week": "2026-07-24",
+     "label": "24 Jul",
+     "pct": 0.34
+    },
+    {
+     "week": "2026-07-31",
+     "label": "31 Jul",
+     "pct": 0.64
+    },
+    {
+     "week": "2026-08-07",
+     "label": "7 Aug",
+     "pct": 2.78
+    },
+    {
+     "week": "2026-08-14",
+     "label": "14 Aug",
+     "pct": -0.12
+    },
+    {
+     "week": "2026-08-21",
+     "label": "21 Aug",
+     "pct": 1.93
+    },
+    {
+     "week": "2026-08-28",
+     "label": "28 Aug",
+     "pct": -0.12
+    },
+    {
+     "week": "2026-09-04",
+     "label": "4 Sep",
+     "pct": 1.82
+    },
+    {
+     "week": "2026-09-11",
+     "label": "11 Sep",
+     "pct": -1.43
+    },
+    {
+     "week": "2026-09-18",
+     "label": "18 Sep",
+     "pct": -1.53
+    },
+    {
+     "week": "2026-09-25",
+     "label": "25 Sep",
+     "pct": -3.09
+    },
+    {
+     "week": "2026-10-02",
+     "label": "2 Oct",
+     "pct": -3.28
+    },
+    {
+     "week": "2026-10-09",
+     "label": "9 Oct",
+     "pct": 0.94
+    },
+    {
+     "week": "2026-10-16",
+     "label": "16 Oct",
+     "pct": -14.91
+    },
+    {
+     "week": "2026-10-23",
+     "label": "23 Oct",
+     "pct": 4.9
+    },
+    {
+     "week": "2026-10-30",
+     "label": "30 Oct",
+     "pct": -7.03
+    },
+    {
+     "week": "2026-11-06",
+     "label": "6 Nov",
+     "pct": -0.13
+    },
+    {
+     "week": "2026-11-13",
+     "label": "13 Nov",
+     "pct": 5.82
+    },
+    {
+     "week": "2026-11-20",
+     "label": "20 Nov",
+     "pct": -3.71
+    },
+    {
+     "week": "2026-11-27",
+     "label": "27 Nov",
+     "pct": 3.73
+    },
+    {
+     "week": "2026-12-04",
+     "label": "4 Dec",
+     "pct": 1.35
+    },
+    {
+     "week": "2026-12-11",
+     "label": "11 Dec",
+     "pct": -4
+    }
+   ]
+  },
+  "units": {
+   "note": "IHSG members on 11 Dec: ticker, IHSG points over the week, price change, estimated regular-market foreign net in Rp bn",
+   "rows": [
+    [
+     "AADI",
+     -3.604,
+     -8.29,
+     -216.44
+    ],
+    [
+     "AALI",
+     -0.482,
+     -4.12,
+     -6.06
+    ],
+    [
+     "ABBA",
+     0,
+     0,
+     0
+    ],
+    [
+     "ABMM",
+     -0.025,
+     -0.7,
+     -0.3
+    ],
+    [
+     "ACES",
+     -0.084,
+     -1.11,
+     1.88
+    ],
+    [
+     "ACRO",
+     -0.002,
+     -2.17,
+     0
+    ],
+    [
+     "ADHI",
+     0,
+     0,
+     0
+    ],
+    [
+     "ADMR",
+     -1.426,
+     -7.92,
+     -27.52
+    ],
+    [
+     "ADRO",
+     -5.68,
+     -9.23,
+     -93.4
+    ],
+    [
+     "AGRO",
+     -0.029,
+     -2.7,
+     -0.05
+    ],
+    [
+     "AHAP",
+     -0.011,
+     -4.65,
+     -0.01
+    ],
+    [
+     "AIMS",
+     -0.013,
+     -15.27,
+     0.18
+    ],
+    [
+     "AISA",
+     -0.007,
+     -1.03,
+     -0.19
+    ],
+    [
+     "AKKU",
+     0,
+     0,
+     0
+    ],
+    [
+     "AKRA",
+     -0.709,
+     -2.73,
+     -18.56
+    ],
+    [
+     "ALDO",
+     0.166,
+     8.71,
+     -0.02
+    ],
+    [
+     "ALTO",
+     0,
+     0,
+     0
+    ],
+    [
+     "AMIN",
+     -0.002,
+     -1.85,
+     0
+    ],
+    [
+     "AMMN",
+     1.019,
+     0.55,
+     35.54
+    ],
+    [
+     "AMRT",
+     -1.046,
+     -1.89,
+     35.06
+    ],
+    [
+     "ANDI",
+     0,
+     0,
+     0.32
+    ],
+    [
+     "ANTM",
+     -1.548,
+     -2.17,
+     -10.45
+    ],
+    [
+     "APEX",
+     -0.024,
+     -5.04,
+     -0.24
+    ],
+    [
+     "APIC",
+     0.045,
+     0.46,
+     -0.28
+    ],
+    [
+     "APLN",
+     -0.04,
+     -5.81,
+     -0.36
+    ],
+    [
+     "ARCI",
+     -0.062,
+     -0.58,
+     9.17
+    ],
+    [
+     "ARII",
+     -0.105,
+     -4.1,
+     0.08
+    ],
+    [
+     "ARKA",
+     0,
+     0,
+     0
+    ],
+    [
+     "ARKO",
+     -0.131,
+     -3.6,
+     0.8
+    ],
+    [
+     "ARMY",
+     0,
+     0,
+     0
+    ],
+    [
+     "ARNA",
+     0,
+     0,
+     0.37
+    ],
+    [
+     "ARTI",
+     0,
+     0,
+     0
+    ],
+    [
+     "ARTO",
+     -0.23,
+     -3.67,
+     -4.15
+    ],
+    [
+     "ASGR",
+     -0.028,
+     -1.3,
+     3.34
+    ],
+    [
+     "ASHA",
+     -0.014,
+     -5.71,
+     -0.01
+    ],
+    [
+     "ASII",
+     -9.389,
+     -3.07,
+     125.02
+    ],
+    [
+     "ASJT",
+     -0.004,
+     -2.74,
+     0
+    ],
+    [
+     "ASLC",
+     -0.007,
+     -2.17,
+     0
+    ],
+    [
+     "ASLI",
+     -0.126,
+     -7.83,
+     -2.96
+    ],
+    [
+     "ASMI",
+     -0.03,
+     -9.09,
+     0
+    ],
+    [
+     "ASPI",
+     0.01,
+     1.39,
+     0.61
+    ],
+    [
+     "ASPR",
+     0.065,
+     13.27,
+     0.56
+    ],
+    [
+     "ASRI",
+     -0.076,
+     -4.12,
+     -0.08
+    ],
+    [
+     "ASSA",
+     -0.111,
+     -4.86,
+     -3.05
+    ],
+    [
+     "ATAP",
+     -0.008,
+     -2.39,
+     -0.02
+    ],
+    [
+     "ATIC",
+     -0.01,
+     -1.55,
+     0
+    ],
+    [
+     "ATLA",
+     -0.015,
+     -11.11,
+     0.01
+    ],
+    [
+     "AVIA",
+     -0.203,
+     -2.38,
+     3.04
+    ],
+    [
+     "AYAM",
+     -0.072,
+     -4.13,
+     0.75
+    ],
+    [
+     "AYLS",
+     -0.018,
+     -13.22,
+     0
+    ],
+    [
+     "BABP",
+     -0.052,
+     -13.04,
+     0
+    ],
+    [
+     "BACA",
+     -0.031,
+     -2.27,
+     -0.03
+    ],
+    [
+     "BACH",
+     -0.047,
+     -10.53,
+     1.03
+    ],
+    [
+     "BAIK",
+     -0.007,
+     -4.76,
+     -0.66
+    ],
+    [
+     "BANK",
+     -0.04,
+     -1.01,
+     -0.38
+    ],
+    [
+     "BAPA",
+     -0.006,
+     -9.09,
+     0
+    ],
+    [
+     "BAPI",
+     -0.007,
+     -6.25,
+     0
+    ],
+    [
+     "BAUT",
+     -0.009,
+     -8.33,
+     0
+    ],
+    [
+     "BAYU",
+     -0.003,
+     -0.43,
+     0.2
+    ],
+    [
+     "BBCA",
+     -19.998,
+     -3.28,
+     338.33
+    ],
+    [
+     "BBKP",
+     -0.17,
+     -5.71,
+     -0.25
+    ],
+    [
+     "BBNI",
+     -10.55,
+     -6.59,
+     -32.39
+    ],
+    [
+     "BBRI",
+     -35.686,
+     -6.45,
+     -509.93
+    ],
+    [
+     "BBTN",
+     -0.829,
+     -5.5,
+     -7.07
+    ],
+    [
+     "BBYB",
+     -0.217,
+     -6.47,
+     0.3
+    ],
+    [
+     "BCAP",
+     -0.048,
+     -4.76,
+     0.33
+    ],
+    [
+     "BCIP",
+     0.003,
+     1.92,
+     0
+    ],
+    [
+     "BEBS",
+     0,
+     0,
+     0
+    ],
+    [
+     "BEEF",
+     -0.082,
+     -7.57,
+     -0.26
+    ],
+    [
+     "BEER",
+     -0.005,
+     -6.67,
+     -0.05
+    ],
+    [
+     "BEKS",
+     0.054,
+     3.7,
+     1.82
+    ],
+    [
+     "BELL",
+     -0.014,
+     -7.89,
+     0.09
+    ],
+    [
+     "BEST",
+     -0.036,
+     -2.88,
+     -0.18
+    ],
+    [
+     "BFIN",
+     -0.103,
+     -0.65,
+     -2.6
+    ],
+    [
+     "BGTG",
+     -0.091,
+     -6.17,
+     -0.3
+    ],
+    [
+     "BHAT",
+     0,
+     0,
+     0
+    ],
+    [
+     "BHIT",
+     -0.401,
+     -12.5,
+     0
+    ],
+    [
+     "BIPI",
+     -0.713,
+     -12.36,
+     -6.82
+    ],
+    [
+     "BIPP",
+     -0.01,
+     -8.16,
+     0.02
+    ],
+    [
+     "BIRD",
+     0.033,
+     1.01,
+     -0.75
+    ],
+    [
+     "BISI",
+     -0.04,
+     -5.74,
+     -0.03
+    ],
+    [
+     "BJBR",
+     -0.198,
+     -3.36,
+     -1.71
+    ],
+    [
+     "BJTM",
+     -0.047,
+     -0.99,
+     -0.23
+    ],
+    [
+     "BKSL",
+     -0.28,
+     -7.32,
+     -5.31
+    ],
+    [
+     "BLTA",
+     -0.039,
+     -3.45,
+     0.18
+    ],
+    [
+     "BMHS",
+     -0.057,
+     -2.86,
+     0.06
+    ],
+    [
+     "BMRI",
+     -23.404,
+     -5.5,
+     -602.39
+    ],
+    [
+     "BMSR",
+     -0.016,
+     -4.58,
+     0
+    ],
+    [
+     "BMTR",
+     -0.141,
+     -7.69,
+     0.38
+    ],
+    [
+     "BNBR",
+     -1.169,
+     -10.87,
+     -3.74
+    ],
+    [
+     "BOGA",
+     -0.041,
+     -0.27,
+     0
+    ],
+    [
+     "BOLA",
+     -0.034,
+     -3.73,
+     -0.02
+    ],
+    [
+     "BOSS",
+     0,
+     0,
+     0
+    ],
+    [
+     "BRMS",
+     -8.964,
+     -12.99,
+     -155.33
+    ],
+    [
+     "BRPT",
+     -10.529,
+     -18.24,
+     -80.2
+    ],
+    [
+     "BRRC",
+     -0.003,
+     -4.65,
+     0
+    ],
+    [
+     "BSBK",
+     0.017,
+     5.56,
+     0.04
+    ],
+    [
+     "BSDE",
+     -0.274,
+     -5.26,
+     1.7
+    ],
+    [
+     "BSIM",
+     -1.329,
+     -12.58,
+     0
+    ],
+    [
+     "BSML",
+     -0.03,
+     -10.42,
+     0.12
+    ],
+    [
+     "BTEK",
+     -0.066,
+     -10,
+     -0.04
+    ],
+    [
+     "BTEL",
+     0,
+     0,
+     0
+    ],
+    [
+     "BTPS",
+     -0.285,
+     -3.54,
+     -2.39
+    ],
+    [
+     "BUAT",
+     -0.017,
+     -5.95,
+     0.1
+    ],
+    [
+     "BUKA",
+     -1.005,
+     -10.09,
+     -5.24
+    ],
+    [
+     "BULL",
+     -0.701,
+     -8.73,
+     -7.69
+    ],
+    [
+     "BUMI",
+     -3.458,
+     -4.79,
+     -39.83
+    ],
+    [
+     "BUVA",
+     -0.669,
+     -6.92,
+     -11.11
+    ],
+    [
+     "BVIC",
+     -0.01,
+     -1.39,
+     -0.01
+    ],
+    [
+     "BWPT",
+     -0.117,
+     -6.02,
+     0.27
+    ],
+    [
+     "CARE",
+     0.264,
+     2.13,
+     -0.18
+    ],
+    [
+     "CARS",
+     -0.124,
+     -3.49,
+     -0.02
+    ],
+    [
+     "CASA",
+     0,
+     0,
+     -0.43
+    ],
+    [
+     "CBDK",
+     -0.292,
+     -5.83,
+     -0.51
+    ],
+    [
+     "CBMF",
+     0,
+     0,
+     0
+    ],
+    [
+     "CBRE",
+     -0.34,
+     -22.78,
+     -0.07
+    ],
+    [
+     "CFIN",
+     0.158,
+     9.52,
+     -4.17
+    ],
+    [
+     "CGAS",
+     -0.01,
+     -4.92,
+     -0.04
+    ],
+    [
+     "CHEK",
+     0.01,
+     3.54,
+     -0.01
+    ],
+    [
+     "CHEM",
+     -0.008,
+     -9.8,
+     0.01
+    ],
+    [
+     "CINT",
+     -0.001,
+     -0.55,
+     0
+    ],
+    [
+     "CLPI",
+     0.007,
+     2.52,
+     -0.04
+    ],
+    [
+     "CMRY",
+     0.136,
+     0.7,
+     8.28
+    ],
+    [
+     "CNKO",
+     0,
+     0,
+     0
+    ],
+    [
+     "COAL",
+     0,
+     0,
+     0
+    ],
+    [
+     "COCO",
+     -0.168,
+     -10.13,
+     0.2
+    ],
+    [
+     "COIN",
+     -0.352,
+     -5.17,
+     -0.24
+    ],
+    [
+     "CPIN",
+     -0.546,
+     -3.03,
+     -35.16
+    ],
+    [
+     "CPRI",
+     0,
+     0,
+     0
+    ],
+    [
+     "CPRO",
+     -0.1,
+     -3.03,
+     0.34
+    ],
+    [
+     "CSIS",
+     -0.003,
+     -2.99,
+     -0.03
+    ],
+    [
+     "CSMI",
+     -0.019,
+     -8.25,
+     2.53
+    ],
+    [
+     "CTRA",
+     -0.489,
+     -4.33,
+     -4.36
+    ],
+    [
+     "CTTH",
+     -0.004,
+     -4.29,
+     0
+    ],
+    [
+     "CUAN",
+     -3.223,
+     -13.09,
+     -25.02
+    ],
+    [
+     "CYBR",
+     0.038,
+     1.12,
+     0.24
+    ],
+    [
+     "DADA",
+     -0.018,
+     -5.88,
+     -0.02
+    ],
+    [
+     "DATA",
+     -0.076,
+     -10.34,
+     -0.26
+    ],
+    [
+     "DEAL",
+     0,
+     0,
+     0
+    ],
+    [
+     "DEFI",
+     -0.003,
+     -2.67,
+     -0.01
+    ],
+    [
+     "DEWA",
+     -0.125,
+     -0.76,
+     -36.9
+    ],
+    [
+     "DEWI",
+     -0.008,
+     -1.48,
+     -1.09
+    ],
+    [
+     "DFAM",
+     -0.007,
+     -8.06,
+     0.01
+    ],
+    [
+     "DGNS",
+     -0.041,
+     -8.89,
+     0.06
+    ],
+    [
+     "DIGI",
+     0,
+     0,
+     0
+    ],
+    [
+     "DILD",
+     -0.087,
+     -4.67,
+     -0.09
+    ],
+    [
+     "DIVA",
+     -0.002,
+     -2.2,
+     0
+    ],
+    [
+     "DKFT",
+     -0.028,
+     -0.68,
+     18.67
+    ],
+    [
+     "DKHH",
+     -0.021,
+     -11.4,
+     -0.78
+    ],
+    [
+     "DMAS",
+     -0.157,
+     -3.66,
+     -10.19
+    ],
+    [
+     "DMMX",
+     0.011,
+     2.5,
+     -0.08
+    ],
+    [
+     "DOID",
+     0.258,
+     16.33,
+     0.22
+    ],
+    [
+     "DOOH",
+     -0.275,
+     -16.36,
+     -2.14
+    ],
+    [
+     "DOSS",
+     -0.013,
+     -8.7,
+     0
+    ],
+    [
+     "DPNS",
+     0,
+     0,
+     0
+    ],
+    [
+     "DPUM",
+     -0.027,
+     -6.98,
+     0.1
+    ],
+    [
+     "DRMA",
+     -0.027,
+     -1.06,
+     0.76
+    ],
+    [
+     "DSFI",
+     -0.005,
+     -3.95,
+     0
+    ],
+    [
+     "DSNG",
+     -0.27,
+     -1.85,
+     -0.94
+    ],
+    [
+     "DYAN",
+     0,
+     0,
+     -0.1
+    ],
+    [
+     "EAST",
+     0,
+     0,
+     -0.01
+    ],
+    [
+     "ELIT",
+     -0.022,
+     -7,
+     -0.05
+    ],
+    [
+     "ELSA",
+     -0.096,
+     -1.61,
+     6.73
+    ],
+    [
+     "ELTY",
+     -0.109,
+     -5.26,
+     0.01
+    ],
+    [
+     "EMAS",
+     -3.743,
+     -6.69,
+     -46.89
+    ],
+    [
+     "EMMI",
+     0,
+     0,
+     0.3
+    ],
+    [
+     "EMTK",
+     -1.865,
+     -15.38,
+     -3.48
+    ],
+    [
+     "ENRG",
+     -3.225,
+     -10.14,
+     2.07
+    ],
+    [
+     "ENZO",
+     -0.006,
+     -6.52,
+     0
+    ],
+    [
+     "EPAC",
+     -0.004,
+     -2.33,
+     0
+    ],
+    [
+     "ERAA",
+     -0.333,
+     -3.37,
+     -12.46
+    ],
+    [
+     "ERAL",
+     -0.038,
+     -4.03,
+     -0.16
+    ],
+    [
+     "ESIP",
+     -0.008,
+     -6.59,
+     0.01
+    ],
+    [
+     "ESSA",
+     -0.849,
+     -5.9,
+     -6.29
+    ],
+    [
+     "EXCL",
+     0.659,
+     2.19,
+     -51.17
+    ],
+    [
+     "FIRE",
+     0,
+     0,
+     0
+    ],
+    [
+     "FOLK",
+     -0.036,
+     -10.71,
+     -0.07
+    ],
+    [
+     "FUJI",
+     -0.016,
+     -5.63,
+     0.63
+    ],
+    [
+     "FUTR",
+     -0.087,
+     -4.64,
+     0.91
+    ],
+    [
+     "FWCT",
+     -0.002,
+     -2.74,
+     0
+    ],
+    [
+     "GAMA",
+     0,
+     0,
+     0
+    ],
+    [
+     "GEMA",
+     -0.003,
+     -4.48,
+     0
+    ],
+    [
+     "GGRM",
+     -0.757,
+     -4.36,
+     2.13
+    ],
+    [
+     "GJTL",
+     -0.071,
+     -1.76,
+     -2.09
+    ],
+    [
+     "GLVA",
+     -0.011,
+     -1.99,
+     0
+    ],
+    [
+     "GOOD",
+     -0.109,
+     -1.53,
+     0
+    ],
+    [
+     "GOTO",
+     -4.549,
+     -7.41,
+     97.56
+    ],
+    [
+     "GPRA",
+     -0.039,
+     -9,
+     -1.48
+    ],
+    [
+     "GPSO",
+     -0.013,
+     -5.29,
+     0
+    ],
+    [
+     "GRPH",
+     -0.003,
+     -5.49,
+     0
+    ],
+    [
+     "GTSI",
+     -0.067,
+     -12.16,
+     -0.07
+    ],
+    [
+     "GULA",
+     -0.014,
+     -1.85,
+     -1.24
+    ],
+    [
+     "GZCO",
+     -0.058,
+     -8,
+     0.25
+    ],
+    [
+     "HADE",
+     -0.003,
+     -5.88,
+     0
+    ],
+    [
+     "HAIS",
+     0,
+     0,
+     -0.02
+    ],
+    [
+     "HDIT",
+     -0.007,
+     -8.82,
+     0
+    ],
+    [
+     "HEAL",
+     0.476,
+     5.22,
+     5.12
+    ],
+    [
+     "HELI",
+     -0.003,
+     -3.96,
+     0
+    ],
+    [
+     "HEXA",
+     -0.054,
+     -3.23,
+     -1
+    ],
+    [
+     "HGII",
+     -0.01,
+     -2.14,
+     0
+    ],
+    [
+     "HILL",
+     0,
+     0,
+     0
+    ],
+    [
+     "HKMU",
+     0,
+     0,
+     0
+    ],
+    [
+     "HOKI",
+     0.009,
+     3.23,
+     -0.01
+    ],
+    [
+     "HOME",
+     0,
+     0,
+     0
+    ],
+    [
+     "HOPE",
+     -0.062,
+     -11.61,
+     -0.7
+    ],
+    [
+     "HRME",
+     -0.008,
+     -5.66,
+     -0.01
+    ],
+    [
+     "HRTA",
+     0.201,
+     3.73,
+     5.53
+    ],
+    [
+     "HRUM",
+     -0.179,
+     -3.7,
+     -1.11
+    ],
+    [
+     "HUMI",
+     -0.059,
+     -7.95,
+     0.42
+    ],
+    [
+     "IATA",
+     0.128,
+     3.95,
+     -0.01
+    ],
+    [
+     "IBFN",
+     0,
+     0,
+     0
+    ],
+    [
+     "ICBP",
+     -0.175,
+     -0.35,
+     42.69
+    ],
+    [
+     "ICON",
+     -0.008,
+     -8.51,
+     0.03
+    ],
+    [
+     "IIKP",
+     0,
+     0,
+     0
+    ],
+    [
+     "IKAI",
+     -0.033,
+     -5.88,
+     -0.02
+    ],
+    [
+     "IKAN",
+     -0.004,
+     -4.48,
+     0.07
+    ],
+    [
+     "IMPC",
+     -2.473,
+     -9.86,
+     -5.88
+    ],
+    [
+     "INAI",
+     0,
+     -0.92,
+     0
+    ],
+    [
+     "INCF",
+     0,
+     0,
+     0
+    ],
+    [
+     "INCI",
+     -0.004,
+     -2.4,
+     0
+    ],
+    [
+     "INCO",
+     -0.73,
+     -3,
+     -7.4
+    ],
+    [
+     "INDF",
+     1.642,
+     1.68,
+     69.54
+    ],
+    [
+     "INDX",
+     0,
+     0,
+     0
+    ],
+    [
+     "INDY",
+     -0.604,
+     -8.18,
+     18
+    ],
+    [
+     "INET",
+     -0.464,
+     -9.66,
+     -1.29
+    ],
+    [
+     "INKP",
+     -1.339,
+     -3.2,
+     8.99
+    ],
+    [
+     "INOV",
+     -0.012,
+     -8.07,
+     0.03
+    ],
+    [
+     "INPC",
+     -0.195,
+     -6.5,
+     -0.04
+    ],
+    [
+     "INPS",
+     -0.329,
+     -36.76,
+     0
+    ],
+    [
+     "INTA",
+     0,
+     0,
+     0
+    ],
+    [
+     "INTP",
+     -0.433,
+     -1.59,
+     6.35
+    ],
+    [
+     "IOTF",
+     -0.01,
+     -5,
+     -0.01
+    ],
+    [
+     "IPCC",
+     0,
+     0,
+     0.61
+    ],
+    [
+     "IPPE",
+     0,
+     0,
+     0
+    ],
+    [
+     "IPTV",
+     -0.096,
+     -11.11,
+     0
+    ],
+    [
+     "IRRA",
+     -0.001,
+     -0.54,
+     -0.01
+    ],
+    [
+     "IRSX",
+     -0.014,
+     -0.79,
+     1.33
+    ],
+    [
+     "ISAT",
+     -0.081,
+     -0.35,
+     51.83
+    ],
+    [
+     "ISEA",
+     -0.002,
+     -2.86,
+     0
+    ],
+    [
+     "ISSP",
+     -0.059,
+     -1.98,
+     -0.25
+    ],
+    [
+     "ITIC",
+     -0.005,
+     -4.12,
+     0
+    ],
+    [
+     "ITMA",
+     0.006,
+     0.97,
+     -0.07
+    ],
+    [
+     "ITMG",
+     0.051,
+     0.2,
+     -21.41
+    ],
+    [
+     "JAST",
+     -0.001,
+     -1.41,
+     0.16
+    ],
+    [
+     "JATI",
+     -0.008,
+     -6.85,
+     -0.4
+    ],
+    [
+     "JAYA",
+     -0.004,
+     -4.65,
+     0
+    ],
+    [
+     "JECX",
+     -0.071,
+     -3.19,
+     -22.74
+    ],
+    [
+     "JELI",
+     -0.026,
+     -13.01,
+     -0.23
+    ],
+    [
+     "JGLE",
+     -0.117,
+     -15.63,
+     -1.7
+    ],
+    [
+     "JIHD",
+     -0.004,
+     -0.64,
+     0
+    ],
+    [
+     "JKON",
+     -0.017,
+     -2.7,
+     -0.03
+    ],
+    [
+     "JMAS",
+     0,
+     0,
+     0
+    ],
+    [
+     "JPFA",
+     -1.542,
+     -7.29,
+     -36.7
+    ],
+    [
+     "JSKY",
+     0,
+     0,
+     0
+    ],
+    [
+     "JSMR",
+     0.669,
+     4.53,
+     -15.46
+    ],
+    [
+     "JTPE",
+     0,
+     0,
+     -0.34
+    ],
+    [
+     "KAQI",
+     -0.004,
+     -5.08,
+     -0.02
+    ],
+    [
+     "KARW",
+     0,
+     0,
+     0
+    ],
+    [
+     "KAYU",
+     0,
+     0,
+     0
+    ],
+    [
+     "KBAG",
+     -0.015,
+     -7.14,
+     0
+    ],
+    [
+     "KBLI",
+     0,
+     0,
+     0.01
+    ],
+    [
+     "KBLV",
+     -0.018,
+     -6.9,
+     0.01
+    ],
+    [
+     "KBRI",
+     0,
+     0,
+     0
+    ],
+    [
+     "KDTN",
+     0.043,
+     20.42,
+     0.32
+    ],
+    [
+     "KEEN",
+     -0.028,
+     -1.83,
+     0.12
+    ],
+    [
+     "KETR",
+     -0.068,
+     -4.8,
+     -3.19
+    ],
+    [
+     "KICI",
+     -0.001,
+     -1.98,
+     0
+    ],
+    [
+     "KIJA",
+     -0.212,
+     -5.22,
+     0.83
+    ],
+    [
+     "KIOS",
+     -0.008,
+     -6.25,
+     0
+    ],
+    [
+     "KJEN",
+     -0.001,
+     -2.33,
+     -0.14
+    ],
+    [
+     "KKES",
+     -0.012,
+     -13.46,
+     0
+    ],
+    [
+     "KKGI",
+     -0.029,
+     -3.55,
+     0.76
+    ],
+    [
+     "KLAS",
+     -0.016,
+     -7.25,
+     -0.01
+    ],
+    [
+     "KLBF",
+     0.823,
+     1.94,
+     13.19
+    ],
+    [
+     "KMDS",
+     -0.002,
+     -0.81,
+     0
+    ],
+    [
+     "KOCI",
+     -0.012,
+     -9.09,
+     0.08
+    ],
+    [
+     "KOKA",
+     -0.021,
+     -9.24,
+     -0.15
+    ],
+    [
+     "KOTA",
+     -0.142,
+     -12.5,
+     2.3
+    ],
+    [
+     "KPIG",
+     -0.901,
+     -13.33,
+     -0.86
+    ],
+    [
+     "KRAS",
+     -0.155,
+     -6.57,
+     0.11
+    ],
+    [
+     "KREN",
+     -0.069,
+     -16.67,
+     0.03
+    ],
+    [
+     "KRYA",
+     0.003,
+     2.44,
+     0.16
+    ],
+    [
+     "KUAS",
+     -0.008,
+     -11.29,
+     -0.04
+    ],
+    [
+     "LABA",
+     -0.006,
+     -3,
+     0.24
+    ],
+    [
+     "LABS",
+     0,
+     0,
+     -0.04
+    ],
+    [
+     "LAJU",
+     -0.006,
+     -6.82,
+     0
+    ],
+    [
+     "LAND",
+     -0.012,
+     -12.5,
+     0
+    ],
+    [
+     "LAPD",
+     -0.018,
+     -7.14,
+     0
+    ],
+    [
+     "LCKM",
+     0,
+     0,
+     0
+    ],
+    [
+     "LEAD",
+     -0.034,
+     -6.76,
+     -0.11
+    ],
+    [
+     "LIVE",
+     -0.045,
+     -13.91,
+     0.14
+    ],
+    [
+     "LMSH",
+     0,
+     0,
+     0
+    ],
+    [
+     "LPIN",
+     -0.001,
+     -0.88,
+     0.01
+    ],
+    [
+     "LPKR",
+     -0.167,
+     -5,
+     -1
+    ],
+    [
+     "LPLI",
+     0.001,
+     0.55,
+     0.01
+    ],
+    [
+     "LPPF",
+     -0.114,
+     -2.11,
+     -3.83
+    ],
+    [
+     "LPPS",
+     0.003,
+     1.85,
+     0
+    ],
+    [
+     "LSIP",
+     -0.593,
+     -4.49,
+     -1.61
+    ],
+    [
+     "LTLS",
+     -0.074,
+     -6.06,
+     -0.13
+    ],
+    [
+     "LUCK",
+     -0.003,
+     -5.68,
+     0
+    ],
+    [
+     "MAGP",
+     0,
+     0,
+     0
+    ],
+    [
+     "MAHA",
+     -0.032,
+     -2.31,
+     -0.05
+    ],
+    [
+     "MAIN",
+     -0.032,
+     -3.67,
+     -0.03
+    ],
+    [
+     "MAPA",
+     0.134,
+     0.8,
+     9.09
+    ],
+    [
+     "MARI",
+     0,
+     0,
+     0
+    ],
+    [
+     "MARK",
+     -0.081,
+     -3.47,
+     -0.38
+    ],
+    [
+     "MAXI",
+     -0.009,
+     -5.26,
+     0
+    ],
+    [
+     "MBMA",
+     -0.353,
+     -1.02,
+     -4.69
+    ],
+    [
+     "MBTO",
+     0.003,
+     2.7,
+     0.06
+    ],
+    [
+     "MCAS",
+     -0.01,
+     -6.74,
+     -0.01
+    ],
+    [
+     "MDIY",
+     0,
+     0,
+     -0.04
+    ],
+    [
+     "MDKA",
+     -1.241,
+     -1.74,
+     -11.32
+    ],
+    [
+     "MDLN",
+     -0.044,
+     -8.82,
+     0.03
+    ],
+    [
+     "MDRN",
+     0,
+     0,
+     0
+    ],
+    [
+     "MEDC",
+     -1.613,
+     -7.42,
+     91.98
+    ],
+    [
+     "MEDS",
+     -0.007,
+     -4.76,
+     -0.09
+    ],
+    [
+     "MERI",
+     -0.002,
+     -3.45,
+     0
+    ],
+    [
+     "MHKI",
+     -0.009,
+     -3.88,
+     -0.05
+    ],
+    [
+     "MICE",
+     0.002,
+     0.86,
+     0
+    ],
+    [
+     "MIDI",
+     -0.147,
+     -4,
+     4.66
+    ],
+    [
+     "MIKA",
+     -0.319,
+     -3.12,
+     0.64
+    ],
+    [
+     "MINA",
+     -0.025,
+     -1.32,
+     -0.53
+    ],
+    [
+     "MIRA",
+     -0.01,
+     -5.88,
+     0.03
+    ],
+    [
+     "MITI",
+     -0.025,
+     -5.24,
+     0.01
+    ],
+    [
+     "MLPL",
+     -0.095,
+     -8.77,
+     -0.03
+    ],
+    [
+     "MMIX",
+     -0.051,
+     -5.04,
+     -1.46
+    ],
+    [
+     "MNCN",
+     -0.172,
+     -9.41,
+     -2.27
+    ],
+    [
+     "MPIX",
+     -0.011,
+     -4.79,
+     -0.38
+    ],
+    [
+     "MPMX",
+     -0.045,
+     -0.93,
+     -0.43
+    ],
+    [
+     "MPOW",
+     -0.001,
+     -1.27,
+     0
+    ],
+    [
+     "MPPA",
+     -0.05,
+     -12,
+     -0.22
+    ],
+    [
+     "MRAT",
+     -0.013,
+     -9.47,
+     -0.01
+    ],
+    [
+     "MREI",
+     0,
+     0,
+     0
+    ],
+    [
+     "MSIN",
+     -0.217,
+     -3.77,
+     0.72
+    ],
+    [
+     "MSKY",
+     -0.005,
+     -6.06,
+     -0.04
+    ],
+    [
+     "MTDL",
+     -0.273,
+     -4.21,
+     -0.21
+    ],
+    [
+     "MTFN",
+     0,
+     0,
+     0
+    ],
+    [
+     "MTLA",
+     0,
+     0,
+     0
+    ],
+    [
+     "MTPS",
+     0,
+     0,
+     0
+    ],
+    [
+     "MUTU",
+     -0.029,
+     -6.25,
+     0.72
+    ],
+    [
+     "MYOR",
+     0.384,
+     2.7,
+     9.16
+    ],
+    [
+     "NAIK",
+     -0.014,
+     -7.14,
+     0
+    ],
+    [
+     "NASA",
+     -0.033,
+     -6.67,
+     0.01
+    ],
+    [
+     "NASI",
+     0.01,
+     7.94,
+     -0.27
+    ],
+    [
+     "NATO",
+     0.729,
+     4.76,
+     0.02
+    ],
+    [
+     "NFCX",
+     -0.021,
+     -2.81,
+     0
+    ],
+    [
+     "NICL",
+     -0.197,
+     -9.73,
+     0.28
+    ],
+    [
+     "NIKL",
+     -0.013,
+     -7.24,
+     0.06
+    ],
+    [
+     "NIRO",
+     -0.167,
+     -7.69,
+     0
+    ],
+    [
+     "NPGF",
+     -0.004,
+     -4.65,
+     0
+    ],
+    [
+     "NRCA",
+     -0.029,
+     -4.33,
+     -0.2
+    ],
+    [
+     "NTBK",
+     -0.032,
+     -16.07,
+     0.15
+    ],
+    [
+     "NUSA",
+     0,
+     0,
+     0
+    ],
+    [
+     "OASA",
+     -0.156,
+     -8.29,
+     -0.07
+    ],
+    [
+     "OBAT",
+     -0.002,
+     -1.64,
+     0
+    ],
+    [
+     "OBMD",
+     -0.002,
+     -2.8,
+     0
+    ],
+    [
+     "OILS",
+     -0.006,
+     -5.22,
+     -0.37
+    ],
+    [
+     "OKAS",
+     0.006,
+     2.61,
+     0.08
+    ],
+    [
+     "OPMS",
+     -0.003,
+     -4.6,
+     0.04
+    ],
+    [
+     "PADA",
+     -0.047,
+     -18.68,
+     -0.11
+    ],
+    [
+     "PADI",
+     -0.04,
+     -3.33,
+     0
+    ],
+    [
+     "PAMG",
+     -0.003,
+     -2.38,
+     0
+    ],
+    [
+     "PANS",
+     0.007,
+     0.65,
+     0.03
+    ],
+    [
+     "PART",
+     0.013,
+     6.02,
+     1.14
+    ],
+    [
+     "PBRX",
+     -0.034,
+     -4.17,
+     0.01
+    ],
+    [
+     "PCAR",
+     0.009,
+     5.71,
+     0.66
+    ],
+    [
+     "PEGE",
+     -0.032,
+     -6.67,
+     -0.21
+    ],
+    [
+     "PEHA",
+     -0.013,
+     -5.76,
+     0.03
+    ],
+    [
+     "PGAS",
+     -0.956,
+     -1.87,
+     16.72
+    ],
+    [
+     "PGLI",
+     -0.003,
+     -5.5,
+     0
+    ],
+    [
+     "PICO",
+     -0.001,
+     -0.71,
+     0
+    ],
+    [
+     "PIPA",
+     -0.053,
+     -10.87,
+     0.2
+    ],
+    [
+     "PJHB",
+     -0.016,
+     -9.57,
+     -0.11
+    ],
+    [
+     "PKPK",
+     -0.035,
+     -0.75,
+     4.57
+    ],
+    [
+     "PMMP",
+     0,
+     0,
+     0
+    ],
+    [
+     "PNBN",
+     -0.35,
+     -5.06,
+     -0.98
+    ],
+    [
+     "PNIN",
+     -0.032,
+     -1.68,
+     -0.08
+    ],
+    [
+     "PNLF",
+     -0.159,
+     -3.01,
+     -0.52
+    ],
+    [
+     "POLA",
+     0.003,
+     1.6,
+     -0.28
+    ],
+    [
+     "POLY",
+     0,
+     0,
+     0
+    ],
+    [
+     "POOL",
+     0,
+     0,
+     0
+    ],
+    [
+     "POSA",
+     0,
+     0,
+     0
+    ],
+    [
+     "POWR",
+     0.079,
+     1.16,
+     -6.53
+    ],
+    [
+     "PPRE",
+     -0.026,
+     -7.69,
+     -0.04
+    ],
+    [
+     "PPRI",
+     -0.013,
+     -18.29,
+     0.24
+    ],
+    [
+     "PPRO",
+     0.04,
+     7.69,
+     0.1
+    ],
+    [
+     "PRDA",
+     -0.127,
+     -5.39,
+     0.01
+    ],
+    [
+     "PRDL",
+     -0.014,
+     -7.2,
+     -0.5
+    ],
+    [
+     "PRIM",
+     -0.016,
+     -7.09,
+     -0.05
+    ],
+    [
+     "PSKT",
+     -0.013,
+     -0.87,
+     -0.02
+    ],
+    [
+     "PTBA",
+     -1.747,
+     -4.75,
+     23.06
+    ],
+    [
+     "PTDU",
+     0,
+     0,
+     0
+    ],
+    [
+     "PTMP",
+     -0.004,
+     -5.13,
+     0
+    ],
+    [
+     "PTPP",
+     0,
+     0,
+     0
+    ],
+    [
+     "PTPS",
+     -0.003,
+     -1.67,
+     -0.02
+    ],
+    [
+     "PTRO",
+     -2.922,
+     -13.82,
+     -23.78
+    ],
+    [
+     "PTSP",
+     -0.001,
+     -0.28,
+     0.04
+    ],
+    [
+     "PUDP",
+     0.004,
+     9.09,
+     0
+    ],
+    [
+     "PURA",
+     -0.052,
+     -19.23,
+     -0.17
+    ],
+    [
+     "PURE",
+     0,
+     0,
+     0
+    ],
+    [
+     "PURI",
+     -0.001,
+     -2.8,
+     0
+    ],
+    [
+     "PWON",
+     -0.735,
+     -5.03,
+     12.66
+    ],
+    [
+     "PYFA",
+     -0.154,
+     -11.36,
+     0.68
+    ],
+    [
+     "PZZA",
+     0.002,
+     0.63,
+     0
+    ],
+    [
+     "RAFI",
+     0,
+     0,
+     0
+    ],
+    [
+     "RAJA",
+     -0.803,
+     -11.07,
+     -11.59
+    ],
+    [
+     "RALS",
+     -0.018,
+     -1.08,
+     -0.72
+    ],
+    [
+     "RANS",
+     -0.092,
+     -11.88,
+     -4.77
+    ],
+    [
+     "RATU",
+     -0.544,
+     -9.29,
+     -4.24
+    ],
+    [
+     "RBMS",
+     -0.006,
+     -5,
+     0
+    ],
+    [
+     "REAL",
+     -0.025,
+     -10.34,
+     -0.26
+    ],
+    [
+     "RGAS",
+     -0.002,
+     -1.49,
+     -0.13
+    ],
+    [
+     "RICY",
+     -0.007,
+     -13.11,
+     0
+    ],
+    [
+     "RIGS",
+     0.007,
+     3.57,
+     0
+    ],
+    [
+     "RIMO",
+     0,
+     0,
+     0
+    ],
+    [
+     "RMKE",
+     -0.11,
+     -1.29,
+     -0.53
+    ],
+    [
+     "RMKO",
+     0.02,
+     8.77,
+     -0.76
+    ],
+    [
+     "RUIS",
+     -0.002,
+     -2.27,
+     0
+    ],
+    [
+     "SAGE",
+     0.005,
+     6.67,
+     0
+    ],
+    [
+     "SBMA",
+     -0.004,
+     -5.61,
+     -0.01
+    ],
+    [
+     "SCMA",
+     -0.384,
+     -10.88,
+     -6.85
+    ],
+    [
+     "SDMU",
+     -0.006,
+     -7.55,
+     0
+    ],
+    [
+     "SEMA",
+     -0.047,
+     -12.09,
+     -1.37
+    ],
+    [
+     "SFAN",
+     0.012,
+     0.79,
+     -0.01
+    ],
+    [
+     "SGER",
+     -0.15,
+     -2.44,
+     6.18
+    ],
+    [
+     "SICO",
+     -0.001,
+     -1.04,
+     0
+    ],
+    [
+     "SIDO",
+     0.149,
+     2.38,
+     9.78
+    ],
+    [
+     "SIMA",
+     0,
+     0,
+     0
+    ],
+    [
+     "SIMP",
+     -0.061,
+     -1.82,
+     0.04
+    ],
+    [
+     "SINI",
+     -1.268,
+     -11.73,
+     -11.33
+    ],
+    [
+     "SLIS",
+     -0.021,
+     -8.77,
+     0
+    ],
+    [
+     "SMBR",
+     -0.041,
+     -6.4,
+     -0.03
+    ],
+    [
+     "SMDR",
+     -0.097,
+     -3.13,
+     -2.13
+    ],
+    [
+     "SMGA",
+     -0.005,
+     -1.67,
+     -0.02
+    ],
+    [
+     "SMGR",
+     -0.4,
+     -2.6,
+     8.6
+    ],
+    [
+     "SMLE",
+     -0.015,
+     -4.03,
+     0.07
+    ],
+    [
+     "SMMA",
+     0,
+     0,
+     0
+    ],
+    [
+     "SMRA",
+     -0.24,
+     -3.73,
+     -2.54
+    ],
+    [
+     "SMRU",
+     0,
+     0,
+     0
+    ],
+    [
+     "SMSM",
+     -0.182,
+     -1.47,
+     -3.1
+    ],
+    [
+     "SNLK",
+     -0.002,
+     -5.76,
+     0
+    ],
+    [
+     "SOCI",
+     -0.037,
+     -3.05,
+     0.15
+    ],
+    [
+     "SOLA",
+     -0.007,
+     -5.71,
+     -0.02
+    ],
+    [
+     "SPMA",
+     -0.012,
+     -3.38,
+     -0.01
+    ],
+    [
+     "SPTO",
+     0,
+     0,
+     -0.07
+    ],
+    [
+     "SQMI",
+     -0.077,
+     -7.69,
+     -0.25
+    ],
+    [
+     "SRSN",
+     -0.03,
+     -5.95,
+     0.15
+    ],
+    [
+     "SSIA",
+     -0.857,
+     -9.75,
+     0.02
+    ],
+    [
+     "STAR",
+     -0.141,
+     -5.65,
+     0.01
+    ],
+    [
+     "STRK",
+     -0.073,
+     -10.99,
+     -0.06
+    ],
+    [
+     "SULI",
+     -0.023,
+     -6.35,
+     -0.02
+    ],
+    [
+     "SURI",
+     -0.005,
+     -3.33,
+     0
+    ],
+    [
+     "SWAT",
+     0,
+     0,
+     0
+    ],
+    [
+     "TAMA",
+     -0.009,
+     -6.57,
+     0
+    ],
+    [
+     "TAPG",
+     -0.608,
+     -4.91,
+     -3.27
+    ],
+    [
+     "TARA",
+     0,
+     0,
+     0.03
+    ],
+    [
+     "TAXI",
+     0,
+     0,
+     0.02
+    ],
+    [
+     "TAYS",
+     0,
+     0,
+     0
+    ],
+    [
+     "TBLA",
+     -0.074,
+     -1.92,
+     -0.27
+    ],
+    [
+     "TEBE",
+     -0.032,
+     -1.99,
+     -5.33
+    ],
+    [
+     "TECH",
+     0,
+     0,
+     0
+    ],
+    [
+     "TFAS",
+     -0.001,
+     -1.59,
+     -0.06
+    ],
+    [
+     "TGRA",
+     0,
+     0,
+     0
+    ],
+    [
+     "TGUK",
+     -0.009,
+     -4.26,
+     0.27
+    ],
+    [
+     "TINS",
+     -0.948,
+     -3.7,
+     32.62
+    ],
+    [
+     "TIRT",
+     0,
+     0,
+     0
+    ],
+    [
+     "TLKM",
+     -3.67,
+     -1.42,
+     150.16
+    ],
+    [
+     "TMPO",
+     -0.002,
+     -0.81,
+     -0.2
+    ],
+    [
+     "TNCA",
+     -0.002,
+     -3.21,
+     0
+    ],
+    [
+     "TOBA",
+     -0.387,
+     -12.62,
+     2.62
+    ],
+    [
+     "TOOL",
+     -0.004,
+     -6.67,
+     0
+    ],
+    [
+     "TOPS",
+     0,
+     0,
+     0
+    ],
+    [
+     "TOSK",
+     0.019,
+     9.52,
+     -0.34
+    ],
+    [
+     "TOTL",
+     -0.112,
+     -3.02,
+     -2.9
+    ],
+    [
+     "TOWR",
+     -0.599,
+     -3.26,
+     -1.4
+    ],
+    [
+     "TPIA",
+     -15.269,
+     -16.07,
+     -90.14
+    ],
+    [
+     "TPMA",
+     -0.032,
+     -3.36,
+     -0.12
+    ],
+    [
+     "TRAM",
+     0,
+     0,
+     0
+    ],
+    [
+     "TRIM",
+     0.054,
+     0.8,
+     -0.03
+    ],
+    [
+     "TRIN",
+     -0.061,
+     -11.04,
+     0.26
+    ],
+    [
+     "TRON",
+     -0.022,
+     -7.41,
+     0.16
+    ],
+    [
+     "TRST",
+     0.004,
+     0.4,
+     0.01
+    ],
+    [
+     "TRUE",
+     -0.04,
+     -18.18,
+     -0.2
+    ],
+    [
+     "TRUK",
+     -0.454,
+     -18.84,
+     0
+    ],
+    [
+     "TUGU",
+     -0.033,
+     -1.24,
+     0.36
+    ],
+    [
+     "UCID",
+     -0.036,
+     -3.68,
+     0.46
+    ],
+    [
+     "ULTJ",
+     -0.022,
+     -0.25,
+     -3.78
+    ],
+    [
+     "UNIC",
+     -0.015,
+     -0.36,
+     0.01
+    ],
+    [
+     "UNIQ",
+     0.008,
+     4.76,
+     0.76
+    ],
+    [
+     "UNSP",
+     0.307,
+     7.55,
+     0.36
+    ],
+    [
+     "UNTD",
+     -0.026,
+     -7.58,
+     0.18
+    ],
+    [
+     "UNTR",
+     3.92,
+     4.27,
+     45.07
+    ],
+    [
+     "UNVR",
+     -1.655,
+     -6.01,
+     -15.67
+    ],
+    [
+     "UVCR",
+     -0.086,
+     -13.7,
+     1.51
+    ],
+    [
+     "VICO",
+     0.062,
+     6.87,
+     -0.02
+    ],
+    [
+     "VISI",
+     -0.165,
+     -15.44,
+     -0.07
+    ],
+    [
+     "VIVA",
+     -0.028,
+     -3.7,
+     0.16
+    ],
+    [
+     "VKTR",
+     -2.026,
+     -8.5,
+     0.17
+    ],
+    [
+     "VTNY",
+     -0.009,
+     -6.06,
+     -0.04
+    ],
+    [
+     "WAPO",
+     -0.007,
+     -4.76,
+     -0.1
+    ],
+    [
+     "WEGE",
+     0,
+     0,
+     0
+    ],
+    [
+     "WEHA",
+     -0.001,
+     -1.09,
+     0.01
+    ],
+    [
+     "WIFI",
+     -0.71,
+     -12.99,
+     -36.18
+    ],
+    [
+     "WIIM",
+     -0.111,
+     -3.7,
+     1.49
+    ],
+    [
+     "WINE",
+     -0.006,
+     -3.77,
+     0.01
+    ],
+    [
+     "WINR",
+     -0.026,
+     -18.75,
+     0
+    ],
+    [
+     "WINS",
+     -0.049,
+     -1.9,
+     -0.53
+    ],
+    [
+     "WIRG",
+     -0.068,
+     -5.13,
+     -0.36
+    ],
+    [
+     "WMPP",
+     -0.071,
+     -15,
+     -8.56
+    ],
+    [
+     "WMUU",
+     -0.071,
+     -6.52,
+     -0.08
+    ],
+    [
+     "WOOD",
+     -0.038,
+     -5.66,
+     0
+    ],
+    [
+     "WOWS",
+     -0.012,
+     -6.67,
+     0
+    ],
+    [
+     "WSBP",
+     0,
+     0,
+     0
+    ],
+    [
+     "WSKT",
+     0,
+     0,
+     0
+    ],
+    [
+     "WTON",
+     -0.021,
+     -3.23,
+     -0.02
+    ],
+    [
+     "YELO",
+     -0.015,
+     -6.9,
+     -0.03
+    ],
+    [
+     "YOII",
+     -0.011,
+     -6.35,
+     0
+    ],
+    [
+     "YULE",
+     -0.037,
+     -0.28,
+     0
+    ],
+    [
+     "ZATA",
+     -0.027,
+     -10,
+     -0.14
+    ],
+    [
+     "ZINC",
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "usDays": [
+   {
+    "date": "2026-12-07",
+    "label": "7 Dec",
+    "weekday": "Monday",
+    "sp": 7222.54,
+    "spPct": -1.02,
+    "nasdaqPct": -1.49,
+    "dowPct": -0.67,
+    "y10": 5.01,
+    "hy": 3.63,
+    "note": "Nvidia, the heaviest weight, fell after it put off its quarterly report. Tesla ended merger talks with SpaceX"
+   },
+   {
+    "date": "2026-12-08",
+    "label": "8 Dec",
+    "weekday": "Tuesday",
+    "sp": 7257.08,
+    "spPct": 0.48,
+    "nasdaqPct": 0.84,
+    "dowPct": 0.63,
+    "y10": 5.01,
+    "hy": 3.6,
+    "note": "Microsoft and Apple led a partial rebound while oil rose"
+   },
+   {
+    "date": "2026-12-09",
+    "label": "9 Dec",
+    "weekday": "Wednesday",
+    "sp": 7258.07,
+    "spPct": 0.01,
+    "nasdaqPct": 0.16,
+    "dowPct": -0.01,
+    "y10": 4.92,
+    "hy": 3.65,
+    "note": "The Fed raised rates by a quarter point. The index fell as much as 1.4% and then recovered"
+   },
+   {
+    "date": "2026-12-10",
+    "label": "10 Dec",
+    "weekday": "Thursday",
+    "sp": 7046.57,
+    "spPct": -2.91,
+    "nasdaqPct": -3.03,
+    "dowPct": -3.13,
+    "y10": 4.93,
+    "hy": 3.76,
+    "note": "Nearly 95% of S&P 500 stocks fell after the inflation report and the Fed forecasts. Nvidia fell 5.5%"
+   },
+   {
+    "date": "2026-12-11",
+    "label": "11 Dec",
+    "weekday": "Friday",
+    "sp": 7066.17,
+    "spPct": 0.28,
+    "nasdaqPct": 1.09,
+    "dowPct": -0.31,
+    "y10": 4.88,
+    "hy": 3.8,
+    "note": "Stocks steadied after a worldwide slide, and Brent crude fell about 6%"
+   }
+  ],
+  "usMega": [
+   {
+    "name": "Broadcom",
+    "ticker": "AVGO",
+    "weekly": 10.6
+   },
+   {
+    "name": "Meta",
+    "ticker": "META",
+    "weekly": 9.85
+   },
+   {
+    "name": "Amazon",
+    "ticker": "AMZN",
+    "weekly": -0.84
+   },
+   {
+    "name": "Apple",
+    "ticker": "AAPL",
+    "weekly": -2.09
+   },
+   {
+    "name": "Microsoft",
+    "ticker": "MSFT",
+    "weekly": -2.24
+   },
+   {
+    "name": "Alphabet",
+    "ticker": "GOOGL",
+    "weekly": -5.8
+   },
+   {
+    "name": "Nvidia",
+    "ticker": "NVDA",
+    "weekly": -8.13
+   },
+   {
+    "name": "Tesla",
+    "ticker": "TSLA",
+    "weekly": -14.97
+   }
+  ],
+  "front": [
+   {
+    "place": "New York",
+    "index": "S&P 500",
+    "when": "Thu 10 Dec",
+    "pct": -2.91
+   },
+   {
+    "place": "Tokyo",
+    "index": "Nikkei 225",
+    "when": "Fri 11 Dec",
+    "pct": -3.76
+   },
+   {
+    "place": "Seoul",
+    "index": "KOSPI",
+    "when": "Fri 11 Dec",
+    "pct": -5.36
+   },
+   {
+    "place": "Taipei",
+    "index": "TAIEX",
+    "when": "Fri 11 Dec",
+    "pct": -5.31
+   },
+   {
+    "place": "Jakarta",
+    "index": "IHSG",
+    "when": "Fri 11 Dec",
+    "pct": -2.22
+   },
+   {
+    "place": "New York",
+    "index": "S&P 500",
+    "when": "Fri 11 Dec",
+    "pct": 0.28
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "call",
+   "nav": "The calls",
+   "title": "Jakarta fell 4% and our neutral call did not warn you",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "lede": true,
+     "sources": [
+      "prior",
+      "daily",
+      "stocksWeek"
+     ],
+     "text": "Last week we told you to stay neutral on Jakarta. The IHSG then fell 4.00%, or 216.199 points, to 5,194.490, and it lost more than half of that on Friday alone. The call was too mild. Foreign investors were still selling, most stocks were already going nowhere, and we said medium confidence in sitting still. We now turn cautious."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "daily",
+      "soho",
+      "flowless",
+      "priorFlow",
+      "observations"
+     ],
+     "text": "The headline makes the foreign exit look larger than it was. IDX counts a net Rp3,346.10bn of foreign selling. One block of SOHO shares, sold by a foreign holder to an Indonesian company, was Rp1,833.75bn of it. By our estimate foreign investors sold a net Rp1,511.20bn in regular trading, twice the Rp751.51bn of the week before. That is the number we act on, and it is still bad."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "fred",
+      "fedStatement",
+      "fedProjections",
+      "apThu",
+      "bls"
+     ],
+     "text": "On Wall Street the S&P 500 fell 3.16% to 7,066.17. The Federal Reserve raised its rate on Wednesday and pointed to about two more rises next year. On Thursday nearly 95% of the stocks in the index fell. We stay neutral there and lean cautious, because inflation is easing even as credit gets dearer."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "soho"
+     ],
+     "text": "We wrote this edition on 22 December, after the following week had closed. The data below stops at 11 December, apart from the ownership filings on SOHO, which came out on 16 and 17 December. Because we already knew what came next, we do not count this week's calls in our scorecard."
+    },
+    {
+     "type": "callBoard",
+     "label": "Our read on Jakarta",
+     "call": "Cautious",
+     "lean": "Down from neutral",
+     "confidence": "Medium",
+     "sources": [
+      "daily",
+      "pagesRead",
+      "stocksWeek",
+      "flowless",
+      "jisdor"
+     ],
+     "text": "Three of the six readings point down and none points up. The rupiah held, small caps fell a little less than large ones, and the neighbours fell too, so our confidence stops at medium.",
+     "signals": [
+      {
+       "name": "Price",
+       "reading": "IHSG −4.00%, ending on the lowest close of the week",
+       "tone": "down"
+      },
+      {
+       "name": "Breadth",
+       "reading": "Median IHSG stock −3.36%. 58 rose, 380 fell, 82 unchanged",
+       "tone": "down"
+      },
+      {
+       "name": "Small against large",
+       "reading": "IDX SMC Composite −3.23%, LQ45 −3.86%",
+       "tone": "flat"
+      },
+      {
+       "name": "Foreign flow",
+       "reading": "−Rp1,511.20bn in regular trading, our estimate. −Rp3,346.10bn official",
+       "tone": "down"
+      },
+      {
+       "name": "Rupiah",
+       "reading": "JISDOR 18,417 to 18,423, no new record",
+       "tone": "flat"
+      },
+      {
+       "name": "Against Asia",
+       "reading": "TAIEX −10.13%, Nikkei −3.97%, KOSPI −3.38%",
+       "tone": "flat"
+      }
+     ]
+    },
+    {
+     "type": "callBoard",
+     "label": "Our read on Wall Street",
+     "call": "Neutral",
+     "lean": "Leaning cautious",
+     "confidence": "Low",
+     "sources": [
+      "fred",
+      "treasuryCurve",
+      "fedProjections",
+      "bls",
+      "npr",
+      "apThu",
+      "officeUs"
+     ],
+     "text": "Four readings point down, two point up and two are mixed. Inflation and the funding bill argue against going further than neutral.",
+     "signals": [
+      {
+       "name": "Price",
+       "reading": "S&P 500 −3.16%, Nasdaq −2.48%, Dow −3.48%",
+       "tone": "down"
+      },
+      {
+       "name": "Leadership",
+       "reading": "Broadcom +10.60%, Meta +9.85%. Nvidia −8.13%, Tesla −14.97%",
+       "tone": "flat"
+      },
+      {
+       "name": "The Fed",
+       "reading": "Up a quarter point to 4.00% to 4.25%. Median for the end of 2027 at 4.6%",
+       "tone": "down"
+      },
+      {
+       "name": "Rates",
+       "reading": "10-year Treasury 5.01% to 4.88%, while stocks and credit fell",
+       "tone": "flat"
+      },
+      {
+       "name": "Credit",
+       "reading": "High-yield spread 3.55 to 3.80 points",
+       "tone": "down"
+      },
+      {
+       "name": "Volatility",
+       "reading": "VIX 21.67 to 23.25, with 26.23 on Thursday",
+       "tone": "down"
+      },
+      {
+       "name": "Inflation",
+       "reading": "CPI 3.7% over the year, −0.1% in November",
+       "tone": "up"
+      },
+      {
+       "name": "Budget",
+       "reading": "Stopgap passed on 11 December",
+       "tone": "up"
+      }
+     ]
+    },
+    {
+     "type": "checkStamp",
+     "label": "Checking last week's call on Jakarta",
+     "previous": "Neutral, leaning cautious",
+     "verdict": "Too mild",
+     "wantedLabel": "What we watched for",
+     "sources": [
+      "prior",
+      "daily",
+      "flowless",
+      "jisdor",
+      "observations"
+     ],
+     "text": "Our foreign selling line was crossed, but only on Friday, when the fall had already happened. The index line never fired, because we built it badly. It needed a close below 5,338.457 and a rupiah record together, and the index can fall without the record.",
+     "signposts": [
+      {
+       "name": "Foreign flow",
+       "wanted": "Another week of net selling above Rp1tn",
+       "happened": "Rp3,346.10bn official and Rp1,511.20bn in regular trading",
+       "status": "met"
+      },
+      {
+       "name": "Small against large",
+       "wanted": "Small caps falling while a few large names hold the index",
+       "happened": "Both fell. The large names fell harder",
+       "status": "missed"
+      },
+      {
+       "name": "The rupiah",
+       "wanted": "A new record above 18,431",
+       "happened": "The weakest fixing was 18,423",
+       "status": "missed"
+      },
+      {
+       "name": "The index",
+       "wanted": "A close below 5,338.457 with a new JISDOR record",
+       "happened": "Closed below the line on each of the last three days, with no record",
+       "status": "partly"
+      }
+     ]
+    },
+    {
+     "type": "checkStamp",
+     "label": "Checking last week's call on Wall Street",
+     "previous": "Neutral, leaning cautious",
+     "verdict": "Too mild",
+     "wantedLabel": "What we watched for",
+     "sources": [
+      "prior",
+      "fred",
+      "treasuryCurve",
+      "fedProjections",
+      "npr"
+     ],
+     "text": "The 10-year yield fell below our line, which we had printed as a good sign, and the index still lost 3.16%. We had read that line the wrong way round.",
+     "signposts": [
+      {
+       "name": "The Fed",
+       "wanted": "For the worse: projections that point to several more rises",
+       "happened": "A quarter point, and a 2027 median half a point higher than in September. That is about two more rises",
+       "status": "partly"
+      },
+      {
+       "name": "Rates",
+       "wanted": "For the better: the 10-year back below 4.94%",
+       "happened": "4.88% on Friday",
+       "status": "met"
+      },
+      {
+       "name": "Leadership",
+       "wanted": "For the worse: down more than 1% on AI news while most stocks rise",
+       "happened": "Down 2.91% on Thursday, but nearly 95% of stocks fell",
+       "status": "missed"
+      },
+      {
+       "name": "The budget",
+       "wanted": "For the better: a stopgap passed before 11 December",
+       "happened": "Passed on the night of 11 December, hours before the money ran out",
+       "status": "partly"
+      }
+     ]
+    },
+    {
+     "type": "dayTape",
+     "label": "Exhibit 01",
+     "title": "Three falls in four days, then 117.865 points on Friday",
+     "rows": "days",
+     "sources": [
+      "daily",
+      "weekly",
+      "jisdor"
+     ],
+     "note": "Each card is one trading day: the IHSG close and change, the day's range on the bar, official foreign net, regular-market value and JISDOR. The bar spans the week's low to its high."
+    }
+   ]
+  },
+  {
+   "id": "errors",
+   "nav": "What misled us",
+   "title": "Four readings that misled us, and what replaces them",
+   "blocks": [
+    {
+     "type": "lessons",
+     "label": "What we got wrong last week",
+     "sources": [
+      "prior",
+      "observations",
+      "flowless",
+      "treasuryCurve",
+      "fred",
+      "moves",
+      "jisdor"
+     ],
+     "items": [
+      {
+       "name": "The foreign net mixed two markets",
+       "read": "IDX's headline, which adds private block deals to daily trading",
+       "was": "This week 54.8% of the headline was one SOHO block at a price agreed in private",
+       "now": "−Rp1,511.20bn, regular trading only, our estimate"
+      },
+      {
+       "name": "A lower yield looked like relief",
+       "read": "The 10-year back below 4.94% as a good sign",
+       "was": "It fell to 4.88% as investors ran to safety. The S&P 500 lost 3.16%",
+       "now": "Yield and credit spread together: 5.01% to 4.88%, and 3.55 to 3.80 points"
+      },
+      {
+       "name": "We gave no size for a normal bad week",
+       "read": "Neutral, with no number for how far the index might move",
+       "was": "Ten of the 49 weeks before this one had ended in a deeper fall than 4.00%",
+       "now": "4,833 to 5,391, where eight weeks in ten would end from here"
+      },
+      {
+       "name": "One trigger needed two things at once",
+       "read": "A close below 5,338.457 together with a rupiah record",
+       "was": "The close came on 9 December, at 5,262.599. The record never did",
+       "now": "Each line now counts alone"
+      }
+     ]
+    },
+    {
+     "type": "weekBand",
+     "label": "Exhibit 02",
+     "title": "A 4% fall was well inside what this year does",
+     "rows": "weekMoves",
+     "sources": [
+      "moves",
+      "daily"
+     ],
+     "note": "Every weekly change of the IHSG in 2026 to 11 December. The band runs from the 10th to the 90th percentile of the 50 weeks, −6.95% to +3.78%. It describes this year and does not forecast."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "moves",
+      "daily"
+     ],
+     "text": "The median weekly move this year, up or down, is 2.44%. A fall as deep as this one had come about once in every five weeks. We had those closes last week and did not mention it. From 5,194.490, the band puts the usual range for the next week at 4,833 to 5,391."
+    }
+   ]
+  },
+  {
+   "id": "flow",
+   "nav": "Foreign flow",
+   "title": "Half of the foreign selling was one private deal",
+   "blocks": [
+    {
+     "type": "pairBars",
+     "label": "Exhibit 03",
+     "title": "Friday looks almost three times worse in the headline",
+     "rows": "flowSplit",
+     "first": {
+      "key": "officialBn",
+      "label": "IDX official net, all markets"
+     },
+     "second": {
+      "key": "regularBn",
+      "label": "Regular trading, our estimate"
+     },
+     "unit": "Rp bn",
+     "decimals": 0,
+     "rowLabel": "Day",
+     "sources": [
+      "daily",
+      "observations",
+      "flowless"
+     ],
+     "note": "The official figure covers the regular, negotiated and cash markets. Our estimate takes each stock's foreign shares bought less sold times that day's close, in the regular market only."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "soho",
+      "observations",
+      "cnbcFlow"
+     ],
+     "text": "On Friday Tiberias 96 Pty Ltd sold 15% of SOHO, a health products group, to PT Soho Global Investment. The shares changed hands at Rp963 and Rp964 when the market price was Rp1,200. The seller's stake went from 37.91% to 22.91%, and the filing says control did not change. SOHO is not in the IHSG, so the deal took nothing off the index. It took Rp1,833.75bn off the foreign figure."
+    },
+    {
+     "type": "table",
+     "caption": "Exhibit 04. How the headline comes apart",
+     "headers": [
+      "Piece",
+      "Foreign net",
+      "Where it comes from"
+     ],
+     "sources": [
+      "weekly",
+      "soho",
+      "flowless",
+      "observations"
+     ],
+     "rows": [
+      [
+       "IDX official, all markets",
+       "−Rp3,346.10bn",
+       "Weekly statistics"
+      ],
+      [
+       "SOHO block on 11 December",
+       "−Rp1,833.75bn",
+       "Ownership filings"
+      ],
+      [
+       "Regular trading, every stock",
+       "−Rp1,511.20bn",
+       "Our estimate"
+      ],
+      [
+       "Regular trading, 69 liquid large caps",
+       "−Rp1,333.11bn",
+       "Our estimate"
+      ]
+     ]
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "observations",
+      "kontan",
+      "cnbcFlow",
+      "flowless"
+     ],
+     "text": "Kontan and CNBC Indonesia put Friday's regular-market selling at Rp1.05tn. Ours is Rp1,038.51bn. That one day was 68.7% of the week's regular selling, so the foreign exit was a Friday event after four fairly quiet days."
+    },
+    {
+     "type": "sankey",
+     "label": "Exhibit 05",
+     "title": "Foreigners sold Rp8.86tn to locals and bought Rp5.51tn from them",
+     "sources": [
+      "weekly",
+      "pagesRead"
+     ],
+     "note": "Ribbon width is the value traded, in Rp tn, from seller to buyer. The SOHO block sits in the foreign to local ribbon."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "weekly",
+      "daily",
+      "prior"
+     ],
+     "text": "Trading dried up. Average daily value fell 38.01% to Rp7,327bn, after a week swollen by MSCI's index change. The official foreign net for the year now stands at −Rp104,607.71bn."
+    },
+    {
+     "type": "table",
+     "caption": "Exhibit 06. The largest foreign flows in liquid large caps, regular-market estimate",
+     "headers": [
+      "Stock",
+      "Foreign net",
+      "Price change",
+      "Read"
+     ],
+     "sources": [
+      "flowless"
+     ],
+     "rows": [
+      [
+       "BMRI",
+       "−Rp602.39bn",
+       "−5.50%",
+       "Fell with foreign selling"
+      ],
+      [
+       "BBRI",
+       "−Rp509.93bn",
+       "−6.45%",
+       "Fell with foreign selling"
+      ],
+      [
+       "BREN",
+       "−Rp281.08bn",
+       "−2.08%",
+       "Fell with foreign selling"
+      ],
+      [
+       "AADI",
+       "−Rp216.44bn",
+       "−8.29%",
+       "Fell with foreign selling"
+      ],
+      [
+       "BRMS",
+       "−Rp155.33bn",
+       "−12.99%",
+       "Fell with foreign selling"
+      ],
+      [
+       "BBCA",
+       "+Rp338.33bn",
+       "−3.28%",
+       "Foreigners bought into the fall"
+      ],
+      [
+       "TLKM",
+       "+Rp150.16bn",
+       "−1.42%",
+       "Foreigners bought into the fall"
+      ],
+      [
+       "ASII",
+       "+Rp125.02bn",
+       "−3.07%",
+       "Foreigners bought into the fall"
+      ]
+     ]
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "flowless"
+     ],
+     "text": "The split inside the banks is the interesting part. Foreign investors sold Rp1,112.32bn of the two big state banks, BMRI and BBRI, and bought BBCA. They moved between Indonesian banks as much as they left them."
+    }
+   ]
+  },
+  {
+   "id": "stocks",
+   "nav": "Who moved it",
+   "title": "Four banks took 41% of the points",
+   "blocks": [
+    {
+     "type": "bigFigure",
+     "value": "89.64 points",
+     "sources": [
+      "stocksWeek",
+      "stockSummary"
+     ],
+     "caption": "lost on BBRI, BMRI, BBCA and BBNI, 41.46% of the fall in the IHSG."
+    },
+    {
+     "type": "pointBridge",
+     "label": "Exhibit 07",
+     "title": "From 5,410.689 to 5,194.490, stock by stock",
+     "bracket": 5,
+     "decimals": 2,
+     "tick": 50,
+     "pad": [
+      20,
+      10
+     ],
+     "sources": [
+      "stocksWeek",
+      "stockSummary",
+      "daily"
+     ],
+     "note": "IHSG points rebuilt from IDX's stock summary, day by day. The five largest detractors stand alone. The rest are grouped into stocks that added points and stocks that took points away."
+    },
+    {
+     "type": "unitScrolly",
+     "kicker": "One square per IHSG stock",
+     "alt": "One square for each of the 520 IHSG stocks, coloured by its price change over the week",
+     "highlight": [
+      "BBRI",
+      "BMRI",
+      "BBCA",
+      "TPIA",
+      "BBNI",
+      "BRPT",
+      "BRMS"
+     ],
+     "sources": [
+      "stocksWeek",
+      "stockSummary",
+      "flowless"
+     ],
+     "steps": [
+      {
+       "state": "grid",
+       "title": "520 stocks",
+       "text": "Each square is one IHSG member on 11 December. Together they rebuild the week's fall of 216.199 points."
+      },
+      {
+       "state": "byReturn",
+       "title": "Nearly three in four fell",
+       "text": "380 fell, 58 rose and 82 did not move. The median stock lost 3.36%, almost as much as the index, so this was no fall of a few names."
+      },
+      {
+       "state": "sorted",
+       "title": "Almost nothing pushed back",
+       "text": "Sorted by points, the 380 fallers took away 229.197 and the 58 risers gave back 12.997."
+      },
+      {
+       "state": "leaders",
+       "title": "Banks first, then Barito",
+       "text": "BBRI cost 35.69 points, BMRI 23.40, BBCA 20.00 and BBNI 10.55. TPIA and BRPT, both Barito group stocks, cost 25.80 between them."
+      },
+      {
+       "state": "foreign",
+       "title": "Where foreign money went",
+       "text": "Rings mark the twelve largest foreign flows by our estimate. Solid rings are selling, led by BMRI and BBRI. Dotted rings are buying, led by BBCA."
+      }
+     ]
+    },
+    {
+     "type": "monthBars",
+     "label": "Exhibit 08",
+     "title": "The largest contributors at each end",
+     "rows": "movers",
+     "value": "points",
+     "decimals": 2,
+     "unit": "",
+     "rowLabel": "Stock",
+     "valueLabel": "IHSG points",
+     "sources": [
+      "stocksWeek",
+      "stockSummary"
+     ],
+     "note": "IHSG points over the week for the five largest contributors and the nine largest detractors.",
+     "nameField": "ticker"
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "stocksWeek",
+      "stockSummary"
+     ],
+     "text": "TPIA fell 16.07% and BRPT 18.24%. We read the IDX announcements of both companies for the week and found only monthly share registers. We leave the cause open. Five stocks tied to the Bakrie group, BUMI, BRMS, ENRG, DEWA and VKTR, cost another 17.80 points, also with no dated reason we could find."
+    }
+   ]
+  },
+  {
+   "id": "breadth",
+   "nav": "Breadth and sectors",
+   "title": "Only health care finished the week higher",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "sources": [
+      "pagesRead",
+      "prior"
+     ],
+     "text": "Across all 945 stocks in IDX's weekly count, 672 fell and 126 rose, 71.1% against 13.3%. Last week a handful of large names made the index. This week the damage was spread across it."
+    },
+    {
+     "type": "monthBars",
+     "label": "Exhibit 09",
+     "title": "Technology fell 6.29%, energy 6.02% and basic materials 5.33%",
+     "rows": "sectors",
+     "value": "weekly",
+     "decimals": 2,
+     "unit": "%",
+     "rowLabel": "IDX sector index",
+     "valueLabel": "Change over the week",
+     "sources": [
+      "weekly",
+      "pagesRead"
+     ],
+     "note": "IDX sector indices, change from 4 to 11 December."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "oil",
+      "apFri",
+      "pagesRead",
+      "stocksWeek"
+     ],
+     "text": "Oil explains only part of the fall in energy. Brent crude lost 7.49% over the week and settled at US$84.77 a barrel on Friday, its lowest since August, The Nation in Thailand reported. The US House had voted 213 to 208 to curb American involvement in the war with Iran, and Israel had a new prime minister. But most of that drop came on Friday and settled after Jakarta had closed, and AADI and ADRO are coal miners. We leave the rest of the sector's fall open."
+    }
+   ]
+  },
+  {
+   "id": "world",
+   "nav": "Asia",
+   "title": "Friday's fall came from abroad, and Jakarta's own news came with it",
+   "blocks": [
+    {
+     "type": "frontStrip",
+     "label": "Exhibit 10",
+     "title": "The fall moved from New York through Asia in one day",
+     "rows": "front",
+     "sources": [
+      "fred",
+      "pagesRead",
+      "daily"
+     ],
+     "note": "Each market's own change that day, in the order they traded. New York appears twice, on Thursday before Asia opened and on Friday after it closed."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "fred",
+      "pagesRead",
+      "apFri"
+     ],
+     "text": "The S&P 500 lost 2.91% on Thursday, after Jakarta had closed. By the end of Friday Seoul was down 5.36%, Taipei 5.31% and Tokyo 3.76%. Jakarta lost 2.22%. AP called it a worldwide slide."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "mpr",
+      "antaraVp",
+      "kontan",
+      "cnbcVp"
+     ],
+     "text": "Jakarta had news of its own that day. The People's Consultative Assembly named Andi Amran Sulaiman vice president for the rest of the 2024 to 2029 term, filling a vacancy, and he was sworn in that afternoon. Kontan linked the fall to the choice. CNBC Indonesia said only that the two coincided."
+    },
+    {
+     "type": "table",
+     "caption": "Exhibit 11. Four ways to read Jakarta's week, tested against the data",
+     "headers": [
+      "Explanation",
+      "What it predicts",
+      "What we saw",
+      "Fits?"
+     ],
+     "sources": [
+      "pagesRead",
+      "daily",
+      "kontan",
+      "cnbcVp",
+      "flowless",
+      "jisdor"
+     ],
+     "rows": [
+      [
+       "A worldwide sell-off in shares",
+       "Asia falls the same day, hardest where chip stocks weigh most",
+       "Seoul and Taipei fell more than 5% on Friday. Jakarta fell 2.22%",
+       "Yes"
+      ],
+      [
+       "The new vice president",
+       "Jakarta falls more than its neighbours, starting with the news",
+       "Jakarta fell less than Seoul, Taipei and Tokyo, and had already lost 1.82% by Thursday",
+       "Partly"
+      ],
+      [
+       "Foreign money leaving Indonesia",
+       "Heavy regular selling across the big names",
+       "Rp1,511.20bn sold, most of it on Friday. But foreigners bought BBCA, TLKM and ASII",
+       "Partly"
+      ],
+      [
+       "A run on the rupiah",
+       "JISDOR records and a weaker close",
+       "JISDOR moved 0.03% and set no record",
+       "No"
+      ]
+     ]
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "daily",
+      "stocksWeek",
+      "pagesRead"
+     ],
+     "text": "The world explains Friday better than the vice president does. We cannot separate the two, because they arrived on the same day, and a small part of the fall may be his. The 1.82% lost from Monday to Thursday is the part we understand least. On Wednesday the index fell 1.68%, led by BBCA, TPIA and ASII, and we found no dated event behind it."
+    },
+    {
+     "type": "monthBars",
+     "label": "Exhibit 12",
+     "title": "Taiwan lost a tenth of its value. Of these 19 markets only Singapore also did worse than Jakarta",
+     "rows": "globalWeek",
+     "value": "weekly",
+     "decimals": 2,
+     "unit": "%",
+     "rowLabel": "Market",
+     "valueLabel": "Change over the week",
+     "sources": [
+      "weekly",
+      "pagesRead",
+      "pagesNext",
+      "fred"
+     ],
+     "note": "Local-currency index change from 4 to 11 December, from the closes in IDX's global tables. IDX prints the table before India, Europe and the Americas close, so for those we use the final close that its next weekly table gives. The United States row is the S&P 500 from FRED."
+    }
+   ]
+  },
+  {
+   "id": "us",
+   "nav": "Wall Street",
+   "title": "Wall Street lost its week on Thursday",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "lede": true,
+     "sources": [
+      "fred",
+      "apWed",
+      "apThu",
+      "bls"
+     ],
+     "text": "On Wednesday the S&P 500 fell as much as 1.4% after the Fed's decision and then won it all back. The market changed its mind overnight. On Thursday it fell 2.91%, and nearly 95% of its stocks went down with it, AP reported. The inflation report that morning showed prices 3.7% higher than a year earlier, and the Fed had just signalled more rises to come."
+    },
+    {
+     "type": "marketTape",
+     "label": "Exhibit 13",
+     "title": "One day did the damage",
+     "rows": "usDays",
+     "head": {
+      "key": "sp",
+      "change": "spPct",
+      "label": "S&P 500",
+      "dp": 2
+     },
+     "fields": [
+      {
+       "key": "nasdaqPct",
+       "label": "Nasdaq",
+       "signed": true
+      },
+      {
+       "key": "dowPct",
+       "label": "Dow",
+       "signed": true
+      },
+      {
+       "key": "y10",
+       "label": "10-year yield",
+       "unit": "%"
+      },
+      {
+       "key": "hy",
+       "label": "High-yield spread",
+       "unit": " pts"
+      }
+     ],
+     "sources": [
+      "fred",
+      "treasuryCurve",
+      "apMon",
+      "apTue",
+      "apWed",
+      "apThu",
+      "apFri"
+     ],
+     "note": "Index closes and the high-yield spread from FRED. 10-year yields from the Treasury's daily par curve. Each day's driver is AP's account in our words."
+    },
+    {
+     "type": "table",
+     "caption": "Exhibit 14. The four US indices, 4 to 11 December",
+     "headers": [
+      "Index",
+      "11 December",
+      "Thursday",
+      "Week"
+     ],
+     "sources": [
+      "fred"
+     ],
+     "rows": [
+      [
+       "S&P 500",
+       "7,066.17",
+       "−2.91%",
+       "−3.16%"
+      ],
+      [
+       "Nasdaq Composite",
+       "23,587.96",
+       "−3.03%",
+       "−2.48%"
+      ],
+      [
+       "Nasdaq 100",
+       "26,312.85",
+       "−3.25%",
+       "−2.17%"
+      ],
+      [
+       "Dow Jones Industrial Average",
+       "48,993.88",
+       "−3.13%",
+       "−3.48%"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Exhibit 15. Four ways to read Wall Street's week, tested against the data",
+     "headers": [
+      "Explanation",
+      "What it predicts",
+      "What we saw",
+      "Fits?"
+     ],
+     "sources": [
+      "apThu",
+      "officeUs",
+      "treasuryCurve",
+      "fred",
+      "npr"
+     ],
+     "rows": [
+      [
+       "A higher path for interest rates",
+       "A broad fall after the Fed and the inflation report, with homebuilders weak",
+       "Nearly 95% of S&P 500 stocks fell on Thursday. AP said housing stocks were weak",
+       "Yes"
+      ],
+      [
+       "Doubts about AI",
+       "AI stocks fall and the rest hold",
+       "Nvidia lost 8.13% over the week, but Broadcom gained 10.60% and real estate and staples fell too",
+       "Partly"
+      ],
+      [
+       "Lower yields as relief",
+       "Stocks and credit gain as the 10-year falls",
+       "The 10-year fell 0.13 points. The high-yield spread rose 0.25 and stocks fell",
+       "No"
+      ],
+      [
+       "Fear of a shutdown",
+       "Stocks recover once the stopgap passes",
+       "The vote came after Friday's close, and the fall was over a day before",
+       "No"
+      ]
+     ]
+    },
+    {
+     "type": "monthBars",
+     "label": "Exhibit 16",
+     "title": "Broadcom and Meta rose about 10%. Tesla lost 15%",
+     "rows": "usMega",
+     "value": "weekly",
+     "decimals": 2,
+     "unit": "%",
+     "rowLabel": "Stock",
+     "valueLabel": "Change over the week",
+     "sources": [
+      "officeUs"
+     ],
+     "note": "Price change from 4 to 11 December, from the Longhand Office closes."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "apThu",
+      "apMon",
+      "officeUs"
+     ],
+     "text": "Broadcom rose 2% on Thursday after it reported AI chip revenue up 245% from a year earlier, AP said. Most of its gain came on Friday, another 8.72%, and we have no dated reason for that day beyond the results. Tesla fell after it ended talks to merge with SpaceX, and Nvidia after it delayed its quarterly report. We found no dated report that explains Meta's 9.85%."
+    },
+    {
+     "type": "monthBars",
+     "label": "Exhibit 17",
+     "title": "Every sector fund fell, energy the most",
+     "rows": "usSectors",
+     "value": "weekly",
+     "decimals": 2,
+     "unit": "%",
+     "rowLabel": "SPDR sector fund",
+     "valueLabel": "Change over the week",
+     "sources": [
+      "officeUs"
+     ],
+     "note": "Price change of nine State Street SPDR sector funds from 4 to 11 December. The industrials and communication funds have no history in our data."
+    }
+   ]
+  },
+  {
+   "id": "fed",
+   "nav": "The Fed, prices and the budget",
+   "title": "The Fed raised its rate and pointed higher",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "lede": true,
+     "sources": [
+      "fedStatement",
+      "fedProjections"
+     ],
+     "text": "The Fed lifted its target range by a quarter point to 4.00% to 4.25% on 9 December, by 12 votes to 0. The rise was expected. The forecasts were the news. The median official now sees the rate at 4.6% at the end of 2027, against 4.1% in September, which works out at about two more rises. The estimate of where rates settle in the long run went from 3.2% to 3.4%."
+    },
+    {
+     "type": "table",
+     "caption": "Exhibit 18. Yields fell while the price of credit rose",
+     "headers": [
+      "Measure",
+      "4 December",
+      "11 December",
+      "Change, points"
+     ],
+     "sources": [
+      "treasuryCurve",
+      "fred"
+     ],
+     "rows": [
+      [
+       "2-year Treasury",
+       "4.79%",
+       "4.74%",
+       "−0.05"
+      ],
+      [
+       "10-year Treasury",
+       "5.01%",
+       "4.88%",
+       "−0.13"
+      ],
+      [
+       "30-year Treasury",
+       "5.37%",
+       "5.26%",
+       "−0.11"
+      ],
+      [
+       "High-yield bond spread",
+       "3.55",
+       "3.80",
+       "+0.25"
+      ],
+      [
+       "VIX",
+       "21.67",
+       "23.25",
+       "+1.58"
+      ]
+     ]
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "treasuryCurve",
+      "fred"
+     ],
+     "text": "Read alone, the first three rows look like good news. Read with the last two they say that investors wanted safety and charged risky borrowers more. That is why a lower 10-year yield no longer counts as a good sign for us unless the high-yield spread falls with it."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "bls",
+      "oil"
+     ],
+     "text": "Inflation is the better half of the story. Consumer prices fell 0.1% in November as gasoline dropped 8.6%, and core prices rose 0.2%. Over the year headline inflation was 3.7% and core 2.9%. Energy was still 13.9% dearer than a year before. If oil stays where it ended the week, the next reports should be easier on the Fed."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "npr",
+      "treasuryMts"
+     ],
+     "text": "Washington stayed open. The House passed a stopgap by 344 to 74 on Wednesday and the Senate by 82 to 14 on Friday, hours before the money ran out, NPR reported. It funds the government to 19 March 2027. The Treasury's November deficit was US$182.58bn, against US$173.28bn a year earlier. Two months into the fiscal year the gap is US$586.64bn, up from US$457.61bn."
+    }
+   ]
+  },
+  {
+   "id": "rupiah",
+   "nav": "The rupiah",
+   "title": "The rupiah held while shares fell",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "sources": [
+      "jisdor",
+      "daily"
+     ],
+     "text": "JISDOR went from 18,417 to 18,423 rupiah per dollar. In between it touched 18,380 on Tuesday, the strongest fixing of the week. The record of 18,431 from 3 December stood. In dollars the IHSG lost 4.03%, hardly more than in rupiah."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "jisdor",
+      "biCalendar",
+      "flowless",
+      "fedStatement",
+      "biRate"
+     ],
+     "text": "A steady rupiah in a week like this can mean two things. Either foreign selling was too small to matter for the currency, or Bank Indonesia was leaning against it. The JISDOR page does not tell us which. Bank Indonesia meets on 15 and 16 December with its rate at 6.00%, and a Fed that has just moved leaves it less room to wait."
+    }
+   ]
+  },
+  {
+   "id": "ahead",
+   "nav": "What would change our view",
+   "title": "What would change our view",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "lede": true,
+     "sources": [
+      "daily",
+      "jisdor",
+      "flowless",
+      "moves"
+     ],
+     "text": "Each line below stands by itself. One bad sign keeps us cautious. Two weeks of regular foreign buying, or a close above Monday's level, would start to ease it."
+    },
+    {
+     "type": "table",
+     "caption": "Exhibit 19. Our signposts for Jakarta next week",
+     "headers": [
+      "Signpost",
+      "Would ease our caution",
+      "Would deepen it"
+     ],
+     "sources": [
+      "daily",
+      "jisdor",
+      "flowless",
+      "moves"
+     ],
+     "rows": [
+      [
+       "Foreign flow, regular trading",
+       "Two weeks running of net buying",
+       "Another week of net selling above Rp1tn"
+      ],
+      [
+       "Small against large",
+       "The SMC Composite rising at least as fast as LQ45",
+       "Small caps falling while LQ45 holds"
+      ],
+      [
+       "The rupiah",
+       "JISDOR below 18,380, this week's strongest fixing",
+       "A new record above 18,431"
+      ],
+      [
+       "The index",
+       "A close above 5,357.995, Monday's close",
+       "A close below 4,833, the bottom of the band"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Exhibit 20. Our signposts for Wall Street next week",
+     "headers": [
+      "Signpost",
+      "Would ease our caution",
+      "Would deepen it"
+     ],
+     "sources": [
+      "fred",
+      "treasuryCurve"
+     ],
+     "rows": [
+      [
+       "The index",
+       "A close above 7,258.07, Wednesday's close",
+       "A close below 7,046.57, Thursday's close"
+      ],
+      [
+       "Yields and credit together",
+       "The high-yield spread back under 3.55 points",
+       "The 10-year falling while the spread rises above 3.80"
+      ],
+      [
+       "Volatility",
+       "VIX below 21.67, where the week began",
+       "VIX above Thursday's 26.23"
+      ]
+     ]
+    },
+    {
+     "type": "explorer",
+     "sources": [
+      "daily",
+      "flowless",
+      "jisdor",
+      "pagesRead"
+     ],
+     "controls": [
+      {
+       "id": "asia",
+       "label": "Seoul and Taipei next week",
+       "short": "Asian chips",
+       "options": [
+        "Falling",
+        "Flat",
+        "Rising"
+       ]
+      },
+      {
+       "id": "flow",
+       "label": "Foreign money in regular trading",
+       "short": "foreign money",
+       "options": [
+        "Selling",
+        "Mixed",
+        "Buying"
+       ]
+      },
+      {
+       "id": "rupiah",
+       "label": "The rupiah against the dollar",
+       "short": "rupiah",
+       "options": [
+        "Weaker",
+        "Steady",
+        "Stronger"
+       ]
+      }
+     ],
+     "fields": [
+      {
+       "key": "happen",
+       "label": "What would have to happen"
+      },
+      {
+       "key": "jakarta",
+       "label": "What it would mean for Jakarta"
+      },
+      {
+       "key": "first",
+       "label": "What we would see first"
+      }
+     ],
+     "method": "Each path names the direction it needs on three things. Your view sits closest to the path that matches it on the most of them, and a tie shows every tied path. The matching is a reading aid, not a model, and it carries no probabilities.",
+     "paths": [
+      {
+       "name": "The world steadies and Jakarta follows",
+       "needs": {
+        "asia": "Rising",
+        "flow": "Buying",
+        "rupiah": "Stronger"
+       },
+       "happen": "Chip stocks recover, foreign investors come back to the state banks and Bank Indonesia's meeting passes calmly",
+       "jakarta": "Banks win back their points first, and smaller stocks follow within days",
+       "first": "JISDOR below 18,380 and foreign buying of BMRI and BBRI"
+      },
+      {
+       "name": "Asia recovers without us",
+       "needs": {
+        "asia": "Rising",
+        "flow": "Selling",
+        "rupiah": "Steady"
+       },
+       "happen": "Seoul and Taipei bounce while foreign investors keep selling Indonesia",
+       "jakarta": "The index drifts, held up by a few large names while most stocks fall",
+       "first": "A third week of regular foreign selling with small caps behind LQ45"
+      },
+      {
+       "name": "A second leg down",
+       "needs": {
+        "asia": "Falling",
+        "flow": "Selling",
+        "rupiah": "Weaker"
+       },
+       "happen": "The slide in AI stocks resumes and the dollar gains",
+       "jakarta": "The band gives way toward 4,833, with the banks in front",
+       "first": "A JISDOR record above 18,431 on a day when Seoul falls"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "biCalendar",
+      "ecb",
+      "cbc",
+      "boj"
+     ],
+     "text": "Bank Indonesia decides on 16 December. The European Central Bank and Taiwan's central bank follow on 17 December and the Bank of Japan on 18 December, so the week tests whether the Fed's harder line spreads."
+    }
+   ]
+  }
+ ],
+ "sourceIntro": "Primary sources first. Press reports only where two outlets agree, or named where only one carried the fact. Figures run to the 11 December close and were checked on 22 December.",
+ "sourceGroups": [
+  {
+   "label": "IDX",
+   "links": [
+    {
+     "source": "weekly",
+     "label": "weekly statistics"
+    },
+    {
+     "source": "daily",
+     "label": "daily statistics"
+    },
+    {
+     "source": "stockSummary",
+     "label": "stock summary"
+    },
+    {
+     "source": "soho",
+     "label": "SOHO ownership reports"
+    }
+   ],
+   "note": "Every IHSG figure and every stock contribution. Weekly tables read from the page images."
+  },
+  {
+   "label": "Frozen data for this edition",
+   "links": [
+    {
+     "source": "observations",
+     "label": "the week"
+    },
+    {
+     "source": "pagesRead",
+     "label": "page readings"
+    },
+    {
+     "source": "pagesNext",
+     "label": "page readings the week after"
+    },
+    {
+     "source": "stocksWeek",
+     "label": "every IHSG stock"
+    },
+    {
+     "source": "flowless",
+     "label": "foreign flow by stock"
+    },
+    {
+     "source": "priorFlow",
+     "label": "foreign flow the week before"
+    },
+    {
+     "source": "moves",
+     "label": "weekly moves in 2026"
+    },
+    {
+     "source": "worldFile",
+     "label": "United States and world"
+    }
+   ],
+   "note": "Each file records how it was built and where each value was read."
+  },
+  {
+   "label": "Friday's foreign flow and the vice president",
+   "links": [
+    {
+     "source": "kontan",
+     "label": "Kontan"
+    },
+    {
+     "source": "cnbcFlow",
+     "label": "CNBC Indonesia on SOHO"
+    },
+    {
+     "source": "cnbcVp",
+     "label": "CNBC Indonesia on the announcement"
+    },
+    {
+     "source": "mpr",
+     "label": "MPR"
+    },
+    {
+     "source": "antaraVp",
+     "label": "ANTARA"
+    }
+   ],
+   "note": "The market split from two outlets, the appointment from the assembly itself."
+  },
+  {
+   "label": "The rupiah and central banks",
+   "links": [
+    {
+     "source": "jisdor",
+     "label": "JISDOR"
+    },
+    {
+     "source": "biCalendar",
+     "label": "Bank Indonesia schedule"
+    },
+    {
+     "source": "biRate",
+     "label": "Bank Indonesia November decision"
+    },
+    {
+     "source": "ecb",
+     "label": "ECB"
+    },
+    {
+     "source": "cbc",
+     "label": "Taiwan's central bank"
+    },
+    {
+     "source": "boj",
+     "label": "Bank of Japan"
+    }
+   ],
+   "note": "Primary pages."
+  },
+  {
+   "label": "Wall Street",
+   "links": [
+    {
+     "source": "fred",
+     "label": "FRED"
+    },
+    {
+     "source": "officeUs",
+     "label": "Longhand Office closes"
+    },
+    {
+     "source": "apMon",
+     "label": "AP, Monday"
+    },
+    {
+     "source": "apTue",
+     "label": "AP, Tuesday"
+    },
+    {
+     "source": "apWed",
+     "label": "AP, Wednesday"
+    },
+    {
+     "source": "apThu",
+     "label": "AP, Thursday"
+    },
+    {
+     "source": "apFri",
+     "label": "AP, Friday"
+    },
+    {
+     "source": "oil",
+     "label": "The Nation on oil"
+    }
+   ],
+   "note": "Index levels from FRED. Fund and stock prices from the owner's Longhand Office, which stores Yahoo Finance data. Each day's driver from AP. The weekly oil move, the House vote and the change in Israel from The Nation alone, named in the text."
+  },
+  {
+   "label": "The Fed, inflation and the US budget",
+   "links": [
+    {
+     "source": "fedStatement",
+     "label": "FOMC statement"
+    },
+    {
+     "source": "fedProjections",
+     "label": "FOMC projections"
+    },
+    {
+     "source": "bls",
+     "label": "Consumer price index"
+    },
+    {
+     "source": "treasuryCurve",
+     "label": "Treasury yield curve"
+    },
+    {
+     "source": "treasuryMts",
+     "label": "Monthly Treasury Statement"
+    },
+    {
+     "source": "npr",
+     "label": "NPR on the stopgap"
+    }
+   ],
+   "note": "Primary sources for every rate, price and budget figure. The votes from NPR."
+  },
+  {
+   "label": "Last week",
+   "links": [
+    {
+     "source": "prior",
+     "label": "4 December weekly"
+    }
+   ],
+   "note": "The calls and signposts checked in this edition."
+  }
+ ],
+ "method": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close, regular market only, and are never added to IDX's official totals. The weekly band takes the 10th and 90th percentiles of the IHSG's weekly changes in 2026 and applies them to Friday's close. Dollar returns divide the local return by the move in JISDOR and leave out dividends and costs. US index changes are computed from FRED closes. Treasury yields are the Treasury's par curve. The high-yield spread is the ICE BofA option-adjusted spread from FRED, in percentage points.",
+ "displayMethod": "IHSG points for each stock are rebuilt day by day from IDX's stock summary: index shares times the change from IDX's previous price, divided by that day's divisor. Foreign flows by stock are estimates from foreign shares bought and sold times each day's close, regular market only, and are never added to IDX's official totals. The weekly band takes the 10th and 90th percentiles of the IHSG's weekly changes in 2026 and applies them to Friday's close. Dollar returns divide the local return by the move in JISDOR and leave out dividends and costs. US index changes are computed from FRED closes. Treasury yields are the Treasury's par curve. The high-yield spread is the ICE BofA option-adjusted spread from FRED, in percentage points."
+}

@@ -67,6 +67,30 @@ opener. It builds on `monthly` (`uses: ['monthly']`): the monthly's blocks are r
 - A competing-explanations table whose last column is headed `Fits?` gets its verdicts drawn as
   small stamps. The words stay the same.
 
+### measures (shared blocks, December 2026)
+
+Not a look of its own. `barometer` and `timetable` load it through `uses`.
+
+- `pairBars`: two bars per row on one scale, for IDX's official foreign net beside our
+  regular-market estimate.
+- `weekBand`: every weekly change of the year as a dot, with the 10th to 90th percentile band and
+  the current week marked. The band comes from `weekly/ihsg-weekly-moves-2026.json`.
+- `lessons`: what we read last week, what it was, and what this edition uses in its place.
+
+### barometer (7 to 11 December 2026)
+
+A weather instrument. Type is B612, drawn for cockpit screens. Pressure contours sit in the page
+margins only, section numbers hang on a small front symbol and last week's call is a round stamp.
+Falls are red and rises blue. `frontStrip` follows one fall through the time zones, from New York to
+Asia and back.
+
+### timetable (14 to 18 December 2026)
+
+A station hall. Type is Barlow Condensed. The day rows are a split-flap departure board, section
+numbers are yellow platform signs and last week's call is a punched ticket. `roundTrip` draws a few
+indices from one starting point through the week. `handovers` lists large negotiated trades from
+seller to buyer with the share of the company that moved.
+
 ## Standalone pages
 
 ### ranges (Outlook 2027, `outlook-2027.html`)

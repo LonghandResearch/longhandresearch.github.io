@@ -1,0 +1,21 @@
+{
+  "title": "Five roofs going down and a crane lifting four bundles back to the top",
+  "created": "2026-12-22",
+  "reportId": "ihsg-weekly-2026-12-18",
+  "method": "Drawn by Claude in code, scripts/covers/crayon-2026-12-18.js with the dry-media engine of the Outlook 2027 cover (scripts/covers/outlook-2027/engine.js), at 2048 by 3072. Then downscaled to 1024 by 1536 and encoded as WebP with 640 and 320 pixel variants. No generative image model and no photograph. The script stops if the counts or the ranking differ from the frozen file.",
+  "width": 1024,
+  "height": 1536,
+  "conceptual": true,
+  "caption": "A dark crayon block with five buildings whose roofs step down from a tall tower to a street stall, a careful figure under a red umbrella on the highest roof, and a red crane holding four bundles level with that roof while a heap of red and gold crates stays on the ground. Conceptual editorial artwork.",
+  "files": [
+    "ihsg-crane-art.webp",
+    "ihsg-crane-art-640.webp",
+    "ihsg-crane-art-320.webp"
+  ],
+  "typography": "The website supplies the exact catalogue title, date, issue number and Longhand signature. The artwork contains no lettering.",
+  "concept": "The five roofs stand at the closes from 11 to 17 December on one scale. The pallet hangs at the close of 18 December, a hair below the first roof. The bundles are BMRI, BBCA, BBRI and TLKM, each as tall as the points it added on Friday. One crate stands for ten stocks: 33 red for the 334 that fell on the week and 8 gold for the 83 that rose. The figure with the umbrella is our cautious call.",
+  "data": "weekly/idx-week-stocks-2026-12-18.csv",
+  "dataSha256": "6360ed82a1d5fe8967474dc25e47b3591a241f9e5be85b49756a38c905ffd8ce",
+  "script": "scripts/covers/crayon-2026-12-18.js",
+  "scriptSha256": "f6c36c71fc6912e19ba342977b3bdb8944ca18c497b86611a720a4554b6d8b78"
+}

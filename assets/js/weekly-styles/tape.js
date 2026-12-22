@@ -63,7 +63,7 @@
   // small stamp of its own. The statuses are the edition's words, never computed here.
   const STATUS = { met: 'Met', missed: 'Missed', partly: 'Partly' };
   function checkStamp(block) {
-    const posts = block.signposts.map((s, i) => `<li class="tp-post is-${esc(s.status)}" style="--i:${i}"><span class="tp-mini">${esc(STATUS[s.status])}</span><h4>${esc(s.name)}</h4><p><b>We wanted</b> ${esc(s.wanted)}</p><p><b>What happened</b> ${esc(s.happened)}</p></li>`).join('');
+    const posts = block.signposts.map((s, i) => `<li class="tp-post is-${esc(s.status)}" style="--i:${i}"><span class="tp-mini">${esc(STATUS[s.status])}</span><h4>${esc(s.name)}</h4><p><b>${esc(block.wantedLabel || 'We wanted')}</b> ${esc(s.wanted)}</p><p><b>What happened</b> ${esc(s.happened)}</p></li>`).join('');
     return `<figure class="tp-check"><div class="tp-check-head"><div class="tp-stamp" role="img" aria-label="Last week's call: ${esc(block.previous)}. Verdict: ${esc(block.verdict)}"><span class="tp-stamp-top">Last call</span><strong>${esc(block.previous)}</strong><span class="tp-stamp-verdict">${esc(block.verdict)}</span></div><div><p class="tp-kicker">${esc(block.label || 'Checking last week')}</p><p class="tp-check-text">${esc(block.text)}</p></div></div><ol class="tp-posts">${posts}</ol></figure>`;
   }
 

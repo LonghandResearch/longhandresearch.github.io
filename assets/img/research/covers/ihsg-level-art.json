@@ -1,0 +1,21 @@
+{
+  "title": "A brass spirit level lying across a pit that has opened under it",
+  "created": "2026-12-22",
+  "reportId": "ihsg-weekly-2026-12-11",
+  "method": "Drawn by Claude in one Python script, scripts/covers/collage-2026-12-11.py (Pillow and NumPy), at 2048 by 3072. It continues the paper-cut manner of the 4 December cover. Then downscaled to 1024 by 1536 and encoded as WebP with 640 and 320 pixel variants. No generative image model and no photograph. The script stops if the counts or the ranking differ from the frozen file.",
+  "width": 1024,
+  "height": 1536,
+  "conceptual": true,
+  "caption": "A brass spirit level with its bubble in the centre lies across a deep pit in dark rock, with five bundles stacked on the pit floor, two cracked red blocks still falling, and a field of coins beside it, a few gold ones above the ground line and hundreds of pale red ones below. Conceptual editorial artwork.",
+  "files": [
+    "ihsg-level-art.webp",
+    "ihsg-level-art-640.webp",
+    "ihsg-level-art-320.webp"
+  ],
+  "typography": "The website supplies the exact catalogue title, date, issue number and Longhand signature. The artwork contains no lettering.",
+  "concept": "The sequel to the stack of 4 December. The ink rule is last week's close and the pit is the week's loss of 216.200 index points on one scale. On its floor lie BBRI, BMRI, BBCA, TPIA and BBNI, each as tall as the points it cost. BRPT and ASII are still falling. The level that still reads flat is our neutral call. One coin stands for each of the 520 IHSG stocks: 58 rose, 82 did not move and 380 fell.",
+  "data": "weekly/idx-week-stocks-2026-12-11.csv",
+  "dataSha256": "8ece521bc6a16795b65c7e75edf68c6436b2581a67ed2a4e6eaf7af0b3567d0e",
+  "script": "scripts/covers/collage-2026-12-11.py",
+  "scriptSha256": "87c5a8562b5607c9e4b3d087e1db6b70d10c784dbcc1bba0bb6bcea309799072"
+}

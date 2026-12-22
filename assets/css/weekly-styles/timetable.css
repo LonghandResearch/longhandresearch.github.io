@@ -1,0 +1,57 @@
+/* Timetable edition style: a station hall. Black split-flap boards, enamel white, signal yellow, condensed sign lettering.
+   Scoped to .weekly-timetable.weekly-tape.weekly-monthly so it wins over the sheets it builds on. */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap');
+.weekly-timetable.weekly-tape.weekly-monthly {
+  --tp-paper: #f4f1e6; --tp-paper-2: #e8e3d2; --tp-rule: rgb(22 24 26 / .16); --tp-ink: #16181a; --tp-ink-2: #474a4c; --tp-up: #14794c; --tp-down: #b8321f;
+  --tp-flat: #85837a; --tp-stamp: #8a5a00; --tp-gold: #8a5a00; --tp-rule-page: transparent; --mo-grid: rgb(22 24 26 / .07); --viz-up-ink: #0e6039; --viz-down-ink: #9b2716; --viz-4: #f2b705;
+  --tp-mono: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; --tt-sign: 'Barlow Condensed', 'Arial Narrow', sans-serif; --tt-board: #16181a; --tt-flap: #24282b; --tt-yellow: #f2b705;
+  --tt-0: var(--tp-ink); --tt-1: #1d63b8; --tt-2: #c2410c;
+  --ms-ink: var(--tp-ink); --ms-ink-2: var(--tp-ink-2); --ms-up: var(--tp-up); --ms-down: var(--tp-down); --ms-card: var(--tp-paper); --ms-rule: var(--tp-rule); --ms-accent: var(--tp-stamp); --ms-num: 'Barlow Semi Condensed', sans-serif;
+}
+html[data-theme="dark"] .weekly-timetable.weekly-tape.weekly-monthly {
+  --tp-paper: #1b1d20; --tp-paper-2: #25282c; --tp-rule: rgb(244 241 230 / .16); --tp-ink: #f4f1e6; --tp-ink-2: #c3c0b5; --tp-up: #45bf86; --tp-down: #f27a62;
+  --tp-flat: #96948a; --tp-stamp: #f2b705; --tp-gold: #f2b705; --mo-grid: rgb(244 241 230 / .06); --viz-up-ink: #6cd5a2; --viz-down-ink: #ff9a85; --tt-board: #08090a; --tt-1: #5b9ff0; --tt-2: #e07b3c;
+}
+.weekly-timetable.weekly-tape.weekly-monthly .market-content { background-image: none; }
+.weekly-timetable .market-rail { padding-inline: 20px; }
+.weekly-timetable .tp-posts:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+/* Section numbers as platform signs. */
+.weekly-timetable.weekly-tape.weekly-monthly .market-section > .market-number { transform: none; border: 0; border-radius: 2px; box-shadow: none; padding: 5px 14px 6px; background: var(--tt-yellow); color: #16181a; font: 700 19px/1 var(--tt-sign); letter-spacing: .01em; text-transform: none; }
+.weekly-timetable.weekly-tape.weekly-monthly .market-rail a, .weekly-timetable.weekly-tape.weekly-monthly .market-table thead th { text-transform: none; letter-spacing: 0; font-size: 14px; }
+.weekly-timetable.weekly-tape.weekly-monthly .figure-label { font: 700 15px var(--tt-sign); letter-spacing: 0; } .weekly-timetable.weekly-tape.weekly-monthly .market-table caption { font-size: 14px; letter-spacing: 0; }
+.weekly-timetable.weekly-tape.weekly-monthly :is(.market-stats strong, .ledger-row dd:not(.ledger-note)) { font: 600 clamp(24px, 2.3vw, 32px)/1.1 var(--tt-sign); letter-spacing: 0; }
+/* Day cards become a departure board: one row per day, figures on flaps. */
+.weekly-timetable .tp-tape { grid-template-columns: 1fr; gap: 2px; padding: 14px; background: var(--tt-board); border-radius: 6px; filter: none; }
+.weekly-timetable .tp-ticket { -webkit-mask: none; mask: none; display: grid; grid-template-columns: 124px 126px 84px minmax(90px, 1fr) minmax(300px, 1.9fr); gap: 0 18px; align-items: center; padding: 11px 14px; border: 0; background: var(--tt-flap) !important; color: #f4f1e6; }
+.weekly-timetable .tp-ticket :is(.tp-ticket-close, .tp-ticket-day, .tp-ticket-day span, .tp-ticket-rows dd) { color: #f4f1e6; }
+.weekly-timetable .tp-ticket-day { justify-content: flex-start; gap: 9px; font: 600 18px var(--tt-sign); letter-spacing: 0; text-transform: none; } .weekly-timetable .tp-ticket-day span { color: var(--tt-yellow); }
+.weekly-timetable .tp-ticket-close { margin: 0; font: 600 25px/1 var(--tt-sign); letter-spacing: .02em; background: linear-gradient(#0d0f10 0 49%, #000 49% 52%, #14171a 52%); padding: 7px 8px; border-radius: 3px; text-align: center; }
+.weekly-timetable .tp-ticket-chg { margin: 0; font-size: 18px; } .weekly-timetable .tp-ticket.is-up .tp-ticket-chg, .weekly-timetable .tp-ticket-rows .is-up { color: #7fe0b0 !important; } .weekly-timetable .tp-ticket.is-down .tp-ticket-chg, .weekly-timetable .tp-ticket-rows .is-down { color: #ffa08c !important; }
+.weekly-timetable .tp-range { margin: 0; background: linear-gradient(#5a6063, #5a6063) center / 100% 1px no-repeat; } .weekly-timetable .tp-range-close { background: var(--tt-yellow); } .weekly-timetable .tp-ticket .tp-range-bar { background: #9aa0a3; }
+.weekly-timetable .tp-ticket-rows { border: 0; padding: 0; grid-template-columns: 1.15fr 1.1fr .8fr; gap: 14px; } .weekly-timetable .tp-ticket-rows div { display: block; } .weekly-timetable .tp-ticket-rows dt { font-size: 12.5px; letter-spacing: 0; text-transform: none; color: #b9b6aa; } .weekly-timetable .tp-ticket-rows dd { font-size: 15.5px; }
+.weekly-timetable .tp-ticket-note { grid-column: 1 / -1; margin: 8px 0 0; border-top: 1px solid #3d4245; padding-top: 8px; font: 400 15px/1.45 var(--tp-mono); letter-spacing: 0; color: #dedbd0; }
+.weekly-timetable .tp-ticket-index { display: none; } .weekly-timetable .tp-tape-scale { font-size: 13px; }
+/* Last call as a punched ticket. */
+.weekly-timetable .tp-stamp { transform: none; border: 0; border-radius: 4px; box-shadow: none; mix-blend-mode: normal; background: radial-gradient(circle 8px at 100% 50%, var(--tp-paper) 98%, transparent) , var(--tt-yellow); color: #16181a; text-transform: none; padding: 18px 30px 16px 22px; justify-items: start; }
+.weekly-timetable .tp-stamp strong { font: 700 34px/1 var(--tt-sign); letter-spacing: 0; } .weekly-timetable .tp-stamp :is(.tp-stamp-top, .tp-stamp-verdict) { font-size: 14px; letter-spacing: 0; }
+.weekly-timetable :is(.tp-post h4, .tp-post b, .tp-kicker, .tp-board-conf, .tp-signal b, .tp-mini, .tp-verdict) { text-transform: none; letter-spacing: 0; } .weekly-timetable :is(.tp-post b, .tp-kicker, .tp-signal b) { font-size: 14.5px; } .weekly-timetable .tp-post h4 { font-size: 17px; }
+.weekly-timetable :is(.tp-mini, .tp-verdict) { transform: none; border: 0; border-radius: 2px; background: var(--tp-ink); color: var(--tp-paper) !important; font-size: 13px; font-weight: 600; padding: 3px 8px; filter: none !important; } .weekly-timetable .tp-post.is-met .tp-mini { background: var(--tt-yellow); color: #16181a !important; } .weekly-timetable .tp-verdict.is-yes { background: var(--tp-up); } .weekly-timetable .tp-verdict { justify-self: start; } .weekly-timetable .tp-verdict.is-no { background: var(--tp-down); }
+.weekly-timetable .tp-board { border-radius: 6px; overflow: hidden; background: var(--tt-board); color: #f4f1e6; } .weekly-timetable .tp-board .tp-kicker { color: var(--tt-yellow) !important; } .weekly-timetable .tp-board-word { font: 700 clamp(40px, 5vw, 58px)/.95 var(--tt-sign); letter-spacing: 0; }
+.weekly-timetable .tp-board :is(.tp-tally-up, .tp-signal.is-up .tp-signal-arrow) { color: #7fe0b0 !important; } .weekly-timetable .tp-board :is(.tp-tally-down, .tp-signal.is-down .tp-signal-arrow) { color: #ffa08c !important; } .weekly-timetable .tp-board :is(.tp-tally-flat, .tp-signal.is-flat .tp-signal-arrow) { color: #d8d4c2 !important; }
+.weekly-timetable .tp-signal { font-size: 15.5px; border-color: #3d4245; } .weekly-timetable .tp-board-text { font-size: 16px; }
+.weekly-timetable.weekly-tape.weekly-monthly .mo-big-value { font: 700 clamp(64px, 14vw, 150px)/.9 var(--tt-sign); letter-spacing: -.01em; border: 0; background: none; padding: 0; }
+.weekly-timetable.weekly-tape.weekly-monthly :is(.mo-axis, .mo-bar-num, .mo-bar-value, .mo-bar-name) { font-size: 13.5px; letter-spacing: 0; }
+.weekly-timetable .tp-ticker { background: var(--tt-board); color: #f4f1e6; border: 0; } .weekly-timetable .tp-tick { font-size: 15px; } .weekly-timetable .tp-tick .is-up { color: #7fe0b0 !important; } .weekly-timetable .tp-tick .is-down { color: #ffa08c !important; }
+/* Train graph. */
+.tt-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 6px; font: 600 15px var(--tp-mono); color: var(--tp-ink); } .tt-legend span::before { content: ''; display: inline-block; width: 22px; height: 4px; margin: 0 8px 4px 0; background: var(--c); } .tt-k0 { --c: var(--tt-0); } .tt-k1 { --c: var(--tt-1); } .tt-k2 { --c: var(--tt-2); }
+.tt-grid { stroke: var(--tp-rule); } .tt-grid.is-zero { stroke: var(--tp-ink-2); stroke-width: 1.5; } .tt-day { stroke: var(--tp-rule); }
+.tt-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; } .tt-dot { stroke: var(--bg); stroke-width: 2; } .tt-line.tt-s0 { stroke: var(--tt-0); stroke-width: 3.5; } .tt-line.tt-s1 { stroke: var(--tt-1); } .tt-line.tt-s2 { stroke: var(--tt-2); } .tt-dot.tt-s0 { fill: var(--tt-0); } .tt-dot.tt-s1 { fill: var(--tt-1); } .tt-dot.tt-s2 { fill: var(--tt-2); } .tt-end { font: 600 15px var(--tp-mono); fill: var(--tp-ink); }
+/* Handovers. */
+.tt-hand { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; } .tt-hand li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 112px minmax(0, 1fr) 190px; gap: 16px; align-items: center; padding: 16px 18px; background: var(--tp-paper); border-left: 8px solid var(--tt-yellow); font-family: var(--tp-mono); color: var(--tp-ink); } .weekly-timetable .tt-hand p { margin: 0 !important; font-size: 16px; line-height: 1.35; }
+.tt-tick b { display: block; font: 700 25px/1 var(--tt-sign); } .tt-tick span, .tt-sum span { display: block; font-size: 14px; color: var(--tp-ink-2); } .tt-sum b { font: 700 21px/1.1 var(--tt-sign); }
+.tt-arrow { position: relative; text-align: center; border-bottom: 2px solid var(--tp-ink); padding-bottom: 3px; font-weight: 600; } .tt-arrow::after { content: ''; position: absolute; right: -2px; bottom: -7px; border: 6px solid transparent; border-left: 10px solid var(--tp-ink); }
+@media (max-width: 900px) {
+  .weekly-timetable .tp-ticket { grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px 12px; } .weekly-timetable .tp-ticket-day { grid-column: 1; } .weekly-timetable .tp-ticket-chg { align-self: center; } .weekly-timetable .tp-range { grid-column: 1 / -1; } .weekly-timetable .tp-ticket-close { font-size: 21px; }
+  .tt-hand li { grid-template-columns: minmax(0, 1fr); gap: 8px; } .tt-arrow { width: 112px; }
+}
+@media (max-width: 520px) { .weekly-timetable .tp-tape { padding: 8px; } .weekly-timetable .tp-ticket { padding: 12px 10px; } .weekly-timetable .tp-ticket-rows dd { font-size: 14px; } .weekly-timetable .tp-ticket-day { font-size: 16px; } }
