@@ -176,5 +176,8 @@ The sources that both earlier reviewers had left open were then read by the writ
 | FactSet 2027 growth | FactSet's 18 December edition, through a search summary of the document | 16.4%, and 9.5% without NVIDIA and Micron. Hold. The sector rates were not reread |
 | OECD, India, China, Korea and Taiwan budgets | Publisher pages named in `n08.md` | All hold |
 
-Still from one reading only: the J.P. Morgan guide figures, which Stage 3 and 4 extracted by script from the document.
+The J.P. Morgan guide was read a second time in its edition of 18 December (page 34, text layer and image). The 15-year
+averages and ranges agree by eye with the ones the book prints for 11 December, and the latest multiples moved little:
+S&P 500 17.2, Japan 13.4, Taiwan 13.4, Korea 3.1, China 9.3, India 20.2, Europe 13.7, Indonesia 8.0. The book keeps its
+11 December readings, because every return in the valuation chapter starts from that week.
 Print: two charts in the Korea and India chapters moved to the text they belong to, which had left loose pages.
