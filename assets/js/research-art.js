@@ -18,7 +18,7 @@
     'adro-2026-09-03': ['adro-2026-09-03.png', 'Original report · opening page', 'document']
   };
   const covers = {
-    'indonesia-banks-2026-12-22': ['idn-banks', '#14262b', 7, 'Above the Book: Buy the|State Banks, Sell BCA', 'A crayon drawing of four bank vaults with the BCA, BRI, Mandiri and BNI signs, each as tall as the price the market puts on its book value, with a crane setting another row of deposit boxes above Mandiri, conceptually illustrated'],
+    'indonesia-banks-2026-12-22': ['idn-banks', '#14262b', 8.4, 'Above the Book:|Buy Mandiri and|BNI, Sell BCA', 'A crayon drawing of children on top of a giant closed book, flying four kites with the BCA, BRI, Mandiri and BNI logos. The BCA kite is far above the book, BRI and Mandiri are just above it and BNI hangs below the edge, conceptually illustrated'],
     'outlook-2027-2026-12-13': ['outlook-2027', '#14262b', 5.8, 'Outlook 2027:|Cheaper Oil, Dearer Money', 'A dark crayon block with a stock exchange, a crane, an oil rig, a port, a mine, factories, palm trees, office towers and a chip, drawn in code'],
     'tsm-2026-11-01': ['tsmc-fab', '#14262b', 7.6, 'The Price|Arrived Before|the Profits.', 'A TSMC fab building with a red stripe and the tsmc wordmark on a wafer emblem above a grassy hill, where a red sports car has already arrived while a truck of crates is still climbing the lane, conceptually illustrated'],
     'nvda-2026-10-25': ['nvda-road', '#14262b', 11.2, 'Not a Cliff.|The Road|Goes On.', 'A man in a leather jacket pulls a small cart of chips along a road that runs past a cliff edge onto a long bridge, toward data-center halls still under construction'],
