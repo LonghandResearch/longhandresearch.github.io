@@ -363,7 +363,7 @@ const rptFonts = rptHtml.match(/<link href="(https:\/\/fonts\.googleapis\.com\/c
 const fontHref = rptFonts ? rptFonts[1] : esc(fonts);
 const assetVersion = (rel) => (rptHtml.match(new RegExp(`${rel.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\?v=([^"]+)"`)) || [])[1];
 const v = (rel) => `${rel}${assetVersion(rel) ? `?v=${assetVersion(rel)}` : ''}`;
-const BOOK_V = '2026-12-22a';
+const BOOK_V = '2026-12-22b';
 // The Outlook 2027 cover drawn on 9 Dec (assets/img/research/covers/outlook-2027-art.json), with the book's own
 // global deck under the title (scripts/covers/outlook-2027/cover-book.mjs). The print edition carries it as its first
 // page, widened to the A4 shape (outlook-2027-book-cover-a4.jpg). RPT-030 keeps its own cover.
@@ -436,7 +436,7 @@ ${masthead}
 <p class="tocnote">${TOCNOTE}</p>
 </section>
 ${body}
-<footer class="bk-foot"><p>Longhand Research, Outlook 2027. For research purposes and not personal investment advice. Data to 11 and 12 Dec 2026 in the market and prediction chapters, to 18 Dec 2026 in the liquidity and breadth chapters, and frozen from 7 to 12 December 2026 in our market report.</p></footer>
+<footer class="bk-foot"><p>Longhand Research, Outlook 2027. For research purposes and not personal investment advice. Data to 11 and 12 Dec 2026 in the market and prediction chapters, to 18 Dec 2026 in the liquidity and breadth chapters and for central bank decisions, and frozen from 7 to 12 December 2026 in our market report.</p></footer>
 </main>
 </div>
 <noscript><p class="bk-noscript">The text is readable without JavaScript. The exhibits of our market report need it.</p></noscript>

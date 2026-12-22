@@ -341,6 +341,210 @@
     "corrected": "2027 bar set to the model median 243k (243.29, outputs/stage6/f10_reconciliation.csv, row W4 model centre). The first edition drew 230, the input for the base AI state, with the bull state at 210 and the bear state at 310. The 142.4k for 2026 is read through press reports of Challenger.",
     "file": "outlook-2027/quant/outputs/stage6/f10_reconciliation.csv"
    }
+  },
+  "f-008-001": {
+   "type": "rows",
+   "title": "Every major central bank except China's tightened in 2026",
+   "sub": "Policy rate at end-2025 (open circle) and on 18 Dec 2026 (dot), %, with the latest or next step",
+   "axis": {
+    "min": 0,
+    "max": 7,
+    "ticks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "fmt": "{}%",
+    "top": true
+   },
+   "labRight": true,
+   "right2Below": true,
+   "rowH": 46,
+   "rows": [
+    {
+     "label": "Bank Indonesia",
+     "bold": true,
+     "right": "6.25% (+150bp)",
+     "right2": "after +25bp on 16 Dec",
+     "marks": [
+      {
+       "k": "ring",
+       "v": 4.75,
+       "c": "lblue"
+      },
+      {
+       "k": "arrow",
+       "v0": 4.75,
+       "v1": 6.25,
+       "c": "lblue"
+      },
+      {
+       "k": "dot",
+       "v": 6.25,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "RBI (India)",
+     "right": "6.00% (+75bp)",
+     "right2": "next MPC 3-5 Feb",
+     "marks": [
+      {
+       "k": "ring",
+       "v": 5.25,
+       "c": "grey"
+      },
+      {
+       "k": "arrow",
+       "v0": 5.25,
+       "v1": 6.0,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 6.0,
+       "c": "dgrey"
+      }
+     ]
+    },
+    {
+     "label": "BOK (Korea)",
+     "right": "3.25% (+75bp)",
+     "right2": "next meeting 14 Jan",
+     "marks": [
+      {
+       "k": "ring",
+       "v": 2.5,
+       "c": "grey"
+      },
+      {
+       "k": "arrow",
+       "v0": 2.5,
+       "v1": 3.25,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 3.25,
+       "c": "dgrey"
+      }
+     ]
+    },
+    {
+     "label": "Fed (upper bound)",
+     "right": "4.25% (+50bp)",
+     "right2": "dots: 4.6% median for 2027",
+     "marks": [
+      {
+       "k": "ring",
+       "v": 3.75,
+       "c": "grey"
+      },
+      {
+       "k": "arrow",
+       "v0": 3.75,
+       "v1": 4.25,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 4.25,
+       "c": "dgrey"
+      }
+     ]
+    },
+    {
+     "label": "ECB (deposit rate)",
+     "right": "2.75% (+75bp)",
+     "right2": "after +25bp on 17 Dec",
+     "marks": [
+      {
+       "k": "ring",
+       "v": 2.0,
+       "c": "grey"
+      },
+      {
+       "k": "arrow",
+       "v0": 2.0,
+       "v1": 2.75,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 2.75,
+       "c": "dgrey"
+      }
+     ]
+    },
+    {
+     "label": "BOJ",
+     "right": "1.50% (+75bp)",
+     "right2": "after +25bp on 18 Dec",
+     "marks": [
+      {
+       "k": "ring",
+       "v": 0.75,
+       "c": "grey"
+      },
+      {
+       "k": "arrow",
+       "v0": 0.75,
+       "v1": 1.5,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 1.5,
+       "c": "dgrey"
+      }
+     ]
+    },
+    {
+     "label": "CBC (Taiwan)",
+     "right": "2.125% (+12.5bp)",
+     "right2": "after +12.5bp on 17 Dec",
+     "marks": [
+      {
+       "k": "ring",
+       "v": 2.0,
+       "c": "grey"
+      },
+      {
+       "k": "arrow",
+       "v0": 2.0,
+       "v1": 2.125,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 2.125,
+       "c": "dgrey"
+      }
+     ]
+    },
+    {
+     "label": "PBOC (7-day repo)",
+     "right": "1.40% (0bp)",
+     "right2": "cuts signalled by the CEWC",
+     "marks": [
+      {
+       "k": "dot",
+       "v": 1.4,
+       "c": "dgrey"
+      }
+     ]
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/data/global/policy-rates.csv",
+    "printed": "first-edition chart, four rows updated with the decisions of 16 to 18 Dec 2026"
+   }
   }
  }
 }

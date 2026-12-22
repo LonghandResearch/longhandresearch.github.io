@@ -18,3 +18,7 @@ latest,"CBC Taiwan, discount rate",2.0,%,2026-12-11,CBC; next move: Fubon and Si
 next_expected,"CBC Taiwan, discount rate",2.125,%,2026-12-18,CBC; next move: Fubon and SinoPac economists expect +12.5bp on 17 Dec,https://www.cbc.gov.tw/en/cp-448-192883-c5fa1-2.html,forecast,C,poll or economist expectation
 end_2025,"PBOC, 7-day reverse repo",1.4,%,2025-12-31,"PBOC, unchanged since May 2025 (global chapter text)",,actual,A,
 latest,"PBOC, 7-day reverse repo",1.4,%,2026-12-11,"PBOC, unchanged since May 2025 (global chapter text)",,actual,A,
+latest_18dec,"ECB, deposit rate",2.75,%,2026-12-18,"ECB decision of 17 Dec 2026, effective 23 Dec",https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html,actual,A,read 22 Dec 2026
+latest_18dec,Bank of Japan,1.5,%,2026-12-18,"BOJ decision of 18 Dec 2026, effective 21 Dec",https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf,actual,A,read 22 Dec 2026
+latest_18dec,"CBC Taiwan, discount rate",2.125,%,2026-12-18,"CBC decision of 17 Dec 2026, effective 18 Dec",https://www.cbc.gov.tw/en/cp-448-197377-c4caa-2.html,actual,A,read 22 Dec 2026
+latest_18dec,Bank Indonesia,6.25,%,2026-12-18,Bank Indonesia decision of 16 Dec 2026,https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx,actual,A,read 20 Dec 2026
