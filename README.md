@@ -3,13 +3,10 @@
 An independent research library: company initiations and updates, sector studies and macro notes, each published in full as a PDF.
 A static website with no server code and no build step. Open `index.html` in a browser, or upload the folder to any static host.
 
-## Codex and Claude collaboration
+## Working with AI agents
 
-Both agents use GitHub as the shared source of truth and work on separate
-branches. Read `AI_COLLABORATION.md` for the workflow, `TASKS.md` for current
-ownership, and the agent-specific `AGENTS.md` or `CLAUDE.md` before making
-changes. Work is handed over through pull requests rather than by sharing an
-uncommitted branch.
+Claude, Codex and Antigravity can each take any task. `AI_COLLABORATION.md`
+holds the few safety rules they share and `TASKS.md` shows what is in progress.
 
 ## Pages
 
@@ -121,7 +118,7 @@ Every pull request is checked on GitHub by `scripts/check-site.mjs`, and so is e
 - `sitemap.xml` is missing a report, or lists one that is not in the catalogue;
 - a link or file named in a page leads nowhere, or to a report id that does not exist.
 
-Paths are matched letter for letter, because GitHub Pages treats `Report.pdf` and `report.pdf` as different files even though Windows does not. Run it on your own computer with `node scripts/check-site.mjs`. It checks the structure only; figures are checked by the other agent against `QA.md`.
+Paths are matched letter for letter, because GitHub Pages treats `Report.pdf` and `report.pdf` as different files even though Windows does not. Run it on your own computer with `node scripts/check-site.mjs`. It checks the structure only; check figures against `QA.md`.
 
 ## Interactive reports
 

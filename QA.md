@@ -1,9 +1,8 @@
 # QA Checklist
 
-The reviewer of a pull request that adds or changes a report, or a page that
-shows figures, works through this list before approving. The reviewer is the
-agent that did not write the work (see `AI_COLLABORATION.md`). Tick each item
-in the review comment, or say why it does not apply. The items under
+Use this list for a pull request that adds or changes a report, or a page that
+shows figures. The author can run it, or a second agent when the owner asks for
+a review. Note anything that was not checked. The items under
 "After merge" are checked once the pull request is merged, not before
 approval.
 

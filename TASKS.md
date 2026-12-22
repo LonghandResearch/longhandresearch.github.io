@@ -1,7 +1,7 @@
 # Shared Task Board
 
 GitHub issues and pull requests remain the detailed record. This file is the
-quick handoff board for Codex, Claude, and the repository owner.
+quick handoff board for Claude, Codex, Antigravity and the repository owner.
 
 | ID | Task | Owner | Branch | Status | Pull request |
 | --- | --- | --- | --- | --- | --- |
@@ -25,8 +25,7 @@ quick handoff board for Codex, Claude, and the repository owner.
 
 ## Next tasks, split evenly
 
-Four for each agent. Figures are always checked by the agent that did not
-write the report, and the weekly IHSG Update alternates owner each week.
+Any agent the owner is using can take any of these.
 
 | ID | Task | Owner | Branch | Status | Pull request |
 | --- | --- | --- | --- | --- | --- |
@@ -153,6 +152,7 @@ takeover authorization while Claude is unavailable.
 | RPT-037 | Publish the IHSG weekly edition for 14 to 18 December 2026, on Jakarta and Wall Street, with the call of 11 December graded, the Friday rebound, the bank dividends, BREN and five central bank rate rises. Written on 22 December. Its calls count. The owner has no Codex subscription, so Claude writes and audits | Claude | `claude/weekly-dec11-dec18` | Done | Merged in PR #163 on 22 December 2026 (merge commit ccba013) on the owner's instruction and live. See `audits/RPT-037-2026-12-18.md`. |
 | RPT-038 | Publish the initiation on BCA (SELL), BRI (HOLD), Mandiri and BNI (BUY) as one report, and let one catalogue entry carry a separate call for each company through a new optional `calls` list. The owner has no Codex subscription, so Claude writes and a Claude subagent reviews | Claude | `claude/four-banks-initiation` | Done | Merged in PR #166 on 22 December 2026 (merge commit a3d7070) at the owner's decision and live, live file identical to the approved one. Reviewed by a Claude subagent that did not write it, not Codex. Three late wording changes had a self-check only. Record in `audits/RPT-038-2026-12-22.md` |
 | WEB-047 | Lead the Library with Outlook 2027 in a large panel above the list, at the owner's request. The list keeps its order, newest first | Claude | `claude/library-outlook-first` | In review | The panel is hidden when the page opens on a filter or a search. To change the lead report, edit the block in `library.html` |
+| OPS-009 | Add Antigravity and cut the shared rules down to a few safety points, so any agent the owner uses can take any task | Claude | `claude/three-agent-rules` | Done | [PR #167](https://github.com/LonghandResearch/longhandresearch.github.io/pull/167) |
 
 ## Status values
 
