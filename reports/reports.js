@@ -108,19 +108,19 @@ window.LONGHAND_REPORTS = [
   "extra": [
     [
       "Mandiri (BMRI)",
-      "BUY, target Rp4,950, total return +36.3%"
+      "BUY, target Rp4,950"
     ],
     [
       "BNI (BBNI)",
-      "BUY, target Rp5,000, total return +62.9%"
+      "BUY, target Rp5,000"
     ],
     [
       "BRI (BBRI)",
-      "BUY, target Rp3,600, total return +33.8%"
+      "BUY, target Rp3,600"
     ],
     [
       "BCA (BBCA)",
-      "SELL, target Rp5,250, total return −7.6%"
+      "SELL, target Rp5,250"
     ]
   ]
 },
