@@ -1,0 +1,1085 @@
+{
+ "about": "Charts of the valuation chapter of the second revision (Stage 3), 'Priced for what'. Values are read from outlook-2027/quant/outputs/stage3 by .build/make_s3_charts.py. Plotted series are copied to outlook-2027/book/data/s3_*.csv.",
+ "charts": {
+  "s3-valuation-range": {
+   "type": "rows",
+   "title": "Only India trades above its 15-year average forward P/E, while Korea sits at the floor of its range",
+   "sub": [
+    "12-month forward P/E on 11 Dec 2026 (dot) against its 15-year average (tick) and 15-year range (bar)",
+    "Right: latest against average, then position in the range, where 0% is the low and 100% the high"
+   ],
+   "legend": [
+    {
+     "label": "15-year range",
+     "c": "lgrey"
+    },
+    {
+     "label": "15-year average",
+     "c": "dgrey",
+     "k": "tick"
+    },
+    {
+     "label": "11 Dec 2026",
+     "c": "ink",
+     "k": "dot"
+    }
+   ],
+   "axis": {
+    "min": 0,
+    "max": 26,
+    "ticks": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     25
+    ],
+    "fmt": "{}x"
+   },
+   "rowH": 36,
+   "rows": [
+    {
+     "label": "India",
+     "right": "20.3x vs 18.9x",
+     "right2": "64%",
+     "marks": [
+      {
+       "k": "range",
+       "v0": 11.9,
+       "v1": 25.0,
+       "c": "lgrey",
+       "h": 14
+      },
+      {
+       "k": "tick",
+       "v": 18.9,
+       "c": "dgrey",
+       "w": 4,
+       "h": 10
+      },
+      {
+       "k": "dot",
+       "v": 20.3,
+       "c": "ink",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "Europe",
+     "right": "13.7x vs 13.9x",
+     "right2": "51%",
+     "marks": [
+      {
+       "k": "range",
+       "v0": 9.3,
+       "v1": 17.9,
+       "c": "lgrey",
+       "h": 14
+      },
+      {
+       "k": "tick",
+       "v": 13.9,
+       "c": "dgrey",
+       "w": 4,
+       "h": 10
+      },
+      {
+       "k": "dot",
+       "v": 13.7,
+       "c": "ink",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "United States",
+     "right": "16.7x vs 17.4x",
+     "right2": "45%",
+     "marks": [
+      {
+       "k": "range",
+       "v0": 11.6,
+       "v1": 22.9,
+       "c": "lgrey",
+       "h": 14
+      },
+      {
+       "k": "tick",
+       "v": 17.4,
+       "c": "dgrey",
+       "w": 4,
+       "h": 10
+      },
+      {
+       "k": "dot",
+       "v": 16.7,
+       "c": "ink",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "Japan",
+     "right": "13.2x vs 14.2x",
+     "right2": "30%",
+     "marks": [
+      {
+       "k": "range",
+       "v0": 11.0,
+       "v1": 18.4,
+       "c": "lgrey",
+       "h": 14
+      },
+      {
+       "k": "tick",
+       "v": 14.2,
+       "c": "dgrey",
+       "w": 4,
+       "h": 10
+      },
+      {
+       "k": "dot",
+       "v": 13.2,
+       "c": "ink",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "Taiwan",
+     "right": "12.9x vs 14.8x",
+     "right2": "22%",
+     "marks": [
+      {
+       "k": "range",
+       "v0": 10.2,
+       "v1": 22.5,
+       "c": "lgrey",
+       "h": 14
+      },
+      {
+       "k": "tick",
+       "v": 14.8,
+       "c": "dgrey",
+       "w": 4,
+       "h": 10
+      },
+      {
+       "k": "dot",
+       "v": 12.9,
+       "c": "ink",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "China",
+     "right": "9.4x vs 10.5x",
+     "right2": "15%",
+     "marks": [
+      {
+       "k": "range",
+       "v0": 8.2,
+       "v1": 16.0,
+       "c": "lgrey",
+       "h": 14
+      },
+      {
+       "k": "tick",
+       "v": 10.5,
+       "c": "dgrey",
+       "w": 4,
+       "h": 10
+      },
+      {
+       "k": "dot",
+       "v": 9.4,
+       "c": "ink",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "Indonesia",
+     "right": "7.8x vs 14.0x",
+     "right2": "4%",
+     "marks": [
+      {
+       "k": "range",
+       "v0": 7.4,
+       "v1": 16.9,
+       "c": "lgrey",
+       "h": 14
+      },
+      {
+       "k": "tick",
+       "v": 14.0,
+       "c": "dgrey",
+       "w": 4,
+       "h": 10
+      },
+      {
+       "k": "dot",
+       "v": 7.8,
+       "c": "ink",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "Korea",
+     "right": "3.0x vs 9.6x",
+     "right2": "0%",
+     "marks": [
+      {
+       "k": "range",
+       "v0": 3.0,
+       "v1": 15.5,
+       "c": "lgrey",
+       "h": 14
+      },
+      {
+       "k": "tick",
+       "v": 9.6,
+       "c": "dgrey",
+       "w": 4,
+       "h": 10
+      },
+      {
+       "k": "dot",
+       "v": 3.0,
+       "c": "ink",
+       "d": 13
+      }
+     ]
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage3/valuation_table.csv",
+    "printed": "pe_forward_jpm_11dec, pe_forward_avg_15y, pe_forward_low_15y, pe_forward_high_15y at 1 decimal, pe_position_in_range_pct at 0 decimals"
+   }
+  },
+  "s3-multiple-needed": {
+   "type": "rows",
+   "title": "Four of the eight bases need the multiple to fall by more than 5%, Korea's by 11.9%",
+   "sub": [
+    "2027 earnings growth against the price move of our base case, from the closes of 9 to 11 Dec 2026",
+    "The gap is the change in the multiple, price over the latest full-year earnings. The US and Indonesia have no earnings estimate of ours"
+   ],
+   "legend": [
+    {
+     "label": "Earnings growth, ours",
+     "c": "blue",
+     "k": "ring"
+    },
+    {
+     "label": "Earnings growth, consensus",
+     "c": "orange",
+     "k": "ring"
+    },
+    {
+     "label": "Price move in our base",
+     "c": "grey",
+     "k": "dot"
+    }
+   ],
+   "axis": {
+    "min": 0,
+    "max": 35,
+    "ticks": [
+     0,
+     10,
+     20,
+     30
+    ],
+    "fmt": "{}%"
+   },
+   "rowH": 38,
+   "colHead": "Multiple change",
+   "rows": [
+    {
+     "label": "Korea",
+     "right": "−11.9%",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 14.53,
+       "v1": 30.0,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 30.0,
+       "c": "blue",
+       "d": 14,
+       "label": "30%",
+       "pos": "right"
+      },
+      {
+       "k": "dot",
+       "v": 14.53,
+       "c": "grey",
+       "d": 12,
+       "label": "14.5%",
+       "pos": "left"
+      }
+     ]
+    },
+    {
+     "label": "United States",
+     "right": "−9.2%",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 6.2,
+       "v1": 17.0,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 17.0,
+       "c": "orange",
+       "d": 14,
+       "label": "17%",
+       "pos": "right"
+      },
+      {
+       "k": "dot",
+       "v": 6.2,
+       "c": "grey",
+       "d": 12,
+       "label": "6.2%",
+       "pos": "left"
+      }
+     ]
+    },
+    {
+     "label": "Taiwan",
+     "right": "−8.1%",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 19.52,
+       "v1": 30.0,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 30.0,
+       "c": "blue",
+       "d": 14,
+       "label": "30%",
+       "pos": "right"
+      },
+      {
+       "k": "dot",
+       "v": 19.52,
+       "c": "grey",
+       "d": 12,
+       "label": "19.5%",
+       "pos": "left"
+      }
+     ]
+    },
+    {
+     "label": "India",
+     "right": "−5.2%",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 7.07,
+       "v1": 13.0,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 13.0,
+       "c": "blue",
+       "d": 14,
+       "label": "13%",
+       "pos": "right"
+      },
+      {
+       "k": "dot",
+       "v": 7.07,
+       "c": "grey",
+       "d": 12,
+       "label": "7.1%",
+       "pos": "left"
+      }
+     ]
+    },
+    {
+     "label": "Europe",
+     "right": "−0.9%",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 4.09,
+       "v1": 5.0,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 5.0,
+       "c": "blue",
+       "d": 14,
+       "label": "5%",
+       "pos": "right"
+      },
+      {
+       "k": "dot",
+       "v": 4.09,
+       "c": "grey",
+       "d": 12,
+       "label": "4.1%",
+       "pos": "left"
+      }
+     ]
+    },
+    {
+     "label": "China",
+     "right": "−0.1%",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 8.86,
+       "v1": 9.0,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 9.0,
+       "c": "blue",
+       "d": 14,
+       "label": "9%",
+       "pos": "right"
+      },
+      {
+       "k": "dot",
+       "v": 8.86,
+       "c": "grey",
+       "d": 12,
+       "label": "8.9%",
+       "pos": "left"
+      }
+     ]
+    },
+    {
+     "label": "Japan",
+     "right": "+2.2%",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 10.0,
+       "v1": 12.38,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 10.0,
+       "c": "blue",
+       "d": 14,
+       "label": "10%",
+       "pos": "left"
+      },
+      {
+       "k": "dot",
+       "v": 12.38,
+       "c": "grey",
+       "d": 12,
+       "label": "12.4%",
+       "pos": "right"
+      }
+     ]
+    },
+    {
+     "label": "Indonesia",
+     "right": "+3.1%",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 8.0,
+       "v1": 11.35,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 8.0,
+       "c": "orange",
+       "d": 14,
+       "label": "8%",
+       "pos": "left"
+      },
+      {
+       "k": "dot",
+       "v": 11.35,
+       "c": "grey",
+       "d": 12,
+       "label": "11.3%",
+       "pos": "right"
+      }
+     ]
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage3/expected_returns.csv",
+    "printed": "eps_growth_longhand_pct (consensus for the US and Indonesia) at 0 decimals, price_base_pct and multiple_change_needed_by_base_pct at 1 decimal"
+   }
+  },
+  "s3-stance-gaps": {
+   "type": "rows",
+   "title": "Japan, Taiwan and India's underweight are right in all six cases, the euro area's neutral in four",
+   "sub": [
+    "Gap between each market's 2027 US-dollar return and the global stand-in, in points, for three US cases on each of two currency bases",
+    "A stance is graded right when its dot falls in the shaded zone"
+   ],
+   "legend": [
+    {
+     "label": "Our currency base",
+     "c": "blue",
+     "k": "dot"
+    },
+    {
+     "label": "Banks' currency base",
+     "c": "orange",
+     "k": "ring"
+    },
+    {
+     "label": "Where the stance is right",
+     "c": "lgrey"
+    }
+   ],
+   "axis": {
+    "min": -13,
+    "max": 13,
+    "ticks": [
+     -10,
+     -5,
+     0,
+     5,
+     10
+    ],
+    "fmt": "{}",
+    "plus": true
+   },
+   "rowH": 42,
+   "vlines": [
+    {
+     "v": 0,
+     "label": "Level with the stand-in",
+     "a": "middle"
+    }
+   ],
+   "colHead": "Cases right",
+   "rows": [
+    {
+     "label": "Japan, overweight",
+     "right": "6 of 6",
+     "marks": [
+      {
+       "k": "band",
+       "v0": 0,
+       "v1": 13,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 1.67,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": 4.53,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": 7.87,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "dot",
+       "v": 2.7,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": 5.56,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": 8.9,
+       "c": "blue",
+       "d": 11
+      }
+     ]
+    },
+    {
+     "label": "Taiwan, overweight",
+     "right": "6 of 6",
+     "marks": [
+      {
+       "k": "band",
+       "v0": 0,
+       "v1": 13,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": 5.27,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": 8.14,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": 11.48,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "dot",
+       "v": 2.14,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": 5.0,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": 8.34,
+       "c": "blue",
+       "d": 11
+      }
+     ]
+    },
+    {
+     "label": "Korea, neutral",
+     "right": "5 of 6",
+     "marks": [
+      {
+       "k": "band",
+       "v0": -5,
+       "v1": 5,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": -1.88,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": 0.99,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": 4.33,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "dot",
+       "v": -5.41,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": -2.55,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": 0.79,
+       "c": "blue",
+       "d": 11
+      }
+     ]
+    },
+    {
+     "label": "China, neutral",
+     "right": "5 of 6",
+     "marks": [
+      {
+       "k": "band",
+       "v0": -5,
+       "v1": 5,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": -4.36,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": -1.5,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": 1.84,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "dot",
+       "v": -6.65,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": -3.78,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": -0.44,
+       "c": "blue",
+       "d": 11
+      }
+     ]
+    },
+    {
+     "label": "India, underweight",
+     "right": "6 of 6",
+     "marks": [
+      {
+       "k": "band",
+       "v0": -13,
+       "v1": 0,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": -10.88,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": -8.01,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": -4.67,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "dot",
+       "v": -8.75,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": -5.88,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": -2.54,
+       "c": "blue",
+       "d": 11
+      }
+     ],
+     "sub": "updated record"
+    },
+    {
+     "label": "India, neutral",
+     "right": "2 of 6",
+     "marks": [
+      {
+       "k": "band",
+       "v0": -5,
+       "v1": 5,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": -10.88,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": -8.01,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": -4.67,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "dot",
+       "v": -8.75,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": -5.88,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": -2.54,
+       "c": "blue",
+       "d": 11
+      }
+     ],
+     "sub": "original record"
+    },
+    {
+     "label": "Euro area, neutral",
+     "right": "4 of 6",
+     "marks": [
+      {
+       "k": "band",
+       "v0": -5,
+       "v1": 5,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": -4.97,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": -2.11,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": 1.23,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "dot",
+       "v": -10.48,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": -7.62,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": -4.28,
+       "c": "blue",
+       "d": 11
+      }
+     ],
+     "sub": "updated record"
+    },
+    {
+     "label": "Euro area, underweight",
+     "right": "5 of 6",
+     "marks": [
+      {
+       "k": "band",
+       "v0": -13,
+       "v1": 0,
+       "c": "lgrey"
+      },
+      {
+       "k": "ring",
+       "v": -4.97,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": -2.11,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "ring",
+       "v": 1.23,
+       "c": "orange",
+       "d": 15
+      },
+      {
+       "k": "dot",
+       "v": -10.48,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": -7.62,
+       "c": "blue",
+       "d": 11
+      },
+      {
+       "k": "dot",
+       "v": -4.28,
+       "c": "blue",
+       "d": 11
+      }
+     ],
+     "sub": "original record"
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage3/stance_test.csv",
+    "printed": "gap_pts at 2 decimals as plotted, counts of original_right and updated_right"
+   }
+  },
+  "s3-yen-breaks": {
+   "type": "rows",
+   "title": "Japan's overweight needs a stronger yen than today's unless the US follows our range",
+   "sub": [
+    "USD/JPY at the end of 2027 at which Japan stops beating the global stand-in, by US case, on our currency base",
+    "A lower figure is a stronger yen. Our base and the banks' base are both 150"
+   ],
+   "legend": [
+    {
+     "label": "Japan beats the stand-in",
+     "c": "lgrey"
+    },
+    {
+     "label": "Break level",
+     "c": "blue",
+     "k": "tick"
+    }
+   ],
+   "axis": {
+    "min": 146,
+    "max": 166,
+    "ticks": [
+     150,
+     155,
+     160,
+     165
+    ],
+    "fmt": "{}"
+   },
+   "rowH": 44,
+   "vlines": [
+    {
+     "v": 150.0,
+     "label": "Base 150",
+     "a": "start"
+    },
+    {
+     "v": 161.4,
+     "label": "Spot 161.4",
+     "a": "start"
+    }
+   ],
+   "rows": [
+    {
+     "label": "US earnings at consensus",
+     "marks": [
+      {
+       "k": "band",
+       "v0": 146,
+       "v1": 153.494,
+       "c": "lgrey"
+      },
+      {
+       "k": "tick",
+       "v": 153.494,
+       "c": "blue",
+       "w": 5,
+       "h": 11,
+       "label": "153.5",
+       "pos": "right",
+       "bold": true
+      }
+     ]
+    },
+    {
+     "label": "First edition level held",
+     "marks": [
+      {
+       "k": "band",
+       "v0": 146,
+       "v1": 157.389,
+       "c": "lgrey"
+      },
+      {
+       "k": "tick",
+       "v": 157.389,
+       "c": "blue",
+       "w": 5,
+       "h": 11,
+       "label": "157.4",
+       "pos": "right",
+       "bold": true
+      }
+     ]
+    },
+    {
+     "label": "Our US range",
+     "marks": [
+      {
+       "k": "band",
+       "v0": 146,
+       "v1": 162.187,
+       "c": "lgrey"
+      },
+      {
+       "k": "tick",
+       "v": 162.187,
+       "c": "blue",
+       "w": 5,
+       "h": 11,
+       "label": "162.2",
+       "pos": "right",
+       "bold": true
+      }
+     ]
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage3/stance_break_levels.csv and fx_bases.csv",
+    "printed": "level_at_end_2027 at 1 decimal, spot_11dec at 1 decimal, longhand_end2027 at 0 decimals"
+   }
+  }
+ }
+}

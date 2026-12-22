@@ -1,0 +1,170 @@
+{
+  "about": "Second revision, forecast accountability (Stage 7). Two charts drawn from the forecast ledger of 20 Dec 2026. trace names the output file each value comes from. The data behind each chart is copied to outlook-2027/book/data/s7_*.csv.",
+  "charts": {
+    "s7-power": {
+      "type": "hbars",
+      "title": "With exactly right odds, only the pooled set clearly beats a coin in four years out of five",
+      "sub": "Share of 200,000 simulated years in which a group's Brier score would clearly beat a coin under the verdict rule, if our stated odds are exactly right. Updated record",
+      "axis": {
+        "min": 0,
+        "max": 100,
+        "ticks": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ],
+        "fmt": "{}%"
+      },
+      "rowH": 34,
+      "barH": 19,
+      "cols": [
+        {
+          "head": "Scored",
+          "vals": [
+            "92",
+            "13",
+            "25",
+            "12",
+            "20",
+            "11",
+            "4",
+            "7"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "label": "All forecasts",
+          "v": 81,
+          "c": "blue",
+          "text": "81%",
+          "bold": true
+        },
+        {
+          "label": "Energy",
+          "v": 59,
+          "c": "lblue",
+          "text": "59%"
+        },
+        {
+          "label": "AI and technology",
+          "v": 50,
+          "c": "lblue",
+          "text": "50%"
+        },
+        {
+          "label": "Indonesia",
+          "v": 38,
+          "c": "lblue",
+          "text": "38%"
+        },
+        {
+          "label": "Macro",
+          "v": 33,
+          "c": "lblue",
+          "text": "33%"
+        },
+        {
+          "label": "Market and stock-level calls",
+          "v": 24,
+          "c": "lblue",
+          "text": "24%"
+        },
+        {
+          "label": "Semiconductors",
+          "v": 0,
+          "c": "lblue",
+          "text": "0%"
+        },
+        {
+          "label": "Global equities",
+          "v": 0,
+          "c": "lblue",
+          "text": "0%"
+        }
+      ],
+      "note": [
+        "Semiconductors and Global equities have fewer than 10 scored forecasts, so the rule gives them no verdict."
+      ],
+      "trace": {
+        "file": "outlook-2027/quant/outputs/stage7/category_expected_scorecard.csv",
+        "printed": "share_years_ahead_of_coin_A (updated record) as whole percent, and n_scored"
+      }
+    },
+    "s7-gaps": {
+      "type": "hbars",
+      "title": "Every forecast has a flag, and 73 of the 98 give a rule where a date should be",
+      "sub": "Forecasts carrying each flag in the ledger, out of 98. A forecast can carry several, 122 flags in all",
+      "axis": {
+        "min": 0,
+        "max": 80,
+        "ticks": [
+          0,
+          20,
+          40,
+          60,
+          80
+        ]
+      },
+      "rowH": 34,
+      "barH": 19,
+      "rows": [
+        {
+          "label": "Evaluation date is a rule, not a date",
+          "v": 73,
+          "c": "orange",
+          "text": "73",
+          "bold": true
+        },
+        {
+          "label": "Source names a publisher type, not a series",
+          "v": 22,
+          "c": "grey",
+          "text": "22"
+        },
+        {
+          "label": "No cut-off for which print counts",
+          "v": 9,
+          "c": "grey",
+          "text": "9"
+        },
+        {
+          "label": "Basket weights or benchmark not stated",
+          "v": 7,
+          "c": "grey",
+          "text": "7"
+        },
+        {
+          "label": "Stance with no probability",
+          "v": 6,
+          "c": "grey",
+          "text": "6"
+        },
+        {
+          "label": "No benchmark series named",
+          "v": 2,
+          "c": "grey",
+          "text": "2"
+        },
+        {
+          "label": "Stance changed, definition did not",
+          "v": 2,
+          "c": "grey",
+          "text": "2"
+        },
+        {
+          "label": "Event window shorter than the horizon",
+          "v": 1,
+          "c": "grey",
+          "text": "1"
+        }
+      ],
+      "trace": {
+        "file": "outlook-2027/quant/outputs/stage7/definition_audit.csv",
+        "printed": "count of forecasts per value of the flag column (73, 22, 9, 7, 6, 2, 2, 1 of 122 rows). 73 and 122 also in accountability_summary.csv"
+      }
+    }
+  }
+}

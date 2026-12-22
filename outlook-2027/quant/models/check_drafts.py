@@ -71,8 +71,18 @@ def main():
     wide = pool()
     narrow = {name: pool(stages) for name, stages in NARROW.items()}
     total, failed = 0, []
-    for path in sorted(DRAFTS.glob("*.md")):
-        values = narrow.get(path.name, wide)
+    # Stage 8: `check_drafts.py FILE... [--pool stage4,stage1]` traces other markdown files (the book's chapters)
+    # against all outputs, or against the stages named after --pool.
+    args = sys.argv[1:]
+    stages = None
+    if "--pool" in args:
+        k = args.index("--pool")
+        stages = args[k + 1].split(",")
+        args = args[:k] + args[k + 2:]
+    paths = [pathlib.Path(a) for a in args] if args else sorted(DRAFTS.glob("*.md"))
+    chosen = pool(stages) if stages else None
+    for path in paths:
+        values = chosen or narrow.get(path.name, wide)
         for n, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
             for tok in numbers(line):
                 total += 1

@@ -343,7 +343,10 @@ if (!['2026-09', '2026-10', '2026-11'].every((mo) => fedAt(fedLo, mo) === 3.75 &
 { const dec = rep.dovishOrHawkish.decision;
   if (dec.date !== '2026-12-09' || dec.effective !== '2026-12-10' || dec.vote !== '12-0' || dec.range.join() !== '4,4.25' ||
       dec.previousRange.join() !== '3.75,4' || dec.previousRangeFrom !== '2026-09-17' || !/^Right\./.test(rep.dovishOrHawkish.status)) throw new Error('December FOMC record changed');
-  if (!/4\.00 to 4\.25% by year end/.test(rep.dovishOrHawkish.rateCall)) throw new Error('Dovish or Hawkish target range changed'); }
+  if (!/4\.00 to 4\.25% by year end/.test(rep.dovishOrHawkish.rateCall)) throw new Error('Dovish or Hawkish target range changed');
+  // The Method and data paragraph names the Fed's own statement as the source of the decision, so the record must list it.
+  if (!['monetary20261209a.htm', 'monetary20261209a1.htm'].every((u) => dec.sources.some((x) => x.includes('federalreserve.gov') && x.endsWith(u))) || !dec.sources.some((x) => /^FRED DFEDTARU and DFEDTARL/.test(x)) ||
+      !html0.includes('The Fed\'s decision of 9 December is from its own statement and implementation note, and the target range from FRED.')) throw new Error('Fed decision source record or page sentence missing'); }
 claim('3.75% to 4.00%', 'fed funds target range, 17 September to 9 December'); claim('4.00% to 4.25%', 'fed funds target range from 10 December, and the report\'s year-end call');
 claim('12 votes to none', 'FOMC vote on 9 December, 12-0'); claim('17 September', 'previous range in force from'); claim('10 December', 'new range in force from');
 const y10 = Object.fromEntries(ser['fred.DGS10'].rows);

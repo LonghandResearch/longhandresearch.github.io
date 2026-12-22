@@ -8,8 +8,11 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const read = (p) => readFileSync(resolve(root, p), 'utf8');
 const page = read('outlook-2027-book.html');
-const charts = JSON.parse(read('outlook-2027/book/charts.json'));
-const specs = charts.charts || charts;
+// The first edition's redraws are in charts.json. The second revision's charts (Stage 8) are in charts-s*.json, one file per stage.
+// A spec marked "retired" is kept as a record of a chapter the second revision replaced and is not drawn.
+const chartFiles = ['charts.json', ...readdirSync(resolve(root, 'outlook-2027/book')).filter((f) => /^charts-s\d.*\.json$/.test(f)).sort()];
+const allSpecs = Object.assign({}, ...chartFiles.map((f) => JSON.parse(read(`outlook-2027/book/${f}`)).charts));
+const specs = Object.fromEntries(Object.entries(allSpecs).filter(([, s]) => !s.retired));
 const css = read('assets/css/outlook-2027-book.css');
 
 // Named entities the page may carry; any other one fails the test so a dash cannot hide behind it.
@@ -29,15 +32,19 @@ test('the download links reach the print edition, which GitHub takes without a w
   for (const href of new Set(book)) assert.ok(statSync(resolve(root, href)).size < 50 * 1024 * 1024, `${href} is under 50 MB`);
 });
 
-test('every first-edition chart is redrawn once, under its own title', () => {
+test('every chart in the chart files is drawn once, under its own title, and retired ones are not drawn', () => {
   const ids = Object.keys(specs);
   assert.ok(ids.length >= 60);
+  for (const id of Object.keys(allSpecs).filter((k) => allSpecs[k].retired)) {
+    assert.ok(String(allSpecs[id].retired).length > 10, `${id} says why it is retired`);
+    assert.ok(!page.includes(`id="${id}"`), `${id} is retired and not on the page`);
+  }
   for (const id of ids) {
     const figs = [...page.matchAll(new RegExp(`<figure class="fig chart crayon reveal" id="${id}">([\\s\\S]*?)</figure>`, 'g'))];
     assert.equal(figs.length, 1, `${id} appears once`);
     const title = figs[0][1].match(/<p class="ctitle2"[^>]*>([\s\S]*?)<\/p>/);
     assert.ok(title, `${id} has a title`);
-    assert.equal(text(title[1]), specs[id].title.replace(/ /g, ' '), `${id} keeps its printed title`);
+    assert.equal(text(title[1]), text(specs[id].title).replace(/ /g, ' '), `${id} keeps its printed title`);
   }
 });
 

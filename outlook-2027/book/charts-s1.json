@@ -1,0 +1,1029 @@
+{
+ "about": "Second revision, model validation chapter (Marked against history). Specs for the s1-* charts. Values are read from outlook-2027/quant/outputs/stage1 and copied to outlook-2027/book/data/s1_*.csv.",
+ "charts": {
+  "s1-skill": {
+   "type": "rows",
+   "title": "Only one test clears zero: the consensus on the S&P 500 beat a no-change forecast",
+   "sub": [
+    "Skill gain with its 95% interval, test years 2018 to 2026. Above zero, the forecast scored better than its benchmark.",
+    "Number of forecasts in brackets"
+   ],
+   "legend": [
+    {
+     "label": "Interval excludes zero",
+     "c": "blue",
+     "k": "dot"
+    },
+    {
+     "label": "Interval includes zero",
+     "c": "grey",
+     "k": "dot"
+    }
+   ],
+   "axis": {
+    "min": -0.5,
+    "max": 0.5,
+    "ticks": [
+     -0.4,
+     -0.2,
+     0,
+     0.2,
+     0.4
+    ],
+    "dec": 1
+   },
+   "labW": 150,
+   "rowH": 30,
+   "vlines": [
+    {
+     "v": 0,
+     "c": "faint",
+     "label": "No gain",
+     "a": "middle",
+     "dash": false
+    }
+   ],
+   "rows": [
+    {
+     "label": "Consensus against a no-change forecast",
+     "bold": true,
+     "marks": []
+    },
+    {
+     "label": "S&P 500 (34)",
+     "right": "0.28 (0.09 to 0.47)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": 0.09,
+       "v1": 0.47,
+       "c": "blue"
+      },
+      {
+       "k": "dot",
+       "v": 0.28,
+       "c": "blue",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "US 10-year yield (140)",
+     "right": "0.12 (−0.08 to 0.38)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -0.08,
+       "v1": 0.38,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 0.12,
+       "c": "grey",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "Brent (103)",
+     "right": "0.01 (−0.13 to 0.13)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -0.13,
+       "v1": 0.13,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 0.01,
+       "c": "grey",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "Consensus against the historical range",
+     "bold": true,
+     "marks": []
+    },
+    {
+     "label": "S&P 500 (34)",
+     "right": "−0.07 (−0.18 to 0.07)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -0.18,
+       "v1": 0.07,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": -0.07,
+       "c": "grey",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "US 10-year yield (140)",
+     "right": "0.11 (−0.09 to 0.34)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -0.09,
+       "v1": 0.34,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 0.11,
+       "c": "grey",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "Brent (103)",
+     "right": "−0.02 (−0.18 to 0.10)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -0.18,
+       "v1": 0.1,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": -0.02,
+       "c": "grey",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "Our method against the consensus",
+     "bold": true,
+     "marks": []
+    },
+    {
+     "label": "S&P 500 (34)",
+     "right": "0.05 (−0.02 to 0.10)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -0.02,
+       "v1": 0.1,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 0.05,
+       "c": "grey",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "US 10-year yield (140)",
+     "right": "−0.16 (−0.41 to 0.12)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -0.41,
+       "v1": 0.12,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": -0.16,
+       "c": "grey",
+       "d": 13
+      }
+     ]
+    },
+    {
+     "label": "Brent (103)",
+     "right": "−0.09 (−0.24 to 0.03)",
+     "marks": [
+      {
+       "k": "whisker",
+       "v0": -0.24,
+       "v1": 0.03,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": -0.09,
+       "c": "grey",
+       "d": 13
+      }
+     ]
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage1/backtest_by_variable.csv",
+    "printed": "skill_gain, ci_lo and ci_hi at two decimals"
+   }
+  },
+  "s1-moved": {
+   "type": "rows",
+   "title": "Fifteen framework probabilities fall by 5 to 35 points once history grades the original bands",
+   "sub": "Probability that the 31 Dec 2027 close lands inside the original band around the base, %. First edition (grey) and updated record (blue)",
+   "legend": [
+    {
+     "label": "First edition and original record",
+     "c": "grey",
+     "k": "dot"
+    },
+    {
+     "label": "Updated record",
+     "c": "blue",
+     "k": "dot"
+    }
+   ],
+   "axis": {
+    "min": 0,
+    "max": 60,
+    "ticks": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60
+    ],
+    "fmt": "{}%"
+   },
+   "labRight": true,
+   "rowH": 28,
+   "rows": [
+    {
+     "label": "Newcastle coal (±10%)",
+     "right": "50 to 15",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 15,
+       "v1": 50,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 50,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 15,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "TOPIX (±5%)",
+     "right": "55 to 20",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 20,
+       "v1": 55,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 55,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 20,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "CSI 300 (±5%)",
+     "right": "55 to 25",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 25,
+       "v1": 55,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 55,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 25,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "KOSPI (±5%)",
+     "right": "50 to 25",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 25,
+       "v1": 50,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 50,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 25,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "Brent (±10%)",
+     "right": "50 to 25",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 25,
+       "v1": 50,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 50,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 25,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "TAIEX (±5%)",
+     "right": "55 to 30",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 30,
+       "v1": 55,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 55,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 30,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "STOXX 600 (±5%)",
+     "right": "55 to 30",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 30,
+       "v1": 55,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 55,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 30,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "US 10-year yield (±25bp)",
+     "right": "55 to 30",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 30,
+       "v1": 55,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 55,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 30,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "Nickel (±10%)",
+     "right": "55 to 30",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 30,
+       "v1": 55,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 55,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 30,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "Nifty 50 (±5%)",
+     "right": "55 to 35",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 35,
+       "v1": 55,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 55,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 35,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "Copper (±10%)",
+     "right": "50 to 35",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 35,
+       "v1": 50,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 50,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 35,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "Aluminium (±10%)",
+     "right": "50 to 35",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 35,
+       "v1": 50,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 50,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 35,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "German 10-year yield (±25bp)",
+     "right": "55 to 40",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 40,
+       "v1": 55,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 55,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 40,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "DXY (±3%)",
+     "right": "50 to 45",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 45,
+       "v1": 50,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 50,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 45,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "Gold (±10%)",
+     "right": "50 to 45",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 45,
+       "v1": 50,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 50,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 45,
+       "c": "blue"
+      }
+     ]
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage1/band_odds_original_bands.csv",
+    "printed": "stated_pct and proposed_pct of the 15 targets that move (the Japanese 10-year yield and USD/IDR keep their stated odds)"
+   }
+  },
+  "s1-calibration": {
+   "type": "line",
+   "title": "Tested forward from 2008, odds above 35% came true far less often than the rule said",
+   "sub": "Share of 12-month cases that landed inside the original band against the odds the rule gave, by group of odds, %",
+   "legend": [
+    {
+     "label": "Share that came true",
+     "c": "blue",
+     "k": "line"
+    },
+    {
+     "label": "Where the points would sit if the odds were right",
+     "c": "grey",
+     "k": "line",
+     "dash": "7 6"
+    }
+   ],
+   "x": {
+    "min": 0,
+    "max": 85,
+    "ticks": [
+     {
+      "v": 0,
+      "label": "0%"
+     },
+     {
+      "v": 20,
+      "label": "20%"
+     },
+     {
+      "v": 40,
+      "label": "40%"
+     },
+     {
+      "v": 60,
+      "label": "60%"
+     },
+     {
+      "v": 80,
+      "label": "80%"
+     }
+    ]
+   },
+   "y": {
+    "min": 0,
+    "max": 85,
+    "ticks": [
+     0,
+     20,
+     40,
+     60,
+     80
+    ],
+    "fmt": "{}%"
+   },
+   "h": 330,
+   "series": [
+    {
+     "c": "grey",
+     "w": 2,
+     "dash": "7 6",
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       85,
+       85
+      ]
+     ]
+    },
+    {
+     "c": "blue",
+     "w": 3,
+     "pts": [
+      [
+       17.3,
+       21.0
+      ],
+      [
+       27.7,
+       22.9
+      ],
+      [
+       41.7,
+       29.0
+      ],
+      [
+       56.5,
+       43.0
+      ],
+      [
+       79.1,
+       53.4
+      ]
+     ],
+     "dots": true
+    }
+   ],
+   "points": [
+    {
+     "x": 17.3,
+     "y": 21.0,
+     "k": "none",
+     "label": [
+      "21%",
+      "681 cases"
+     ],
+     "pos": "above",
+     "size": 14,
+     "dy": -18
+    },
+    {
+     "x": 27.7,
+     "y": 22.9,
+     "k": "none",
+     "label": [
+      "23%",
+      "1,752 cases"
+     ],
+     "pos": "below",
+     "size": 14
+    },
+    {
+     "x": 41.7,
+     "y": 29.0,
+     "k": "none",
+     "label": [
+      "29%",
+      "700 cases"
+     ],
+     "pos": "below",
+     "size": 14
+    },
+    {
+     "x": 56.5,
+     "y": 43.0,
+     "k": "none",
+     "label": [
+      "43%",
+      "221 cases"
+     ],
+     "pos": "below",
+     "size": 14
+    },
+    {
+     "x": 79.1,
+     "y": 53.4,
+     "k": "none",
+     "label": [
+      "53%",
+      "176 cases"
+     ],
+     "pos": "below",
+     "size": 14
+    }
+   ],
+   "xTitle": "Odds the rule gave, average of each group",
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage1/band_odds_walkforward.csv",
+    "printed": "mean_p_pct, hit_pct and n of the five groups"
+   }
+  },
+  "s1-bets": {
+   "type": "hbars",
+   "title": "71 calls count as about 50 independent bets, the 37 model-derived calls as about 21 and the 12 AI calls as fewer than 5",
+   "sub": "Effective number of independent bets in 200,000 simulated years. Factors unrelated (blue) and the extreme case, where one bad-world factor drives all (right column)",
+   "legend": [
+    {
+     "label": "Calls in the group",
+     "c": "lgrey"
+    },
+    {
+     "label": "Independent bets, factors unrelated",
+     "c": "blue"
+    }
+   ],
+   "series": [
+    {
+     "c": "lgrey"
+    },
+    {
+     "c": "blue"
+    }
+   ],
+   "axis": {
+    "min": 0,
+    "max": 80,
+    "ticks": [
+     0,
+     20,
+     40,
+     60,
+     80
+    ]
+   },
+   "rowH": 58,
+   "barH": 17,
+   "labW": 190,
+   "cols": [
+    {
+     "head": "Extreme case",
+     "vals": [
+      "43.0",
+      "17.7",
+      "4.7"
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "label": "All 71 calls",
+     "vals": [
+      71,
+      50.5
+     ],
+     "texts": [
+      "71 calls",
+      "50.5 bets"
+     ]
+    },
+    {
+     "label": "The 37 model-derived calls",
+     "vals": [
+      37,
+      20.8
+     ],
+     "texts": [
+      "37 calls",
+      "20.8 bets"
+     ]
+    },
+    {
+     "label": "The 12 AI calls",
+     "vals": [
+      12,
+      4.8
+     ],
+     "texts": [
+      "12 calls",
+      "4.8 bets"
+     ]
+    }
+   ],
+   "note": "The first edition counted 51.3 bets across all 71 calls.",
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage1/correlation_scenarios_summary.csv",
+    "printed": "effective_bets_* for scenarios A and D at one decimal. Group sizes 71, 37 and 12 are counts of calls"
+   }
+  },
+  "s1-reversal": {
+   "type": "rows",
+   "title": "Six conclusions hold until a scenario weight moves by 20 points or more",
+   "sub": "Weight in the model and the weight at which the conclusion reverses, %",
+   "legend": [
+    {
+     "label": "Weight in the model",
+     "c": "grey",
+     "k": "dot"
+    },
+    {
+     "label": "Weight at which it reverses",
+     "c": "blue",
+     "k": "dot"
+    }
+   ],
+   "axis": {
+    "min": 0,
+    "max": 70,
+    "ticks": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "fmt": "{}%"
+   },
+   "labRight": true,
+   "rowH": 46,
+   "rows": [
+    {
+     "label": "Copper ends 2027 above $12,270",
+     "sub": "AI bust weight",
+     "right": "25 to 45",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 25,
+       "v1": 45,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 25,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 45,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "Big-four capex of $950bn or more",
+     "sub": "AI bust weight",
+     "right": "25 to 45",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 25,
+       "v1": 45,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 25,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 45,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "Korea's weighted return is positive",
+     "sub": "Bear weight",
+     "right": "30 to 50",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 30,
+       "v1": 50,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 30,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 50,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "Japan's weighted return is positive",
+     "sub": "Bear weight",
+     "right": "25 to 55",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 25,
+       "v1": 55,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 25,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 55,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "Brent ends 2027 below $84.90",
+     "sub": "Oil shock weight",
+     "right": "30 to 60",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 30,
+       "v1": 60,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 30,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 60,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "Taiwan's weighted return is positive",
+     "sub": "Bear weight",
+     "right": "20 to 57",
+     "marks": [
+      {
+       "k": "link",
+       "v0": 20,
+       "v1": 57,
+       "c": "lgrey"
+      },
+      {
+       "k": "dot",
+       "v": 20,
+       "c": "grey"
+      },
+      {
+       "k": "dot",
+       "v": 57,
+       "c": "blue"
+      }
+     ]
+    }
+   ],
+   "trace": {
+    "file": "outlook-2027/quant/outputs/stage1/sensitivity_reversals.csv and outlook-2027/quant/outputs/stage1/sensitivity_equities.csv",
+    "printed": "published_setting and flips_at of the six weight tests"
+   }
+  }
+ }
+}

@@ -17,23 +17,26 @@
 // tags (sup, a, span) pass through. The same page prints the book: see outlook-2027-book-print.mjs.
 //
 // Usage: node scripts/outlook-2027-book.mjs
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderChart } from './outlook-2027-book-charts.mjs';
 
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const BOOK = 'outlook-2027/book';
-const PAGE = 'outlook-2027-book.html';
+// BOOK_OUT and BOOK_ORDER are for checking one file on its own while the others are being written (Stage 8, 21 Dec 2026).
+const PAGE = process.env.BOOK_OUT || 'outlook-2027-book.html';
 const PRINT = 'outlook-2027/longhand-outlook-2027-book.pdf';
-const ORDER = ['n01', 'n02', 'n04', 'n05', 'n06', 'n07', 'n08'];
+const ORDER = process.env.BOOK_ORDER ? process.env.BOOK_ORDER.split(',') : ['n01', 'n02', 'n04', 'n05', 'n06', 'n07', 'n08'];
 const PART_ART = { 'The 2027 view': 'part_A', 'The regions': 'part_regions', 'The United States and Indonesia': 'part_usid', 'The 2027 predictions': 'part_B', 'Checks on the view': 'part_checks', 'How we will be graded': 'part_graded', Appendices: 'part_appx', Sources: 'part_sources' };
 const CHAPTER_ART = { fuji: 'ill_fuji', yen_bond: 'ill_yen_bond', calendar: 'ill_calendar' };
 const TAGCLS = { overweight: 'ow', neutral: 'n', underweight: 'uw' };
 const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
 // How many parts the book has, for the "Part 2 of 7" line on each part's title page.
-const PARTS = ORDER.reduce((n, f) => n + (read(`${BOOK}/md/${f}.md`).match(/^# /gm) || []).length, 0);
-const CHARTS = JSON.parse(read(`${BOOK}/charts.json`)).charts;
+const PARTS = !process.env.BOOK_ORDER ? ['n01', 'n02', 'n04', 'n05', 'n06', 'n07', 'n08'].reduce((n, f) => n + (read(`${BOOK}/md/${f}.md`).match(/^# /gm) || []).length, 0) : 1;
+// charts.json holds the first edition's redraws. The second revision's charts (Stage 8) sit in charts-s*.json, one file
+// per stage, so the stages can be written side by side. A spec with "retired" set is kept as a record and not drawn.
+const CHARTS = Object.assign({}, ...['charts.json', ...readdirSync(path.join(root, BOOK)).filter((f) => /^charts-s\d.*\.json$/.test(f)).sort()].map((f) => JSON.parse(read(`${BOOK}/${f}`)).charts));
 
 /* ---------- RPT-030, byte for byte ---------- */
 const rptHtml = read('outlook-2027.html');
@@ -443,6 +446,6 @@ ${body}
 `));
 writeFileSync(path.join(root, PAGE), html);
 const counts = { parts: partNo, chapters: chapNo, rpt030: [...body.matchAll(/data-rpt030="([^"]+)"/g)].map((x) => x[1]).join(' | '), crayon: (body.match(/<figure class="fig chart crayon reveal"/g) || []).length, charts: (body.match(/<figure class="fig chart reveal">/g) || []).length };
-const unused = Object.keys(CHARTS).filter((id) => !usedCharts.has(id));
-if (unused.length) throw new Error(`Charts in charts.json the text never places: ${unused.join(', ')}`);
+const unused = Object.keys(CHARTS).filter((id) => !usedCharts.has(id) && !CHARTS[id].retired);
+if (unused.length && !process.env.BOOK_ORDER) throw new Error(`Charts in the chart files the text never places: ${unused.join(', ')}`);
 console.log(`Wrote ${PAGE}: ${counts.parts} parts, ${counts.chapters} chapters, ${counts.crayon} crayon redraws of first-edition charts, ${counts.charts} drawn charts. RPT-030 slots: ${counts.rpt030}.`);

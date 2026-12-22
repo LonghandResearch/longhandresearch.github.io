@@ -1,0 +1,104 @@
+# RPT-035 Outlook 2027, Stage 8: audit record
+
+Each section below is written by the agent that owned the change. Section 1 is the market report page.
+
+## 1. RPT-030 refresh, 21 December 2026
+
+Task as given: the market report page (`outlook-2027.html`) was said to be frozen on 7 to 9 December, to call the
+FOMC meeting of 8 and 9 December "not in our data", to call the Dovish or Hawkish rate call "still open", and to show
+a Fed range of 3.75% to 4.00%. The Fed raised to 4.00% to 4.25% on 9 December, so the rate call should be graded as
+held, and the page should say that the paragraph was updated on 21 December.
+
+### Finding: the page was already updated, on 12 December
+
+None of those statements is on the page. They were in the working drafts of 9 December and are described in section
+34 and section 35 of `RPT-030-outlook-2027-prep.md` (finding P1). Section 38 of the same file records the change
+made on 12 December (commit `cb1d6e1`): the rate call was graded right, the range 3.75% to 4.00% was kept only for
+17 September to 9 December, and the data freeze label moved from 7 to 9 December to 7 to 12 December. The page first
+went live on 14 December (PR #155, merge commit `fe15747`), so no reader ever saw the "still open" wording. The page
+carries "Data frozen 7 to 12 December 2026" in its meta line, in section 11 and in the footer.
+
+So nothing on the live page needed rewriting. In particular I did not add a note that the paragraph was "updated on
+21 December". It was updated on 12 December, inside the freeze window the page prints, before first publication.
+A 21 December date would be false.
+
+### What I checked
+
+| Check | Result |
+| --- | --- |
+| Grep of `outlook-2027.html` for "not in our data", "still open", "December decision", "meeting of 8 and 9", "range has stayed", "3.75", "4.00", "FOMC", "Dovish", "Hawkish" | The only Fed text is the Theme and macro reports paragraph (graded right, hike on 9 December by 12 votes to none, range 3.75% to 4.00% from 17 September, 4.00% to 4.25% from 10 December). The other "4.00%" hits are the IHSG's fall of 4.00% in the week to 11 December, in Table 1 and in the paragraph under it |
+| Forward-looking or "now" wording about the Fed, BI or any December event | None. The road through 2027 (`road-2027.json`) holds only 2027 dates. The BI paragraph states past facts to 18 November and makes no claim about the current rate |
+| `scorecard-paths-2026-12-08.json`, block `dovishOrHawkish` | Already has status "Right", the decision date 2026-12-09, effective 2026-12-10, range 4.00 to 4.25, previous range 3.75 to 4.00 from 2026-09-17, vote 12-0, and the two federalreserve.gov addresses and FRED as sources. Not edited |
+| `scorecard-ratings-2026-12-08.json` | No Fed content. Not edited |
+| Frozen series `series-2026-12-07.json` | The two Fed series carry the December rows (4.25 and 4.00, read 12 December, as the freeze script records). The page draws neither series, so there is no chart to correct and no text needs to say a series ends before the meeting |
+| Print edition of the page, `longhand-outlook-2027.pdf` (43 pages) | Page 12 has the updated paragraph, word for word as on the page |
+| Book PDF (185 pages) | Page 138 has the same paragraph. Appendix C of the first edition carries the fact check. Other agents own those files |
+
+### Sources for the decision
+
+- Federal Reserve Board, FOMC statement of 9 December 2026,
+  `https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm`. Read again on 21 December
+  through a web-fetch tool. It reports that the Committee raised the target range by 1/4 point to 4 to 4-1/4
+  percent, a 12-0 vote, released 9 December 2026 at 2:00 p.m. EST.
+- Federal Reserve Board, implementation note of 9 December 2026,
+  `https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm`. Read again on 21 December.
+  Target range 4 to 4-1/4 percent, interest on reserve balances 4.15%, overnight reverse repo offering rate 4.0%,
+  standing repo 4.25%, primary credit 4.25%, all effective 10 December 2026. These match the record in
+  `scorecard-paths-2026-12-08.json`.
+- FRED `DFEDTARL` and `DFEDTARU`, committed in `outlook-2027/quant/data/raw/fred_DFEDTARL.csv` and
+  `fred_DFEDTARU.csv`. Lower limit 3.50 on 16 September, 3.75 from 17 September, 3.75 on 9 December, 4.00 from 10
+  December. Upper limit 3.75 on 16 September, 4.00 from 17 September, 4.00 on 9 December, 4.25 from 10 December.
+  The files run to 14 December.
+
+Caveats. The web-fetch tool answers a question about the page and returns a short summary, not the raw HTML, so the
+wording above is the tool's reading of the Federal Reserve pages. The raw copies saved on 12 December and 20
+December are not in the repository (`outlook-2027/quant/data/raw/sources.csv` lists the 20 December copies with their
+SHA-256 values, and section 38 of the RPT-030 prep notes gives different values for the 12 December copies of the
+same two addresses). Neither set of files can be compared here. The FRED rows and the Fed's text agree on the
+dates, the range and the vote, so I treat the decision as confirmed. I did not read the Summary of Economic
+Projections, and the page does not print it.
+
+### What changed
+
+| File | Where | Before | After | Reason |
+| --- | --- | --- | --- | --- |
+| `outlook-2027.html` | Section 11, Method and data, first paragraph | "...and inflation from BPS releases. Brent and WTI are monthly averages..." | "...and inflation from BPS releases. The Fed's decision of 9 December is from its own statement and implementation note, and the target range from FRED. Brent and WTI are monthly averages..." | The page states the decision, the vote and both ranges and named no source for them. The sentence names the Federal Reserve's own statement and FRED. No fact was added |
+| `scripts/outlook-2027-trace-copy.mjs` | After the "December FOMC record changed" guard | no guard on the source | A guard that fails if the decision record stops listing the two Federal Reserve addresses and the FRED series, or if the page loses the new sentence | The new sentence rests on that record |
+
+The existing guards in the trace script already match the page text: "Fed range path changed" (month-end rows
+for September to December on both series, last daily row on or after 10 December), "December FOMC record changed"
+(date, effective date, vote, both ranges, status starting "Right"), and the claims for "3.75% to 4.00%", "4.00% to
+4.25%", "12 votes to none", "17 September" and "10 December". The guard named "Fed range moved after September" in
+the task does not exist in the script. The equivalent guard is "Fed range path changed".
+
+No asset was changed, so no cache tag was bumped (`page.js?v=2026-12-12a`, the style sheets and `charts.js` stay).
+
+### What was not changed, and why
+
+- The scorecard paragraph. It is already correct and says both claims plainly: the rate call was right, the long end
+  claim did not hold, with the 5.29% to 4.94% fall in the 10-year yield in October and the IHSG fall of 16.70%.
+- The freeze label. The task said to keep 7 to 9 December. The page says 7 to 12 December, and the models and
+  scorecard use data read up to 12 December, so I kept the page's own label.
+- Charts, models and the frozen series. Not touched.
+- The print edition of the page. Not rebuilt, as instructed. It carries the Fed paragraph but not the new Method and
+  data sentence, which is why the Method paragraph and the printed copy differ by one sentence until it is rebuilt.
+- The ECB, Bank of Japan, Bank of Korea and Taiwan decisions of 17 and 18 December, and Bank Indonesia's December
+  meeting. The page makes no statement about any of them. Only the data file `outlook-2027/data/global/policy-rates.csv`
+  (the book's global data) lists them as expected moves.
+- The IHSG weekly record. The newest edition in `weekly/` is 4 December. The page's "Our last call, neutral on 4
+  December" and Table 1 are true only while no later edition is published. No IDX file for the week to 18 December
+  was found in the owner's folders (the newest is `ws_261211.pdf`, already used).
+
+### Checks run
+
+- `node scripts/outlook-2027-trace-copy.mjs`: 527 claims, 19 drawn by `page.js`, 0 numbers on the page not traced.
+- `node C:/Users/user/.claude/skills/longhand-publish/scripts/lint-copy.mjs outlook-2027.html`: copy is clean.
+- `node scripts/check-site.mjs`: all checks passed (109 scripts, 308 JSON files).
+- `node --test tests/*.test.mjs`: 188 tests, 188 pass.
+- Both scorecard JSON files parse.
+- `BOOK_OUT=_tmp-rp.html BOOK_ORDER=n01,n06,n07 node scripts/outlook-2027-book.mjs`: builds with no error. The
+  scorecard section (chapter 5 of that build) and the method section (chapter 19) were photographed and read. The new
+  sentence sits in the Method paragraph, which the book embeds in the market models appendix, and the Fed
+  paragraph renders unchanged.
+
+Self audit only. The change is one sentence and one guard, and no second reader checked it.
