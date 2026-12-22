@@ -1,6 +1,304 @@
 {
- "updated": "2026-12-22T09:00:21.039Z",
+ "updated": "2026-12-22T16:52:36.797Z",
  "items": [
+  {
+   "title": "CFTC sues California over Kalshi legal action, adding to slate of states it's fighting",
+   "url": "https://www.coindesk.com/policy/2026/12/22/cftc-sues-california-over-kalshi-legal-action-adding-to-slate-of-states-it-s-fighting",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-22T16:39:20.000Z"
+  },
+  {
+   "title": "Brent Surges to $94 in Pre-Christmas Rally",
+   "url": "https://oilprice.com/Energy/Crude-Oil/Brent-Surges-to-94-in-Pre-Christmas-Rally.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-22T16:39:00.000Z"
+  },
+  {
+   "title": "France Urges Fuel Retailers to Maintain Discounts until End of February",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/France-Urges-Fuel-Retailers-to-Maintain-Discounts-until-End-of-February.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-22T16:30:00.000Z"
+  },
+  {
+   "title": "Circle bets on booming crypto-style trading of stocks, oil with $300 million Variational deal",
+   "url": "https://www.coindesk.com/business/2026/12/22/circle-bets-on-booming-crypto-style-trading-of-stocks-oil-with-usd300-million-variational-deal",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-22T16:28:39.000Z"
+  },
+  {
+   "title": "Norway’s Oil Production Plunges Nearly 9% as Europe Heads Into Peak Winter",
+   "url": "https://oilprice.com/Energy/Crude-Oil/Norways-Oil-Production-Plunges-Nearly-9-as-Europe-Heads-Into-Peak-Winter.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-22T16:00:00.000Z"
+  },
+  {
+   "title": "Big Tech Emissions Soar on Growing AI Demand",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Big-Tech-Emissions-Soar-on-Growing-AI-Demand.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-22T15:30:00.000Z"
+  },
+  {
+   "title": "U.S. Intelligence Links Russia to Deadly Blasts at Major European TNT Plant",
+   "url": "https://oilprice.com/Geopolitics/Europe/US-Intelligence-Links-Russia-to-Deadly-Blasts-at-Major-European-TNT-Plant.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-22T15:00:00.000Z"
+  },
+  {
+   "title": "Oil prices jump 3% on escalating Middle East attacks",
+   "url": "https://www.investing.com/news/commodities-news/oil-holds-steady-as-middle-east-risks-offset-rising-supply-5099288",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-22T14:48:41.000Z"
+  },
+  {
+   "title": "Several tankers hit off Iraq and UAE in latest Gulf escalation",
+   "url": "https://www.investing.com/news/commodities-news/several-tankers-hit-off-iraq-and-uae-in-latest-gulf-escalation-5100526",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-22T14:42:45.000Z"
+  },
+  {
+   "title": "Japan Redraws Fukushima Cleanup Plan as 2051 Deadline Wobbles",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Japan-Redraws-Fukushima-Cleanup-Plan-as-2051-Deadline-Wobbles.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-22T14:30:00.000Z"
+  },
+  {
+   "title": "Gold prices fall as dollar steadies ahead of U.S. inflation data",
+   "url": "https://www.investing.com/news/commodities-news/gold-prices-hold-losses-as-rising-oil-prices-fuel-inflation-fed-rate-hike-concern-5099265",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-22T14:15:10.000Z"
+  },
+  {
+   "title": "USDC issuer Circle commits $300M to Arc derivatives deal with Variational",
+   "url": "https://cointelegraph.com/news/circle-300-million-variational-arc-derivatives-deal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-22T14:04:58.000Z"
+  },
+  {
+   "title": "Kraken parent names Abra, Virgo as first firms to raise capital through tokenization platform",
+   "url": "https://www.coindesk.com/tokenization/2026/12/22/kraken-parent-names-abra-virgo-as-first-firms-to-raise-capital-through-tokenization-platform",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-22T13:42:49.000Z"
+  },
+  {
+   "title": "Here’s what happened in crypto today",
+   "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-22T13:37:09.000Z"
+  },
+  {
+   "title": "Stacks moves up post-quantum upgrade target to Q1 2027",
+   "url": "https://cointelegraph.com/news/stacks-quantum-resistant-bitcoin-transactions-q1-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-22T13:32:19.000Z"
+  },
+  {
+   "title": "Russia Launches Production at Giant Arctic Gas Field",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Russia-Launches-Production-at-Giant-Arctic-Gas-Field.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-22T13:30:00.000Z"
+  },
+  {
+   "title": "Copper’s growth story will not protect every margin",
+   "url": "https://www.mining-technology.com/opinion/coppers-growth-story-will-not-protect-every-margin/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-22T13:29:38.000Z"
+  },
+  {
+   "title": "Brazil mining looks beyond output to build resilience",
+   "url": "https://www.mining-technology.com/analysis/how-innovation-is-powering-brazils-mining-future/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-22T13:08:19.000Z"
+  },
+  {
+   "title": "Bitcoin’s quantum dilemma could split the network in two, Shaulov says",
+   "url": "https://cointelegraph.com/magazine/bitcoin-split-freezing-coins-risk-quantum-theft-shaulov?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-22T13:00:00.000Z"
+  },
+  {
+   "title": "Live updates: Bitcoin steady near $45,000 as tech sector stumbles",
+   "url": "https://www.coindesk.com/tech/2026/12/22/live-updates-bitcoin-steady-near-usd45-000-as-tech-sector-stumbles",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-22T12:58:36.000Z"
+  },
+  {
+   "title": "McLaren Minerals completes Barossa Zircon Project acquisition",
+   "url": "https://www.mining-technology.com/news/mclaren-minerals-completes-barossa-project-acquisition/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-22T12:53:43.000Z"
+  },
+  {
+   "title": "Element 25 closes NAIF finance for Butcherbird Manganese Project",
+   "url": "https://www.mining-technology.com/news/element-25-closes-naif-finance-butcherbird-project/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-22T12:53:34.000Z"
+  },
+  {
+   "title": "Why conveyor transfer point design matters for dust control in mining",
+   "url": "https://www.mining-technology.com/opinion/why-conveyor-transfer-point-design-matters-for-dust-control-in-mining/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-22T12:51:53.000Z"
+  },
+  {
+   "title": "QatarEnergy Signs LNG Supply Deal with South Korea’s KOGAS",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/QatarEnergy-Signs-LNG-Supply-Deal-with-South-Koreas-KOGAS.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-22T12:30:00.000Z"
+  },
+  {
+   "title": "VanEck targets fintechs, stablecoin firms with new tokenized money market fund",
+   "url": "https://www.coindesk.com/tokenization/2026/12/22/vaneck-targets-fintechs-stablecoin-firms-with-new-tokenized-money-market-fund",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-22T12:23:21.000Z"
+  },
+  {
+   "title": "Russia passes bill with up to 5 years in prison for illegal crypto mining",
+   "url": "https://cointelegraph.com/news/russia-pass-bill-prison-illegal-crypto-mining?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-22T12:21:50.000Z"
+  },
+  {
+   "title": "European natural gas prices pop with storage outlook, Mideast disruptions in focus",
+   "url": "https://www.investing.com/news/commodities-news/european-natural-gas-prices-pop-with-storage-outlook-mideast-disruptions-in-focus-5100076",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-22T12:09:20.000Z"
+  },
+  {
+   "title": "Banks vs crypto: Who is more resilient to AI and quantum threats?",
+   "url": "https://cointelegraph.com/news/banks-vs-crypto-ai-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-22T12:01:57.000Z"
+  },
+  {
+   "title": "BitGo wins $100 million in lawsuit against Galaxy Digital",
+   "url": "https://www.coindesk.com/policy/2026/12/22/bitgo-wins-usd100-million-in-lawsuit-against-galaxy-digital",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-22T11:55:12.000Z"
+  },
+  {
+   "title": "OJK Ungkap Empat Fokus Perkuat Industri Asuransi dan Jaga Kepercayaan Publik",
+   "url": "https://ekonomi.republika.co.id/berita/tqg3kh522/ojk-ungkap-empat-fokus-perkuat-industri-asuransi-dan-jaga-kepercayaan-publik",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-22T11:50:41.000Z"
+  },
+  {
+   "title": "OJK Temukan Praktik Twisting Agen Asuransi, Sanksi Larangan Beroperasi Disiapkan",
+   "url": "https://ekonomi.republika.co.id/berita/tqg3bs370/ojk-temukan-praktik-twisting-agen-asuransi-sanksi-larangan-beroperasi-disiapkan",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-22T11:45:28.000Z"
+  },
+  {
+   "title": "South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin",
+   "url": "https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-22T11:40:44.000Z"
+  },
+  {
+   "title": "Lithium Ionic secures Bandeira licence approval in Brazil",
+   "url": "https://www.mining-technology.com/news/lithium-ionic-bandeira-licence-approval-brazil/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-22T11:22:09.000Z"
+  },
+  {
+   "title": "European Gas Prices Near Four-Month Low as U.S. LNG Floods In",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/European-Gas-Prices-Near-Four-Month-Low-as-US-LNG-Floods-In.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-22T11:00:00.000Z"
+  },
+  {
+   "title": "Eclipse announces wind-down 2 years after mainnet launch",
+   "url": "https://cointelegraph.com/news/eclipse-wind-down-two-years-mainnet-launch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-22T10:53:12.000Z"
+  },
+  {
+   "title": "Rupiah Melemah ke Rp 18.446 per Dolar AS, Dibayangi Risiko Fiskal dan Timur Tengah",
+   "url": "https://ekonomi.republika.co.id/berita/tqg0w5370/rupiah-melemah-ke-rp-18446-per-dolar-as-dibayangi-risiko-fiskal-dan-timur-tengah",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-22T10:52:53.000Z"
+  },
+  {
+   "title": "Oil spikes amid Middle East shipping attacks, upcoming Trump-Eisenkot meeting",
+   "url": "https://www.investing.com/news/commodities-news/oil-holds-gains-as-middle-east-shipping-attacks-fuel-supply-concerns-5099297",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-22T10:46:30.000Z"
+  },
+  {
+   "title": "IHSG ditutup melemah seiring terbatasnya transaksi jelang libur Nataru",
+   "url": "https://www.antaranews.com/berita/5932826/ihsg-ditutup-melemah-seiring-terbatasnya-transaksi-jelang-libur-nataru",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-22T10:19:25.000Z"
+  },
+  {
+   "title": "Bitcoin rebounds above $45K as Asian stocks slide on US chip bill",
+   "url": "https://cointelegraph.com/markets/bitcoin-falls-45k-us-passes-ai-chip-export-curbs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-22T10:14:15.000Z"
+  },
+  {
+   "title": "Iran Claims Two More Oil Tankers Hit Naval Mines in Hormuz",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Claims-Two-More-Oil-Tankers-Hit-Naval-Mines-in-Hormuz.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-22T09:45:00.000Z"
+  },
+  {
+   "title": "Binance responds to Coinbase's Armstrong: What looked like noise was actually progress in technology",
+   "url": "https://www.coindesk.com/markets/2026/12/22/binance-responds-to-coinbase-s-armstrong-what-looked-like-noise-was-actually-progress-in-technology",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-22T09:32:09.000Z"
+  },
+  {
+   "title": "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume",
+   "url": "https://cointelegraph.com/markets/ether-etf-three-day-inflow-bitcoin-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-22T09:27:56.000Z"
+  },
   {
    "title": "BI Bakal Beli SBN Lagi Tahun Depan, Ikuti Harga Pasar",
    "url": "https://finance.detik.com/moneter/d-8809304/bi-bakal-beli-sbn-lagi-tahun-depan-ikuti-harga-pasar",
@@ -15,6 +313,20 @@
    "source": "OilPrice",
    "topic": "Commodities",
    "time": "2026-12-22T08:45:00.000Z"
+  },
+  {
+   "title": "Sibanye-Stillwater to transfer gold assets to DRDGOLD",
+   "url": "https://www.mining-technology.com/news/sibanye-stillwater-to-transfer-gold-assets-drdgold/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-22T08:42:40.000Z"
+  },
+  {
+   "title": "Energy Fuels agrees Australian monazite purchase for White Mesa",
+   "url": "https://www.mining-technology.com/news/energy-fuels-australian-monazite-purchase-white-mesa/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-22T08:42:30.000Z"
   },
   {
    "title": "U.S. seizes 48 domains tied to crypto-linked Ponzi scheme PO Wealth Sharing, Vantapeak",
@@ -38,13 +350,6 @@
    "time": "2026-12-22T07:55:26.000Z"
   },
   {
-   "title": "Oil prices little changed as rising supply in Middle East offsets shipping risks",
-   "url": "https://www.investing.com/news/commodities-news/oil-holds-steady-as-middle-east-risks-offset-rising-supply-5099288",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-22T07:36:18.000Z"
-  },
-  {
    "title": "Segera IPO, Kendaraan Listrik Kuasai 58 Persen Portofolio Asuransi Rama",
    "url": "https://ekonomi.republika.co.id/berita/tqfrqx522/segera-ipo-kendaraan-listrik-kuasai-58-persen-portofolio-asuransi-rama",
    "source": "Republika",
@@ -58,13 +363,6 @@
    "source": "OilPrice",
    "topic": "Commodities",
    "time": "2026-12-22T07:30:00.000Z"
-  },
-  {
-   "title": "Oil holds gains as Middle East shipping attacks fuel supply concerns",
-   "url": "https://www.investing.com/news/commodities-news/oil-holds-gains-as-middle-east-shipping-attacks-fuel-supply-concerns-5099297",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-22T07:01:55.000Z"
   },
   {
    "title": "Ekspor Batu Bara-CPO via DSI 1 Januari 2027, Fee Rp 2,5 Juta & 0,5%",
@@ -91,25 +389,11 @@
    "time": "2026-12-22T06:34:07.000Z"
   },
   {
-   "title": "Speculation is part of markets and is maturing, not dying, crypto execs tell Coinbase's Brian Armstrong",
+   "title": "Speculation isn't dying, it's relocating, crypto execs tell Coinbase CEO Armstrong",
    "url": "https://www.coindesk.com/markets/2026/12/22/speculation-is-part-of-markets-and-is-maturing-not-dying-crypto-execs-tell-coinbase-s-brian-armstrong",
    "source": "CoinDesk",
    "topic": "Crypto",
    "time": "2026-12-22T06:27:57.000Z"
-  },
-  {
-   "title": "Gold prices fall as dollar firms, Fed rate hike concerns weigh on bullion",
-   "url": "https://www.investing.com/news/commodities-news/gold-prices-hold-losses-as-rising-oil-prices-fuel-inflation-fed-rate-hike-concern-5099265",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-22T06:08:50.000Z"
-  },
-  {
-   "title": "Here’s what happened in crypto today",
-   "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-22T06:00:00.000Z"
   },
   {
    "title": "Oil Prices Slip as Saudi Crude Exports Hit an Eight-Month High",
@@ -1472,297 +1756,6 @@
    "source": "Investing.com",
    "topic": "Commodities",
    "time": "2026-12-18T19:06:19.000Z"
-  },
-  {
-   "title": "Coinbase taps former Deribit CEO Luuk Strijers to lead exchange business in reorganization",
-   "url": "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-18T19:02:37.000Z"
-  },
-  {
-   "title": "U.S. Oil Drilling Continues to Increase",
-   "url": "https://oilprice.com/Energy/Crude-Oil/US-Oil-Drilling-Continues-to-Increase.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T19:00:00.000Z"
-  },
-  {
-   "title": "China Is Breaking Russia’s Grip on Central Asia’s Arms Market",
-   "url": "https://oilprice.com/Geopolitics/Asia/China-Is-Breaking-Russias-Grip-on-Central-Asias-Arms-Market.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T19:00:00.000Z"
-  },
-  {
-   "title": "Exclusive-Brazil’s J&F, owner of meatpacker JBS, aims for investment grade rating from 2028",
-   "url": "https://www.investing.com/news/commodities-news/exclusivebrazils-jf-owner-of-meatpacker-jbs-aims-for-investment-grade-rating-from-2028-5095452",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-18T18:48:33.000Z"
-  },
-  {
-   "title": "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
-   "url": "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-18T17:40:44.000Z"
-  },
-  {
-   "title": "Iran's Factories Lose Power as Gas Shortages Worsen",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Irans-Factories-Lose-Power-as-Gas-Shortages-Worsen.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T17:30:00.000Z"
-  },
-  {
-   "title": "Ukraine’s Zelenskiy says he’ll keep pressing US for more support",
-   "url": "https://www.investing.com/news/commodities-news/ukraines-zelenskiy-says-he-will-continue-to-push-for-us-support-5095249",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-18T17:13:35.000Z"
-  },
-  {
-   "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
-   "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
-   "source": "CNBC",
-   "topic": "Markets",
-   "time": "2026-12-18T17:11:02.000Z"
-  },
-  {
-   "title": "The Kremlin’s €7 Billion Disinformation Empire Is Growing",
-   "url": "https://oilprice.com/Energy/Energy-General/The-Kremlins-7-Billion-Disinformation-Empire-Is-Growing.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T17:00:00.000Z"
-  },
-  {
-   "title": "KBN Siapkan Investasi hingga Rp500 Miliar pada 2027 untuk Pengembangan Kawasan Industri",
-   "url": "https://ekonomi.republika.co.id/berita/tq932m349/kbn-siapkan-investasi-hingga-rp500-miliar-pada-2027-untuk-pengembangan-kawasan-industri",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-18T16:56:46.000Z"
-  },
-  {
-   "title": "Russia’s Subsidies for Fuel Producers Double to Record High",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Russias-Subsidies-for-Fuel-Producers-Double-to-Record-High.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T16:30:00.000Z"
-  },
-  {
-   "title": "Iran’s Escalation Threatens to Send Oil Prices Even Higher",
-   "url": "https://oilprice.com/Energy/Crude-Oil/Irans-Escalation-Threatens-to-Send-Oil-Prices-Even-Higher.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T16:00:00.000Z"
-  },
-  {
-   "title": "Angola’s Oil Production Dips Below Government Target",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Angolas-Oil-Production-Dips-Below-Government-Target.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T15:30:00.000Z"
-  },
-  {
-   "title": "Why Cheaper Oil Won’t Bring Down Your Electricity Bill",
-   "url": "https://oilprice.com/Energy/Energy-General/Why-Cheaper-Oil-Wont-Bring-Down-Your-Electricity-Bill.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T15:00:00.000Z"
-  },
-  {
-   "title": "Bitget secures Dubai license for spot and margin crypto trading",
-   "url": "https://cointelegraph.com/news/bitget-receives-full-vasp-license-dubais-vara?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-18T14:35:31.000Z"
-  },
-  {
-   "title": "Cyber Attack Hits Orlen’s Operations in Three European Countries",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Cyber-Attack-Hits-Orlens-Operations-in-Three-European-Countries.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T14:30:00.000Z"
-  },
-  {
-   "title": "BEI dorong perusahaan matangkan findamental persiapan sebelum IPO",
-   "url": "https://www.antaranews.com/berita/5928086/bei-dorong-perusahaan-matangkan-findamental-persiapan-sebelum-ipo",
-   "source": "Antara",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-18T14:17:23.000Z"
-  },
-  {
-   "title": "OJK membekukan kegiatan Supra Sekuritas Indonesia buntut kasus DSSA",
-   "url": "https://www.antaranews.com/berita/5928077/ojk-membekukan-kegiatan-supra-sekuritas-indonesia-buntut-kasus-dssa",
-   "source": "Antara",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-18T14:15:34.000Z"
-  },
-  {
-   "title": "World Liberty Financial agrees to pay $36.5K in Justin Sun legal costs",
-   "url": "https://cointelegraph.com/news/world-liberty-pay-365k-justin-sun-legal-fees?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-18T13:51:47.000Z"
-  },
-  {
-   "title": "OJK Bekukan Izin Usaha Supra Sekuritas 2 Tahun",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8804433/ojk-bekukan-izin-usaha-supra-sekuritas-2-tahun",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-18T13:35:37.000Z"
-  },
-  {
-   "title": "Antam Signature, Inovasi Baru Belanja Emas di Jakarta",
-   "url": "https://finance.detik.com/foto-bisnis/d-8804254/antam-signature-inovasi-baru-belanja-emas-di-jakarta",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-18T13:30:49.000Z"
-  },
-  {
-   "title": "China and India Want Escape Clauses in 2027 Gulf Oil Contracts",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/China-and-India-Want-Escape-Clauses-in-2027-Gulf-Oil-Contracts.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T13:30:00.000Z"
-  },
-  {
-   "title": "Investor yang Menabung Rutin di Bibit Naik 50 Persen Sepanjang 2026",
-   "url": "https://ekonomi.republika.co.id/berita/tq8thf522/investor-yang-menabung-rutin-di-bibit-naik-50-persen-sepanjang-2026",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-18T13:29:39.000Z"
-  },
-  {
-   "title": "Tanker Attacks Put Iraq’s Oil Lifeline in the Crosshairs",
-   "url": "https://oilprice.com/Energy/Energy-General/Tanker-Attacks-Put-Iraqs-Oil-Lifeline-in-the-Crosshairs.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T12:30:00.000Z"
-  },
-  {
-   "title": "The Red Sea Could Become the Next Strait of Hormuz",
-   "url": "https://oilprice.com/Energy/Energy-General/The-Red-Sea-Could-Become-the-Next-Strait-of-Hormuz.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T12:30:00.000Z"
-  },
-  {
-   "title": "Oil Prices Surge Above $80 as Iran Strikes Eight Tankers",
-   "url": "https://oilprice.com/Energy/Energy-General/Oil-Prices-Surge-Above-80-as-Iran-Strikes-Eight-Tankers.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T12:30:00.000Z"
-  },
-  {
-   "title": "TotalEnergies Bets on U.S. LNG Exports with Rio Grande Expansion",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/TotalEnergies-Bets-on-US-LNG-Exports-with-Rio-Grande-Expansion.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T12:30:00.000Z"
-  },
-  {
-   "title": "Pendapatan The Santai Turun, EBITDA Justru Tumbuh 21,3 Persen",
-   "url": "https://ekonomi.republika.co.id/berita/tq8qg4522/pendapatan-the-santai-turun-ebitda-justru-tumbuh-213-persen",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-18T12:24:04.000Z"
-  },
-  {
-   "title": "Bitcoin’s year in summary: More pain, less gain",
-   "url": "https://www.coindesk.com/daybook-us/2026/12/18/bitcoin-s-year-in-summary-more-pain-less-gain",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-18T12:22:40.000Z"
-  },
-  {
-   "title": "Implats to buy Sibanye-Stillwater’s 50% stake in Mimosa mine",
-   "url": "https://www.mining-technology.com/news/implats-to-buy-sibanye-stillwaters-50-stake-mimosa/",
-   "source": "Mining Technology",
-   "topic": "Commodities",
-   "time": "2026-12-18T12:21:13.000Z"
-  },
-  {
-   "title": "Viking Mines confirms tungsten mineralisation at Linka Main",
-   "url": "https://www.mining-technology.com/news/viking-mines-tungsten-mineralisation-linka-main/",
-   "source": "Mining Technology",
-   "topic": "Commodities",
-   "time": "2026-12-18T12:20:26.000Z"
-  },
-  {
-   "title": "Aave weighs $53M treasury contribution to clear Kelp debt on Ethereum",
-   "url": "https://cointelegraph.com/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-18T12:00:07.000Z"
-  },
-  {
-   "title": "Morning Bid: Is Nvidia off Santa’s naughty list?",
-   "url": "https://www.investing.com/news/commodities-news/morning-bid-is-nvidia-off-santas-naughty-list-5094836",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-18T11:36:24.000Z"
-  },
-  {
-   "title": "China-Bound Tankers Carrying 1.3 Million Barrels of Venezuelan Oil Make U-Turn",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Bound-Tankers-Carrying-13-Million-Barrels-of-Venezuelan-Oil-Make-U-Turn.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-18T11:30:00.000Z"
-  },
-  {
-   "title": "OKX credits regulated derivatives for its European volume surge",
-   "url": "https://cointelegraph.com/news/perps-okx-22x-surge-europe-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-18T11:03:17.000Z"
-  },
-  {
-   "title": "IHSG ditutup menguat seiring bursa global dan koreksi indeks dolar",
-   "url": "https://www.antaranews.com/berita/5927639/ihsg-ditutup-menguat-seiring-bursa-global-dan-koreksi-indeks-dolar",
-   "source": "Antara",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-18T11:02:34.000Z"
-  },
-  {
-   "title": "Prospek Pasar Kripto Akhir 2026 Dibayangi Komputasi Kuantum",
-   "url": "https://ekonomi.republika.co.id/berita/tq8bmo416/prospek-pasar-kripto-akhir-2026-dibayangi-komputasi-kuantum",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-18T11:00:00.000Z"
-  },
-  {
-   "title": "Danareksa Investments Perluas Akses ke Pasar Emas Global",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8804183/danareksa-investments-perluas-akses-ke-pasar-emas-global",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-18T10:57:04.000Z"
-  },
-  {
-   "title": "BI Rate Naik Jadi 6,25 Persen, Ekonom Nilai Tepat Untuk Jaga Stabilitas Rupiah dan Ketahanan Ekonomi",
-   "url": "https://ekonomi.republika.co.id/berita/tq8llv490/bi-rate-naik-jadi-625-persen-ekonom-nilai-tepat-untuk-jaga-stabilitas-rupiah-dan-ketahanan-ekonomi",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-18T10:39:31.000Z"
-  },
-  {
-   "title": "Live updates: Bitcoin pulls off worst levels as stocks move higher",
-   "url": "https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-18T10:37:46.000Z"
   }
  ]
 }
