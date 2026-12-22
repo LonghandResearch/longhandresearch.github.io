@@ -33,9 +33,97 @@
     tags         optional list of words the library search also looks at
     pages        optional, number of pages
     fileSize     optional, size of the PDF in bytes
+    calls        optional, for one report that rates several companies: a list of
+                 {ticker, company, rating, price, targetPrice, upside}. Each one
+                 gets its own line on Coverage. Leave rating as null
     extra        optional list of [label, value] pairs for the key data panel
 */
 window.LONGHAND_REPORTS = [
+{
+  "id": "indonesia-banks-2026-12-22",
+  "ticker": "",
+  "exchange": "IDX",
+  "company": "Four Indonesian banks",
+  "sector": "Banks",
+  "category": "Initiation",
+  "title": "Above the Book: Buy the State Banks, Sell BCA",
+  "date": "2026-12-22",
+  "blurb": "We start at BUY on Mandiri (target Rp4,950), BNI (Rp5,000) and BRI (Rp3,600), and SELL on BCA (Rp5,250). BCA must beat its best return on equity every year to justify its price.",
+  "summary": "We value BCA, BRI, Mandiri and BNI on what each earns above the return a shareholder should ask for. BCA needs a return on equity of 23.0% every year from 2027, above its best year since 2017. Mandiri needs 14.6% and should earn 20.7% this year. A higher government bond yield alone takes about a quarter off our values, close to this year's falls in the shares. The risks are deposit costs that rose about a fifth in one quarter at the state banks, BRI's rising stage 3 loans, and state lending programmes. All four lose money in our bear case. Prices are closes on 22 December 2026.",
+  "tags": [
+    "BBCA",
+    "BBRI",
+    "BMRI",
+    "BBNI",
+    "BCA",
+    "BRI",
+    "Bank Mandiri",
+    "BNI",
+    "Indonesia",
+    "Banks",
+    "Equity Research"
+  ],
+  "rating": null,
+  "currency": "IDR",
+  "price": null,
+  "targetPrice": null,
+  "upside": null,
+  "calls": [
+    {
+      "ticker": "BMRI",
+      "company": "Bank Mandiri (Persero) Tbk",
+      "rating": "BUY",
+      "price": 3960,
+      "targetPrice": 4950,
+      "upside": 25.0
+    },
+    {
+      "ticker": "BBNI",
+      "company": "Bank Negara Indonesia (Persero) Tbk",
+      "rating": "BUY",
+      "price": 3300,
+      "targetPrice": 5000,
+      "upside": 51.5
+    },
+    {
+      "ticker": "BBRI",
+      "company": "Bank Rakyat Indonesia (Persero) Tbk",
+      "rating": "BUY",
+      "price": 2970,
+      "targetPrice": 3600,
+      "upside": 21.2
+    },
+    {
+      "ticker": "BBCA",
+      "company": "Bank Central Asia Tbk",
+      "rating": "SELL",
+      "price": 5975,
+      "targetPrice": 5250,
+      "upside": -12.1
+    }
+  ],
+  "pdfUrl": "reports/Indonesian_Banks_Initiation_Report.pdf",
+  "pages": 21,
+  "fileSize": 8953930,
+  "extra": [
+    [
+      "Mandiri (BMRI)",
+      "BUY, target Rp4,950, total return +36.3%"
+    ],
+    [
+      "BNI (BBNI)",
+      "BUY, target Rp5,000, total return +62.9%"
+    ],
+    [
+      "BRI (BBRI)",
+      "BUY, target Rp3,600, total return +33.8%"
+    ],
+    [
+      "BCA (BBCA)",
+      "SELL, target Rp5,250, total return −7.6%"
+    ]
+  ]
+},
 {
   "id": "ihsg-weekly-2026-12-18",
   "ticker": "IHSG",

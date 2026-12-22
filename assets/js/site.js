@@ -119,6 +119,13 @@
       extra: Array.isArray(r.extra)
         ? r.extra.filter((x) => Array.isArray(x) && x.length >= 2 && String(x[0]).trim()).map((x) => [String(x[0]), String(x[1])])
         : [],
+      // One report that rates several companies: each call becomes a line on Coverage
+      calls: Array.isArray(r.calls)
+        ? r.calls.filter((c) => c && String(c.ticker || '').trim() && RATINGS.includes(String(c.rating || '').toUpperCase())).map((c) => ({
+          ticker: String(c.ticker).trim().toUpperCase(), company: String(c.company || '').trim(), rating: String(c.rating).toUpperCase(),
+          price: num(c.price), targetPrice: num(c.targetPrice), upside: num(c.upside),
+        }))
+        : [],
       isLocal: source === 'local',
       blob: source === 'local' ? r.blob || null : null,
     };

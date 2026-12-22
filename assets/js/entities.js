@@ -31,7 +31,7 @@
     return;
   }
   const reports = G.reportsFor(filters);
-  const calls = type === 'company' ? reports.filter((r) => r.rating && r.ticker === entity.ticker && (!r.exchange || r.exchange.toUpperCase() === 'IDX')) : [];
+  const calls = type === 'company' ? reports.flatMap((r) => (r.calls?.length ? r.calls.map((c) => ({ ...r, ...c })) : [r])).filter((r) => r.rating && r.ticker === entity.ticker && (!r.exchange || r.exchange.toUpperCase() === 'IDX')) : [];
   document.title = `${entity.name} · Longhand Research`;
   const listing = G.listings.filter((l) => l.companyId === entity.id);
   const primary = reports.filter((r) => G.contextFor(r)[type === 'country' ? 'countries' : type === 'sector' ? 'sectors' : 'companies'].some((e) => e.id === id && e.role === 'primary')).length;
