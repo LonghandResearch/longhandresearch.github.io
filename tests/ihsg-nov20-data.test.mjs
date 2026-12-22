@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { week as worldWeek, rank } from '../scripts/world-index-closes.mjs';
 const read = name => JSON.parse(readFileSync(new URL(`../weekly/${name}.json`, import.meta.url), 'utf8'));
 const raw = read('market-2026-11-20');
 const st = read('idx-stocks-2026-11-20');
@@ -256,22 +257,26 @@ test('Turnover and the one-off trades', () => {
 test('Global markets, the US week and rates', () => {
   const rows = [...raw.globalComparison.rows];
   assert.equal(rows.length, 32);
-  const ranked = rows.sort((a, b) => b[5] - a[5]);
-  assert.equal(ranked.findIndex(r => r[1] === 'Indonesia') + 1, 14);
+  // IDX's own table put Indonesia 14th. On finished Friday closes it was 13th (QA-011).
+  const world = worldWeek('2026-11-20');
+  assert.equal(rows.sort((a, b) => b[5] - a[5]).findIndex(r => r[1] === 'Indonesia') + 1, 14);
+  assert.equal(rank(world, 'Indonesia'), 13);
+  has('Indonesia was 13th of 32 markets');
   rows.forEach(r => near(+pct(r[4], r[3]), r[5], .006));
   const asia = raw.globalComparison.rows.filter(r => ['ASEAN', 'Asia Pacific'].includes(r[0]));
   assert.deepEqual(asia.filter(r => r[5] > 0).map(r => r[1]), ['India']);
   const g = Object.fromEntries(edition.observations.globalWeek.map(r => [r.name, r.weekly]));
-  [['Taiwan TSE Weighted', 'Taiwan'], ['Korea KOSPI', 'Korea'], ['Japan Nikkei 225', 'Japan'], ['Indonesia IHSG', 'Indonesia'], ['India SENSEX', 'India'], ['US Dow Jones', 'US']]
+  [['Taiwan TSE Weighted', 'Taiwan'], ['Korea KOSPI', 'Korea'], ['Japan Nikkei 225', 'Japan'], ['Indonesia IHSG', 'Indonesia'], ['India SENSEX', 'India']]
     .forEach(([name, country]) => assert.equal(g[name], raw.globalComparison.rows.find(r => r[1] === country)[5]));
+  [['UK FTSE 100', 'UK'], ['Germany DAX', 'Germany'], ['US Dow Jones', 'US']].forEach(([name, c]) => assert.equal(g[name], world.find(r => r.country === c).final));
   const fr = raw.usMarketsFred;
-  // IDX's US row runs from Friday 13 to Thursday 19 November. The S&P 500 and Nasdaq 100 rows use the same dates.
+  // IDX's US row runs from Friday 13 to Thursday 19 November. The chart runs to Friday 20 November.
   assert.equal(raw.globalComparison.rows.find(r => r[1] === 'US')[3], fr.DJIA[0][1]);
   assert.equal(raw.globalComparison.rows.find(r => r[1] === 'US')[4], fr.DJIA[4][1]);
-  assert.equal(g['US S&P 500'].toFixed(2), pct(fr.SP500[4][1], fr.SP500[0][1]));
-  assert.equal(g['US Nasdaq 100'].toFixed(2), pct(fr.NASDAQ100[4][1], fr.NASDAQ100[0][1]));
   // Friday to Friday, with the index providers' 20 November closes.
   const fri = raw.usMarketsFriday;
+  assert.equal(g['US S&P 500'].toFixed(2), pct(fri.SP500.close, fr.SP500[0][1]));
+  assert.equal(g['US Nasdaq 100'].toFixed(2), pct(fri.NASDAQ100.close, fr.NASDAQ100[0][1]));
   const us = section('global').blocks.find(b => b.type === 'table').rows;
   const series = [['SP500', fri.SP500.close], ['NASDAQCOM', fri.NASDAQCOM.close], ['NASDAQ100', fri.NASDAQ100.close], ['DJIA', fr.DJIA[5][1]]];
   series.forEach(([k, last], i) => {

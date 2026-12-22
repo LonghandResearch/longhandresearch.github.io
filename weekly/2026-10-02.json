@@ -32,6 +32,11 @@
     }
   ],
   "sources": {
+    "worldCloses": {
+      "label": "World index closes, 25 September to 11 December 2026",
+      "url": "https://longhandresearch.github.io/weekly/idx-global-2026.json",
+      "note": "IDX's world tables from twelve weekly reports. The finished Friday close for India, Europe and the Americas comes from the following week's table."
+    },
     "weekly": {
       "label": "IDX Weekly Statistics, 2 October 2026",
       "url": "https://www.idx.id/en/market-data/statistical-reports/statistics",
@@ -648,9 +653,17 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Every ASEAN index in IDX's comparison fell, and the IHSG fell more than all of them except the Philippines' PSEi. Of the 32 other indices in the table, only four fell more, and four rose, led by Japan's Nikkei 225, up 2.93%, and Brazil's Ibovespa, up 2.03%.",
+          "text": "Every ASEAN index in IDX's comparison fell, and the IHSG fell more than all of them except the Philippines' PSEi. Of the 32 other indices in the table, only two fell more, the PSEi and Turkey's BIST 100. Four rose, led by Brazil's Ibovespa, up 4.71%, and Japan's Nikkei 225, up 2.93%.",
           "sources": [
-            "weekly"
+            "weekly",
+            "worldCloses"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Correction, 22 December 2026. We first wrote that four indices fell more than the IHSG and that the Ibovespa rose 2.03%. Those were IDX's Friday afternoon readings, taken before Europe closed and a day behind the Americas. On finished Friday closes two fell more, and the Ibovespa rose 4.71%.",
+          "sources": [
+            "worldCloses"
           ]
         },
         {

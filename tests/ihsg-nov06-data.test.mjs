@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { week as worldWeek, october } from '../scripts/world-index-closes.mjs';
 const read = name => JSON.parse(readFileSync(new URL(`../weekly/${name}.json`, import.meta.url), 'utf8'));
 const raw = read('market-2026-11-06');
 const flow = read('flowless-2026-11-06');
@@ -133,12 +134,20 @@ test('Global figures recompute', () => {
   assert.equal(row('Nasdaq 100')[2], pct(at(f.NASDAQ100, '2026-11-06'), at(f.NASDAQ100, '2026-10-30')) + '%');
   assert.equal(row('Nasdaq 100')[3], pct(at(f.NASDAQ100, '2026-10-30'), at(f.NASDAQ100, '2026-09-30')) + '%');
   assert.equal(row('Nasdaq Composite')[3], pct(at(f.NASDAQCOM, '2026-10-30'), at(f.NASDAQCOM, '2026-09-30')) + '%');
-  const country = { 'Nikkei 225, Japan': 'Japan', 'KOSPI, Korea': 'Korea', 'TSE Weighted, Taiwan': 'Taiwan', 'Hang Seng, Hong Kong': 'Hong Kong', 'SSE Composite, China': 'China', 'SENSEX, India': 'India', 'Straits Times, Singapore': 'Singapore', 'SET, Thailand': 'Thailand', 'KLCI, Malaysia': 'Malaysia', 'PSEi, Philippines': 'Philippines', 'VN-Index, Vietnam': 'Vietnam', 'IHSG, Indonesia': 'Indonesia', 'FTSE 100, UK, to Thursday': 'UK', 'DAX, Germany, to Thursday': 'Germany', 'CAC 40, France, to Thursday': 'France' };
+  const country = { 'Nikkei 225, Japan': 'Japan', 'KOSPI, Korea': 'Korea', 'TSE Weighted, Taiwan': 'Taiwan', 'Hang Seng, Hong Kong': 'Hong Kong', 'SSE Composite, China': 'China', 'SENSEX, India': 'India', 'Straits Times, Singapore': 'Singapore', 'SET, Thailand': 'Thailand', 'KLCI, Malaysia': 'Malaysia', 'PSEi, Philippines': 'Philippines', 'VN-Index, Vietnam': 'Vietnam', 'IHSG, Indonesia': 'Indonesia' };
   const sign = v => (v > 0 ? '+' : '') + v.toFixed(2) + '%';
   Object.entries(country).forEach(([name, c]) => {
     const w = raw.globalComparison.rows.find(r => r[0] === c), mo = month.globalMoM.rows.find(r => r[0] === c);
     assert.equal(row(name)[2], sign(w[4]), name); assert.equal(row(name)[3], sign(mo[1]), name);
   });
-  edition.observations.octoberGlobal.forEach(g => assert.ok(month.globalMoM.rows.some(r => r[1] === g.weekly)));
+  // Europe on finished closes: IDX's own table held Friday afternoon prices (QA-011).
+  const world = worldWeek('2026-11-06'), oct = october(), comma = v => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  Object.entries({ 'FTSE 100, UK': 'UK', 'DAX, Germany': 'Germany', 'CAC 40, France': 'France' }).forEach(([name, c]) => {
+    const w = world.find(r => r.country === c);
+    assert.deepEqual(row(name).slice(1), [comma(w.to), sign(w.final), sign(oct[c].final)], name);
+  });
+  assert.equal(row('SENSEX, India')[3], sign(oct.India.final));
+  const full = { 'US, Dow': 'US', Brazil: 'Brazil', Mexico: 'Mexico', India: 'India' };
+  edition.observations.octoberGlobal.forEach(g => assert.equal(g.weekly, full[g.name] ? oct[full[g.name]].final : month.globalMoM.rows.find(r => r[0] === g.name)[1], g.name));
   has(`${(21.04 / 28.56 * 100).toFixed(2)}%`);
 });

@@ -147,6 +147,11 @@
       "label": "KSEI ownership reports for AADI, LK/10112026/0022, 0024, 0026, 0029 and 0031, 10 November 2026",
       "url": "https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_KSEI/LK-10112026-7602-00.pdf-0.pdf",
       "note": "The seller's report (linked) and four buyers' reports. Adaro Strategic Investments sold 3,200,142,830 AADI shares at Rp10,286. Read on idx.co.id on 16 November."
+    },
+    "worldCloses": {
+      "label": "World index closes, 25 September to 11 December 2026",
+      "url": "https://longhandresearch.github.io/weekly/idx-global-2026.json",
+      "note": "IDX's world tables from twelve weekly reports. The finished Friday close for India, Europe and the Americas comes from the following week's table."
     }
   },
   "observations": {
@@ -342,7 +347,7 @@
       },
       {
         "name": "Germany DAX",
-        "weekly": 3.81
+        "weekly": 3.6
       },
       {
         "name": "US Nasdaq 100",
@@ -358,7 +363,7 @@
       },
       {
         "name": "UK FTSE 100",
-        "weekly": 2.03
+        "weekly": 2.14
       },
       {
         "name": "Singapore Straits Times",
@@ -1033,17 +1038,26 @@
           "title": "Indonesia was third of 32 markets in IDX's table",
           "sources": [
             "weekly",
-            "fred"
+            "fred",
+            "worldCloses"
           ],
-          "note": "Changes from IDX's global table. Asian rows run Friday to Friday. IDX takes European and American markets at their last close before its report, so those rows run from Friday 6 November to Thursday 12 November. IDX lists the US only through the Dow, so the S&P 500 and Nasdaq 100 rows use FRED closes for 6 and 13 November."
+          "note": "Friday to Friday, from IDX's global table. IDX prints its table before Europe closes, so Germany and the UK use the finished 13 November close from its next weekly table. IDX lists the US only through the Dow, so the S&P 500 and Nasdaq 100 rows use FRED closes for 6 and 13 November."
         },
         {
           "type": "paragraph",
           "sources": [
             "weekly",
-            "prior"
+            "prior",
+            "worldCloses"
           ],
-          "text": "Taiwan rose 10.01% and Japan 6.46%, taking back much of the AI sell-off that hit them a week earlier. Korea gained 4.56%. Hong Kong fell 3.45%, the Philippines 2.92% and Malaysia 2.10%. Europe was firm, with Germany up 3.81% and the UK 2.03% from Friday to Thursday."
+          "text": "Taiwan rose 10.01% and Japan 6.46%, taking back much of the AI sell-off that hit them a week earlier. Korea gained 4.56%. Hong Kong fell 3.45%, the Philippines 2.92% and Malaysia 2.10%. Europe was firm, with Germany up 3.60% and the UK 2.14%."
+        },
+        {
+          "type": "paragraph",
+          "sources": [
+            "worldCloses"
+          ],
+          "text": "Correction, 22 December 2026. We first gave Germany as up 3.81% and the UK as up 2.03%, and said the period ended on Thursday. Those were prices from Friday afternoon, before Europe closed. Indonesia is still third of 32."
         },
         {
           "type": "table",
@@ -1247,6 +1261,10 @@
         {
           "source": "hscData",
           "label": "Frozen membership and flow data"
+        },
+        {
+          "source": "worldCloses",
+          "label": "World index closes"
         }
       ],
       "note": "Weekly pages 1 to 8 and daily pages 1 to 6 and 9 to 13. Breadth follows counts read by colour. Source hashes are kept."
