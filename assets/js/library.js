@@ -38,6 +38,10 @@
     ['country', 'sector', 'company'].forEach((key) => { state[key] = (p.get(key) || '').slice(0, 100); });
   }
   readUrl();
+  // The lead report steps aside when the page opens on a search or a filter,
+  // so the results come first. It stays put while the reader filters.
+  const lead = $('[data-library-lead]');
+  if (lead) lead.hidden = !!(state.q || state.cat !== 'All' || state.country || state.sector || state.company);
   const geographyDisclosure = document.querySelector('.library-geography');
   const phoneLayout = matchMedia('(max-width: 640px)');
   if (geographyDisclosure) {
