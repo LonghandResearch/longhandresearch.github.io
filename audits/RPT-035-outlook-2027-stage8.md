@@ -117,3 +117,28 @@ Self-audit by the writer. See `docs/second-revision/STAGE-8-REPORT.md` for the c
 | Market report page trace | 527 claims, 0 untraced |
 
 Not checked: no second reader has read the assembled book. Press sources were not reopened in this stage.
+
+## 3. Central bank decisions and the independent review, 22 December 2026
+
+Decisions of 16 to 18 December, read at the publishers: ECB 2.75% (press release of 17 December), Taiwan's CBC 2.125%
+(board decision and 2027 schedule of 17 December), BOJ 1.50% by 7 to 2 (guideline of 18 December), Bank Indonesia
+6.25% (release of 16 December, stored on 20 December). No call changed.
+
+A fresh longhand-fact-checker subagent (Claude, not Codex, no part in the writing) then read what was written during
+assembly and these updates. It passed the work with fixes: 3 wrong statements, 11 weak ones, 10 wording points. The
+register numbers, the 15 odds, the gap totals and the four decisions all traced. The writer checked each finding
+before changing the text.
+
+| Finding | Check | Change |
+| --- | --- | --- |
+| "At DXY 109 most emerging-market calls break" had no test. A first-edition claim | New script `quant/models/dollar_109_stances.py`, output `outputs/stage2/dollar_109_stances.csv` | Withdrawn. At 109 the rupiah leaves its band and the euro area's neutral fails in all three US cases. Japan, Taiwan and India hold in all three, China in two, Korea in one |
+| Rupiah break condition on the assumptions page contradicted two chapters | `s5-liquidity.md`: the call depends on Indonesia-specific pressure | Rewritten |
+| Chart f-074-049 still said 6.00% was today's BI-Rate | Bank Indonesia, 16 December | Corrected spec |
+| I9 "now too low" was too strong | Same section said a cut to 6% was likely | "may now be low", and the conflict is named |
+| Yen break gave only the most lenient of three levels | `stance_break_levels.csv` 162.2, 157.4, 153.5 | 162 and 153 both given |
+| Closed-gap list did not match the register | `data_gap_register.csv` | India's target moved to partial, four closed items added |
+| Source list incomplete, some classes wrong | `n08.md`, `s6-loose-ends.md` | Ten sources added. Sources 70, 91 and 92 are M, 83 and 88 are V. Counts now 66 P, 34 S, 13 V, 3 M |
+| Smaller points | | Fixed: log loss 0.610, DXY gain 7.3%, stale RBI date, "Eurosystem staff", X5 exception, Taiwan growth bases |
+
+The reviewer did not open the sources of the Reuters polls, the $935bn estimate or the FactSet and J.P. Morgan figures.
+The fixes were not read a second time.

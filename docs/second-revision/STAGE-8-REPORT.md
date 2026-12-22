@@ -57,8 +57,8 @@ None in this stage. No probability, target or stance moved. The book now shows t
 - The print edition has 229 pages, no text under 8 pt, no overlaps, and 114 figures each on one page with title and source.
   Desktop and phone runs in Edge: 0 problems.
 - All 31 new or corrected charts looked at one by one. Tests and `check-site.mjs` pass.
-- The drafts were reviewed by a fresh Claude subagent in Stages 1 to 7. **The assembled book was not reviewed
-  independently.** The agents ran out of their weekly limit on 22 December, so this stage is a self-audit.
+- The drafts were reviewed by a fresh Claude subagent in Stages 1 to 7. The assembled book first went live
+  on a self-audit. A fresh subagent reviewed it later on 22 December, and its fixes are in section 3 of the audit record.
 
 ## 7. Still open
 

@@ -1,0 +1,116 @@
+{
+ "about": "Region charts corrected in the second revision (Stage 8).",
+ "charts": {
+  "f-074-049": {
+   "type": "rows",
+   "title": "Our model centres the end-2027 BI-Rate at 6.14%, below most brokers",
+   "sub": [
+    "BI-Rate, %. Blue = Longhand model of 12 Dec (median and 80% range). Grey = other views (news only). Dashed lines = 6.00%, the bar for call I9, and 6.25%, the rate since 16 Dec",
+    "BI moves in 25bp steps, so the model gives a rate of 6.25% or more a 50% chance (call I9)"
+   ],
+   "axis": {
+    "min": 5.5,
+    "max": 6.75,
+    "ticks": [
+     5.5,
+     5.75,
+     6,
+     6.25,
+     6.5,
+     6.75
+    ],
+    "dec": 2
+   },
+   "labRight": true,
+   "vlines": [
+    {
+     "v": 6,
+     "label": "I9 bar"
+    },
+    {
+     "v": 6.25,
+     "label": "Today"
+    }
+   ],
+   "rows": [
+    {
+     "label": "Longhand model, 80% range",
+     "bold": true,
+     "right": "6.14% (5.69 to 6.71)",
+     "marks": [
+      {
+       "k": "range",
+       "v0": 5.69,
+       "v1": 6.71,
+       "c": "lblue",
+       "h": 12
+      },
+      {
+       "k": "dot",
+       "v": 6.14,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "label": "BI 2027 budget assumption",
+     "right": "6.00%",
+     "marks": [
+      {
+       "k": "dot",
+       "v": 6.0,
+       "c": "grey"
+      }
+     ]
+    },
+    {
+     "label": "Apindo base case, end-2027",
+     "right": "6.25%",
+     "marks": [
+      {
+       "k": "dot",
+       "v": 6.25,
+       "c": "grey"
+      }
+     ]
+    },
+    {
+     "label": "Bank Mandiri, room for one hike",
+     "right": "6.25%",
+     "marks": [
+      {
+       "k": "dot",
+       "v": 6.25,
+       "c": "grey"
+      }
+     ]
+    },
+    {
+     "label": "DBS Group Research, by 1H27",
+     "right": "6.50%",
+     "marks": [
+      {
+       "k": "dot",
+       "v": 6.5,
+       "c": "grey"
+      }
+     ]
+    },
+    {
+     "label": "Mirae Asset, 1H27 and held",
+     "right": "6.50%",
+     "marks": [
+      {
+       "k": "dot",
+       "v": 6.5,
+       "c": "grey"
+      }
+     ]
+    }
+   ],
+   "trace": {
+    "printed": "first-edition chart, today's rate updated with the decision of 16 Dec 2026"
+   }
+  }
+ }
+}
