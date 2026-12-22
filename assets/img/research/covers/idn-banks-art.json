@@ -1,0 +1,14 @@
+{
+  "title": "Four kites flown from one giant book",
+  "created": "2026-12-22",
+  "reportId": "indonesia-banks-2026-12-22",
+  "method": "Drawn by Claude in code, scripts/covers/crayon-2026-12-22-kites.js, at 2048 by 3072, then downscaled and encoded as WebP with 640 and 320 pixel variants. No generative image model and no photograph. The distance of each kite's centre from the top of the book is price to book minus one, and the area of the kite is market value. The four bank logos were supplied by the owner, keep their shape and colour, and belong to the banks.",
+  "width": 1024,
+  "height": 1536,
+  "conceptual": true,
+  "files": [
+    "idn-banks-art.webp",
+    "idn-banks-art-640.webp",
+    "idn-banks-art-320.webp"
+  ]
+}

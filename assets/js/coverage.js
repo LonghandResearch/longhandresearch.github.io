@@ -18,7 +18,8 @@
   /* One entry per company: its reports newest first. Only company reports
      with a ticker and a rating count as coverage. */
   function companies(reports) {
-    const eligible = reports.filter((r) => r.ticker && r.rating && LH.COMPANY_CATEGORIES.includes(r.category));
+    // A report that rates several companies counts once for each of them
+    const eligible = reports.flatMap((r) => (r.calls?.length ? r.calls.map((c) => ({ ...r, ...c })) : [r])).filter((r) => r.ticker && r.rating && LH.COMPANY_CATEGORIES.includes(r.category));
     const exchangeOf = (r) => String(r.exchange || '').trim().toUpperCase();
     const knownExchanges = new Map();
     eligible.forEach((r) => {
