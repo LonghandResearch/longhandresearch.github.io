@@ -104,7 +104,7 @@ window.LONGHAND_REPORTS = [
   ],
   "pdfUrl": "reports/Indonesian_Banks_Initiation_Report.pdf",
   "pages": 22,
-  "fileSize": 8136771,
+  "fileSize": 8136760,
   "extra": [
     [
       "Mandiri (BMRI)",
