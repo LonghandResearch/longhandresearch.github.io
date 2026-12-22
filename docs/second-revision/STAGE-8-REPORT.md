@@ -54,6 +54,8 @@ None in this stage. No probability, target or stance moved. The book now shows t
 ## 6. How it was checked
 
 - `check_drafts.py` on each new chapter against its own stages' outputs: 2,232 numbers, 0 not traced.
+- The print edition has 229 pages, no text under 8 pt, no overlaps, and 114 figures each on one page with title and source.
+  Desktop and phone runs in Edge: 0 problems.
 - All 31 new or corrected charts looked at one by one. Tests and `check-site.mjs` pass.
 - The drafts were reviewed by a fresh Claude subagent in Stages 1 to 7. **The assembled book was not reviewed
   independently.** The agents ran out of their weekly limit on 22 December, so this stage is a self-audit.
