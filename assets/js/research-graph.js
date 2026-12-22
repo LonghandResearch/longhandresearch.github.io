@@ -27,6 +27,7 @@
     { id: 'industrial-land', name: 'Industrial land', description: 'Industrial estates and the role of land in infrastructure delivery.' },
     { id: 'coal-mining', name: 'Coal & mining', description: 'Demand, trade, producer economics and the investment case for industrial assets.' },
     { id: 'nickel-industry', name: 'Nickel industry', description: 'Mining, processing, export destinations, battery materials and domestically retained value.' },
+    { id: 'banks', name: 'Banks', description: 'Deposits, lending, capital and what the market pays for bank equity.' },
     { id: 'rates-macro', name: 'Rates & macro', description: 'Monetary policy, financial conditions, currency and equity-market observations.' },
     { id: 'memory-semiconductors', name: 'Memory & semiconductors', description: 'DRAM, NAND and HBM through the memory cycle and AI demand.' },
     { id: 'semiconductors', name: 'Semiconductors', description: 'Chip designers and the computing platforms that AI demand runs on.' },
@@ -49,6 +50,10 @@
     company('bayan-resources', 'Bayan Resources', '', ['coal-mining'], 'A producer case study comparing operating prices, costs and cash economics.', [{ url: 'coal-in-transition.html#bayan-heading', label: 'Bayan Resources / company evidence' }]),
     { ...company('nvidia', 'NVIDIA Corporation', 'NVDA', ['semiconductors', 'ai-infrastructure'], 'Accelerated computing, networking and software, examined in the published company initiation.', [{ url: 'report.html?id=nvda-2026-10-25', label: 'NVDA initiation / catalogue and full report' }]), countryIds: ['US'], listing: { exchange: 'NASDAQ', countryId: 'US' } },
     { ...company('tsmc', 'Taiwan Semiconductor Manufacturing Company', 'TSM', ['semiconductors', 'ai-infrastructure'], 'Leading-edge chip manufacturing, examined in the published company initiation.', [{ url: 'report.html?id=tsm-2026-11-01', label: 'TSM initiation / catalogue and full report' }]), countryIds: ['TW'], listing: { exchange: 'NYSE', countryId: 'US' } },
+    company('bank-central-asia', 'Bank Central Asia Tbk', 'BBCA', ['banks'], 'Private bank with the largest share of current and savings deposits of the four, examined in the published initiation.', [{ url: 'report.html?id=indonesia-banks-2026-12-22', label: 'Four-bank initiation / catalogue and full report' }]),
+    company('bank-rakyat-indonesia', 'Bank Rakyat Indonesia (Persero) Tbk', 'BBRI', ['banks'], 'State bank built on micro lending, examined in the published initiation.', [{ url: 'report.html?id=indonesia-banks-2026-12-22', label: 'Four-bank initiation / catalogue and full report' }]),
+    company('bank-mandiri', 'Bank Mandiri (Persero) Tbk', 'BMRI', ['banks'], 'State bank with large corporate lending and a stake in the sharia bank BSI, examined in the published initiation.', [{ url: 'report.html?id=indonesia-banks-2026-12-22', label: 'Four-bank initiation / catalogue and full report' }]),
+    company('bank-negara-indonesia', 'Bank Negara Indonesia (Persero) Tbk', 'BBNI', ['banks'], 'State bank, the smallest of the four, examined in the published initiation.', [{ url: 'report.html?id=indonesia-banks-2026-12-22', label: 'Four-bank initiation / catalogue and full report' }]),
   ];
   // A listing is a distinct identity. No domicile is inferred from the exchange.
   const listings = companies.filter((c) => c.ticker).map((c) => {
@@ -85,6 +90,9 @@
     link(id, 'company', [companyId], 'primary', catalogue(id), 'Published company initiation');
     link(id, 'sector', [sectorId], 'primary', catalogue(id), 'Sector identified in the catalogue');
   });
+  link('indonesia-banks-2026-12-22', 'country', ['ID'], 'primary', catalogue('indonesia-banks-2026-12-22'), 'Company initiation / Indonesia research');
+  link('indonesia-banks-2026-12-22', 'company', ['bank-central-asia', 'bank-rakyat-indonesia', 'bank-mandiri', 'bank-negara-indonesia'], 'primary', catalogue('indonesia-banks-2026-12-22'), 'Published company initiation');
+  link('indonesia-banks-2026-12-22', 'sector', ['banks'], 'primary', catalogue('indonesia-banks-2026-12-22'), 'Sector identified in the catalogue');
   link('nvda-2026-10-25', 'country', ['US'], 'primary', catalogue('nvda-2026-10-25'), 'Company initiation / United States research');
   link('nvda-2026-10-25', 'company', ['nvidia'], 'primary', catalogue('nvda-2026-10-25'), 'Published company initiation');
   link('nvda-2026-10-25', 'sector', ['semiconductors'], 'primary', catalogue('nvda-2026-10-25'), 'Sector identified in the catalogue');
