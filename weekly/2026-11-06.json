@@ -172,6 +172,11 @@
       "label": "Frozen observations, 16 October 2026",
       "url": "https://longhandresearch.github.io/weekly/market-2026-10-16.json",
       "note": "Closes of 15 and 16 October."
+    },
+    "worldCloses": {
+      "label": "World index closes, 25 September to 11 December 2026",
+      "url": "https://longhandresearch.github.io/weekly/idx-global-2026.json",
+      "note": "IDX's world tables from twelve weekly reports. The finished Friday close for India, Europe and the Americas comes from the following week's table."
     }
   },
   "observations": {
@@ -421,7 +426,7 @@
       },
       {
         "name": "Brazil",
-        "weekly": -9.21
+        "weekly": -9.88
       },
       {
         "name": "China",
@@ -460,16 +465,16 @@
         "weekly": 0.02
       },
       {
+        "name": "US, Dow",
+        "weekly": 1.7
+      },
+      {
         "name": "India",
         "weekly": 2.73
       },
       {
-        "name": "US, Dow to 29 Oct",
-        "weekly": 2.82
-      },
-      {
         "name": "Mexico",
-        "weekly": 8.68
+        "weekly": 8.67
       }
     ],
     "octoberSectors": [
@@ -1029,33 +1034,41 @@
               "-16.70%"
             ],
             [
-              "FTSE 100, UK, to Thursday",
-              "10,573.16",
-              "-1.46%",
-              "+1.29%"
+              "FTSE 100, UK",
+              "10,673.90",
+              "-0.52%",
+              "+1.17%"
             ],
             [
-              "DAX, Germany, to Thursday",
-              "25,788.28",
-              "-0.12%",
-              "+2.72%"
+              "DAX, Germany",
+              "25,820.36",
+              "+0.01%",
+              "+2.46%"
             ],
             [
-              "CAC 40, France, to Thursday",
-              "8,073.92",
-              "+1.31%",
-              "+0.13%"
+              "CAC 40, France",
+              "8,139.00",
+              "+2.13%",
+              "+0.06%"
             ]
           ],
-          "caption": "US figures from FRED and CNBC. Others from IDX's weekly and October tables. European weeks end on Thursday",
+          "caption": "US figures from FRED and CNBC. Others from IDX's weekly and October tables. European closes for 6 November come from IDX's next weekly table, and October for India and Europe starts from the 30 September close",
           "sources": [
             "fred",
             "cnbcSpx",
             "weekly",
             "monthly",
             "observations",
-            "monthlyObservations"
+            "monthlyObservations",
+            "worldCloses"
           ]
+        },
+        {
+          "type": "paragraph",
+          "sources": [
+            "worldCloses"
+          ],
+          "text": "Correction, 22 December 2026. The table first gave the FTSE 100, the DAX and the CAC 40 as closes for Thursday 5 November. They were prices from Friday afternoon, before Europe closed. The week was first shown as -1.46% for the UK, -0.12% for Germany and +1.31% for France. October was first shown as +1.29%, +2.72% and +0.13%."
         },
         {
           "type": "table",
@@ -1125,9 +1138,10 @@
           "label": "Exhibit 06",
           "title": "Indonesia fell 16.70% in October, the most in IDX's table",
           "sources": [
-            "monthly"
+            "monthly",
+            "worldCloses"
           ],
-          "note": "Monthly changes from page 20 of IDX's October statistics. IDX names countries, not indices. Its US figure matches the Dow from 30 September to 29 October."
+          "note": "Monthly changes from page 20 of IDX's October statistics. IDX names countries, not indices. The US, Brazil and Mexico run from the 30 September close to the 30 October close, because IDX's figures for them do not."
         },
         {
           "type": "paragraph",
@@ -1138,6 +1152,13 @@
             "monthlyObservations"
           ],
           "text": "IHSG fell from 6,071.138 to 5,057.050 in October, a loss of 16.70% and 1,014.088 points. Among the 33 markets in IDX's monthly table it came last, just behind Korea at -16.19%. Most of the world was calm. The Dow rose 1.70% over the full month, the S&P 500 slipped 0.93% and Japan lost 5.19%. Since January IHSG is down 41.52%, again the worst in the table, while Taiwan is up 56.10%. In dollars, with JISDOR moving from 17,877 to 18,138, IHSG lost about 17.90% in the month."
+        },
+        {
+          "type": "paragraph",
+          "sources": [
+            "worldCloses"
+          ],
+          "text": "Correction, 22 December 2026. The chart first showed Brazil at -9.21%, Mexico at +8.68% and the Dow at +2.82%, which stopped on 29 October. On full-month closes they are -9.88%, +8.67% and +1.70%. Indonesia is still last and Korea is still next."
         },
         {
           "type": "table",
@@ -1339,6 +1360,10 @@
         {
           "source": "pr107",
           "label": "IDX weekly release"
+        },
+        {
+          "source": "worldCloses",
+          "label": "World index closes"
         }
       ],
       "note": "Weekly pages 1 to 8, daily pages 1, 2 and 5, monthly pages 1, 12 to 15, 18 and 20. Breadth follows counts read by colour. Source hashes are kept."

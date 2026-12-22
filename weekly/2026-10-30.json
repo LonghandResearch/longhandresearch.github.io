@@ -192,6 +192,11 @@
       "label": "MSCI reclassification announcement, 15 October 2026",
       "url": "https://ir.msci.com/news-releases/news-release-details/msci-launches-consultation-proposal-reclassify-indonesia",
       "note": "Feedback until 30 April 2027 and a decision by 30 June 2027. No new MSCI release was found for this week."
+    },
+    "worldCloses": {
+      "label": "World index closes, 25 September to 11 December 2026",
+      "url": "https://longhandresearch.github.io/weekly/idx-global-2026.json",
+      "note": "IDX's world tables from twelve weekly reports. The finished Friday close for India, Europe and the Americas comes from the following week's table."
     }
   },
   "observations": {
@@ -977,7 +982,7 @@
             [
               "The Fed and US rates",
               "The Fed held on 28 October with two votes for a hike. IHSG fell 3.49% the next day",
-              "The index fell on Monday and Tuesday first. The US 10-year yield ended lower at 4.94% and the Dow rose 0.24%",
+              "The index fell on Monday and Tuesday first. The US 10-year yield ended lower at 4.94%. The Dow was still up 0.24% on the week at Thursday's close",
               "Thursday at most"
             ],
             [
@@ -1295,9 +1300,17 @@
           "type": "paragraph",
           "sources": [
             "treasury",
-            "daily"
+            "daily",
+            "worldCloses"
           ],
-          "text": "The Fed does not explain Indonesia's week by itself. The 10-year Treasury yield was 5.05% on Wednesday and 4.94% by Friday, below where the week began. The Dow rose 0.24%. IHSG had already fallen on Monday and Tuesday. What the Fed result may have done is hit Thursday, when the index fell 3.49% after opening near its high."
+          "text": "The Fed does not explain Indonesia's week by itself. The 10-year Treasury yield was 5.05% on Wednesday and 4.94% by Friday, below where the week began. The Dow was up 0.24% on the week at Thursday's close. It lost 1.09% on Friday, after Jakarta had closed, and ended the week down 0.85%. IHSG had already fallen on Monday and Tuesday. What the Fed result may have done is hit Thursday, when the index fell 3.49% after opening near its high."
+        },
+        {
+          "type": "paragraph",
+          "sources": [
+            "worldCloses"
+          ],
+          "text": "Correction, 22 December 2026. We first wrote that the Dow rose 0.24% over the week, here and in the table of explanations. That was its change to Thursday's close. It fell 0.85% over the full week. Our read of the Fed stays the same, because New York's Friday loss came after Jakarta had closed."
         },
         {
           "type": "paragraph",
@@ -1473,6 +1486,10 @@
         {
           "source": "pr102",
           "label": "IDX weekly release"
+        },
+        {
+          "source": "worldCloses",
+          "label": "World index closes"
         }
       ],
       "note": "26 to 30 October. Weekly pages 1 to 8. Daily pages 1, 2 and 5. Breadth follows visually checked counts. Source hashes and exact daily market totals are kept."

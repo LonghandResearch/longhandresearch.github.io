@@ -3,6 +3,7 @@
 // Run from the repository root after any change to the frozen files: node scripts/build-weekly-2026-12-04.mjs
 // With --facts it only prints the figures and leaves the edition file alone.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { week as worldWeek } from './world-index-closes.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -81,15 +82,19 @@ const minerRows = [...miners].sort((a, b) => b.pts - a.pts).map((m) => ({ ticker
 const sectorName = { 'Properties & Real Estate': 'Property', 'Transportation & Logistic': 'Transport and logistics', 'Consumer Non-Cyclicals': 'Consumer non-cyclicals', 'Consumer Cyclicals': 'Consumer cyclicals', 'Basic Materials': 'Basic materials', Infrastructures: 'Infrastructure' };
 const sectors = pages.indices.sectors.map(([n, , w]) => ({ name: sectorName[n] || n, weekly: w })).sort((a, b) => b.weekly - a.weekly);
 
-// Global week (weekly page 8). The US row is replaced by FRED's S&P 500 to Friday, since IDX's US row stops on Thursday.
+// Global week (weekly page 8), on finished Friday closes. IDX prints the table before India, Europe and the Americas close,
+// so scripts/world-index-closes.mjs takes those closes from the next table. The US row is FRED's S&P 500.
 const fred = world.fred.series, fd = world.days;
 const sp = [...fred.SP500.slice(0, 5), r(world.sp500Close20261204.value, 2)];
 fd.slice(0, 5).forEach((d, i) => { if (fred.SP500[i] === null) throw new Error(`FRED SP500 missing ${d}`); });
 const spWeek = pct(sp[0], sp[5]);
 const shortName = { 'South Korea': 'South Korea, KOSPI', Taiwan: 'Taiwan, TAIEX', Australia: 'Australia, All Ords', Japan: 'Japan, Nikkei 225', UK: 'UK, FTSE 100', France: 'France, CAC 40', Thailand: 'Thailand, SET', Canada: 'Canada, TSX', Germany: 'Germany, DAX', Indonesia: 'Indonesia, IHSG', India: 'India, Sensex', Vietnam: 'Vietnam, VN-Index', China: 'China, Shanghai', Singapore: 'Singapore, STI', Malaysia: 'Malaysia, KLCI', Philippines: 'Philippines, PSEi', 'Hong Kong': 'Hong Kong, Hang Seng', Brazil: 'Brazil, Ibovespa' };
+const closed = new Map(worldWeek('2026-12-04').map((row) => [row.country, row]));
 const globalWeek = pages.global.rows.filter(([c]) => c !== 'US').map(([c, , a, b, w]) => {
   if (Math.abs(pct(a, b) - w) > 0.006) throw new Error(`${c}: printed ${w} against ${pct(a, b)}`);
-  return { name: shortName[c] || c, weekly: w };
+  const done = closed.get(c === 'South Korea' ? 'Korea' : c);
+  if (!done || done.from !== a || done.printed !== w) throw new Error(`${c}: the world table differs from the page reading`);
+  return { name: shortName[c] || c, weekly: done.final };
 });
 globalWeek.push({ name: 'United States, S&P 500', weekly: r(spWeek, 2) });
 globalWeek.sort((a, b) => b.weekly - a.weekly);

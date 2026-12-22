@@ -137,6 +137,11 @@
       "label": "MSCI reclassification announcement, 15 October 2026",
       "url": "https://ir.msci.com/news-releases/news-release-details/msci-launches-consultation-proposal-reclassify-indonesia",
       "note": "Feedback until 30 April 2027 and a decision by 30 June 2027. Checked in the previous edition. No new MSCI release was read for this week."
+    },
+    "worldCloses": {
+      "label": "World index closes, 25 September to 11 December 2026",
+      "url": "https://longhandresearch.github.io/weekly/idx-global-2026.json",
+      "note": "IDX's world tables from twelve weekly reports. The finished Friday close for India, Europe and the Americas comes from the following week's table."
     }
   },
   "observations": {
@@ -502,7 +507,7 @@
             ],
             [
               "Global markets rallied",
-              "The Dow rose 1.66%",
+              "The Dow rose 0.41%",
               "Most markets on IDX's comparison fell. Nikkei -4.03%, Hang Seng -4.52%, KOSPI -2.08%",
               "Rejected"
             ],
@@ -532,6 +537,13 @@
             ]
           ],
           "caption": "Each explanation tested against the evidence that would rule it out"
+        },
+        {
+          "type": "paragraph",
+          "sources": [
+            "worldCloses"
+          ],
+          "text": "Correction, 22 December 2026. The table first said the Dow rose 1.66%. That was its change to Thursday's close, the latest one IDX had when it printed its table. By Friday's close the gain was 0.41%. The explanation is still rejected."
         },
         {
           "type": "paragraph",
@@ -876,6 +888,10 @@
         {
           "source": "weeklyRelease",
           "label": "IDX weekly release"
+        },
+        {
+          "source": "worldCloses",
+          "label": "World index closes"
         }
       ],
       "note": "19 to 23 October. Weekly pages 1 to 8. Daily pages 1, 2 and 5. Breadth follows visually checked counts. Source hashes and exact daily market totals are kept."

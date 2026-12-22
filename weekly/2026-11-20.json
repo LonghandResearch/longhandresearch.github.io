@@ -34,6 +34,11 @@
     }
   ],
   "sources": {
+    "worldCloses": {
+      "label": "World index closes, 25 September to 11 December 2026",
+      "url": "https://longhandresearch.github.io/weekly/idx-global-2026.json",
+      "note": "IDX's world tables from twelve weekly reports. The finished Friday close for India, Europe and the Americas comes from the following week's table."
+    },
     "weekly": {
       "label": "IDX Weekly Statistics, 16 to 20 November 2026",
       "url": "https://www.idx.co.id/en/market-data/statistical-reports/statistics",
@@ -246,17 +251,17 @@
       { "name": "China Shanghai Composite", "weekly": -2.77 },
       { "name": "Thailand SET", "weekly": -3.43 },
       { "name": "Indonesia IHSG", "weekly": -3.71 },
-      { "name": "UK FTSE 100", "weekly": -4.58 },
       { "name": "Singapore Straits Times", "weekly": -4.91 },
-      { "name": "US S&P 500", "weekly": -5.1 },
-      { "name": "US Nasdaq 100", "weekly": -5.11 },
+      { "name": "UK FTSE 100", "weekly": -5.1 },
       { "name": "Philippines PSEi", "weekly": -5.12 },
       { "name": "Hong Kong Hang Seng", "weekly": -5.19 },
       { "name": "Australia All Ordinaries", "weekly": -5.56 },
-      { "name": "US Dow Jones", "weekly": -6.21 },
-      { "name": "Germany DAX", "weekly": -6.38 },
+      { "name": "Germany DAX", "weekly": -7.28 },
       { "name": "Japan Nikkei 225", "weekly": -7.7 },
       { "name": "Korea KOSPI", "weekly": -7.95 },
+      { "name": "US Dow Jones", "weekly": -8.02 },
+      { "name": "US S&P 500", "weekly": -8.61 },
+      { "name": "US Nasdaq 100", "weekly": -10.43 },
       { "name": "Taiwan TSE Weighted", "weekly": -17.5 }
     ],
     "sankey": {
@@ -557,14 +562,19 @@
           "rows": "globalWeek",
           "rowLabel": "Index",
           "label": "Exhibit 11",
-          "title": "Indonesia was 14th of 32 markets in IDX's table",
-          "sources": ["weekly", "fred"],
-          "note": "Changes from IDX's global table. Asian rows run Friday to Friday. IDX takes European and American markets at their last close before its report, so those rows run from Friday 13 November to Thursday 19 November. IDX lists the US only through the Dow, so the S&P 500 and Nasdaq 100 rows use FRED closes for the same two dates."
+          "title": "Indonesia was 13th of 32 markets in IDX's table",
+          "sources": ["weekly", "fred", "spdji", "nasdaq", "worldCloses"],
+          "note": "Friday to Friday, from IDX's global table. IDX prints its table before Europe and the Americas close, so those markets use the finished 20 November close from its next weekly table. IDX lists the US only through the Dow, so the S&P 500 and Nasdaq 100 rows use FRED, S&P Dow Jones Indices and Nasdaq closes."
         },
         {
           "type": "paragraph",
           "sources": ["weekly", "cnbciAsia", "stocksData"],
           "text": "Taiwan fell 17.50%, Korea 7.95% and Japan 7.70%. CNBC Indonesia, citing Reuters, reported Asia outside Japan on course for its worst week since March 2020 and Taiwan for its worst since August 1990. The chip markets fell hardest, but Jakarta's 3.71% was only middling for Asia, sixth of thirteen Asian markets in IDX's table. The Philippines, Singapore and Hong Kong, with few chip stocks, fell more. What kept Jakarta's fall from being worse was its banks, whose three largest names are 29.40% of the index. India was the only Asian market in the table to rise, by 2.85%."
+        },
+        {
+          "type": "paragraph",
+          "sources": ["worldCloses"],
+          "text": "Correction, 22 December 2026. The chart first stopped before Friday's close in Europe and New York, so it missed Friday's fall there. It showed the UK at −4.58%, Germany at −6.38%, the Dow at −6.21%, the S&P 500 at −5.10% and the Nasdaq 100 at −5.11%. It also placed Indonesia 14th. On finished closes Ireland fell more than Indonesia, which moves Jakarta to 13th."
         },
         {
           "type": "table",
@@ -698,7 +708,8 @@
         { "source": "daily", "label": "IDX Daily Statistics" },
         { "source": "observations", "label": "Frozen weekly observations" },
         { "source": "stocksData", "label": "Frozen stock-level data" },
-        { "source": "flowless", "label": "Frozen flow export" }
+        { "source": "flowless", "label": "Frozen flow export" },
+        { "source": "worldCloses", "label": "World index closes" }
       ],
       "note": "Weekly pages 1 to 8 and daily pages 1, 2 and 5. Breadth follows counts read by colour. Source hashes are kept."
     },

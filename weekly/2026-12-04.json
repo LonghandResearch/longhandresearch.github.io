@@ -293,6 +293,11 @@
    "label": "Nvidia, Form NT 10-Q filed with the SEC, 4 December 2026",
    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
    "note": "Filed after the close. Board investigation of Jensen Huang, a review of export control compliance and material weaknesses in internal control."
+  },
+  "worldCloses": {
+   "label": "World index closes, 25 September to 11 December 2026",
+   "url": "https://longhandresearch.github.io/weekly/idx-global-2026.json",
+   "note": "IDX's world tables from twelve weekly reports. The finished Friday close for India, Europe and the Americas comes from the following week's table."
   }
  },
  "observations": {
@@ -642,11 +647,11 @@
    },
    {
     "name": "UK, FTSE 100",
-    "weekly": 2.61
+    "weekly": 2.59
    },
    {
     "name": "France, CAC 40",
-    "weekly": 2.59
+    "weekly": 2.35
    },
    {
     "name": "Japan, Nikkei 225",
@@ -657,12 +662,12 @@
     "weekly": 1.87
    },
    {
-    "name": "Canada, TSX",
-    "weekly": 1.81
+    "name": "Germany, DAX",
+    "weekly": 1.87
    },
    {
-    "name": "Germany, DAX",
-    "weekly": 1.54
+    "name": "Canada, TSX",
+    "weekly": 1.78
    },
    {
     "name": "Indonesia, IHSG",
@@ -670,7 +675,7 @@
    },
    {
     "name": "India, Sensex",
-    "weekly": 0.44
+    "weekly": 0.55
    },
    {
     "name": "Vietnam, VN-Index",
@@ -702,7 +707,7 @@
    },
    {
     "name": "Brazil, Ibovespa",
-    "weekly": -3.32
+    "weekly": -3.56
    }
   ],
   "usCloses": [
@@ -4764,9 +4769,10 @@
       "weekly",
       "pagesRead",
       "fred",
-      "officeUs"
+      "officeUs",
+      "worldCloses"
      ],
-     "note": "Local-currency index change from 27 November to 4 December, from IDX's global table. The United States row is the S&P 500 to Friday's close from FRED and the Longhand Office, because IDX's US row stops at Thursday."
+     "note": "Local-currency index change from 27 November to 4 December, from IDX's global table. IDX prints it before India, Europe and the Americas close, so those markets use the finished 4 December close from its next weekly table. The United States row is the S&P 500 from FRED and the Longhand Office."
     },
     {
      "type": "paragraph",
@@ -4776,6 +4782,13 @@
       "prior"
      ],
      "text": "KOSPI rose 6.63% and TAIEX 4.21%, extending the chip rebound that began late in November. The Nikkei rose 2.10% despite a 2.70% fall on Friday. Hong Kong fell 1.86%. Jakarta's 1.35% was mid-table, and 1.12% in dollars once the rupiah's slide is counted."
+    },
+    {
+     "type": "paragraph",
+     "sources": [
+      "worldCloses"
+     ],
+     "text": "Correction, 22 December 2026. The chart first used IDX's readings for India, the UK, France, Germany, Canada and Brazil, taken before those markets closed on Friday. On finished closes Germany rose 1.87% instead of 1.54%, France 2.35% instead of 2.59% and India 0.55% instead of 0.44%. Brazil fell 3.56% instead of 3.32%. The UK and Canada moved by 0.03 points or less. Jakarta's place does not change."
     }
    ]
   },
@@ -5519,6 +5532,10 @@
     {
      "source": "worldFile",
      "label": "United States and world"
+    },
+    {
+     "source": "worldCloses",
+     "label": "World index closes"
     }
    ],
    "note": "Each file records how it was built and where each value was read."

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { week as worldWeek, rank } from '../scripts/world-index-closes.mjs';
 const read = name => JSON.parse(readFileSync(new URL(`../weekly/${name}.json`, import.meta.url), 'utf8'));
 const raw = read('market-2026-11-13');
 const hsc = read('idx-hsc-2026-11-13');
@@ -171,6 +172,11 @@ test('Global, rates and the bond auction', () => {
   assert.equal(raw.globalComparison.rows.length, 32);
   const ranked = [...raw.globalComparison.rows].sort((a, b) => b[5] - a[5]);
   assert.equal(ranked[2][1], 'Indonesia');
+  // Germany and the UK on finished Friday closes, and Indonesia still third (QA-011).
+  const world = worldWeek('2026-11-13');
+  assert.equal(rank(world, 'Indonesia'), 3);
+  [['Germany DAX', 'Germany'], ['UK FTSE 100', 'UK'], ['India SENSEX', 'India']].forEach(([name, c]) =>
+    assert.equal(edition.observations.globalWeek.find(r => r.name === name).weekly, world.find(r => r.country === c).final));
   const a = raw.sunAuction;
   has(`rose ${pct(a.bidsTn, a.priorBidsTn)}% to Rp${a.bidsTn}tn`);
   has(`${Math.round((a.fr0111.yieldPct - a.fr0111.priorYieldPct) * 100)} basis points higher`);
