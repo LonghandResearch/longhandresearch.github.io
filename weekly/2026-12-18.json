@@ -8,7 +8,7 @@
  "titleLead": "Jakarta went down for four days and came back in one.",
  "titleEmphasis": "We stay cautious.",
  "deck": "The IHSG ended at 5,191.499, down 0.06%, after being 2.56% lower on Thursday. Four large stocks made 73% of Friday's rebound, two of them on the day they announced dividends. Most stocks fell, foreigners sold for a third week and the rupiah set two record lows. The S&P 500 rose 3.33% against our lean. We stay cautious on Jakarta and move to a plain neutral on Wall Street.",
- "description": "Longhand weekly for 14 to 18 December 2026, on Jakarta and Wall Street. The IHSG's round trip, interim dividends at BBRI and BMRI, foreign selling with and without BREN, small caps against LQ45, rate rises in Indonesia, the euro area, Taiwan and Japan, record lows for the rupiah, the Indonesian budget, the AI rebound and what would change our view.",
+ "description": "Longhand weekly for 14 to 18 December 2026, on Jakarta and Wall Street. The IHSG's round trip, interim dividends at BBRI and BMRI, foreign selling with and without BREN, small caps against LQ45, rate rises in Indonesia, the euro area, Taiwan, the Philippines and Japan, record lows for the rupiah, the Indonesian budget, the AI rebound and what would change our view.",
  "presentation": "refined",
  "style": "timetable",
  "stats": [
@@ -139,6 +139,36 @@
    "url": "https://www.cbc.gov.tw/en/cp-448-197377-c4caa-2.html",
    "note": "The discount rate."
   },
+  "flowDec4": {
+   "label": "Frozen foreign-flow export, 30 November to 4 December",
+   "url": "https://longhandresearch.github.io/weekly/flowless-2026-12-04.json",
+   "note": "The first of the three weeks in which foreigners bought BBCA and TLKM."
+  },
+  "bsp": {
+   "label": "Bangko Sentral ng Pilipinas, monetary policy decisions, 17 December 2026",
+   "url": "https://www.bsp.gov.ph/SitePages/PriceStability/MonetaryPolicyDecision.aspx",
+   "note": "Target reverse repurchase rate raised to 5.75%."
+  },
+  "boe": {
+   "label": "Bank of England, Bank Rate held at 4%, 17 December 2026",
+   "url": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate",
+   "note": "The decision to hold."
+  },
+  "pagesLast": {
+   "label": "Frozen readings of the weekly statistics pages, 7 to 11 December",
+   "url": "https://longhandresearch.github.io/weekly/idx-week-pages-2026-12-11.json",
+   "note": "The closes of 11 December used as the start of the global table."
+  },
+  "psei": {
+   "label": "BusinessWorld, Philippine stocks, 20 December 2026",
+   "url": "https://bworldonline.com/stock-market/2026/12/20/802352/phl-stocks-may-move-sideways-before-holidays/",
+   "note": "Confirms both Friday closes of the PSEi."
+  },
+  "set": {
+   "label": "Kaohoon International, SET closes on 11 and 18 December 2026",
+   "url": "https://www.kaohooninternational.com/markets/596397",
+   "note": "Confirms the 11 December close IDX first printed."
+  },
   "boj": {
    "label": "Bank of Japan, statement on monetary policy, 18 December 2026",
    "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
@@ -150,9 +180,9 @@
    "note": "The finance minister's figures to parliament."
   },
   "budgetAntara": {
-   "label": "ANTARA, finance minister on the budget to November, 14 December 2026",
+   "label": "ANTARA, finance minister on the budget to November, 7 December 2026",
    "url": "https://jatim.antaranews.com/berita/1128071/menkeu-suahasil-sebut-apbn-defisit-18-persen-pada-november",
-   "note": "The same figures, the October deficit and the full-year outlook."
+   "note": "The same figures, the October deficit, the first target and the wider outlook."
   },
   "fred": {
    "label": "FRED daily series SP500, NASDAQCOM, NASDAQ100, DJIA, NIKKEI225, VIXCLS and BAMLH0A0HYM2",
@@ -177,7 +207,7 @@
   "apTue": {
    "label": "AP on KRMG, how major US stock indexes fared, 15 December 2026",
    "url": "https://krmg.com/2026/12/15/how-major-us-stock-indexes-fared-tuesday-12-15-2026/",
-   "note": "Breadth and Oracle."
+   "note": "What weighed on the market, and Oracle."
   },
   "apWed": {
    "label": "AP on KRMG, how major US stock indexes fared, 16 December 2026",
@@ -398,10 +428,10 @@
      "count": 79
     },
     {
-     "name": "332 others",
+     "name": "331 others",
      "sub": "took away",
      "v": -74.511,
-     "count": 332
+     "count": 331
     }
    ]
   },
@@ -535,32 +565,20 @@
     "weekly": 1.7
    },
    {
-    "name": "Vietnam, VN-Index",
-    "weekly": 0.02
+    "name": "Philippines, PSEi",
+    "weekly": 0.41
+   },
+   {
+    "name": "Thailand, SET",
+    "weekly": 0.36
    },
    {
     "name": "Indonesia, IHSG",
     "weekly": -0.06
    },
    {
-    "name": "Brazil, Ibovespa",
-    "weekly": -0.09
-   },
-   {
-    "name": "Germany, DAX",
-    "weekly": -0.16
-   },
-   {
-    "name": "Philippines, PSEi",
-    "weekly": -0.2
-   },
-   {
     "name": "China, Shanghai",
     "weekly": -0.26
-   },
-   {
-    "name": "Canada, TSX",
-    "weekly": -0.52
    },
    {
     "name": "Australia, All Ords",
@@ -575,24 +593,12 @@
     "weekly": -1
    },
    {
-    "name": "India, Sensex",
-    "weekly": -1.12
+    "name": "Vietnam, VN-Index",
+    "weekly": -1.01
    },
    {
     "name": "Singapore, STI",
     "weekly": -1.5
-   },
-   {
-    "name": "UK, FTSE 100",
-    "weekly": -1.52
-   },
-   {
-    "name": "France, CAC 40",
-    "weekly": -1.53
-   },
-   {
-    "name": "Thailand, SET",
-    "weekly": -1.8
    }
   ],
   "usCloses": [
@@ -4238,7 +4244,7 @@
     "dowPct": -1.62,
     "y10": 4.84,
     "hy": 3.91,
-    "note": "More than 80% of S&P 500 stocks fell on worries about AI profits, inflation and rates. Oracle jumped after its results"
+    "note": "Worries about AI profits, inflation and rates pulled the market down. Oracle jumped after its results"
    },
    {
     "date": "2026-12-16",
@@ -4481,7 +4487,7 @@
       },
       {
        "name": "Against Asia",
-       "reading": "Behind the Nikkei at +5.07% and TAIEX at +4.41%, ahead of Singapore at −1.50% and Thailand at −1.80%",
+       "reading": "Behind the Nikkei at +5.07% and TAIEX at +4.41% and ahead of Singapore at −1.50%",
        "tone": "flat"
       },
       {
@@ -4504,7 +4510,7 @@
       "ecb",
       "boj"
      ],
-     "text": "Three readings point up, two point down and one is mixed. Credit has calmed, but higher yields are what hurt AI stocks a week ago and yields are higher again.",
+     "text": "Three readings point up, two point down and one is mixed. Credit has calmed, but worry about high interest rates has hurt AI stocks this month and yields are higher again.",
      "signals": [
       {
        "name": "Price",
@@ -4702,7 +4708,7 @@
       "kontan",
       "fred"
      ],
-     "text": "The first two explain Friday together. A strong night in New York gave the push, and the dividends decided which stocks took it. IDX Channel tied BBRI's rise to its payout. Kontan's count has foreigners buying BBCA and BBRI that day while they sold the market as a whole."
+     "text": "The first two explain Friday together. A strong night in New York gave the push, and the dividends help explain two of the four stocks that led. IDX Channel tied BBRI's rise to its payout. Kontan's count has foreigners buying BBCA and BBRI that day while they sold the market as a whole."
     }
    ]
   },
@@ -4738,7 +4744,7 @@
       {
        "name": "We treated foreign selling as one thing",
        "read": "One net figure for the whole market",
-       "was": "BREN alone was 43.3% of it, and foreigners bought BBCA and TLKM for a second week",
+       "was": "BREN alone was 43.3% of it, and foreigners bought BBCA and TLKM for a third week",
        "now": "The net with and without BREN: −Rp1,299.02bn and −Rp736.58bn"
       }
      ]
@@ -4801,7 +4807,7 @@
       "kontan",
       "prior"
      ],
-     "text": "IDX counted −Rp1,358.79bn and our estimate for regular trading is −Rp1,299.02bn. Only Rp59.77bn separates them, against a gap last week that was almost entirely one SOHO block. For Friday Kontan reports −Rp221.20bn in regular trading and ours is −Rp206.14bn. The official net for the year now stands at −Rp105,966.50bn."
+     "text": "IDX counted −Rp1,358.79bn across all markets, and our estimate for regular trading alone is −Rp1,299.02bn. The two measure different things. Last week a SOHO block pulled them far apart, and this week they tell the same story. For Friday Kontan reports −Rp221.20bn in regular trading and ours is −Rp206.14bn. The official net for the year now stands at −Rp105,966.50bn."
     },
     {
      "type": "table",
@@ -4871,10 +4877,11 @@
      "sources": [
       "flowless",
       "priorFlow",
+      "flowDec4",
       "stocksWeek",
       "prior"
      ],
-     "text": "BREN is not in the IHSG, so its fall of 12.77% took nothing off the index. Without it the foreign net is −Rp736.58bn, against −Rp1,230.12bn the week before on the same basis. So outside BREN the selling slowed, which is the best thing in this section. Foreigners bought BBCA and TLKM for the second week running, and those two made 48.50 of Friday's points."
+     "text": "BREN is not in the IHSG, so its fall of 12.77% took nothing off the index. Without it the foreign net is −Rp736.58bn, against −Rp1,230.12bn the week before on the same basis. So outside BREN the selling slowed, which is the best thing in this section. Foreigners bought BBCA and TLKM for the third week running, and those two made 48.50 of Friday's points."
     },
     {
      "type": "sankey",
@@ -4971,7 +4978,7 @@
     {
      "type": "pointBridge",
      "label": "Exhibit 10",
-     "title": "Four stocks held up an index that 332 others pulled down",
+     "title": "Four stocks held up an index that most others pulled down",
      "decimals": 2,
      "tick": 25,
      "pad": [
@@ -5093,7 +5100,7 @@
   {
    "id": "rates",
    "nav": "Central banks",
-   "title": "Four central banks raised rates in three days",
+   "title": "Five central banks raised rates in three days",
    "blocks": [
     {
      "type": "paragraph",
@@ -5102,14 +5109,16 @@
       "bi",
       "ecb",
       "cbc",
+      "bsp",
       "boj",
+      "boe",
       "prior"
      ],
-     "text": "The Fed's rise on 9 December did not stay American. Indonesia, the euro area, Taiwan and Japan all followed within nine days."
+     "text": "The Fed was not alone. Within nine days of its rise on 9 December, Indonesia, the euro area, Taiwan, the Philippines and Japan had all raised too. The Bank of England held at 4%."
     },
     {
      "type": "table",
-     "caption": "Exhibit 13. Four decisions",
+     "caption": "Exhibit 13. Five rate rises",
      "headers": [
       "Central bank",
       "Date",
@@ -5120,6 +5129,7 @@
       "bi",
       "ecb",
       "cbc",
+      "bsp",
       "boj"
      ],
      "rows": [
@@ -5140,6 +5150,12 @@
        "17 December",
        "2.125%",
        "Up 0.125 points"
+      ],
+      [
+       "Philippines, reverse repurchase rate",
+       "17 December",
+       "5.75%",
+       "Up 0.25 points"
       ],
       [
        "Bank of Japan",
@@ -5187,7 +5203,7 @@
       "budget",
       "budgetAntara"
      ],
-     "text": "The budget is running to plan. The deficit was Rp464.7tn at the end of November, or 1.8% of GDP, against Rp379.3tn and 1.47% a month earlier. Revenue grew 24.1% from a year before and spending 16.2%. The government still expects 2.85% for the full year, which leaves room for heavy spending in December."
+     "text": "The finance minister calls the budget on track. The deficit was Rp464.7tn at the end of November, or 1.8% of GDP, against Rp379.3tn and 1.47% a month earlier. Revenue grew 24.1% from a year before and spending 16.2%. The government now expects 2.85% for the full year, wider than the 2.68% first budgeted, which leaves room for heavy spending in December."
     }
    ]
   },
@@ -5199,7 +5215,7 @@
     {
      "type": "monthBars",
      "label": "Exhibit 14",
-     "title": "The gains went to the markets that make chips",
+     "title": "The big gains went to the markets that make chips",
      "rows": "globalWeek",
      "value": "weekly",
      "decimals": 2,
@@ -5209,18 +5225,22 @@
      "sources": [
       "weekly",
       "pagesRead",
+      "pagesLast",
+      "psei",
+      "set",
       "fred"
      ],
-     "note": "Local-currency index change from 11 to 18 December, from IDX's global table. The United States row is the S&P 500 to Friday's close from FRED, because IDX's own row stops at Thursday."
+     "note": "Local-currency index change from 11 to 18 December, from the closes in IDX's global tables of the two Fridays. For Thailand, Vietnam and the Philippines IDX's latest table starts from an older close, so its printed changes differ from ours. India, Europe, Canada and Brazil are left out because IDX prints them before they close. The United States row is the S&P 500 from FRED."
     },
     {
      "type": "paragraph",
      "sources": [
       "prior",
       "pagesRead",
+      "pagesLast",
       "weekly"
      ],
-     "text": "Last week we sketched a path called Asia recovers without us, where the chip markets bounce while foreigners keep selling Indonesia and a few large names hold the index. This week looked very much like it. TAIEX won back 4.41% after losing 10.13%. The rest of the world mostly drifted lower. In that company Jakarta's 0.06% loss was one of the better results, and it owed that to Friday."
+     "text": "Last week we sketched a path called Asia recovers without us, where the chip markets bounce while foreigners keep selling Indonesia and a few large names hold the index. This week looked very much like it. TAIEX won back 4.41% after losing 10.13%. Of the eleven other Asia-Pacific markets in the table, five rose and six fell. Jakarta's 0.06% loss sits in the middle, and it owed that to Friday."
     }
    ]
   },
@@ -5238,7 +5258,7 @@
       "apThu",
       "apFri"
      ],
-     "text": "For two days it looked like a second leg down. The S&P 500 fell 1.15% on Monday and 1.30% on Tuesday, when more than 80% of its stocks fell. Then AI stocks came back. Thursday's 3.19% was the second best day of the year, AP reported, and the three days to Friday were the best such run since April 2025."
+     "text": "For two days it looked like a second leg down. The S&P 500 fell 1.15% on Monday and 1.30% on Tuesday. Then AI stocks came back. Thursday's 3.19% was the second best day of the year, AP reported, and the three days to Friday were the best such run since April 2025."
     },
     {
      "type": "marketTape",
@@ -5461,7 +5481,7 @@
       "flowless",
       "moves"
      ],
-     "text": "Each line stands by itself. Index lines count on Friday's close. We would drop our caution on Jakarta if foreigners became net buyers in regular trading and small caps kept up with large ones in the same week."
+     "text": "Each line stands by itself. Index lines count on Friday's close. Any line in the middle column would start to ease our caution on Jakarta, and any line on the right would deepen it."
     },
     {
      "type": "table",
@@ -5601,7 +5621,7 @@
         "small": "Level"
        },
        "happen": "Foreigners follow BBCA into the state banks and buyers move down to smaller stocks",
-       "jakarta": "The index closes above 5,317 and our caution goes",
+       "jakarta": "The index closes above 5,317 and our caution starts to ease",
        "first": "The SMC Composite keeping pace with LQ45 on a day of foreign buying"
       },
       {
@@ -5678,6 +5698,10 @@
      "label": "page readings"
     },
     {
+     "source": "pagesLast",
+     "label": "page readings the week before"
+    },
+    {
      "source": "stocksWeek",
      "label": "every IHSG stock"
     },
@@ -5688,6 +5712,10 @@
     {
      "source": "priorFlow",
      "label": "foreign flow the week before"
+    },
+    {
+     "source": "flowDec4",
+     "label": "foreign flow to 4 December"
     },
     {
      "source": "moves",
@@ -5719,6 +5747,20 @@
    "note": "Kontan for the market split and the foreign names. IDX Channel for the link between the dividend and BBRI, named in the text."
   },
   {
+   "label": "Asian index closes",
+   "links": [
+    {
+     "source": "psei",
+     "label": "BusinessWorld on the PSEi"
+    },
+    {
+     "source": "set",
+     "label": "Kaohoon on the SET"
+    }
+   ],
+   "note": "Used to settle which 11 December close was right where two IDX tables disagree."
+  },
+  {
    "label": "Central banks and the rupiah",
    "links": [
     {
@@ -5738,8 +5780,16 @@
      "label": "Taiwan's central bank"
     },
     {
+     "source": "bsp",
+     "label": "Bangko Sentral ng Pilipinas"
+    },
+    {
      "source": "boj",
      "label": "Bank of Japan"
+    },
+    {
+     "source": "boe",
+     "label": "Bank of England"
     },
     {
      "source": "cnbcBi",

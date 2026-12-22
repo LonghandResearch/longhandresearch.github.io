@@ -197,7 +197,9 @@ claim(String(above), 'sessions above'); claim(String(closes.length), 'sessions')
   const m11 = read('weekly/market-2026-12-11.json'), f11 = read('weekly/flowless-2026-12-11.json').totals.allStocksForeignNetBn, f4 = read('weekly/flowless-2026-12-04.json').totals.allStocksForeignNetBn;
   if (m11.weekly.officialNetBn.thisWeek !== wk.foreignNetBn.thisWeek || Math.abs(f11 / f4 - 2) > 0.05) throw new Error('foreign selling with and without the SOHO block no longer reads as written');
   claim('Rp' + fix(m11.negotiated.find((n) => n.ticker === 'SOHO').valueBn, 2) + 'bn', 'SOHO block, IDX ownership reports'); claim('Rp' + fix(Math.abs(f11), 2) + 'bn', 'regular-market estimate, week to 11 December');
-  claim('22 December', 'date the late editions were written'); claim('18 December', 'last close in the scorecard');
+  const thu = m11.daily.filter((d) => d.date < '2026-12-11').reduce((a, d) => a + d.officialNetBn, 0);
+  if (!/net selling above Rp1tn/.test(sign[0][2]) || !(thu > -1000 && wk.foreignNetBn.thisWeek < -1000)) throw new Error('the foreign selling line was not crossed on Friday');
+  claim('Rp1tn', 'foreign selling line, 4 December edition'); claim('22 December', 'date the late editions were written'); claim('18 December', 'last close in the scorecard');
   claim('11 December', 'last session of the week'); claim('9 December', 'closes below the line from this day to the end of the week'); }
 
 // Stock ratings marked to 8 December (scorecard script, from scorecard-ratings-2026-12-08.json)

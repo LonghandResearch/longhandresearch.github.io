@@ -46,7 +46,7 @@ window.LONGHAND_REPORTS = [
   "title": "Jakarta Went Down for Four Days and Came Back in One. We Stay Cautious.",
   "date": "2026-12-22",
   "blurb": "The IHSG fell for four days and won almost all of it back on Friday, ending at 5,191.499, down 0.06%. BBCA, BBRI, BMRI and TLKM made 73% of that day's gain while 334 of 521 stocks fell on the week. The S&P 500 rose 3.33% against our lean. We stay cautious on Jakarta and move to a plain neutral on Wall Street.",
-  "summary": "Weekly research on Jakarta and Wall Street for 14 to 18 December. The round trip day by day, what the interim dividends at BBRI and BMRI explain, foreign selling with and without BREN, three large stakes that changed hands, small caps against LQ45 and every IHSG stock's points. Then rate rises in Indonesia, the euro area, Taiwan and Japan, two record lows for the rupiah, the Indonesian budget, the AI rebound in New York, a check of last week's calls and what would change our view.",
+  "summary": "Weekly research on Jakarta and Wall Street for 14 to 18 December. The round trip day by day, what the interim dividends at BBRI and BMRI explain, foreign selling with and without BREN, three large stakes that changed hands, small caps against LQ45 and every IHSG stock's points. Then rate rises in Indonesia, the euro area, Taiwan, the Philippines and Japan, two record lows for the rupiah, the Indonesian budget, the AI rebound in New York, a check of last week's calls and what would change our view.",
   "tags": ["IHSG", "Weekly Market Update", "S&P 500", "Nasdaq", "Dow", "BBRI", "BMRI", "Dividends", "Foreign flow", "Rupiah", "Bank Indonesia", "Central banks", "Treasury yields", "APBN", "United States", "AI"],
   "rating": null,
   "currency": "IDR",

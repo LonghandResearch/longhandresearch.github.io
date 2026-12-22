@@ -92,3 +92,18 @@ test('US figures recompute from FRED and the office closes', () => {
   assert.equal(Math.round(mega.TSLA), -15);
   assert.ok(mega.AVGO > 9.5 && mega.AVGO < 11 && mega.META > 9.5 && mega.META < 11);
 });
+
+test('Late markets use their final closes and the median stock is not rounded twice', () => {
+  const rowsOf = (w) => Object.fromEntries(read(`idx-week-pages-${w}`).global.rows.map((x) => [x[0], x]));
+  const now = rowsOf('2026-12-11'), next = rowsOf('2026-12-18'), before = rowsOf('2026-12-04'), world19 = edition.observations.globalWeek;
+  const row = (n) => world19.find((g) => g.name.startsWith(n)).weekly;
+  ['India', 'Canada', 'Brazil', 'UK', 'Germany', 'France'].forEach((c) => assert.equal(row(c), +pct(now[c][2], next[c][2]).toFixed(2), c));
+  ['Thailand', 'Vietnam', 'Philippines', 'Singapore'].forEach((c) => assert.equal(row(c), +pct(before[c][3], now[c][3]).toFixed(2), c));
+  assert.equal(world19.length, 19);
+  assert.deepEqual([...world19].sort((a, b) => a.weekly - b.weekly).slice(0, 3).map((g) => g.name.split(',')[0]), ['Taiwan', 'Singapore', 'Indonesia']);
+  const moves = lines.slice(1).map((l) => l.split(',')).map((x) => pct(Number(x[2]), Number(x[3]))).sort((a, b) => a - b);
+  assert.equal(moves.length, 520);
+  has(`Median IHSG stock −${fmt((moves[259] + moves[260]) / 2)}%`);
+  const office = world.longhandOffice.closes.AVGO;
+  has(`another ${fmt(pct(office['2026-12-10'], office['2026-12-11']))}%`);
+});

@@ -52,7 +52,7 @@ const byPts = [...members].sort((a, b) => b.pts - a.pts);
 // The bridge names the five stocks that did most in the week's own direction. In a flat week it names three at each end.
 const flatWeek = Math.abs(total) < 10;
 const named = flatWeek ? [...byPts.slice(0, 4), ...byPts.slice(-3).reverse()] : total < 0 ? byPts.slice(-5).reverse() : byPts.slice(0, 5);
-const others = members.filter((m) => !named.includes(m)), rise = others.filter((m) => m.pts > 0), fall = others.filter((m) => m.pts < 0);
+const others = members.filter((m) => !named.includes(m)), rise = others.filter((m) => m.close > m.prevClose), fall = others.filter((m) => m.close < m.prevClose);
 const bridge = {
   unit: 'IHSG points', start: { label: label(prior.date), value: prior.close }, end: { label: label(week), value: daily.at(-1).close },
   steps: [...named.map((m) => ({ name: m.ticker, v: r(m.pts, 3) })), { name: `${rise.length} others`, sub: 'added', v: r(sumPts(rise), 3), count: rise.length }, { name: `${fall.length} others`, sub: 'took away', v: r(sumPts(fall), 3), count: fall.length }],
@@ -68,7 +68,17 @@ const sectors = pages.indices.sectors.map(([n, , w]) => ({ name: sectorName[n] |
 
 const fred = world.fred.series, fd = world.days, sp = fred.SP500;
 const shortName = { 'South Korea': 'South Korea, KOSPI', Taiwan: 'Taiwan, TAIEX', Australia: 'Australia, All Ords', Japan: 'Japan, Nikkei 225', UK: 'UK, FTSE 100', France: 'France, CAC 40', Thailand: 'Thailand, SET', Canada: 'Canada, TSX', Germany: 'Germany, DAX', Indonesia: 'Indonesia, IHSG', India: 'India, Sensex', Vietnam: 'Vietnam, VN-Index', China: 'China, Shanghai', Singapore: 'Singapore, STI', Malaysia: 'Malaysia, KLCI', Philippines: 'Philippines, PSEi', 'Hong Kong': 'Hong Kong, Hang Seng', Brazil: 'Brazil, Ibovespa' };
-const globalWeek = pages.global.rows.filter(([c]) => c !== 'US').map(([c, , a, b, w]) => { must(Math.abs(pct(a, b) - w) <= 0.0061, `${c}: printed ${w} against ${pct(a, b)}`); return { name: shortName[c] || c, weekly: w }; });
+// IDX prints its global table on Friday afternoon. Markets still open then (India, Europe, the Americas) show a
+// price before the close, and the 18 December table starts Thailand, Vietnam and the Philippines from an
+// older close than IDX itself printed for 11 December. So the change runs from close to close across IDX's own
+// tables: Asia-Pacific from one Friday table to the next, and the late markets from the "previous week" column
+// of the next table, which holds their final close. A late market with no later table yet is left out.
+const pagesOf = (w) => Object.fromEntries(json(`weekly/idx-week-pages-${w}.json`).global.rows.map((x) => [x[0], x]));
+const LATE = ['India', 'Canada', 'Brazil', 'UK', 'Germany', 'France'], beforeTable = pagesOf(PRIOR[week]), nextTable = week === '2026-12-11' ? pagesOf('2026-12-18') : null;
+const globalWeek = pages.global.rows.filter(([c]) => c !== 'US' && (nextTable || !LATE.includes(c))).map(([c, , a, b, w]) => {
+  must(Math.abs(pct(a, b) - w) <= 0.0061, `${c}: printed ${w} against ${pct(a, b)}`);
+  return { name: shortName[c] || c, weekly: LATE.includes(c) ? r(pct(a, nextTable[c][2]), 2) : r(pct(beforeTable[c][3], b), 2) };
+});
 globalWeek.push({ name: 'United States, S&P 500', weekly: r(pct(sp[0], sp[5]), 2) });
 globalWeek.sort((a, b) => b.weekly - a.weekly);
 

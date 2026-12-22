@@ -67,7 +67,7 @@ test('Foreign flow with and without BREN', () => {
   has(`BREN alone was ${(bren / all * 100).toFixed(1)}% of it`);
   has(`BREN was ${Math.round(bren / all * 100)}% of it`);
   assert.ok(!members.some((m) => m.ticker === 'BREN'));
-  has(`Only Rp${fmt(raw.weekly.officialNetBn.thisWeek - all)}bn separates them`);
+  has('The two measure different things');
   ['BBCA', 'TLKM'].forEach((t) => assert.ok(flowOf(flow, t) > 0 && flowOf(priorFlow, t) > 0, t));
   has(`Those three trades were worth Rp${fmt(sum(raw.negotiated.map((n) => n.valueBn)), 1)}bn`);
   const avg = raw.weekly.avgDailyValueBn;
@@ -109,6 +109,17 @@ test('US figures recompute and last week\'s lines are quoted as printed', () => 
   });
   assert.deepEqual(edition.observations.usMega.filter((m) => m.weekly > 10).map((m) => m.ticker).sort(), ['AVGO', 'NVDA', 'TSLA']);
   assert.equal(edition.observations.usSectors.filter((s) => s.weekly < 0).length, 3);
+});
+
+test('The world table runs from close to close and Asia is counted as written', () => {
+  const now = Object.fromEntries(pages.global.rows.map((x) => [x[0], x])), was = Object.fromEntries(priorPages.global.rows.map((x) => [x[0], x]));
+  const row = (n) => edition.observations.globalWeek.find((g) => g.name.startsWith(n)).weekly;
+  ['Thailand', 'Vietnam', 'Philippines', 'Singapore', 'Japan'].forEach((c) => assert.equal(row(c), +pct(was[c][3], now[c][3]).toFixed(2), c));
+  assert.deepEqual([row('Thailand'), row('Vietnam'), row('Philippines')], [0.36, -1.01, 0.41]);
+  const asia = edition.observations.globalWeek.filter((g) => !/^(United States|Indonesia)/.test(g.name));
+  assert.deepEqual([asia.length, asia.filter((g) => g.weekly > 0).length, asia.filter((g) => g.weekly < 0).length], [11, 5, 6]);
+  has('Of the eleven other Asia-Pacific markets in the table, five rose and six fell');
+  ['2026-12-04', '2026-12-11', '2026-12-18'].forEach((w) => { const f = readFileSync(`weekly/flowless-${w}.json`, 'utf8'); ['BBCA', 'TLKM'].forEach((t) => assert.ok(Number(f.match(new RegExp(`"ticker":\\s*"${t}"[^}]*?"netBn":\\s*(-?[\\d.]+)`))[1]) > 0, `${w} ${t}`)); });
 });
 
 test('The Monday close given in the opening is the one in the frozen IDX closes', () => {

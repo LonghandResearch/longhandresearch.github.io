@@ -31,7 +31,7 @@ AP = {
  '2026-12-10': 'Nearly 95% of S&P 500 stocks fell after the inflation report and the Fed forecasts. Nvidia fell 5.5%',
  '2026-12-11': 'Stocks steadied after a worldwide slide, and Brent crude fell about 6%',
  '2026-12-14': 'An early gain of almost 1% turned into a loss. Banks weighed most',
- '2026-12-15': 'More than 80% of S&P 500 stocks fell on worries about AI profits, inflation and rates. Oracle jumped after its results',
+ '2026-12-15': 'Worries about AI profits, inflation and rates pulled the market down. Oracle jumped after its results',
  '2026-12-16': 'Micron, Nvidia and other AI stocks led a rebound. Oil and yields rose',
  '2026-12-17': 'The second best day of the year. Nvidia rose 11.9%, Micron and Jabil 7.2% each and Oracle 6.8%',
  '2026-12-18': 'A third gain in a row, the best three days since April 2025',

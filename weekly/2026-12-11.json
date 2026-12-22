@@ -54,6 +54,11 @@
    "url": "https://longhandresearch.github.io/weekly/idx-week-pages-2026-12-11.json",
    "note": "Breadth, index movers, indices, the global table and investor pairs."
   },
+  "pagesNext": {
+   "label": "Frozen readings of the weekly statistics pages, 14 to 18 December",
+   "url": "https://longhandresearch.github.io/weekly/idx-week-pages-2026-12-18.json",
+   "note": "The final 11 December closes of markets that shut after IDX prints its table."
+  },
   "stockSummary": {
    "label": "IDX stock summary, 7 to 11 December 2026",
    "url": "https://www.idx.co.id/en/market-data/trading-summary/stock-summary",
@@ -190,8 +195,8 @@
    "note": "Brent settlement and week, the House vote and the change of government in Israel."
   },
   "npr": {
-   "label": "NPR, the Senate passes a stopgap bill, 12 December 2026",
-   "url": "https://www.npr.org/2026/12/12/nx-s1-6073177/senate-passes-stopgap-bill-narrowly-averting-government-shutdown",
+   "label": "NPR, the Senate passes a stopgap bill, 11 December 2026",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote",
    "note": "The votes and the date the funding now runs to."
   },
   "treasuryMts": {
@@ -526,7 +531,7 @@
   "globalWeek": [
    {
     "name": "India, Sensex",
-    "weekly": 0.99
+    "weekly": 0.96
    },
    {
     "name": "Philippines, PSEi",
@@ -545,24 +550,28 @@
     "weekly": -0.2
    },
    {
+    "name": "France, CAC 40",
+    "weekly": -1.4
+   },
+   {
+    "name": "UK, FTSE 100",
+    "weekly": -1.69
+   },
+   {
     "name": "Canada, TSX",
-    "weekly": -1.73
+    "weekly": -2.11
    },
    {
     "name": "Thailand, SET",
     "weekly": -2.13
    },
    {
-    "name": "UK, FTSE 100",
-    "weekly": -2.15
-   },
-   {
-    "name": "France, CAC 40",
-    "weekly": -2.5
+    "name": "Germany, DAX",
+    "weekly": -2.32
    },
    {
     "name": "Brazil, Ibovespa",
-    "weekly": -2.77
+    "weekly": -3
    },
    {
     "name": "Australia, All Ords",
@@ -575,10 +584,6 @@
    {
     "name": "Malaysia, KLCI",
     "weekly": -3.2
-   },
-   {
-    "name": "Germany, DAX",
-    "weekly": -3.25
    },
    {
     "name": "South Korea, KOSPI",
@@ -4420,7 +4425,7 @@
       },
       {
        "name": "Breadth",
-       "reading": "Median IHSG stock −3.37%. 58 rose, 380 fell, 82 unchanged",
+       "reading": "Median IHSG stock −3.36%. 58 rose, 380 fell, 82 unchanged",
        "tone": "down"
       },
       {
@@ -4517,7 +4522,7 @@
       "jisdor",
       "observations"
      ],
-     "text": "By its own rule the call stood, because our two-part line for turning negative was never crossed. The rule was badly built. It needed a close below 5,338.457 and a rupiah record together, and the index can fall without the record.",
+     "text": "Our foreign selling line was crossed, but only on Friday, when the fall had already happened. The index line never fired, because we built it badly. It needed a close below 5,338.457 and a rupiah record together, and the index can fall without the record.",
      "signposts": [
       {
        "name": "Foreign flow",
@@ -4558,13 +4563,13 @@
       "fedProjections",
       "npr"
      ],
-     "text": "Two of our four hopeful signs came true and the index still fell 3.16%. A lower 10-year yield was one of them, and we had read it the wrong way round.",
+     "text": "The 10-year yield fell below our line, which we had printed as a good sign, and the index still lost 3.16%. We had read that line the wrong way round.",
      "signposts": [
       {
        "name": "The Fed",
        "wanted": "For the worse: projections that point to several more rises",
-       "happened": "A quarter point, and a 2027 median half a point higher than in September",
-       "status": "met"
+       "happened": "A quarter point, and a 2027 median half a point higher than in September. That is about two more rises",
+       "status": "partly"
       },
       {
        "name": "Rates",
@@ -4580,16 +4585,16 @@
       },
       {
        "name": "The budget",
-       "wanted": "For the better: a stopgap before the money ran out on 11 December",
-       "happened": "Passed that night",
-       "status": "met"
+       "wanted": "For the better: a stopgap passed before 11 December",
+       "happened": "Passed on the night of 11 December, hours before the money ran out",
+       "status": "partly"
       }
      ]
     },
     {
      "type": "dayTape",
      "label": "Exhibit 01",
-     "title": "Four soft days, then 117.865 points on Friday",
+     "title": "Three falls in four days, then 117.865 points on Friday",
      "rows": "days",
      "sources": [
       "daily",
@@ -4747,7 +4752,7 @@
       "cnbcFlow",
       "flowless"
      ],
-     "text": "The two smaller pieces add up to the headline within Rp1.15bn, which is closer than an estimate deserves. Kontan and CNBC Indonesia put Friday's regular-market selling at Rp1.05tn. Ours is Rp1,038.51bn. That one day was 68.7% of the week's regular selling, so the foreign exit was a Friday event after four fairly quiet days."
+     "text": "Kontan and CNBC Indonesia put Friday's regular-market selling at Rp1.05tn. Ours is Rp1,038.51bn. That one day was 68.7% of the week's regular selling, so the foreign exit was a Friday event after four fairly quiet days."
     },
     {
      "type": "sankey",
@@ -4899,7 +4904,7 @@
       {
        "state": "byReturn",
        "title": "Nearly three in four fell",
-       "text": "380 fell, 58 rose and 82 did not move. The median stock lost 3.37%, almost as much as the index, so this was no fall of a few names."
+       "text": "380 fell, 58 rose and 82 did not move. The median stock lost 3.36%, almost as much as the index, so this was no fall of a few names."
       },
       {
        "state": "sorted",
@@ -4982,7 +4987,7 @@
       "pagesRead",
       "stocksWeek"
      ],
-     "text": "Energy had a dated reason. Brent crude fell 7.49% over the week and settled at US$84.77 a barrel on Friday, its lowest since August, The Nation in Thailand reported. The US House had voted 213 to 208 to curb American involvement in the war with Iran, and Israel had a new prime minister. AADI and ADRO are coal miners, so oil explains the mood of the sector better than it explains their own prices."
+     "text": "Oil explains only part of the fall in energy. Brent crude lost 7.49% over the week and settled at US$84.77 a barrel on Friday, its lowest since August, The Nation in Thailand reported. The US House had voted 213 to 208 to curb American involvement in the war with Iran, and Israel had a new prime minister. But most of that drop came on Friday and settled after Jakarta had closed, and AADI and ADRO are coal miners. We leave the rest of the sector's fall open."
     }
    ]
   },
@@ -5078,7 +5083,7 @@
     {
      "type": "monthBars",
      "label": "Exhibit 12",
-     "title": "Taiwan lost a tenth of its value. Jakarta was third from the bottom",
+     "title": "Taiwan lost a tenth of its value. Of these 19 markets only Singapore also did worse than Jakarta",
      "rows": "globalWeek",
      "value": "weekly",
      "decimals": 2,
@@ -5088,9 +5093,10 @@
      "sources": [
       "weekly",
       "pagesRead",
+      "pagesNext",
       "fred"
      ],
-     "note": "Local-currency index change from 4 to 11 December, from IDX's global table. The United States row is the S&P 500 to Friday's close from FRED, because IDX's own row stops at Thursday."
+     "note": "Local-currency index change from 4 to 11 December, from the closes in IDX's global tables. IDX prints the table before India, Europe and the Americas close, so for those we use the final close that its next weekly table gives. The United States row is the S&P 500 from FRED."
     }
    ]
   },
@@ -5213,7 +5219,7 @@
       [
        "A higher path for interest rates",
        "A broad fall after the Fed and the inflation report, with homebuilders weak",
-       "Nearly 95% of S&P 500 stocks fell on Thursday. AP named housing stocks among the weakest",
+       "Nearly 95% of S&P 500 stocks fell on Thursday. AP said housing stocks were weak",
        "Yes"
       ],
       [
@@ -5258,7 +5264,7 @@
       "apMon",
       "officeUs"
      ],
-     "text": "Broadcom's gain has a clear source. It reported AI chip revenue up 245% from a year earlier, AP said. Tesla fell after it ended talks to merge with SpaceX, and Nvidia after it delayed its quarterly report. We found no dated report that explains Meta's 9.85%."
+     "text": "Broadcom rose 2% on Thursday after it reported AI chip revenue up 245% from a year earlier, AP said. Most of its gain came on Friday, another 8.72%, and we have no dated reason for that day beyond the results. Tesla fell after it ended talks to merge with SpaceX, and Nvidia after it delayed its quarterly report. We found no dated report that explains Meta's 9.85%."
     },
     {
      "type": "monthBars",
@@ -5359,7 +5365,7 @@
       "npr",
       "treasuryMts"
      ],
-     "text": "Washington stayed open. The House passed a stopgap by 344 to 74 and the Senate by 82 to 14, hours before the money ran out, NPR reported. It funds the government to 19 March 2027. The Treasury's November deficit was US$182.58bn, against US$173.28bn a year earlier. Two months into the fiscal year the gap is US$586.64bn, up from US$457.61bn."
+     "text": "Washington stayed open. The House passed a stopgap by 344 to 74 on Wednesday and the Senate by 82 to 14 on Friday, hours before the money ran out, NPR reported. It funds the government to 19 March 2027. The Treasury's November deficit was US$182.58bn, against US$173.28bn a year earlier. Two months into the fiscal year the gap is US$586.64bn, up from US$457.61bn."
     }
    ]
   },
@@ -5610,6 +5616,10 @@
     {
      "source": "pagesRead",
      "label": "page readings"
+    },
+    {
+     "source": "pagesNext",
+     "label": "page readings the week after"
     },
     {
      "source": "stocksWeek",
