@@ -1,0 +1,40 @@
+/* Shared measuring blocks (pairBars, weekBand, lessons). Structure only: the edition style sets the --ms-* colours and type. */
+.weekly-measures { --ms-ink: var(--ink); --ms-ink-2: var(--ink-2); --ms-up: var(--viz-up); --ms-down: var(--viz-down); --ms-card: var(--bg); --ms-rule: var(--rule-2); --ms-accent: var(--gold-ink); --ms-num: var(--font-sans); }
+.ms-fig { max-width: 980px !important; margin-inline: auto !important; }
+.ms-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 16px 0 10px; font: 500 13px/1.4 var(--ms-num); color: var(--ms-ink-2); }
+.ms-legend span::before { content: ''; display: inline-block; width: 18px; height: 10px; margin-right: 8px; border: 1.5px solid var(--ms-ink); }
+.ms-legend .is-second::before { background: var(--ms-ink); }
+.ms-legend .ms-unit { margin-left: auto; } .ms-legend .ms-unit::before { display: none; }
+.ms-pairs { list-style: none; margin: 0; padding: 0; }
+.ms-pairs li { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 16px; padding: 10px 0; border-top: 1px solid var(--ms-rule); }
+.ms-pairs li:first-child { border-top: 0; }
+.ms-name { grid-row: 1 / 3; align-self: center; font: 600 14px/1.3 var(--ms-num); color: var(--ms-ink); }
+.ms-line { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 12px; align-items: center; }
+.ms-track { position: relative; height: 18px; }
+.ms-bar { position: absolute; top: 3px; height: 12px; box-sizing: border-box; border: 1.5px solid var(--ms-down); }
+.ms-bar.is-up { border-color: var(--ms-up); }
+.ms-bar.is-second { background: var(--ms-down); } .ms-bar.is-second.is-up { background: var(--ms-up); }
+.ms-zero { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ms-ink); }
+.ms-val { font: 500 13px var(--ms-num); font-variant-numeric: tabular-nums; text-align: right; color: var(--ms-ink-2); white-space: nowrap; }
+.ms-val.is-strong { font-weight: 700; color: var(--ms-ink); }
+.ms-svg { width: 100%; min-height: 160px; } .ms-svg svg { display: block; overflow: visible; }
+.ms-band { fill: var(--ms-accent); opacity: .16; }
+.ms-band-label, .ms-axis { font: 500 12px var(--ms-num); fill: var(--ms-ink-2); }
+.ms-base { stroke: var(--ms-ink); stroke-width: 1.5; } .ms-tick { stroke: var(--ms-ink); }
+.ms-zero-line { stroke: var(--ms-ink-2); stroke-dasharray: 2 4; }
+.ms-dot { fill: var(--ms-ink-2); opacity: .6; } .ms-dot.is-now { fill: var(--ms-down); opacity: 1; stroke: var(--ms-card); stroke-width: 2; }
+.ms-now-line { stroke: var(--ms-down); stroke-width: 1.5; } .ms-now { font: 700 15px var(--ms-num); fill: var(--ms-ink); }
+.ms-lessons { max-width: 980px; margin: 36px auto; }
+.ms-kicker { margin: 0 0 12px; font: 700 13px/1.3 var(--ms-num); color: var(--ms-accent); }
+.ms-lessons ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.ms-lessons li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 20px; padding: 20px 22px; background: var(--ms-card); }
+.ms-lessons h3 { margin: 0; font-size: 21px; line-height: 1.25; }
+.ms-lessons dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ms-lessons dt { font: 600 12px/1.4 var(--ms-num); color: var(--ms-ink-2); }
+.ms-lessons dd { margin: 5px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ms-ink-2); }
+.ms-lessons .is-now dd { color: var(--ms-ink); font-weight: 600; }
+@media (max-width: 760px) {
+  .ms-lessons li, .ms-lessons dl { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ms-pairs li { grid-template-columns: minmax(0, 1fr); row-gap: 4px; } .ms-name { grid-row: auto; }
+  .ms-line { grid-template-columns: minmax(0, 1fr) 84px; } .ms-legend .ms-unit { margin-left: 0; }
+}

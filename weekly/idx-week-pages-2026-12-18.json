@@ -1,0 +1,625 @@
+{
+ "weekEnding": "2026-12-18",
+ "note": "Read in the idx.co.id page of ws_261218, pages 2, 4, 5, 7 and 8 from the rendered images. Breadth shares are recomputed from the counts. IDX again printed the two falling groups' percentages in each other's place on page 4 (13% on the 472 bar, 50% on the 120 bar).",
+ "breadthWeekly": {
+  "page": 4,
+  "downBelow2": 472,
+  "down0to2": 120,
+  "unchanged": 175,
+  "up0to2": 74,
+  "upAbove2": 105,
+  "valueTn": {
+   "downBelow2": 2987,
+   "down0to2": 864,
+   "unchanged": 917,
+   "up0to2": 1890,
+   "upAbove2": 1930
+  }
+ },
+ "topGainers": [
+  [
+   "FILM",
+   200,
+   328
+  ],
+  [
+   "RATU",
+   2050,
+   3150
+  ],
+  [
+   "LPIN",
+   450,
+   595
+  ],
+  [
+   "PTSP",
+   1790,
+   2360
+  ],
+  [
+   "OBMD",
+   139,
+   173
+  ],
+  [
+   "IMPC",
+   640,
+   735
+  ],
+  [
+   "BMSR",
+   250,
+   282
+  ],
+  [
+   "GTRA",
+   252,
+   282
+  ],
+  [
+   "POLA",
+   127,
+   142
+  ],
+  [
+   "GOLD",
+   252,
+   280
+  ]
+ ],
+ "topLosers": [
+  [
+   "SHIP",
+   2140,
+   1500
+  ],
+  [
+   "ALKA",
+   4120,
+   2980
+  ],
+  [
+   "GRIA",
+   151,
+   110
+  ],
+  [
+   "YPAS",
+   665,
+   496
+  ],
+  [
+   "SHID",
+   690,
+   520
+  ],
+  [
+   "ASPI",
+   730,
+   560
+  ],
+  [
+   "VKTR",
+   280,
+   216
+  ],
+  [
+   "BSML",
+   172,
+   133
+  ],
+  [
+   "DPUM",
+   80,
+   62
+  ],
+  [
+   "YELO",
+   54,
+   42
+  ]
+ ],
+ "indexMovers": {
+  "page": 5,
+  "leaders": [
+   [
+    "BBRI",
+    4.83,
+    24.97
+   ],
+   [
+    "TLKM",
+    5.26,
+    13.46
+   ],
+   [
+    "BMRI",
+    2.91,
+    11.7
+   ],
+   [
+    "BBCA",
+    1.27,
+    7.49
+   ],
+   [
+    "TPIA",
+    6.81,
+    5.43
+   ],
+   [
+    "AMMN",
+    2.74,
+    5.09
+   ],
+   [
+    "ASII",
+    1.36,
+    4.02
+   ],
+   [
+    "EMAS",
+    7.62,
+    3.98
+   ],
+   [
+    "IMPC",
+    14.84,
+    3.36
+   ],
+   [
+    "RATU",
+    53.66,
+    2.85
+   ]
+  ],
+  "laggards": [
+   [
+    "BRMS",
+    -13.43,
+    -8.07
+   ],
+   [
+    "UNTR",
+    -5.27,
+    -5.04
+   ],
+   [
+    "VKTR",
+    -22.86,
+    -4.99
+   ],
+   [
+    "BUMI",
+    -5.76,
+    -3.95
+   ],
+   [
+    "MDKA",
+    -5.32,
+    -3.72
+   ],
+   [
+    "BBNI",
+    -2.35,
+    -3.52
+   ],
+   [
+    "ANTM",
+    -4.8,
+    -3.35
+   ],
+   [
+    "ICBP",
+    -6.25,
+    -3.15
+   ],
+   [
+    "INKP",
+    -6.2,
+    -2.51
+   ],
+   [
+    "UNVR",
+    -9.58,
+    -2.48
+   ]
+  ]
+ },
+ "indices": {
+  "page": 7,
+  "featured": [
+   [
+    "IHSG",
+    5191.499,
+    -0.06
+   ],
+   [
+    "LQ45",
+    546.917,
+    0.61
+   ],
+   [
+    "IDX30",
+    308.626,
+    0.62
+   ],
+   [
+    "IDX SMC Composite",
+    305.692,
+    -2.66
+   ],
+   [
+    "IDX SMC Liquid",
+    240.246,
+    -3.11
+   ],
+   [
+    "IDX80",
+    77.691,
+    0.09
+   ],
+   [
+    "IDX Value30",
+    110.347,
+    -1.52
+   ],
+   [
+    "IDX Growth30",
+    106.062,
+    0.88
+   ],
+   [
+    "IDX Quality30",
+    104.407,
+    1.07
+   ],
+   [
+    "IDX Commodity 20",
+    82.539,
+    -1.98
+   ],
+   [
+    "IDX High Dividend 20",
+    421.303,
+    0.97
+   ],
+   [
+    "IDX BUMN20",
+    284.879,
+    0.09
+   ]
+  ],
+  "boards": [
+   [
+    "Main Board",
+    1295.399,
+    0.13
+   ],
+   [
+    "Development Board",
+    2110.039,
+    -3.71
+   ],
+   [
+    "Acceleration Board",
+    1952.903,
+    5.44
+   ]
+  ],
+  "sectors": [
+   [
+    "Energy",
+    2268.81,
+    -2.85
+   ],
+   [
+    "Basic Materials",
+    1170.377,
+    -1.78
+   ],
+   [
+    "Industrials",
+    1288.109,
+    -0.93
+   ],
+   [
+    "Consumer Non-Cyclicals",
+    591.314,
+    -3.87
+   ],
+   [
+    "Consumer Cyclicals",
+    692.815,
+    -2.87
+   ],
+   [
+    "Healthcare",
+    1237.607,
+    -1.7
+   ],
+   [
+    "Financials",
+    1230.044,
+    -0.1
+   ],
+   [
+    "Properties & Real Estate",
+    606.166,
+    -1.8
+   ],
+   [
+    "Technology",
+    3824.955,
+    -2.52
+   ],
+   [
+    "Infrastructures",
+    1204.591,
+    -3.97
+   ],
+   [
+    "Transportation & Logistic",
+    1396.19,
+    -3.83
+   ]
+  ]
+ },
+ "global": {
+  "page": 8,
+  "rows": [
+   [
+    "Thailand",
+    "SET Index",
+    1467.57,
+    1441.21,
+    -1.8
+   ],
+   [
+    "Indonesia",
+    "IDX Composite Index",
+    5194.49,
+    5191.5,
+    -0.06
+   ],
+   [
+    "Vietnam",
+    "VN-Index",
+    1642.96,
+    1643.33,
+    0.02
+   ],
+   [
+    "Singapore",
+    "Straits Times Index",
+    4777.29,
+    4705.43,
+    -1.5
+   ],
+   [
+    "Malaysia",
+    "FTSE Bursa Malaysia KLCI",
+    1531.84,
+    1516.48,
+    -1
+   ],
+   [
+    "Philippines",
+    "PSEi",
+    5608.3,
+    5597.12,
+    -0.2
+   ],
+   [
+    "South Korea",
+    "KOSPI",
+    5064.32,
+    5150.48,
+    1.7
+   ],
+   [
+    "Taiwan",
+    "TSE Weighted Index",
+    36814.39,
+    38437.38,
+    4.41
+   ],
+   [
+    "Australia",
+    "All Ordinaries",
+    8986.1,
+    8930.8,
+    -0.62
+   ],
+   [
+    "Japan",
+    "Nikkei 225",
+    57564.61,
+    60482.35,
+    5.07
+   ],
+   [
+    "India",
+    "S&P BSE SENSEX",
+    84605.19,
+    83654.4,
+    -1.12
+   ],
+   [
+    "China",
+    "SSE Composite",
+    3629.1,
+    3619.74,
+    -0.26
+   ],
+   [
+    "Hong Kong",
+    "Hang Seng",
+    22227.41,
+    22006.64,
+    -0.99
+   ],
+   [
+    "Canada",
+    "S&P/TSX Composite",
+    34712,
+    34530.1,
+    -0.52
+   ],
+   [
+    "US",
+    "Dow Jones Industrial Average",
+    48993.88,
+    48973.79,
+    -0.04
+   ],
+   [
+    "Brazil",
+    "Ibovespa",
+    165174,
+    165026,
+    -0.09
+   ],
+   [
+    "UK",
+    "FTSE 100",
+    10790.9,
+    10626.46,
+    -1.52
+   ],
+   [
+    "Germany",
+    "DAX",
+    25315.6,
+    25276.12,
+    -0.16
+   ],
+   [
+    "France",
+    "CAC 40",
+    8230.29,
+    8104.16,
+    -1.53
+   ]
+  ],
+  "usLagNote": "IDX's US row runs to the Thursday 17 December close (48,973.79 equals FRED DJIA for 17 December)."
+ },
+ "investors": {
+  "page": 2,
+  "pairsBn": {
+   "columns": [
+    "F-F",
+    "D-F",
+    "F-D",
+    "D-D"
+   ],
+   "rows": [
+    [
+     "2026-12-14",
+     1468,
+     1206,
+     1385,
+     2729
+    ],
+    [
+     "2026-12-15",
+     2868,
+     1568,
+     1668,
+     3463
+    ],
+    [
+     "2026-12-16",
+     1536,
+     925,
+     1281,
+     2423
+    ],
+    [
+     "2026-12-17",
+     1357,
+     873,
+     1282,
+     5240
+    ],
+    [
+     "2026-12-18",
+     3542,
+     1724,
+     2039,
+     3736
+    ]
+   ]
+  },
+  "foreignSharePct": {
+   "lastWeek": 34,
+   "thisWeek": 42
+  },
+  "composition": {
+   "domesticBuy": 25245,
+   "domesticSell": 23886,
+   "foreignBuy": 17065,
+   "foreignSell": 18424
+  },
+  "netUsdM": {
+   "thisWeek": -73.73,
+   "lastWeek": -181.67
+  }
+ },
+ "topValue": {
+  "page": 3,
+  "rows": [
+   [
+    "BBCA",
+    3832,
+    9.06
+   ],
+   [
+    "BBRI",
+    3539,
+    8.36
+   ],
+   [
+    "BMRI",
+    2479,
+    null
+   ],
+   [
+    "BSDE",
+    2091,
+    4.94
+   ],
+   [
+    "TLKM",
+    1918,
+    null
+   ],
+   [
+    "BRMS",
+    1094,
+    null
+   ],
+   [
+    "NSSS",
+    1047,
+    null
+   ],
+   [
+    "ASII",
+    952,
+    null
+   ],
+   [
+    "BRPT",
+    920,
+    null
+   ],
+   [
+    "BUMI",
+    880,
+    null
+   ]
+  ]
+ }
+}

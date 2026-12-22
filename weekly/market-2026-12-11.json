@@ -1,0 +1,603 @@
+{
+ "weekEnding": "2026-12-11",
+ "sourceFiles": [
+  {
+   "file": "ds_261207.pdf",
+   "sha256": "56525d4ed47524fd8634ded9c8cce477b2a45fbfcc446ca0407de6461f98a104"
+  },
+  {
+   "file": "ds_261208.pdf",
+   "sha256": "1f7bc985f5371112b58a91442347df3590006640487be13d3599f49e479ffa9e"
+  },
+  {
+   "file": "ds_261209.pdf",
+   "sha256": "765bc94b00aa1a9efe71ee538c60fe68a29b881d98a35e5554e5edb4fe831626"
+  },
+  {
+   "file": "ds_261210.pdf",
+   "sha256": "bc8538fcf1b74484f2a1003ab6ca91f41f699062231a7267cd82efe3945d5599"
+  },
+  {
+   "file": "ds_261211.pdf",
+   "sha256": "9f61d3cf71c33670fe9ea2bb96c7e529bfc3eddc568056064c176827bb43b428"
+  },
+  {
+   "file": "ws_261211.pdf",
+   "sha256": "2632b4227f335bde7419bbbffef6b79f89f9fb95988d171ec5fdaf7d85ecd40f"
+  }
+ ],
+ "readingNote": "Files read in the idx.co.id page on 22 December 2026 and hashed there. Only ws_261211 is a copy on disk, supplied by the owner.",
+ "daily": [
+  {
+   "date": "2026-12-07",
+   "close": 5357.995,
+   "previous": 5410.689,
+   "change": -52.694,
+   "changePct": -0.97,
+   "high": 5420.57,
+   "low": 5337.274,
+   "biUsdIdr": 18404,
+   "officialNetBn": -71.06,
+   "ytdNetBn": -101332.67,
+   "marketPer": 10.63,
+   "marketPbv": 1.31,
+   "idxMarketCapTn": 9006,
+   "ihsgFreeFloatCapTn": 1736,
+   "ihsgMarketCapTn": 5508,
+   "markets": {
+    "RG": {
+     "volume": 30975737000,
+     "valueIdr": 6453627957600,
+     "frequency": 1092949
+    },
+    "TN": {
+     "volume": 900,
+     "valueIdr": 631200,
+     "frequency": 4
+    },
+    "NG": {
+     "volume": 740740057,
+     "valueIdr": 455437687673,
+     "frequency": 385
+    }
+   },
+   "breadth": {
+    "downBelow2": 234,
+    "down0to2": 252,
+    "unchanged": 290,
+    "up0to2": 91,
+    "upAbove2": 77
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "close": 5352.618,
+   "previous": 5357.995,
+   "change": -5.377,
+   "changePct": -0.1,
+   "high": 5394.83,
+   "low": 5328.1,
+   "biUsdIdr": 18380,
+   "officialNetBn": 39.22,
+   "ytdNetBn": -101293.45,
+   "marketPer": 10.69,
+   "marketPbv": 1.31,
+   "idxMarketCapTn": 8977,
+   "ihsgFreeFloatCapTn": 1735,
+   "ihsgMarketCapTn": 5499,
+   "markets": {
+    "RG": {
+     "volume": 15358274200,
+     "valueIdr": 5622062803500,
+     "frequency": 1023913
+    },
+    "TN": {
+     "volume": 5100,
+     "valueIdr": 358400,
+     "frequency": 3
+    },
+    "NG": {
+     "volume": 1099041503,
+     "valueIdr": 616328967131,
+     "frequency": 3567
+    }
+   },
+   "breadth": {
+    "downBelow2": 163,
+    "down0to2": 229,
+    "unchanged": 306,
+    "up0to2": 158,
+    "upAbove2": 88
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "close": 5262.599,
+   "previous": 5352.618,
+   "change": -90.019,
+   "changePct": -1.68,
+   "high": 5352.221,
+   "low": 5251.768,
+   "biUsdIdr": 18391,
+   "officialNetBn": -197.7,
+   "ytdNetBn": -101491.15,
+   "marketPer": 10.54,
+   "marketPbv": 1.29,
+   "idxMarketCapTn": 8840,
+   "ihsgFreeFloatCapTn": 1705,
+   "ihsgMarketCapTn": 5401,
+   "markets": {
+    "RG": {
+     "volume": 20010865100,
+     "valueIdr": 5958692049500,
+     "frequency": 1262776
+    },
+    "TN": {
+     "volume": 200,
+     "valueIdr": 233000,
+     "frequency": 2
+    },
+    "NG": {
+     "volume": 630173246,
+     "valueIdr": 459840938763,
+     "frequency": 1146
+    }
+   },
+   "breadth": {
+    "downBelow2": 339,
+    "down0to2": 246,
+    "unchanged": 242,
+    "up0to2": 69,
+    "upAbove2": 49
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "close": 5312.355,
+   "previous": 5262.599,
+   "change": 49.756,
+   "changePct": 0.95,
+   "high": 5319.522,
+   "low": 5237.884,
+   "biUsdIdr": 18387,
+   "officialNetBn": -261.76,
+   "ytdNetBn": -101752.91,
+   "marketPer": 10.53,
+   "marketPbv": 1.3,
+   "idxMarketCapTn": 8937,
+   "ihsgFreeFloatCapTn": 1722,
+   "ihsgMarketCapTn": 5456,
+   "markets": {
+    "RG": {
+     "volume": 14229354700,
+     "valueIdr": 5441933999000,
+     "frequency": 984230
+    },
+    "TN": {
+     "volume": 0,
+     "valueIdr": 0,
+     "frequency": 0
+    },
+    "NG": {
+     "volume": 2884783739,
+     "valueIdr": 1997472137479,
+     "frequency": 449
+    }
+   },
+   "breadth": {
+    "downBelow2": 114,
+    "down0to2": 125,
+    "unchanged": 315,
+    "up0to2": 243,
+    "upAbove2": 148
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "close": 5194.49,
+   "previous": 5312.355,
+   "change": -117.865,
+   "changePct": -2.22,
+   "high": 5277.771,
+   "low": 5189.997,
+   "biUsdIdr": 18423,
+   "officialNetBn": -2854.8,
+   "ytdNetBn": -104607.71,
+   "marketPer": 10.44,
+   "marketPbv": 1.28,
+   "idxMarketCapTn": 8779,
+   "ihsgFreeFloatCapTn": 1683,
+   "ihsgMarketCapTn": 5335,
+   "markets": {
+    "RG": {
+     "volume": 16769310700,
+     "valueIdr": 6618046331500,
+     "frequency": 1083176
+    },
+    "TN": {
+     "volume": 400,
+     "valueIdr": 278200,
+     "frequency": 3
+    },
+    "NG": {
+     "volume": 10788718825,
+     "valueIdr": 3011683597365,
+     "frequency": 501
+    }
+   },
+   "breadth": {
+    "downBelow2": 313,
+    "down0to2": 241,
+    "unchanged": 263,
+    "up0to2": 81,
+    "upAbove2": 47
+   }
+  }
+ ],
+ "weekly": {
+  "avgDailyValueBn": {
+   "lastWeek": 11820,
+   "thisWeek": 7327
+  },
+  "idxMarketCapTn": {
+   "lastWeek": 9092,
+   "thisWeek": 8779
+  },
+  "ihsg": {
+   "lastWeek": 5410.689,
+   "thisWeek": 5194.49,
+   "change": -216.199,
+   "changePct": -4
+  },
+  "officialNetBn": {
+   "thisWeek": -3346.1,
+   "lastWeek": -1407.26
+  },
+  "marketTotals": {
+   "RG": {
+    "volume": 97343541700,
+    "valueIdr": 30094363141100,
+    "frequency": 5447044
+   },
+   "TN": {
+    "volume": 6600,
+    "valueIdr": 1500800,
+    "frequency": 12
+   },
+   "NG": {
+    "volume": 16143457370,
+    "valueIdr": 6540763328411,
+    "frequency": 6048
+   }
+  },
+  "foreign": {
+   "buyIdr": 10825172468153,
+   "sellIdr": 14171272517890
+  }
+ },
+ "indexCloses": {
+  "source": "IDX index summary for each day, read in the idx.co.id page on 22 December 2026",
+  "columns": [
+   "date",
+   "LQ45",
+   "SMC Composite"
+  ],
+  "rows": [
+   [
+    "2026-12-04",
+    565.404,
+    324.55
+   ],
+   [
+    "2026-12-07",
+    560.701,
+    320.981
+   ],
+   [
+    "2026-12-08",
+    559.872,
+    320.78
+   ],
+   [
+    "2026-12-09",
+    551.414,
+    316.161
+   ],
+   [
+    "2026-12-10",
+    556.734,
+    318.707
+   ],
+   [
+    "2026-12-11",
+    543.586,
+    314.057
+   ]
+  ]
+ },
+ "regularEstimateBn": {
+  "2026-12-07": -87.09,
+  "2026-12-08": 11.68,
+  "2026-12-09": -217.2,
+  "2026-12-10": -180.08,
+  "2026-12-11": -1038.51
+ },
+ "regularEstimateNote": "Our estimate for the regular market only: each stock's foreign shares bought less sold times the day's close, summed over every listed stock. Not an IDX figure.",
+ "negotiated": [
+  {
+   "ticker": "SOHO",
+   "date": "2026-12-11",
+   "shares": 1903752359,
+   "sharePct": 15,
+   "valueBn": 1833.75,
+   "prices": [
+    [
+     1467914574,
+     963
+    ],
+    [
+     435837785,
+     964
+    ]
+   ],
+   "marketClose": 1200,
+   "seller": "Tiberias 96 Pty Ltd",
+   "sellerFromTo": [
+    37.91,
+    22.91
+   ],
+   "buyer": "PT Soho Global Investment",
+   "buyerFromTo": [
+    0,
+    15
+   ],
+   "controlChange": false,
+   "inIhsg": false,
+   "source": "IDX ownership reports of 16 and 17 December 2026 (LK-16122026-1318-00, LK-16122026-6415-00, LK-17122026-9299-00)"
+  }
+ ],
+ "checks": [
+  {
+   "check": "last daily file is the week ending",
+   "ok": true,
+   "detail": "2026-12-11 vs 2026-12-11"
+  },
+  {
+   "check": "first Previous equals the prior week's close",
+   "ok": true,
+   "detail": "5410.689 vs 5410.689"
+  },
+  {
+   "check": "2026-12-08 Previous equals 2026-12-07 close",
+   "ok": true,
+   "detail": "5357.995 vs 5357.995"
+  },
+  {
+   "check": "2026-12-08 YTD foreign net chains",
+   "ok": true,
+   "detail": "-101332.67 + 39.22 vs -101293.45"
+  },
+  {
+   "check": "2026-12-09 Previous equals 2026-12-08 close",
+   "ok": true,
+   "detail": "5352.618 vs 5352.618"
+  },
+  {
+   "check": "2026-12-09 YTD foreign net chains",
+   "ok": true,
+   "detail": "-101293.45 + -197.7 vs -101491.15"
+  },
+  {
+   "check": "2026-12-10 Previous equals 2026-12-09 close",
+   "ok": true,
+   "detail": "5262.599 vs 5262.599"
+  },
+  {
+   "check": "2026-12-10 YTD foreign net chains",
+   "ok": true,
+   "detail": "-101491.15 + -261.76 vs -101752.91"
+  },
+  {
+   "check": "2026-12-11 Previous equals 2026-12-10 close",
+   "ok": true,
+   "detail": "5312.355 vs 5312.355"
+  },
+  {
+   "check": "2026-12-11 YTD foreign net chains",
+   "ok": true,
+   "detail": "-101752.91 + -2854.8 vs -104607.71"
+  },
+  {
+   "check": "weekly close equals last daily close",
+   "ok": true,
+   "detail": "5194.49 vs 5194.49"
+  },
+  {
+   "check": "weekly last-week close equals the prior close",
+   "ok": true,
+   "detail": "5410.689 vs 5410.689"
+  },
+  {
+   "check": "daily RG volume sums to weekly",
+   "ok": true,
+   "detail": "97343541700 vs 97343541700"
+  },
+  {
+   "check": "daily RG valueIdr sums to weekly",
+   "ok": true,
+   "detail": "30094363141100 vs 30094363141100"
+  },
+  {
+   "check": "daily RG frequency sums to weekly",
+   "ok": true,
+   "detail": "5447044 vs 5447044"
+  },
+  {
+   "check": "daily TN volume sums to weekly",
+   "ok": true,
+   "detail": "6600 vs 6600"
+  },
+  {
+   "check": "daily TN valueIdr sums to weekly",
+   "ok": true,
+   "detail": "1500800 vs 1500800"
+  },
+  {
+   "check": "daily TN frequency sums to weekly",
+   "ok": true,
+   "detail": "12 vs 12"
+  },
+  {
+   "check": "daily NG volume sums to weekly",
+   "ok": true,
+   "detail": "16143457370 vs 16143457370"
+  },
+  {
+   "check": "daily NG valueIdr sums to weekly",
+   "ok": true,
+   "detail": "6540763328411 vs 6540763328411"
+  },
+  {
+   "check": "daily NG frequency sums to weekly",
+   "ok": true,
+   "detail": "6048 vs 6048"
+  },
+  {
+   "check": "weekly foreign buy less sell equals the printed net",
+   "ok": true,
+   "detail": "-3346.10 vs -3346.1"
+  },
+  {
+   "check": "rounded daily nets sum to weekly net",
+   "ok": true,
+   "detail": "-3346.10 vs -3346.1"
+  }
+ ],
+ "extraChecks": [
+  {
+   "check": "pairs on 2026-12-07 give the day's net",
+   "ok": true,
+   "detail": "-71 vs -71.06"
+  },
+  {
+   "check": "pairs on 2026-12-08 give the day's net",
+   "ok": true,
+   "detail": "39 vs 39.22"
+  },
+  {
+   "check": "pairs on 2026-12-09 give the day's net",
+   "ok": true,
+   "detail": "-198 vs -197.7"
+  },
+  {
+   "check": "pairs on 2026-12-10 give the day's net",
+   "ok": true,
+   "detail": "-262 vs -261.76"
+  },
+  {
+   "check": "pairs on 2026-12-11 give the day's net",
+   "ok": true,
+   "detail": "-2855 vs -2854.8"
+  },
+  {
+   "check": "Thailand: printed change follows from its closes",
+   "ok": true,
+   "detail": "-2.126 vs -2.13"
+  },
+  {
+   "check": "Indonesia: printed change follows from its closes",
+   "ok": true,
+   "detail": "-3.996 vs -4"
+  },
+  {
+   "check": "Vietnam: printed change follows from its closes",
+   "ok": true,
+   "detail": "0.033 vs 0.03"
+  },
+  {
+   "check": "Singapore: printed change follows from its closes",
+   "ok": true,
+   "detail": "-4.615 vs -4.61"
+  },
+  {
+   "check": "Malaysia: printed change follows from its closes",
+   "ok": true,
+   "detail": "-3.196 vs -3.2"
+  },
+  {
+   "check": "Philippines: printed change follows from its closes",
+   "ok": true,
+   "detail": "0.539 vs 0.54"
+  },
+  {
+   "check": "South Korea: printed change follows from its closes",
+   "ok": true,
+   "detail": "-3.381 vs -3.38"
+  },
+  {
+   "check": "Taiwan: printed change follows from its closes",
+   "ok": true,
+   "detail": "-10.129 vs -10.13"
+  },
+  {
+   "check": "Australia: printed change follows from its closes",
+   "ok": true,
+   "detail": "-3.059 vs -3.06"
+  },
+  {
+   "check": "Japan: printed change follows from its closes",
+   "ok": true,
+   "detail": "-3.971 vs -3.97"
+  },
+  {
+   "check": "India: printed change follows from its closes",
+   "ok": true,
+   "detail": "0.986 vs 0.99"
+  },
+  {
+   "check": "China: printed change follows from its closes",
+   "ok": true,
+   "detail": "0.288 vs 0.29"
+  },
+  {
+   "check": "Hong Kong: printed change follows from its closes",
+   "ok": true,
+   "detail": "-0.203 vs -0.2"
+  },
+  {
+   "check": "Canada: printed change follows from its closes",
+   "ok": true,
+   "detail": "-1.729 vs -1.73"
+  },
+  {
+   "check": "US: printed change follows from its closes",
+   "ok": true,
+   "detail": "-3.176 vs -3.18"
+  },
+  {
+   "check": "Brazil: printed change follows from its closes",
+   "ok": true,
+   "detail": "-2.771 vs -2.77"
+  },
+  {
+   "check": "UK: printed change follows from its closes",
+   "ok": true,
+   "detail": "-2.149 vs -2.15"
+  },
+  {
+   "check": "Germany: printed change follows from its closes",
+   "ok": true,
+   "detail": "-3.254 vs -3.25"
+  },
+  {
+   "check": "France: printed change follows from its closes",
+   "ok": true,
+   "detail": "-2.496 vs -2.5"
+  },
+  {
+   "check": "SOHO block value is shares times price",
+   "ok": true,
+   "detail": "1833.75 vs 1833.75"
+  }
+ ]
+}
