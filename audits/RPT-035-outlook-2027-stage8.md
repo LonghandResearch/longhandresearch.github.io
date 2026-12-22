@@ -117,3 +117,67 @@ Self-audit by the writer. See `docs/second-revision/STAGE-8-REPORT.md` for the c
 | Market report page trace | 527 claims, 0 untraced |
 
 Not checked: no second reader has read the assembled book. Press sources were not reopened in this stage.
+
+## 3. Central bank decisions and the independent review, 22 December 2026
+
+Decisions of 16 to 18 December, read at the publishers: ECB 2.75% (press release of 17 December), Taiwan's CBC 2.125%
+(board decision and 2027 schedule of 17 December), BOJ 1.50% by 7 to 2 (guideline of 18 December), Bank Indonesia
+6.25% (release of 16 December, stored on 20 December). No call changed.
+
+A fresh longhand-fact-checker subagent (Claude, not Codex, no part in the writing) then read what was written during
+assembly and these updates. It passed the work with fixes: 3 wrong statements, 11 weak ones, 10 wording points. The
+register numbers, the 15 odds, the gap totals and the four decisions all traced. The writer checked each finding
+before changing the text.
+
+| Finding | Check | Change |
+| --- | --- | --- |
+| "At DXY 109 most emerging-market calls break" had no test. A first-edition claim | New script `quant/models/dollar_109_stances.py`, output `outputs/stage2/dollar_109_stances.csv` | Withdrawn. At 109 the rupiah leaves its band and the euro area's neutral fails in all three US cases. The first version of the script inverted a currency convention and put Korea in one case. Section 4 corrects it |
+| Rupiah break condition on the assumptions page contradicted two chapters | `s5-liquidity.md`: the call depends on Indonesia-specific pressure | Rewritten |
+| Chart f-074-049 still said 6.00% was today's BI-Rate | Bank Indonesia, 16 December | Corrected spec |
+| I9 "now too low" was too strong | Same section said a cut to 6% was likely | "may now be low", and the conflict is named |
+| Yen break gave only the most lenient of three levels | `stance_break_levels.csv` 162.2, 157.4, 153.5 | 162 and 153 both given |
+| Closed-gap list did not match the register | `data_gap_register.csv` | India's target moved to partial, four closed items added |
+| Source list incomplete, some classes wrong | `n08.md`, `s6-loose-ends.md` | Ten sources added. Sources 70, 91 and 92 are M, 83 and 88 are V. Counts now 66 P, 34 S, 13 V, 3 M |
+| Smaller points | | Fixed: log loss 0.610, DXY gain 7.3%, stale RBI date, "Eurosystem staff", X5 exception, Taiwan growth bases |
+
+The reviewer did not open the sources of the Reuters polls, the $935bn estimate or the FactSet and J.P. Morgan figures.
+The fixes were not read a second time.
+
+## 4. Second independent check, 22 December 2026
+
+A second longhand-fact-checker subagent, on the Opus model at the owner's request, read only the changes of section 3.
+It passed them with fixes and found two errors that the fixes themselves had brought in. Both were confirmed by the writer.
+
+| Finding | Cause | Change |
+| --- | --- | --- |
+| Korea at DXY 109 was said to hold in one case | `credit.py` stores minus the dollar's rise against a currency. The new script used it as the currency's own return | Script and output corrected. Korea holds in two cases, as at 105, the second by 0.09 points. No emerging-market stance changes grade between 105 and 109 |
+| Rupiah break "well above 105" | With the 4.4% pressure kept, the band edge is reached at 105.0. At 106.3 the rupiah is about Rp19,234 | "above 105 while the pressure lasts" |
+| The euro area's neutral was said to break at 109 | It breaks from 105.8 on our US range and already at 105 in the other two cases | Break level restated as 105 to 106 |
+| "It is wrong" claimed too much for a currency-only test | Local returns are held fixed and the IHSG is left out | Reworded, limits stated, Japan's yen assumption stated |
+| BOJ dates skipped 17 to 18 March | BOJ 2027 schedule | Added |
+| Currency table in the credit chapter read as currency losses | It shows the dollar's rise | Columns and footnote relabelled |
+| Smaller points | | Probability rule, triggers, sources (OECD and four budgets), gap list, DBS label, wording |
+
+Not verified by either reviewer: the Reuters polls, the $935bn estimate, and the FactSet and J.P. Morgan figures at source.
+
+## 5. Third read and the open sources, 22 December 2026
+
+A third longhand-fact-checker run (Opus) read the fixes of section 4: no figure wrong, two sentences to make clearer, two
+small points. All four are fixed. Its recomputation of the dollar test matches all 18 gaps.
+
+The sources that both earlier reviewers had left open were then read by the writer:
+
+| Figure | Where read | Result |
+| --- | --- | --- |
+| Reuters ECB poll | Global Banking and Finance reprint, 9 Dec (web-fetch tool) | The book quoted the November poll (71 and 46). Updated to 7 to 9 December: 73 economists, 38 see 3.00% next quarter, 34 see December as the last. 2027 inflation 2.9%, growth 1.2% |
+| Reuters BOJ poll | investingLive, 10 Dec | 70 economists and the 2.0% median hold. Added 47 of 65 for 1.75% by end-March |
+| Fubon and SinoPac on the CBC | Focus Taiwan, 2 Dec | Hold. Ten unchanged quarters confirmed (Focus Taiwan, 17 Dec) |
+| $935bn for four companies | YieldTheory (13 Dec) and I/O Fund (5 Aug) | The sum holds ($934.5bn), and it is an estimate of 5 August. The book now dates it and gives newer, wider counts: $1.1tn (Bloomberg, cited by J.P. Morgan AM, as reported by YieldTheory) and $1.2tn for six companies (Morningstar, 16 Dec) |
+| FactSet 2027 growth | FactSet's 18 December edition, through a search summary of the document | 16.4%, and 9.5% without NVIDIA and Micron. Hold. The sector rates were not reread |
+| OECD, India, China, Korea and Taiwan budgets | Publisher pages named in `n08.md` | All hold |
+
+The J.P. Morgan guide was read a second time in its edition of 18 December (page 34, text layer and image). The 15-year
+averages and ranges agree by eye with the ones the book prints for 11 December, and the latest multiples moved little:
+S&P 500 17.2, Japan 13.4, Taiwan 13.4, Korea 3.1, China 9.3, India 20.2, Europe 13.7, Indonesia 8.0. The book keeps its
+11 December readings, because every return in the valuation chapter starts from that week.
+Print: two charts in the Korea and India chapters moved to the text they belong to, which had left loose pages.

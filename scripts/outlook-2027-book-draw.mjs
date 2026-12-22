@@ -141,8 +141,9 @@ art('chart_boj', () => {
   // The step path of draw.js (H to the next date, then V to its rate), as points.
   const step = (a, b) => { const pts = [[x(a), y(+d[a].value)]]; for (let i = a + 1; i <= b; i++) pts.push([x(i), y(+d[i - 1].value)], [x(i), y(+d[i].value)]); return pts; };
   const at = (i) => 0.3 + i * 0.18;
-  mk += A('a-wipe', 0.75, cline(r, step(2, n - 1), C.blue, 3, 7101, '6 5'));
-  mk += A('a-wipe', 0.2, cline(r, step(0, 2), C.navy, 3.2, 7102));
+  const last = d.map((q) => q.kind).lastIndexOf('A'); // the latest decision
+  mk += A('a-wipe', 0.75, cline(r, step(last, n - 1), C.blue, 3, 7101, '6 5'));
+  mk += A('a-wipe', 0.2, cline(r, step(0, last), C.navy, 3.2, 7102));
   d.forEach((row, i) => {
     const v = +row.value; mk += A('a-pop', at(i), cdot(r, x(i), y(v), 5, row.kind === 'A' ? C.navy : C.blue, 7110 + i));
     tx += A('a-fade', at(i) + 0.25, T(x(i), y(v) - 12, v.toFixed(2) + '%', { a: i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle'), w: 600, size: 14 }));
