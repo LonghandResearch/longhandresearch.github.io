@@ -1,23 +1,27 @@
 /* Barometer edition style: a synoptic weather chart. Cold paper, navy ink, pressure contours, cockpit lettering (B612).
    As on a US weather chart, high pressure (a rise) is blue and low pressure (a fall) is red, a pair that also holds for colour-blind readers.
    Scoped to .weekly-barometer.weekly-tape.weekly-monthly so it wins over the sheets it builds on. */
-@import url('https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap');
 .weekly-barometer.weekly-tape.weekly-monthly {
   --tp-paper: #eaf1f3; --tp-paper-2: #dbe6ea; --tp-rule: rgb(20 40 59 / .16); --tp-ink: #14283b; --tp-ink-2: #3c5266; --tp-up: #1a6fb0; --tp-down: #b5343f;
   --tp-flat: #7f8f9b; --tp-stamp: #1b5c8f; --tp-gold: #1b5c8f; --tp-rule-page: transparent; --mo-grid: rgb(20 40 59 / .07); --viz-up-ink: #14578c; --viz-down-ink: #99262f; --viz-4: #a9c8d8;
-  --tp-mono: 'B612 Mono', ui-monospace, Consolas, monospace;
+  --tp-mono: 'B612', ui-sans-serif, sans-serif;
   --ms-ink: var(--tp-ink); --ms-ink-2: var(--tp-ink-2); --ms-up: var(--tp-up); --ms-down: var(--tp-down); --ms-card: var(--tp-paper); --ms-rule: var(--tp-rule); --ms-accent: var(--tp-stamp); --ms-num: 'B612', sans-serif;
-  --iso: rgb(27 92 143 / .13);
+  --iso: rgb(27 92 143 / .3);
 }
 html[data-theme="dark"] .weekly-barometer.weekly-tape.weekly-monthly {
   --tp-paper: #13202d; --tp-paper-2: #1a2b3b; --tp-rule: rgb(170 205 230 / .18); --tp-ink: #e4edf3; --tp-ink-2: #b0c2d0; --tp-up: #4a95d6; --tp-down: #e0626a;
-  --tp-flat: #8496a4; --tp-stamp: #7fb8e6; --tp-gold: #7fb8e6; --mo-grid: rgb(170 205 230 / .07); --viz-up-ink: #7fb8e6; --viz-down-ink: #ff959a; --iso: rgb(127 184 230 / .1);
+  --tp-flat: #8496a4; --tp-stamp: #7fb8e6; --tp-gold: #7fb8e6; --mo-grid: rgb(170 205 230 / .07); --viz-up-ink: #7fb8e6; --viz-down-ink: #ff959a; --iso: rgb(127 184 230 / .22);
 }
-/* Pressure contours: concentric rings around an off-page low, drawn once behind the reading column. */
-.weekly-barometer.weekly-tape.weekly-monthly .market-content {
-  background-image: repeating-radial-gradient(ellipse 62% 640px at 104% 420px, transparent 0 46px, var(--iso) 46px 47.5px);
-  background-size: 100% 2600px; background-position: 0 0; background-repeat: repeat-y;
+/* Pressure contours: rings around an off-page low. They show in the margins only, so nothing runs behind the words,
+   and they fade out at each end of the tile so the repeat has no seam. */
+.weekly-barometer.weekly-tape.weekly-monthly .market-content { background: none; }
+.weekly-barometer.weekly-tape.weekly-monthly {
+  background-image: linear-gradient(var(--bg), transparent 420px, transparent calc(100% - 420px), var(--bg)), linear-gradient(90deg, transparent, var(--bg) 13%, var(--bg) 87%, transparent), repeating-radial-gradient(ellipse 62% 640px at 104% 1300px, transparent 0 46px, var(--iso) 46px 47.5px);
+  background-size: 100% 2600px; background-repeat: repeat-y;
 }
+.weekly-barometer .market-rail { padding-inline: 20px; }
+.weekly-barometer .tp-posts:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
 .weekly-barometer.weekly-tape.weekly-monthly .market-section > .market-number { transform: none; border: 0; border-radius: 0; box-shadow: none; padding: 0 0 8px; letter-spacing: .02em; text-transform: none; font-size: 14px; }
 .weekly-barometer.weekly-tape.weekly-monthly .market-section > .market-number::after { content: ''; display: block; width: 72px; height: 9px; margin: 8px auto 0; background: conic-gradient(from 135deg at 50% 0, var(--tp-stamp) 0 90deg, transparent 0) 0 0 / 18px 9px repeat-x; border-top: 2px solid var(--tp-stamp); }
 .weekly-barometer.weekly-tape.weekly-monthly .market-rail a, .weekly-barometer.weekly-tape.weekly-monthly .market-table thead th { text-transform: none; letter-spacing: 0; font-family: 'B612', sans-serif; }
@@ -26,14 +30,14 @@ html[data-theme="dark"] .weekly-barometer.weekly-tape.weekly-monthly {
 .weekly-barometer .tp-tape { gap: 14px; filter: none; }
 .weekly-barometer .tp-ticket { -webkit-mask: none; mask: none; border-top: 0; border-radius: 14px; background: var(--tp-paper) !important; box-shadow: inset 0 0 0 1.5px var(--tp-rule); }
 .weekly-barometer .tp-ticket-day { text-transform: none; letter-spacing: 0; font-size: 12px; }
-.weekly-barometer .tp-ticket-close { letter-spacing: -.06em; }
+.weekly-barometer .tp-ticket-close { letter-spacing: -.02em; }
 .weekly-barometer .tp-ticket-rows dt, .weekly-barometer .tp-post h4, .weekly-barometer .tp-post b, .weekly-barometer .tp-kicker, .weekly-barometer .tp-board-conf, .weekly-barometer .tp-signal b { text-transform: none; letter-spacing: 0; font-family: 'B612', sans-serif; }
 .weekly-barometer .tp-ticket-rows dt { font-size: 11.5px; }
 .weekly-barometer .tp-ticket-note { font: 400 12.5px/1.5 'B612', sans-serif; letter-spacing: 0; }
 .weekly-barometer .tp-post b, .weekly-barometer .tp-kicker, .weekly-barometer .tp-signal b { font-size: 13px; }
 /* Last call as a pressure dial. */
 .weekly-barometer .tp-stamp { transform: none; width: 176px; height: 176px; min-width: 0; align-content: center; border-radius: 50%; border-width: 2px; padding: 0; text-transform: none; box-shadow: inset 0 0 0 7px var(--tp-paper), inset 0 0 0 8px currentColor; }
-.weekly-barometer .tp-stamp strong { font-size: 24px; letter-spacing: -.03em; } .weekly-barometer .tp-stamp :is(.tp-stamp-top, .tp-stamp-verdict) { letter-spacing: 0; font-size: 12.5px; } .weekly-barometer .tp-stamp-verdict { max-width: 118px; text-align: center; }
+.weekly-barometer .tp-stamp strong { max-width: 132px; font-size: 19px; line-height: 1.12; text-align: center; letter-spacing: -.01em; } .weekly-barometer .tp-stamp :is(.tp-stamp-top, .tp-stamp-verdict) { letter-spacing: 0; font-size: 12.5px; } .weekly-barometer .tp-stamp-verdict { max-width: 118px; text-align: center; }
 .weekly-barometer .tp-mini, .weekly-barometer .tp-verdict { transform: none; border-width: 1.5px; border-radius: 99px; text-transform: none; letter-spacing: 0; font-weight: 700; padding: 3px 10px; }
 .weekly-barometer .tp-check, .weekly-barometer .tp-board, .weekly-barometer .ms-lessons li { border-radius: 14px; }
 .weekly-barometer .tp-post { border-top: 0; border-radius: 10px; }
@@ -49,7 +53,8 @@ html[data-theme="dark"] .weekly-barometer.weekly-tape.weekly-monthly {
 .bm-when { height: 26px; font-size: 12.5px; color: var(--tp-ink-2); white-space: nowrap; }
 .bm-drop { width: 4px; margin-top: 9px; height: calc(24px + 96px * var(--d)); background: var(--tp-down); position: relative; }
 .bm-drop::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 14px; height: 14px; transform: translateX(-50%); border-radius: 50%; background: var(--tp-down); }
-.bm-front strong { margin-top: 12px; font: 700 clamp(18px, 2vw, 26px)/1.1 'B612 Mono', monospace; letter-spacing: -.05em; } .bm-front b { font-size: 14px; } .bm-front small { font-size: 12px; color: var(--tp-ink-2); }
+.bm-front strong { margin-top: 12px; font: 700 clamp(18px, 2vw, 26px)/1.1 'B612', sans-serif; letter-spacing: -.02em; } .bm-front b { font-size: 14px; } .bm-front small { font-size: 12px; color: var(--tp-ink-2); }
+.bm-front .is-rise .bm-drop, .bm-front .is-rise .bm-drop::after { background: var(--tp-up); }
 @media (max-width: 699px) {
   .bm-front { grid-auto-flow: row; grid-auto-columns: auto; gap: 0; }
   .bm-front li { grid-template-columns: 74px minmax(0, 1fr) auto; justify-items: start; align-items: center; text-align: left; padding: 12px 0; border-top: 1px solid var(--tp-rule); }
@@ -60,3 +65,5 @@ html[data-theme="dark"] .weekly-barometer.weekly-tape.weekly-monthly {
 /* Rises are blue here, so the board's own green steps aside. */
 .weekly-barometer .tp-board :is(.tp-tally-up, .tp-signal.is-up .tp-signal-arrow), .weekly-barometer .tp-tick .is-up { color: #8cc6f2; }
 html[data-theme="dark"] .weekly-barometer .tp-board :is(.tp-tally-up, .tp-signal.is-up .tp-signal-arrow), html[data-theme="dark"] .weekly-barometer .tp-tick .is-up { color: #14578c; }
+
+.weekly-barometer .tp-verdict { justify-self: start; }

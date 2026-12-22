@@ -7,7 +7,7 @@
   // The front: markets in the order they traded, each with its own day's change. Triangles point where the front moves.
   function frontStrip(block, data) {
     const { esc, sgn, detail, figure } = S().measures.kit, rows = data.observations[block.rows], worst = Math.max(...rows.map((r) => Math.abs(r.pct)));
-    const list = rows.map((r, i) => `<li style="--i:${i};--d:${(Math.abs(r.pct) / worst).toFixed(3)}"><span class="bm-when">${esc(r.when)}</span><span class="bm-drop" aria-hidden="true"></span><strong>${sgn(r.pct)}%</strong><b>${esc(r.place)}</b><small>${esc(r.index)}</small></li>`).join('');
+    const list = rows.map((r, i) => `<li class="${r.pct < 0 ? 'is-fall' : 'is-rise'}" style="--i:${i};--d:${(Math.abs(r.pct) / worst).toFixed(3)}"><span class="bm-when">${esc(r.when)}</span><span class="bm-drop" aria-hidden="true"></span><strong>${sgn(r.pct)}%</strong><b>${esc(r.place)}</b><small>${esc(r.index)}</small></li>`).join('');
     return figure(block, `<ol class="bm-front">${list}</ol>${detail(['Market', 'Index', 'Session', 'Change, %'], rows.map((r) => [r.place, r.index, r.when, sgn(r.pct)]))}`, 'bm-front-fig');
   }
   const own = { frontStrip }, blocks = { ...own };

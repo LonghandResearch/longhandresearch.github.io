@@ -4509,6 +4509,7 @@
      "label": "Checking last week's call on Jakarta",
      "previous": "Neutral, leaning cautious",
      "verdict": "Too mild",
+     "wantedLabel": "What we watched for",
      "sources": [
       "prior",
       "daily",
@@ -4549,6 +4550,7 @@
      "label": "Checking last week's call on Wall Street",
      "previous": "Neutral, leaning cautious",
      "verdict": "Too mild",
+     "wantedLabel": "What we watched for",
      "sources": [
       "prior",
       "fred",

@@ -199,6 +199,8 @@ The November 2026 monthly (`ihsg-weekly.html?week=2026-11-27`) is the first edit
 
 The 30 November to 4 December weekly (`ihsg-weekly.html?week=2026-12-04`) uses `"style": "tape"`, which builds on `monthly` through `uses: ['monthly']` and adds day tickets, a call check and a call board. Its observations are written by `node scripts/build-weekly-2026-12-04.mjs` from the frozen files (`--facts` prints the derived figures). The source record is `audits/RPT-028-2026-12-04.md`.
 
+The weeklies of 7 to 11 and 14 to 18 December (`?week=2026-12-11` and `?week=2026-12-18`) use `barometer` and `timetable`. Both build on `tape` and share the blocks in `measures`. One builder fills both: `node scripts/build-weekly-2026-12-late.mjs 2026-12-11` or `2026-12-18` (`--facts` prints the derived figures). The frozen files come from `scripts/freeze-weekly-2026-12.mjs`, `scripts/freeze-weekly-world-2026-12.py` and `scripts/ihsg-weekly-moves.mjs`. The source records are `audits/RPT-036-2026-12-11.md` and `audits/RPT-037-2026-12-18.md`.
+
 ### Optional Flowless stock context
 
 The 16 October edition also demonstrates optional `riskChart` blocks with

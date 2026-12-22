@@ -163,18 +163,21 @@ for (const w of weeks) {
 }
 claim(fix(Math.abs(sc.summary.ihsgSinceFirstEditionPct), 2) + '%', 'IHSG since first edition');
 if (sc.summary.directionalCalls !== 9 || sc.summary.hits !== 4) throw new Error('four of nine');
-const cautious = weeks.filter((w) => w.stance === 'cautious').length;
+// Only calls with a counted grade: 11 December was written late and 18 December is open.
+if (weeks.filter((w) => w.grade === 'not counted').map((w) => w.week).join() !== '2026-12-11' || weeks.at(-1).week !== '2026-12-18' || weeks.at(-1).grade !== 'pending') throw new Error('late and open calls changed');
+const counted = weeks.filter((w) => ['hit', 'miss', 'triggers only'].includes(w.grade));
+const cautious = counted.filter((w) => w.stance === 'cautious').length;
 if (cautious !== 8) throw new Error('eight cautious');
-let run = 0, best = 0; for (const w of weeks) { run = w.stance === 'cautious' ? run + 1 : 0; best = Math.max(best, run); }
+let run = 0, best = 0; for (const w of counted) { run = w.stance === 'cautious' ? run + 1 : 0; best = Math.max(best, run); }
 if (best !== 6) throw new Error('six in a row');
 // The 16 October planning range against the daily closes in later editions
 const daily = new Map();
-for (const wk of ['2026-10-23', '2026-10-30', '2026-11-06', '2026-11-13', '2026-11-20', '2026-11-27', '2026-12-04']) {
+for (const wk of ['2026-10-23', '2026-10-30', '2026-11-06', '2026-11-13', '2026-11-20', '2026-11-27', '2026-12-04', '2026-12-11', '2026-12-18']) {
   for (const r of read(`weekly/${wk}.json`).observations.closes) if (r.date > '2026-10-16') daily.set(r.date, r.close);
 }
 const closes = [...daily.values()];
 const above = closes.filter((c) => c > 5185).length;
-if (closes.length !== 35 || above !== 23 || Math.min(...closes) <= 4437) throw new Error(`planning range: ${closes.length} sessions, ${above} above, low ${Math.min(...closes)}`);
+if (closes.length !== 45 || above !== 29 || Math.min(...closes) <= 4437) throw new Error(`planning range: ${closes.length} sessions, ${above} above, low ${Math.min(...closes)}`);
 claim('4,437', 'planning range low (16 Oct edition)'); claim('5,185', 'planning range high (16 Oct edition)');
 claim(String(above), 'sessions above'); claim(String(closes.length), 'sessions');
 // The neutral call of 4 December against its own triggers, with the week to 11 December from IDX's
@@ -190,7 +193,11 @@ claim(String(above), 'sessions above'); claim(String(closes.length), 'sessions')
   if (wk.foreignNetBn.thisWeek >= 0 || !(wk.foreignNetBn.thisWeek / wk.foreignNetBn.lastWeek > 2)) throw new Error('foreign selling no longer more than twice the week before');
   if (fix((c['2026-12-11'] / wk.previousClose.close - 1) * 100, 2) !== fix(wk.week.changePct, 2) || c['2026-12-11'] !== wk.week.close) throw new Error('week to 11 December does not add up');
   claim(fix(wk.week.close, 3), 'IHSG close 11 December, IDX weekly statistics'); claim(fix(record, 0), 'JISDOR record before the week, 3 December');
-  claim(fix(jmax, 0), 'weakest JISDOR fixing of the week, 11 December'); claim('Rp' + fix(Math.abs(wk.foreignNetBn.thisWeek), 1) + 'bn', 'foreign net selling, week to 11 December');
+  claim(fix(jmax, 0), 'weakest JISDOR fixing of the week, 11 December'); claim('Rp' + fix(Math.abs(wk.foreignNetBn.thisWeek), 2) + 'bn', 'foreign net selling, week to 11 December');
+  const m11 = read('weekly/market-2026-12-11.json'), f11 = read('weekly/flowless-2026-12-11.json').totals.allStocksForeignNetBn, f4 = read('weekly/flowless-2026-12-04.json').totals.allStocksForeignNetBn;
+  if (m11.weekly.officialNetBn.thisWeek !== wk.foreignNetBn.thisWeek || Math.abs(f11 / f4 - 2) > 0.05) throw new Error('foreign selling with and without the SOHO block no longer reads as written');
+  claim('Rp' + fix(m11.negotiated.find((n) => n.ticker === 'SOHO').valueBn, 2) + 'bn', 'SOHO block, IDX ownership reports'); claim('Rp' + fix(Math.abs(f11), 2) + 'bn', 'regular-market estimate, week to 11 December');
+  claim('22 December', 'date the late editions were written'); claim('18 December', 'last close in the scorecard');
   claim('11 December', 'last session of the week'); claim('9 December', 'closes below the line from this day to the end of the week'); }
 
 // Stock ratings marked to 8 December (scorecard script, from scorecard-ratings-2026-12-08.json)

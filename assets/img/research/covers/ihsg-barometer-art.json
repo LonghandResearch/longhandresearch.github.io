@@ -1,0 +1,20 @@
+{
+  "title": "A brass barometer whose hand has fallen, with four banks standing in the sea under rain",
+  "created": "2026-12-22",
+  "reportId": "ihsg-weekly-2026-12-11",
+  "method": "Drawn by Claude in one Python script, scripts/covers/cover-2026-12-late.py (Pillow and NumPy), at 2048 by 3072, then downscaled to 1024 by 1536 and encoded as WebP with 640 and 320 pixel variants. No generative image model, no photograph, and no artwork reused from earlier covers. The script stops if the member counts differ from the audit.",
+  "width": 1024,
+  "height": 1536,
+  "conceptual": true,
+  "caption": "A large brass barometer on a pier with its red hand fallen from the brass marker, a person under a yellow umbrella beside it, four small bank buildings standing in the sea under a dark storm cloud, and gulls flying past the sun, conceptually illustrated.",
+  "files": [
+    "ihsg-barometer-art.webp",
+    "ihsg-barometer-art-640.webp",
+    "ihsg-barometer-art-320.webp"
+  ],
+  "typography": "The website supplies the exact catalogue title, date, issue number and Longhand signature. The artwork contains no lettering. The top third is left clear for the headline.",
+  "concept": "The dial runs from 4,800 to 5,600 IHSG points. The brass marker is the 4 December close, 5,410.689, and the red hand is the 11 December close, 5,194.490. The blue arc on the dial is the range from 4,833 to 5,391 that eight weeks in ten would end in. There are 380 raindrops, one per IHSG stock that fell, and 58 gulls, one per stock that rose. The four banks are BBRI, BMRI, BBCA and BBNI from left to right, each sunk by the index points it cost on one scale.",
+  "prompt": "No prompt. The image is defined by the script listed in method.",
+  "scriptSha256": "c8f9740a17a3bf267c00a773ba5718488d972531af2a1287dcb0374a67a10065",
+  "renderSha256": "cc91bb4f1174075afc9a883abb9cf4480d969e6e8fc912e36963ef436e0e3aef"
+}

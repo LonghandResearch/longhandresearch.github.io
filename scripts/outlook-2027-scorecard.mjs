@@ -6,7 +6,8 @@
 //   neutral -> no direction to grade; judged only by the edition's own triggers
 //   positive or constructive -> "hit" if IHSG rose over the next week
 // Stock ratings: see the block above the output, graded from outlook-2027/data/scorecard-ratings-2026-12-08.json.
-// The last edition (4 December) is graded against IDX's weekly statistics for 7 to 11 December.
+//   a call written after its week had closed carries `late` and is shown but never counted
+// The week to 11 December is also checked against IDX's weekly statistics.
 // Run: node scripts/outlook-2027-scorecard.mjs [--json]
 import { readFileSync } from 'node:fs';
 
@@ -22,6 +23,8 @@ const calls = [
   { week: '2026-11-20', stance: 'cautious', quote: 'We would not yet buy the index itself.' },
   { week: '2026-11-27', stance: 'neutral', quote: 'Our view is neutral.' },
   { week: '2026-12-04', stance: 'neutral', quote: 'We stay neutral on both.' },
+  { week: '2026-12-11', stance: 'cautious', quote: 'We turn cautious.', late: 'written on 22 December, after the week to 18 December had closed' },
+  { week: '2026-12-18', stance: 'cautious', quote: 'We stay cautious.' },
 ];
 
 const closeOn = (week) => {
@@ -31,21 +34,18 @@ const closeOn = (week) => {
   return row.close;
 };
 
-// The week after the last edition has no edition of its own. Its close comes from IDX's weekly
-// statistics for 7 to 11 December 2026 (outlook-2027/data/ihsg-week-2026-12-11.json).
+// IDX's weekly statistics for 7 to 11 December 2026, read before that week had an edition. The edition must agree.
 const after = JSON.parse(readFileSync('outlook-2027/data/ihsg-week-2026-12-11.json', 'utf8'));
 
 const rows = calls.map((c, i) => {
   const close = closeOn(c.week);
-  let next = calls[i + 1] ? closeOn(calls[i + 1].week) : null;
-  if (next == null && after.previousClose.date === c.week) {
-    if (after.previousClose.close !== close) throw new Error(`the week after ${c.week} starts from another close`);
-    next = after.week.close;
-  }
+  const next = calls[i + 1] ? closeOn(calls[i + 1].week) : null;
+  if (after.previousClose.date === c.week && (after.previousClose.close !== close || after.week.close !== next)) throw new Error(`the week after ${c.week} differs from IDX's weekly statistics`);
   const ret = next == null ? null : (next / close - 1) * 100;
   let grade = 'pending';
   if (ret != null) {
-    if (c.stance === 'cautious') grade = ret < 0 ? 'hit' : 'miss';
+    if (c.late) grade = 'not counted';
+    else if (c.stance === 'cautious') grade = ret < 0 ? 'hit' : 'miss';
     else if (c.stance === 'positive') grade = ret > 0 ? 'hit' : 'miss';
     else grade = 'triggers only';
   }
