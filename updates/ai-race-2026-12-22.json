@@ -1,0 +1,2143 @@
+{
+ "asOf": "2026-12-22",
+ "published": "2026-12-23",
+ "cash": [
+  {
+   "end": "2024-03-31",
+   "capex": {
+    "AMZN": 14.93,
+    "MSFT": 10.95,
+    "GOOGL": 12.01,
+    "META": 6.4,
+    "ORCL": 1.67
+   },
+   "ocf": {
+    "AMZN": 18.99,
+    "MSFT": 31.92,
+    "GOOGL": 28.85,
+    "META": 19.25,
+    "ORCL": 5.47
+   },
+   "capexTotal": 46.0,
+   "ocfTotal": 104.5
+  },
+  {
+   "end": "2024-06-30",
+   "capex": {
+    "AMZN": 17.62,
+    "MSFT": 13.87,
+    "GOOGL": 13.19,
+    "META": 8.17,
+    "ORCL": 2.8
+   },
+   "ocf": {
+    "AMZN": 25.28,
+    "MSFT": 37.2,
+    "GOOGL": 26.64,
+    "META": 19.37,
+    "ORCL": 6.08
+   },
+   "capexTotal": 55.6,
+   "ocfTotal": 114.6
+  },
+  {
+   "end": "2024-09-30",
+   "capex": {
+    "AMZN": 22.62,
+    "MSFT": 14.92,
+    "GOOGL": 13.06,
+    "META": 8.26,
+    "ORCL": 2.3
+   },
+   "ocf": {
+    "AMZN": 25.97,
+    "MSFT": 34.18,
+    "GOOGL": 30.7,
+    "META": 24.72,
+    "ORCL": 7.43
+   },
+   "capexTotal": 61.2,
+   "ocfTotal": 123.0
+  },
+  {
+   "end": "2024-12-31",
+   "capex": {
+    "AMZN": 27.83,
+    "MSFT": 15.8,
+    "GOOGL": 14.28,
+    "META": 14.43,
+    "ORCL": 3.97
+   },
+   "ocf": {
+    "AMZN": 45.64,
+    "MSFT": 22.29,
+    "GOOGL": 39.11,
+    "META": 27.99,
+    "ORCL": 1.3
+   },
+   "capexTotal": 76.3,
+   "ocfTotal": 136.3
+  },
+  {
+   "end": "2025-03-31",
+   "capex": {
+    "AMZN": 25.02,
+    "MSFT": 16.75,
+    "GOOGL": 17.2,
+    "META": 12.94,
+    "ORCL": 5.86
+   },
+   "ocf": {
+    "AMZN": 17.02,
+    "MSFT": 37.04,
+    "GOOGL": 36.15,
+    "META": 24.03,
+    "ORCL": 5.93
+   },
+   "capexTotal": 77.8,
+   "ocfTotal": 120.2
+  },
+  {
+   "end": "2025-06-30",
+   "capex": {
+    "AMZN": 32.18,
+    "MSFT": 17.08,
+    "GOOGL": 22.45,
+    "META": 16.54,
+    "ORCL": 9.08
+   },
+   "ocf": {
+    "AMZN": 32.52,
+    "MSFT": 42.65,
+    "GOOGL": 27.75,
+    "META": 25.56,
+    "ORCL": 6.16
+   },
+   "capexTotal": 97.3,
+   "ocfTotal": 134.6
+  },
+  {
+   "end": "2025-09-30",
+   "capex": {
+    "AMZN": 35.09,
+    "MSFT": 19.39,
+    "GOOGL": 23.95,
+    "META": 18.83,
+    "ORCL": 8.5
+   },
+   "ocf": {
+    "AMZN": 35.52,
+    "MSFT": 45.06,
+    "GOOGL": 48.41,
+    "META": 30.0,
+    "ORCL": 8.14
+   },
+   "capexTotal": 105.8,
+   "ocfTotal": 167.1
+  },
+  {
+   "end": "2025-12-31",
+   "capex": {
+    "AMZN": 39.52,
+    "MSFT": 29.88,
+    "GOOGL": 27.85,
+    "META": 21.38,
+    "ORCL": 12.03
+   },
+   "ocf": {
+    "AMZN": 54.46,
+    "MSFT": 35.76,
+    "GOOGL": 52.4,
+    "META": 36.21,
+    "ORCL": 2.07
+   },
+   "capexTotal": 130.7,
+   "ocfTotal": 180.9
+  },
+  {
+   "end": "2026-03-31",
+   "capex": {
+    "AMZN": 44.2,
+    "MSFT": 30.88,
+    "GOOGL": 35.67,
+    "META": 19.0,
+    "ORCL": 18.64
+   },
+   "ocf": {
+    "AMZN": 26.03,
+    "MSFT": 46.68,
+    "GOOGL": 45.79,
+    "META": 32.23,
+    "ORCL": 7.15
+   },
+   "capexTotal": 148.4,
+   "ocfTotal": 157.9
+  },
+  {
+   "end": "2026-06-30",
+   "capex": {
+    "AMZN": 54.21,
+    "MSFT": 35.8,
+    "GOOGL": 44.92,
+    "META": 30.12,
+    "ORCL": 16.49
+   },
+   "ocf": {
+    "AMZN": 45.39,
+    "MSFT": 55.44,
+    "GOOGL": 39.07,
+    "META": 31.86,
+    "ORCL": 14.62
+   },
+   "capexTotal": 181.5,
+   "ocfTotal": 186.4
+  },
+  {
+   "end": "2026-09-30",
+   "capex": {
+    "AMZN": 77.26,
+    "MSFT": 39.37,
+    "GOOGL": 51.35,
+    "META": 33.94,
+    "ORCL": 28.5
+   },
+   "ocf": {
+    "AMZN": 42.42,
+    "MSFT": 58.0,
+    "GOOGL": 42.29,
+    "META": 32.78,
+    "ORCL": 23.1
+   },
+   "capexTotal": 230.4,
+   "ocfTotal": 198.6
+  }
+ ],
+ "oracleTTM": {
+  "capex": 94.5,
+  "ocf": 51.3,
+  "to": "2026-11-30"
+ },
+ "guided": {
+  "2023": {
+   "Amazon": 48.1,
+   "Alphabet": 32.3,
+   "Meta": 28.1,
+   "Microsoft": 41.2,
+   "total": 149.7
+  },
+  "2024": {
+   "Amazon": 77.7,
+   "Alphabet": 52.5,
+   "Meta": 39.2,
+   "Microsoft": 75.6,
+   "total": 245.0
+  },
+  "2025": {
+   "Amazon": 128.3,
+   "Alphabet": 91.4,
+   "Meta": 72.2,
+   "Microsoft": 118.0,
+   "total": 409.9
+  },
+  "2026 to Sep": {
+   "Amazon": 172.2,
+   "Alphabet": 132.0,
+   "Meta": 85.8,
+   "Microsoft": 118.1,
+   "total": 508.1
+  },
+  "2026 guidance": {
+   "Amazon": 220,
+   "Alphabet": 200,
+   "Meta": 140,
+   "Microsoft": 170,
+   "total": 730
+  }
+ },
+ "payoff": {
+  "labs": {
+   "OpenAI": 50,
+   "Anthropic": 81
+  },
+  "total": 131,
+  "capex": {
+   "2023": 150,
+   "2024": 245,
+   "2025": 410,
+   "2026": 730
+  },
+  "need": 768,
+  "cover": 17,
+  "grid": [
+   {
+    "life": 4,
+    "margin": 0.5,
+    "need": 1074,
+    "cover": 12
+   },
+   {
+    "life": 4,
+    "margin": 0.6,
+    "need": 895,
+    "cover": 15
+   },
+   {
+    "life": 4,
+    "margin": 0.7,
+    "need": 768,
+    "cover": 17
+   },
+   {
+    "life": 5,
+    "margin": 0.5,
+    "need": 921,
+    "cover": 14
+   },
+   {
+    "life": 5,
+    "margin": 0.6,
+    "need": 768,
+    "cover": 17
+   },
+   {
+    "life": 5,
+    "margin": 0.7,
+    "need": 658,
+    "cover": 20
+   },
+   {
+    "life": 6,
+    "margin": 0.5,
+    "need": 819,
+    "cover": 16
+   },
+   {
+    "life": 6,
+    "margin": 0.6,
+    "need": 682,
+    "cover": 19
+   },
+   {
+    "life": 6,
+    "margin": 0.7,
+    "need": 585,
+    "cover": 22
+   }
+  ],
+  "first": {
+   "bear-50": "after 2030",
+   "bear-100": 2030,
+   "bear-150": 2029,
+   "base-50": "after 2030",
+   "base-100": "after 2030",
+   "base-150": 2029,
+   "bull-50": "after 2030",
+   "bull-100": "after 2030",
+   "bull-150": 2030
+  },
+  "quarterBasis": {
+   "OpenAI": 40,
+   "Anthropic": 67.8,
+   "cover": 14
+  }
+ },
+ "btos": [
+  {
+   "cycle": "202524",
+   "end": "2025-11-30",
+   "share": 17.3,
+   "se": 0.18
+  },
+  {
+   "cycle": "202525",
+   "end": "2025-12-14",
+   "share": 17.2,
+   "se": 0.23
+  },
+  {
+   "cycle": "202526",
+   "end": "2025-12-28",
+   "share": 17.8,
+   "se": 0.47
+  },
+  {
+   "cycle": "202601",
+   "end": "2026-01-11",
+   "share": 17.7,
+   "se": 0.3
+  },
+  {
+   "cycle": "202602",
+   "end": "2026-01-25",
+   "share": 18.2,
+   "se": 0.24
+  },
+  {
+   "cycle": "202603",
+   "end": "2026-02-08",
+   "share": 18.9,
+   "se": 0.39
+  },
+  {
+   "cycle": "202604",
+   "end": "2026-02-22",
+   "share": 17.5,
+   "se": 0.4
+  },
+  {
+   "cycle": "202605",
+   "end": "2026-03-08",
+   "share": 18.2,
+   "se": 0.32
+  },
+  {
+   "cycle": "202606",
+   "end": "2026-03-22",
+   "share": 18.9,
+   "se": 0.32
+  },
+  {
+   "cycle": "202607",
+   "end": "2026-04-05",
+   "share": 19.1,
+   "se": 0.42
+  },
+  {
+   "cycle": "202608",
+   "end": "2026-04-19",
+   "share": 19.8,
+   "se": 0.29
+  },
+  {
+   "cycle": "202609",
+   "end": "2026-05-03",
+   "share": 19.8,
+   "se": 0.24
+  },
+  {
+   "cycle": "202610",
+   "end": "2026-05-17",
+   "share": 19.5,
+   "se": 0.24
+  },
+  {
+   "cycle": "202611",
+   "end": "2026-05-31",
+   "share": 20.6,
+   "se": 0.29
+  },
+  {
+   "cycle": "202612",
+   "end": "2026-06-14",
+   "share": 20.6,
+   "se": 0.27
+  },
+  {
+   "cycle": "202613",
+   "end": "2026-06-28",
+   "share": 20.6,
+   "se": 0.39
+  },
+  {
+   "cycle": "202614",
+   "end": "2026-07-12",
+   "share": 21.7,
+   "se": 0.31
+  },
+  {
+   "cycle": "202615",
+   "end": "2026-07-26",
+   "share": 21.5,
+   "se": 0.42
+  },
+  {
+   "cycle": "202616",
+   "end": "2026-08-09",
+   "share": 21.8,
+   "se": 0.33
+  },
+  {
+   "cycle": "202617",
+   "end": "2026-08-23",
+   "share": 22.4,
+   "se": 0.36
+  },
+  {
+   "cycle": "202618",
+   "end": "2026-09-06",
+   "share": 23.2,
+   "se": 0.28
+  },
+  {
+   "cycle": "202619",
+   "end": "2026-09-20",
+   "share": 23.8,
+   "se": 0.26
+  },
+  {
+   "cycle": "202620",
+   "end": "2026-10-04",
+   "share": 23.8,
+   "se": 0.41
+  },
+  {
+   "cycle": "202621",
+   "end": "2026-10-18",
+   "share": 24.6,
+   "se": 0.27
+  },
+  {
+   "cycle": "202622",
+   "end": "2026-11-01",
+   "share": 24.2,
+   "se": 0.61
+  },
+  {
+   "cycle": "202623",
+   "end": "2026-11-15",
+   "share": 25.0,
+   "se": 0.6
+  },
+  {
+   "cycle": "202624",
+   "end": "2026-11-29",
+   "share": 24.6,
+   "se": 0.32
+  },
+  {
+   "cycle": "202625",
+   "end": "2026-12-13",
+   "share": 24.7,
+   "se": 0.35
+  }
+ ],
+ "epochLanguageModels": {
+  "2020": {
+   "total": 84,
+   "Other": 24,
+   "openOther": 9,
+   "US": 48,
+   "closedUS": 27,
+   "China": 12,
+   "openChina": 5,
+   "closedOther": 14,
+   "closedChina": 7,
+   "openUS": 13
+  },
+  "2021": {
+   "total": 131,
+   "China": 29,
+   "closedChina": 15,
+   "US": 67,
+   "openUS": 27,
+   "closedUS": 39,
+   "Other": 35,
+   "closedOther": 28,
+   "openOther": 5,
+   "openChina": 9
+  },
+  "2022": {
+   "total": 135,
+   "US": 88,
+   "openUS": 43,
+   "closedUS": 42,
+   "China": 13,
+   "closedChina": 5,
+   "Other": 34,
+   "closedOther": 28,
+   "openChina": 7,
+   "openOther": 5
+  },
+  "2023": {
+   "total": 365,
+   "Other": 93,
+   "openOther": 51,
+   "China": 117,
+   "closedChina": 26,
+   "US": 155,
+   "openUS": 96,
+   "closedUS": 57,
+   "openChina": 68,
+   "closedOther": 33
+  },
+  "2024": {
+   "total": 483,
+   "US": 187,
+   "openUS": 103,
+   "China": 184,
+   "openChina": 94,
+   "closedUS": 77,
+   "Other": 112,
+   "openOther": 76,
+   "closedOther": 27,
+   "closedChina": 47
+  },
+  "2025": {
+   "total": 409,
+   "Other": 89,
+   "openOther": 59,
+   "China": 155,
+   "openChina": 107,
+   "US": 165,
+   "closedUS": 82,
+   "closedChina": 36,
+   "openUS": 80,
+   "closedOther": 26
+  },
+  "2026": {
+   "total": 222,
+   "US": 128,
+   "closedUS": 101,
+   "openUS": 25,
+   "Other": 24,
+   "openOther": 16,
+   "China": 70,
+   "openChina": 46,
+   "closedChina": 22,
+   "closedOther": 7
+  }
+ },
+ "epoch1e26": [
+  {
+   "date": "2025-02-17",
+   "model": "Grok 3",
+   "org": "xAI",
+   "flop": 3.5e+26,
+   "confidence": "Likely"
+  },
+  {
+   "date": "2025-02-27",
+   "model": "GPT-4.5",
+   "org": "OpenAI",
+   "flop": 3.8e+26,
+   "confidence": "Likely"
+  },
+  {
+   "date": "2025-07-09",
+   "model": "Grok 4",
+   "org": "xAI",
+   "flop": 5.0000000000001e+26,
+   "confidence": "Speculative"
+  },
+  {
+   "date": "2026-09-03",
+   "model": "GPT-6 Astra",
+   "org": "OpenAI",
+   "flop": 9.4e+26,
+   "confidence": "Likely"
+  }
+ ],
+ "chips": [
+  {
+   "end": "2024-03-31",
+   "h100e": 0.85
+  },
+  {
+   "end": "2024-06-30",
+   "h100e": 1.04
+  },
+  {
+   "end": "2024-09-30",
+   "h100e": 1.3
+  },
+  {
+   "end": "2024-12-31",
+   "h100e": 1.91
+  },
+  {
+   "end": "2025-03-31",
+   "h100e": 2.56
+  },
+  {
+   "end": "2025-06-30",
+   "h100e": 2.93
+  },
+  {
+   "end": "2025-09-30",
+   "h100e": 3.7
+  },
+  {
+   "end": "2025-12-31",
+   "h100e": 4.41
+  },
+  {
+   "end": "2026-03-31",
+   "h100e": 4.98
+  },
+  {
+   "end": "2026-06-30",
+   "h100e": 6.33
+  }
+ ],
+ "releases": [
+  {
+   "date": "2022-11-30",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "ChatGPT (GPT-3.5)",
+   "weights": "closed"
+  },
+  {
+   "date": "2023-02",
+   "dev": "Meta",
+   "region": "US",
+   "model": "LLaMA",
+   "weights": "open"
+  },
+  {
+   "date": "2023-03",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude",
+   "weights": "closed"
+  },
+  {
+   "date": "2023-03",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "GPT-4",
+   "weights": "closed"
+  },
+  {
+   "date": "2023-05",
+   "dev": "Google",
+   "region": "US",
+   "model": "PaLM 2",
+   "weights": "closed"
+  },
+  {
+   "date": "2023-07",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude 2",
+   "weights": "closed"
+  },
+  {
+   "date": "2023-07",
+   "dev": "Meta",
+   "region": "US",
+   "model": "Llama 2",
+   "weights": "open"
+  },
+  {
+   "date": "2023-08",
+   "dev": "Alibaba (Qwen)",
+   "region": "China",
+   "model": "Qwen-7B",
+   "weights": "open"
+  },
+  {
+   "date": "2023-09",
+   "dev": "Mistral",
+   "region": "Europe",
+   "model": "Mistral 7B",
+   "weights": "open"
+  },
+  {
+   "date": "2023-11",
+   "dev": "xAI",
+   "region": "US",
+   "model": "Grok-1",
+   "weights": "open"
+  },
+  {
+   "date": "2023-11",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude 2.1",
+   "weights": "closed"
+  },
+  {
+   "date": "2023-11-29",
+   "dev": "DeepSeek",
+   "region": "China",
+   "model": "DeepSeek LLM",
+   "weights": "open"
+  },
+  {
+   "date": "2023-12",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemini 1.0",
+   "weights": "closed"
+  },
+  {
+   "date": "2023-12",
+   "dev": "Mistral",
+   "region": "Europe",
+   "model": "Mixtral 8x7B",
+   "weights": "open"
+  },
+  {
+   "date": "2024-02",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemini 1.5",
+   "weights": "closed"
+  },
+  {
+   "date": "2024-02",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemma",
+   "weights": "open"
+  },
+  {
+   "date": "2024-03",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude 3",
+   "weights": "closed"
+  },
+  {
+   "date": "2024-04",
+   "dev": "Meta",
+   "region": "US",
+   "model": "Llama 3",
+   "weights": "open"
+  },
+  {
+   "date": "2024-04-17",
+   "dev": "Mistral",
+   "region": "Europe",
+   "model": "Mixtral 8x22B",
+   "weights": "open"
+  },
+  {
+   "date": "2024-05-07",
+   "dev": "DeepSeek",
+   "region": "China",
+   "model": "DeepSeek-V2",
+   "weights": "open"
+  },
+  {
+   "date": "2024-05",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "GPT-4o",
+   "weights": "closed"
+  },
+  {
+   "date": "2024-06",
+   "dev": "Alibaba (Qwen)",
+   "region": "China",
+   "model": "Qwen2",
+   "weights": "open"
+  },
+  {
+   "date": "2024-06",
+   "dev": "Nvidia",
+   "region": "US",
+   "model": "Nemotron-4 340B",
+   "weights": "open"
+  },
+  {
+   "date": "2024-06",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude 3.5",
+   "weights": "closed"
+  },
+  {
+   "date": "2024-07",
+   "dev": "Meta",
+   "region": "US",
+   "model": "Llama 3.1 405B",
+   "weights": "open"
+  },
+  {
+   "date": "2024-08-14",
+   "dev": "xAI",
+   "region": "US",
+   "model": "Grok-2",
+   "weights": "closed"
+  },
+  {
+   "date": "2024-09-12",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "o1",
+   "weights": "closed"
+  },
+  {
+   "date": "2024-09-19",
+   "dev": "Alibaba (Qwen)",
+   "region": "China",
+   "model": "Qwen2.5",
+   "weights": "open"
+  },
+  {
+   "date": "2024-11",
+   "dev": "Mistral",
+   "region": "Europe",
+   "model": "Mistral Large (Nov 2024)",
+   "weights": "open"
+  },
+  {
+   "date": "2024-12",
+   "dev": "Amazon",
+   "region": "US",
+   "model": "Amazon Nova",
+   "weights": "closed"
+  },
+  {
+   "date": "2024-12",
+   "dev": "DeepSeek",
+   "region": "China",
+   "model": "DeepSeek-V3",
+   "weights": "open"
+  },
+  {
+   "date": "2025-01-14",
+   "dev": "MiniMax",
+   "region": "China",
+   "model": "MiniMax-Text-01",
+   "weights": "open"
+  },
+  {
+   "date": "2025-01-20",
+   "dev": "DeepSeek",
+   "region": "China",
+   "model": "DeepSeek-R1",
+   "weights": "open"
+  },
+  {
+   "date": "2025-02-05",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemini 2.0",
+   "weights": "closed"
+  },
+  {
+   "date": "2025-02-19",
+   "dev": "xAI",
+   "region": "US",
+   "model": "Grok 3",
+   "weights": "closed"
+  },
+  {
+   "date": "2025-02-24",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude 3.7",
+   "weights": "closed"
+  },
+  {
+   "date": "2025-02-27",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "GPT-4.5",
+   "weights": "closed"
+  },
+  {
+   "date": "2025-03-25",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemini 2.5",
+   "weights": "closed"
+  },
+  {
+   "date": "2025-04-05",
+   "dev": "Meta",
+   "region": "US",
+   "model": "Llama 4",
+   "weights": "open"
+  },
+  {
+   "date": "2025-04-16",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "o3 and o4-mini",
+   "weights": "closed"
+  },
+  {
+   "date": "2025-04-28",
+   "dev": "Alibaba (Qwen)",
+   "region": "China",
+   "model": "Qwen3",
+   "weights": "open"
+  },
+  {
+   "date": "2025-05-22",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude 4",
+   "weights": "closed"
+  },
+  {
+   "date": "2025-07-09",
+   "dev": "xAI",
+   "region": "US",
+   "model": "Grok 4",
+   "weights": "closed"
+  },
+  {
+   "date": "2025-07",
+   "dev": "Moonshot (Kimi)",
+   "region": "China",
+   "model": "Kimi K2",
+   "weights": "open"
+  },
+  {
+   "date": "2025-07-29",
+   "dev": "Zhipu (Z.ai)",
+   "region": "China",
+   "model": "GLM-4.5",
+   "weights": "open"
+  },
+  {
+   "date": "2025-08-05",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude 4.1",
+   "weights": "closed"
+  },
+  {
+   "date": "2025-08-05",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "gpt-oss",
+   "weights": "open"
+  },
+  {
+   "date": "2025-08-07",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "GPT-5",
+   "weights": "closed"
+  },
+  {
+   "date": "2025-08-21",
+   "dev": "DeepSeek",
+   "region": "China",
+   "model": "DeepSeek-V3.1",
+   "weights": "open"
+  },
+  {
+   "date": "2025-09-29",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude Sonnet 4.5",
+   "weights": "closed"
+  },
+  {
+   "date": "2025-09-30",
+   "dev": "Zhipu (Z.ai)",
+   "region": "China",
+   "model": "GLM-4.6",
+   "weights": "open"
+  },
+  {
+   "date": "2025-11-18",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemini 3",
+   "weights": "closed"
+  },
+  {
+   "date": "2025-11-24",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude Opus 4.5",
+   "weights": "closed"
+  },
+  {
+   "date": "2025-12-01",
+   "dev": "DeepSeek",
+   "region": "China",
+   "model": "DeepSeek-V3.2",
+   "weights": "open"
+  },
+  {
+   "date": "2025-12-11",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "GPT-5.2",
+   "weights": "closed"
+  },
+  {
+   "date": "2025-12-22",
+   "dev": "Zhipu (Z.ai)",
+   "region": "China",
+   "model": "GLM-4.7",
+   "weights": "open"
+  },
+  {
+   "date": "2026-01-26",
+   "dev": "Alibaba (Qwen)",
+   "region": "China",
+   "model": "Qwen3-Max-Thinking",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-02-02",
+   "dev": "StepFun",
+   "region": "China",
+   "model": "Step 3.5 Flash",
+   "weights": "open"
+  },
+  {
+   "date": "2026-02-02",
+   "dev": "Moonshot (Kimi)",
+   "region": "China",
+   "model": "Kimi K2.5",
+   "weights": "open"
+  },
+  {
+   "date": "2026-02-05",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude Opus 4.6",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-02-05",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "GPT-5.3-Codex",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-02-12",
+   "dev": "Zhipu (Z.ai)",
+   "region": "China",
+   "model": "GLM-5",
+   "weights": "open"
+  },
+  {
+   "date": "2026-02-12",
+   "dev": "MiniMax",
+   "region": "China",
+   "model": "MiniMax-M2.5",
+   "weights": "open"
+  },
+  {
+   "date": "2026-02-15",
+   "dev": "Alibaba (Qwen)",
+   "region": "China",
+   "model": "Qwen3.5",
+   "weights": "open"
+  },
+  {
+   "date": "2026-02-17",
+   "dev": "xAI",
+   "region": "US",
+   "model": "Grok 4.20",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-02-19",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemini 3.1 Pro",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-03-05",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "GPT-5.4",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-03-17",
+   "dev": "Mistral",
+   "region": "Europe",
+   "model": "Mistral Small 4",
+   "weights": "open"
+  },
+  {
+   "date": "2026-03-18",
+   "dev": "Xiaomi",
+   "region": "China",
+   "model": "MiMo-V2-Pro",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-03-18",
+   "dev": "MiniMax",
+   "region": "China",
+   "model": "MiniMax-M2.7",
+   "weights": "open"
+  },
+  {
+   "date": "2026-04-02",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemma 4",
+   "weights": "open"
+  },
+  {
+   "date": "2026-04-07",
+   "dev": "Zhipu (Z.ai)",
+   "region": "China",
+   "model": "GLM-5.1",
+   "weights": "open"
+  },
+  {
+   "date": "2026-04-08",
+   "dev": "Meta",
+   "region": "US",
+   "model": "Muse Spark",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-04-15",
+   "dev": "Alibaba (Qwen)",
+   "region": "China",
+   "model": "Qwen3.6",
+   "weights": "open"
+  },
+  {
+   "date": "2026-04-16",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude Opus 4.7",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-04-20",
+   "dev": "Moonshot (Kimi)",
+   "region": "China",
+   "model": "Kimi K2.6",
+   "weights": "open"
+  },
+  {
+   "date": "2026-04-23",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "GPT-5.5",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-04-24",
+   "dev": "DeepSeek",
+   "region": "China",
+   "model": "DeepSeek-V4",
+   "weights": "open"
+  },
+  {
+   "date": "2026-04-27",
+   "dev": "Xiaomi",
+   "region": "China",
+   "model": "MiMo-V2.5-Pro",
+   "weights": "open"
+  },
+  {
+   "date": "2026-04-28",
+   "dev": "Mistral",
+   "region": "Europe",
+   "model": "Mistral Medium 3.5",
+   "weights": "open"
+  },
+  {
+   "date": "2026-05-19",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemini 3.5 Flash",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-05-19",
+   "dev": "Alibaba (Qwen)",
+   "region": "China",
+   "model": "Qwen3.7-Max",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-05-28",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude Opus 4.8",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-05-29",
+   "dev": "StepFun",
+   "region": "China",
+   "model": "Step 3.7 Flash",
+   "weights": "open"
+  },
+  {
+   "date": "2026-06-01",
+   "dev": "MiniMax",
+   "region": "China",
+   "model": "MiniMax-M3",
+   "weights": "open"
+  },
+  {
+   "date": "2026-06-04",
+   "dev": "Nvidia",
+   "region": "US",
+   "model": "Nemotron 3 Ultra",
+   "weights": "open"
+  },
+  {
+   "date": "2026-06-09",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude Fable 5",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-06-16",
+   "dev": "Zhipu (Z.ai)",
+   "region": "China",
+   "model": "GLM-5.2",
+   "weights": "open"
+  },
+  {
+   "date": "2026-07-06",
+   "dev": "Tencent",
+   "region": "China",
+   "model": "Hy3",
+   "weights": "open"
+  },
+  {
+   "date": "2026-07-08",
+   "dev": "xAI",
+   "region": "US",
+   "model": "Grok 4.5",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-07-09",
+   "dev": "Meta",
+   "region": "US",
+   "model": "Muse Spark 1.1",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-07-09",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "GPT-5.6",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-07-15",
+   "dev": "Thinking Machines",
+   "region": "US",
+   "model": "Inkling",
+   "weights": "open"
+  },
+  {
+   "date": "2026-07-16",
+   "dev": "Moonshot (Kimi)",
+   "region": "China",
+   "model": "Kimi K3",
+   "weights": "open"
+  },
+  {
+   "date": "2026-07-19",
+   "dev": "Alibaba (Qwen)",
+   "region": "China",
+   "model": "Qwen3.8",
+   "weights": "open"
+  },
+  {
+   "date": "2026-07-21",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemini 3.6 Flash",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-07-24",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude Opus 5",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-08-05",
+   "dev": "Meta",
+   "region": "US",
+   "model": "Muse Spark 1.2",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-08-12",
+   "dev": "xAI",
+   "region": "US",
+   "model": "Grok 4.6",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-08-13",
+   "dev": "DeepSeek",
+   "region": "China",
+   "model": "DeepSeek-V4-Pro-0813",
+   "weights": "open"
+  },
+  {
+   "date": "2026-08-13",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemini 3.7 Flash",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-08-14",
+   "dev": "Zhipu (Z.ai)",
+   "region": "China",
+   "model": "GLM-5.3",
+   "weights": "open"
+  },
+  {
+   "date": "2026-09-01",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude Fable 5.1",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-09-02",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemini 3.8 Flash",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-09-02",
+   "dev": "Meta",
+   "region": "US",
+   "model": "Muse Spark 1.3",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-09-03",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "GPT-6 Astra",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-09-10",
+   "dev": "DeepSeek",
+   "region": "China",
+   "model": "DeepSeek-V4.1-Flash",
+   "weights": "open"
+  },
+  {
+   "date": "2026-09-18",
+   "dev": "StepFun",
+   "region": "China",
+   "model": "Step-5 Preview",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-09-21",
+   "dev": "Xiaomi",
+   "region": "China",
+   "model": "MiMo-V2.6 Pro",
+   "weights": "open"
+  },
+  {
+   "date": "2026-09-21",
+   "dev": "xAI",
+   "region": "US",
+   "model": "Grok 4.7",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-09-22",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude Opus 5.5",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-09-22",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "GPT-6 Sol",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-10-06",
+   "dev": "Mistral",
+   "region": "Europe",
+   "model": "Mistral Large 4",
+   "weights": "open"
+  },
+  {
+   "date": "2026-10-12",
+   "dev": "Meta",
+   "region": "US",
+   "model": "Muse Wonder",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-10-13",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemini 4 Argon",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-10-17",
+   "dev": "DeepSeek",
+   "region": "China",
+   "model": "DeepSeek-V4.1-Flash-1017",
+   "weights": "open"
+  },
+  {
+   "date": "2026-10-23",
+   "dev": "Moonshot (Kimi)",
+   "region": "China",
+   "model": "Kimi K3.1 Pro",
+   "weights": "open"
+  },
+  {
+   "date": "2026-11-04",
+   "dev": "Tencent",
+   "region": "China",
+   "model": "Hy4",
+   "weights": "open"
+  },
+  {
+   "date": "2026-11-09",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude Fable 5.2",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-11-10",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemini 4 Carbon",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-11-16",
+   "dev": "Alibaba (Qwen)",
+   "region": "China",
+   "model": "Qwen4-Max",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-11-17",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "GPT-6.2",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-11-18",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemini 4 Neon",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-11-23",
+   "dev": "Zhipu (Z.ai)",
+   "region": "China",
+   "model": "GLM-5.4",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-12-01",
+   "dev": "Amazon",
+   "region": "US",
+   "model": "Amazon Ergo",
+   "weights": "open"
+  },
+  {
+   "date": "2026-12-11",
+   "dev": "OpenAI",
+   "region": "US",
+   "model": "GPT-6.3 Astra",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-12-14",
+   "dev": "DeepSeek",
+   "region": "China",
+   "model": "DeepSeek-V4.1-Flash-1214",
+   "weights": "open"
+  },
+  {
+   "date": "2026-12-17",
+   "dev": "Mistral",
+   "region": "Europe",
+   "model": "Mistral 5 Flash",
+   "weights": "open"
+  },
+  {
+   "date": "2026-12-18",
+   "dev": "Google",
+   "region": "US",
+   "model": "Gemini Helium",
+   "weights": "closed"
+  },
+  {
+   "date": "2026-12-21",
+   "dev": "Anthropic",
+   "region": "US",
+   "model": "Claude Opus 5.6",
+   "weights": "closed"
+  }
+ ],
+ "halves": [
+  {
+   "half": "2022 H2",
+   "releases": 1,
+   "developers": 1,
+   "open": 0
+  },
+  {
+   "half": "2023 H1",
+   "releases": 4,
+   "developers": 4,
+   "open": 1
+  },
+  {
+   "half": "2023 H2",
+   "releases": 9,
+   "developers": 7,
+   "open": 6
+  },
+  {
+   "half": "2024 H1",
+   "releases": 10,
+   "developers": 8,
+   "open": 6
+  },
+  {
+   "half": "2024 H2",
+   "releases": 7,
+   "developers": 7,
+   "open": 4
+  },
+  {
+   "half": "2025 H1",
+   "releases": 11,
+   "developers": 8,
+   "open": 4
+  },
+  {
+   "half": "2025 H2",
+   "releases": 14,
+   "developers": 7,
+   "open": 7
+  },
+  {
+   "half": "2026 H1",
+   "releases": 32,
+   "developers": 14,
+   "open": 18
+  },
+  {
+   "half": "2026 H2",
+   "releases": 42,
+   "developers": 15,
+   "open": 15
+  }
+ ],
+ "split": {
+  "2022": {
+   "US closed": 1
+  },
+  "2023": {
+   "US open": 3,
+   "US closed": 6,
+   "China open": 2,
+   "Europe open": 2
+  },
+  "2024": {
+   "US closed": 7,
+   "US open": 4,
+   "Europe open": 2,
+   "China open": 4
+  },
+  "2025": {
+   "China open": 9,
+   "US closed": 14,
+   "US open": 2
+  },
+  "2026": {
+   "China closed": 6,
+   "China open": 25,
+   "US closed": 35,
+   "Europe open": 4,
+   "US open": 4
+  }
+ },
+ "families": {
+  "GPT": {
+   "n": 16,
+   "n2026": 8,
+   "median": 56,
+   "last": "GPT-6.3 Astra",
+   "lastDate": "2026-12-11",
+   "first": "ChatGPT (GPT-3.5)",
+   "firstDate": "2022-11-30"
+  },
+  "Claude": {
+   "n": 19,
+   "n2026": 9,
+   "median": 48,
+   "last": "Claude Opus 5.6",
+   "lastDate": "2026-12-21",
+   "first": "Claude",
+   "firstDate": "2023-03"
+  },
+  "Gemini": {
+   "n": 14,
+   "n2026": 9,
+   "median": 41,
+   "last": "Gemini Helium",
+   "lastDate": "2026-12-18",
+   "first": "Gemini 1.0",
+   "firstDate": "2023-12"
+  },
+  "DeepSeek": {
+   "n": 11,
+   "n2026": 5,
+   "median": 102,
+   "last": "DeepSeek-V4.1-Flash-1214",
+   "lastDate": "2026-12-14",
+   "first": "DeepSeek LLM",
+   "firstDate": "2023-11-29"
+  },
+  "Qwen": {
+   "n": 10,
+   "n2026": 6,
+   "median": 60,
+   "last": "Qwen4-Max",
+   "lastDate": "2026-11-16",
+   "first": "Qwen-7B",
+   "firstDate": "2023-08"
+  },
+  "Grok": {
+   "n": 8,
+   "n2026": 4,
+   "median": 140,
+   "last": "Grok 4.7",
+   "lastDate": "2026-09-21",
+   "first": "Grok-1",
+   "firstDate": "2023-11"
+  },
+  "Llama and Muse": {
+   "n": 10,
+   "n2026": 5,
+   "median": 40,
+   "last": "Muse Wonder",
+   "lastDate": "2026-10-12",
+   "first": "LLaMA",
+   "firstDate": "2023-02"
+  }
+ },
+ "market": [
+  {
+   "t": "NVDA",
+   "name": "Nvidia",
+   "close": 134.91,
+   "high": 239.27,
+   "off": -44,
+   "cap": 3233,
+   "ps": 8.9,
+   "kind": "chip"
+  },
+  {
+   "t": "AVGO",
+   "name": "Broadcom",
+   "close": 388.94,
+   "high": 481.57,
+   "off": -19,
+   "cap": 1858,
+   "ps": 17.4,
+   "kind": "chip"
+  },
+  {
+   "t": "AMD",
+   "name": "AMD",
+   "close": 475.64,
+   "high": 649.42,
+   "off": -27,
+   "cap": 787,
+   "ps": 17.3,
+   "kind": "chip"
+  },
+  {
+   "t": "MU",
+   "name": "Micron",
+   "close": 773.915,
+   "high": 1210,
+   "off": -36,
+   "cap": 875,
+   "ps": 4.8,
+   "kind": "chip"
+  },
+  {
+   "t": "MSFT",
+   "name": "Microsoft",
+   "close": 458.91,
+   "high": 555.8,
+   "off": -17,
+   "cap": 3411,
+   "ps": 9.8,
+   "kind": "cloud"
+  },
+  {
+   "t": "GOOGL",
+   "name": "Alphabet",
+   "close": 289.92,
+   "high": 402.62,
+   "off": -28,
+   "cap": 3537,
+   "ps": 7.5,
+   "kind": "cloud"
+  },
+  {
+   "t": "AMZN",
+   "name": "Amazon",
+   "close": 272.83,
+   "high": 284.02,
+   "off": -4,
+   "cap": 2955,
+   "ps": 3.7,
+   "kind": "cloud"
+  },
+  {
+   "t": "META",
+   "name": "Meta",
+   "close": 732.04,
+   "high": 777.59,
+   "off": -6,
+   "cap": 1874,
+   "ps": 7.8,
+   "kind": "cloud"
+  },
+  {
+   "t": "ORCL",
+   "name": "Oracle",
+   "close": 118.02,
+   "high": 248.07,
+   "off": -52,
+   "cap": 370,
+   "ps": 4.8,
+   "kind": "cloud"
+  },
+  {
+   "t": "TSM",
+   "name": "TSMC",
+   "close": 347.09,
+   "high": 485.8,
+   "off": -29,
+   "cap": 1667,
+   "ps": 11.5,
+   "kind": "chip"
+  }
+ ],
+ "labValue": {
+  "anthropicIPO": 1109,
+  "anthropicNow": 1843,
+  "antPx": 137.85,
+  "antRunRate": 22.7,
+  "antQ3": 27.2,
+  "openaiClosed": 17.0,
+  "openaiSought": 25.0,
+  "xaiDeal": 78,
+  "spacexNow": 2042
+ },
+ "arena": [
+  [
+   "GPT-6.3 Astra",
+   "OpenAI",
+   1552,
+   "k4"
+  ],
+  [
+   "Gemini 4 Carbon",
+   "Google",
+   1528,
+   "k1"
+  ],
+  [
+   "Gemini 4 Argon",
+   "Google",
+   1523,
+   "k1"
+  ],
+  [
+   "Gemini 4 Neon",
+   "Google",
+   1514,
+   "k1"
+  ],
+  [
+   "Muse Wonder",
+   "Meta",
+   1514,
+   "k3"
+  ],
+  [
+   "Claude Fable 5.2",
+   "Anthropic",
+   1506,
+   "k2"
+  ],
+  [
+   "Claude Fable 5",
+   "Anthropic",
+   1504,
+   "k2"
+  ],
+  [
+   "Claude Opus 5.5",
+   "Anthropic",
+   1503,
+   "k2"
+  ],
+  [
+   "Claude Opus 4.6 (high)",
+   "Anthropic",
+   1503,
+   "k2"
+  ],
+  [
+   "Claude Fable 5.1",
+   "Anthropic",
+   1501,
+   "k2"
+  ],
+  [
+   "Claude Opus 4.7",
+   "Anthropic",
+   1501,
+   "k2"
+  ],
+  [
+   "Muse Spark 1.3",
+   "Meta",
+   1498,
+   "k3"
+  ],
+  [
+   "Gemini 3.8 Flash",
+   "Google",
+   1497,
+   "k1"
+  ],
+  [
+   "Gemini Helium",
+   "Google",
+   1497,
+   "k1"
+  ],
+  [
+   "Claude Opus 4.6",
+   "Anthropic",
+   1496,
+   "k2"
+  ]
+ ],
+ "openGap": [
+  [
+   "2023-05",
+   15.2
+  ],
+  [
+   "2024-01",
+   8.04
+  ],
+  [
+   "2024-08",
+   0.5
+  ],
+  [
+   "2025-02",
+   1.7
+  ],
+  [
+   "2026-03",
+   3.3
+  ]
+ ],
+ "anthropicQ": [
+  [
+   "Q1 2025",
+   0.376,
+   0.944
+  ],
+  [
+   "Q2 2025",
+   0.787,
+   1.39
+  ],
+  [
+   "Q3 2025",
+   1.382,
+   2.047
+  ],
+  [
+   "Q4 2025",
+   2.04,
+   2.945
+  ],
+  [
+   "Q1 2026",
+   4.731,
+   3.387
+  ],
+  [
+   "Q2 2026",
+   11.555,
+   5.558
+  ],
+  [
+   "Q3 2026",
+   16.956,
+   9.863
+  ]
+ ],
+ "prices": [
+  [
+   "GPT-6.3 Astra",
+   "OpenAI",
+   8,
+   40,
+   "c-us"
+  ],
+  [
+   "Claude Fable 5.2",
+   "Anthropic",
+   8,
+   40,
+   "c-us"
+  ],
+  [
+   "Claude Opus 5.6",
+   "Anthropic",
+   4,
+   20,
+   "c-us"
+  ],
+  [
+   "Gemini 4 Carbon",
+   "Google",
+   4,
+   20,
+   "c-us"
+  ],
+  [
+   "Muse Wonder",
+   "Meta",
+   4,
+   20,
+   "c-us"
+  ],
+  [
+   "Gemini 4 Neon",
+   "Google",
+   3,
+   15,
+   "c-us"
+  ],
+  [
+   "Gemini Helium",
+   "Google",
+   1.5,
+   7.5,
+   "c-us"
+  ],
+  [
+   "Grok 4.7",
+   "xAI",
+   2,
+   6,
+   "c-us"
+  ],
+  [
+   "Qwen4-Max",
+   "Alibaba",
+   1.5,
+   4.5,
+   "c-cn"
+  ],
+  [
+   "DeepSeek V4.1 Flash",
+   "DeepSeek",
+   0.3,
+   1.2,
+   "c-cn"
+  ]
+ ],
+ "flows": {
+  "in": [
+   [
+    "Amazon",
+    "OpenAI",
+    50
+   ],
+   [
+    "Nvidia",
+    "OpenAI",
+    30
+   ],
+   [
+    "Seven suppliers",
+    "Anthropic",
+    26
+   ]
+  ],
+  "out": [
+   [
+    "OpenAI",
+    "Microsoft",
+    250
+   ],
+   [
+    "OpenAI",
+    "Amazon",
+    138
+   ],
+   [
+    "Anthropic",
+    "Microsoft",
+    48.2
+   ],
+   [
+    "Anthropic",
+    "Amazon",
+    110
+   ],
+   [
+    "Anthropic",
+    "SpaceX",
+    120.5
+   ],
+   [
+    "Anthropic",
+    "Google",
+    121.3
+   ],
+   [
+    "Anthropic",
+    "Broadcom",
+    161.2
+   ]
+  ]
+ },
+ "spend": [
+  [
+   "Anthropic",
+   55,
+   56.5
+  ],
+  [
+   "OpenAI",
+   31,
+   38.8
+  ],
+  [
+   "Google",
+   9,
+   2.3
+  ]
+ ]
+}

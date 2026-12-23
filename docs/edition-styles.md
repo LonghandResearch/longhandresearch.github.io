@@ -122,6 +122,20 @@ in `assets/css/outlook-2027.css` (scoped under `.page-outlook27`) and its charts
   straight level line has a box of zero height and would vanish. Median notches, text and values
   stay sharp. Print and forced colours drop the grain.
 
+### track (The AI Race, `ai-race.html`, 23 December 2026)
+
+A running track. Brick-red lanes with chalk lines, chapter numbers painted like lane numbers, and two
+stopwatches that carry the argument: one for use, one for the build. `scripts/ai-race/freeze.py` freezes
+the figures, `scripts/ai-race/build.mjs` writes the page and `assets/js/ai-race/charts.js` draws every
+exhibit both at build time and at the reader's own width.
+
+- Type: Sofia Sans Extra Condensed for display, Sofia Sans for labels, Literata for text.
+- Small numbers in the text lead to one numbered source list at the end. The owner asked for clear
+  sources on this report, so claims are marked, but no source line sits under an exhibit.
+- Chart colours pass the dataviz palette script in light and dark, with direct labels. A runner on the
+  left edge shows reading progress on wide screens.
+- The payoff exhibit is a calculator. Its starting values are the ones used in the text.
+
 ### sketchbook (Outlook 2027 book edition, `outlook-2027-book.html`, 13 December 2026)
 
 The revision pack of 12 December as a book on a crayon canvas. The style lives in

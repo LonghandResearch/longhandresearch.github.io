@@ -25,6 +25,7 @@ holds the few safety rules they share and `TASKS.md` shows what is in progress.
 | `power-behind-ai-update-2026-10-09.html` | Dated October supplement: cached IDX price paths, capacity definitions and primary project checkpoints |
 | `power-behind-ai.html` | The Power Behind AI: an interactive industry report (see below) |
 | `coal-in-transition.html` | Coal Still Burns. Trade Is Changing.: an interactive coal sector study, market atlas and illustrative producer economics |
+| `ai-race.html` | The AI Race: Early in Use, Late in the Build: a dated study of the AI labs, the capex behind them and who pays for it, built by `scripts/ai-race/build.mjs` |
 | `more-nickel.html` | More Nickel. Who Makes the Money?: Indonesia industry research, reserves and product-specific export destinations |
 | `indonesia-ai-datacenter-research/interactive/index.html` | AI Runs on Power and Water: Indonesia resource scenarios, project atlas and research model |
 | `ihsg-weekly-2026-09-25.html` | IHSG Weekly Market Update for 21–25 September 2026 |
