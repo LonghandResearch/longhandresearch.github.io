@@ -53,15 +53,22 @@
   const base = (x0, x1, y) => `<path d="${wob([[x0, y], [x1, y]], 0.7)}" class="stroke c-ink" stroke-width="1.8"/>`;
 
   // a runner standing on (x, y), h tall, and the road roller of the cover
-  const runner = (x, y, h, shirt, skin) => {
+  const POSES = [
+    { backArm: [[0, -0.7], [-0.17, -0.6], [-0.21, -0.45]], backLeg: [[-0.05, -0.44], [-0.13, -0.24], [-0.36, -0.2], [-0.41, -0.27]], leg: [[-0.03, -0.45], [0.2, -0.36], [0.13, -0.06], [0.23, -0.05]], hip: [[-0.04, -0.45], [0.09, -0.41]], arm: [[0.04, -0.71], [0.19, -0.6], [0.29, -0.73]] },
+    { backArm: [[0, -0.7], [-0.1, -0.56], [0.03, -0.49]], backLeg: [[-0.05, -0.44], [0.05, -0.27], [-0.16, -0.19], [-0.19, -0.28]], leg: [[-0.03, -0.45], [0.06, -0.25], [0.0, -0.04], [0.1, -0.03]], hip: [[-0.04, -0.45], [0.03, -0.38]], arm: [[0.04, -0.71], [0.08, -0.55], [0.21, -0.6]] },
+    { backArm: [[0, -0.7], [0.15, -0.58], [0.27, -0.7]], backLeg: [[-0.05, -0.44], [0.17, -0.35], [0.12, -0.07], [0.22, -0.06]], leg: [[-0.03, -0.45], [-0.12, -0.24], [-0.34, -0.19], [-0.4, -0.26]], hip: [[-0.04, -0.45], [-0.09, -0.36]], arm: [[0.04, -0.71], [-0.12, -0.59], [-0.18, -0.45]] },
+    { backArm: [[0, -0.7], [0.07, -0.55], [0.19, -0.58]], backLeg: [[-0.05, -0.44], [0.04, -0.24], [-0.02, -0.03], [0.08, -0.02]], leg: [[-0.03, -0.45], [0.09, -0.29], [-0.11, -0.2], [-0.15, -0.29]], hip: [[-0.04, -0.45], [0.05, -0.39]], arm: [[0.04, -0.71], [-0.06, -0.56], [0.07, -0.5]] },
+  ];
+  const runner = (x, y, h, shirt, skin, pose) => {
     const S = (pts, w, c) => { const q = pts.map(([a, b]) => [x + a * h, y + b * h]), W = w * h; return `<path d="${wob(q, h * .008, h * .09)}" class="limb c-line" stroke-width="${f(W + h * .034)}"/><path d="${wob(q, h * .008, h * .09)}" class="limb ${c}" stroke-width="${f(W)}"/><path d="${wob(q.map(([a, b]) => [a - W * .18, b + W * .12]), h * .02, h * .06)}" class="limb shade ${c}" stroke-width="${f(W * .3)}"/>`; };
-    return S([[0, -0.7], [-0.17, -0.6], [-0.21, -0.45]], 0.07, skin) + S([[-0.05, -0.44], [-0.13, -0.24], [-0.36, -0.2], [-0.41, -0.27]], 0.085, skin) + S([[0.04, -0.74], [-0.03, -0.48]], 0.18, shirt) + S([[-0.03, -0.45], [0.2, -0.36], [0.13, -0.06], [0.23, -0.05]], 0.085, skin) + S([[-0.04, -0.45], [0.09, -0.41]], 0.15, 'c-ink') + S([[0.04, -0.71], [0.19, -0.6], [0.29, -0.73]], 0.07, skin) + blob(x + 0.08 * h, y - 0.9 * h, 0.112 * h, 'solid c-line') + blob(x + 0.08 * h, y - 0.9 * h, 0.095 * h, `solid ${skin}`) + `<path d="${wob([[x + .01 * h, y - .97 * h], [x + .13 * h, y - .985 * h]], .6)}" class="limb c-line" stroke-width="${f(.05 * h)}"/>`;
+    const A = POSES[pose || 0];
+    return S(A.backArm, 0.07, skin) + S(A.backLeg, 0.085, skin) + S([[0.04, -0.74], [-0.03, -0.48]], 0.18, shirt) + S(A.leg, 0.085, skin) + S(A.hip, 0.15, 'c-ink') + S(A.arm, 0.07, skin) + blob(x + 0.08 * h, y - 0.9 * h, 0.112 * h, 'solid c-line') + blob(x + 0.08 * h, y - 0.9 * h, 0.095 * h, `solid ${skin}`) + `<path d="${wob([[x + .01 * h, y - .97 * h], [x + .13 * h, y - .985 * h]], .6)}" class="limb c-line" stroke-width="${f(.05 * h)}"/>`;
   };
-  const roller = (x, y, h) => { // a tandem roller seen from the side; x is the front of the front drum
+  const roller = (x, y, h, spin = 0) => { // a tandem roller seen from the side; x is the front of the front drum
     const r = h * 0.33, r2 = h * 0.27, fx = x - r, bx = x - h * 1.36, o = { gap: 3.6, w: 3 };
     const q = (pts, c) => { const g = pts.map(([a, b]) => [x + a * h, y + b * h]); return colour(g, c, o) + `<path d="${wob([...g, g[0]], 1, 12)}" class="limb c-line" stroke-width="2.4"/>`; };
     const post = (a) => `<path d="${wob([[x + a * h, y - 1.06 * h], [x + (a + .02) * h, y - 0.66 * h]], 1)}" class="limb c-line" stroke-width="3.4"/>`;
-    const drum = (cx, R0) => { let g = `${blob(cx, y - R0, R0, 'solid c-line')}${blob(cx, y - R0, R0 - 2.6, 'solid c-steel')}`; for (let i = 0; i < 9; i++) { const a = -.9 + i * .2, k = (R0 - 5) * Math.sqrt(Math.max(0, 1 - a * a)); g += `<path d="${wob([[cx + a * R0 * .9 - k * .3, y - R0 + k * .85], [cx + a * R0 * .9 + k * .3, y - R0 - k * .85]], .8)}" class="limb shade c-steel" stroke-width="2"/>`; } return g + blob(cx, y - R0, R0 * .2, 'solid c-line'); };
+    const drum = (cx, R0) => { let g = `${blob(cx, y - R0, R0, 'solid c-line')}${blob(cx, y - R0, R0 - 2.6, 'solid c-steel')}`; const dx = Math.cos(-1.2 + spin), dy = Math.sin(-1.2 + spin); for (let i = 0; i < 9; i++) { const a = (-.9 + i * .225) * (R0 - 5), k = Math.sqrt(Math.max(0, (R0 - 5) ** 2 - a * a)) * .92; g += `<path d="${wob([[cx - dy * a - dx * k, y - R0 + dx * a - dy * k], [cx - dy * a + dx * k, y - R0 + dx * a + dy * k]], .8)}" class="limb shade c-steel" stroke-width="2"/>`; } return g + blob(cx, y - R0, R0 * .2, 'solid c-line'); };
     return drum(bx, r2) + drum(fx, r) + q([[-1.62, -0.7], [-0.82, -0.72], [-0.7, -0.56], [-0.3, -0.52], [-0.3, -0.36], [-0.82, -0.3], [-1.5, -0.42]], 'c-sun') + q([[-1.36, -1.16], [-0.72, -1.14], [-0.72, -1.05], [-1.36, -1.07]], 'c-sun') + post(-1.28) + post(-0.8) +
       `<path d="${wob([[x - 1.07 * h, y - 0.7 * h], [x - 1.05 * h, y - 0.86 * h]], .6)}" class="limb c-line" stroke-width="${f(0.19 * h)}"/><path d="${wob([[x - 1.07 * h, y - 0.7 * h], [x - 1.05 * h, y - 0.86 * h]], .6)}" class="limb k1" stroke-width="${f(0.155 * h)}"/>` + blob(x - 1.03 * h, y - 0.96 * h, 0.082 * h, 'solid c-line') + blob(x - 1.03 * h, y - 0.96 * h, 0.066 * h, 'solid skin1') + `<path d="${wob([[x - 1.02 * h, y - .8 * h], [x - .86 * h, y - .78 * h]], .5)}" class="limb k1" stroke-width="${f(.055 * h)}"/>`;
   };
@@ -73,6 +80,8 @@
     4: [.64, [[.36, .02], [.03, .66], [.58, .63]], [[.44, .36], [.4, .99]]], 5: [.62, [[.52, .03], [.13, .05]], [[.13, .05], [.08, .44], [.36, .38], [.55, .64], [.36, .95], [.03, .91]]],
     6: [.6, [[.46, .03], [.14, .34], [.05, .74], [.26, .98], [.5, .78], [.36, .5], [.08, .66]]], 7: [.58, [[.03, .06], [.54, .03]], [[.54, .03], [.3, .5], [.18, .99]]],
     8: [.6, [[.46, .16], [.26, .02], [.09, .2], [.3, .46], [.51, .76], [.28, .98], [.05, .78], [.26, .48], [.47, .2]]], 9: [.6, [[.5, .22], [.28, .02], [.06, .24], [.24, .48], [.49, .24]], [[.5, .2], [.45, .98]]],
+    '$': [.6, [[.5, .22], [.32, .1], [.1, .24], [.28, .46], [.5, .67], [.32, .9], [.05, .78]], [[.31, -.03], [.28, 1.03]]], '\u2212': [.5, [[.06, .55], [.42, .53]]], x: [.46, [[.05, .5], [.4, .97]], [[.4, .5], [.04, .97]]],
+    b: [.5, [[.08, .02], [.08, .96]], [[.08, .62], [.28, .48], [.44, .7], [.3, .95], [.09, .9]]], n: [.5, [[.08, .5], [.08, .97]], [[.08, .64], [.26, .48], [.4, .62], [.41, .97]]],
     '.': [.22, [[.08, .93], [.1, .96]]], '%': [.8, [[.66, .03], [.12, .98]], [[.17, .06], [.04, .2], [.16, .38], [.3, .22], [.17, .06]], [[.6, .62], [.47, .76], [.59, .94], [.73, .78], [.6, .62]]],
   };
   const smooth = (p) => { let d = `M${f(p[0][0])} ${f(p[0][1])}`; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c; d += `C${f(b[0] + (c[0] - a[0]) / 6)} ${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (e[0] - b[0]) / 6)} ${f(c[1] - (e[1] - b[1]) / 6)} ${f(c[0])} ${f(c[1])}`; } return d; };
@@ -82,18 +91,23 @@
   const C = {};
 
   // The score: three lanes on one scale. A full lap is 100%, and the build has gone past it.
-  C.board = (D, W) => {
+  C.board = (D, W, live) => {
     const big = W >= 640, last = D.cash[D.cash.length - 1], use = D.btos[D.btos.length - 1].share, build = last.capexTotal / last.ocfTotal * 100, cover = D.payoff.cover;
-    const lh = big ? 128 : 104, t = big ? 40 : 34, x = (p) => p / 100 * (W - 6) / 1.17, X = x(100), h = big ? 104 : 66, H = t + lh * 3 + 12, foot = (i) => t + lh * i + lh * 0.9;
-    const under = `<g class="fine">${ground(2, t, X - 2, lh * 2)}${ground(2, t + lh * 2, x(build) - 2, lh)}</g>`; let s = '', g = '';
-    for (let i = 0; i <= 3; i++) s += `<path d="${wob([[2, t + lh * i], [i < 2 ? X : x(build), t + lh * i]], 1.3, 26)}" class="stroke c-chalk" stroke-width="${big ? 5 : 4}"/>`;
+    const lh = big ? 128 : 104, t = big ? 40 : 34, x = (p) => p / 100 * (W - 6) / 1.17, X = x(100), h = big ? 104 : 66, H = t + lh * 3 + 12, foot = (i) => t + lh * i + lh * 0.9, end = x(build);
+    const chalk = (x0, x1, i) => `<path d="${wob([[x0, t + lh * i], [x1, t + lh * i]], 1.3, 26)}" class="stroke c-chalk" stroke-width="${big ? 5 : 4}"/>`;
+    // the two running lanes are there from the start, the third is laid by the machine
+    const under = `<g class="fine">${ground(2, t, X - 2, lh * 2)}</g><g class="fine lay">${ground(2, t + lh * 2, end - 2, lh)}</g><g class="wax lay">${chalk(X, end, 2)}${chalk(2, end, 3)}</g>`;
+    let s = chalk(2, X, 0) + chalk(2, X, 1) + chalk(2, X, 2);
     const c = big ? 11 : 9; for (let r = 0; r < Math.floor(lh * 3 / c); r++) for (let k = 0; k < 2; k++) s += `<path d="${P(rect(X - c * 2 + k * c, t + r * c + 1, c, c).map(([a, b]) => [a + J(0.7), b + J(0.7)]))}Z" class="solid ${(r + k) % 2 ? 'c-chalk' : 'c-night'}"/>`;
-    const trail = (i, x1) => { let q = ''; for (let a = 10; a < x1; a += 26) q += `<path d="${wob([[a, foot(i) + 6], [Math.min(x1, a + 14), foot(i) + 6]], 0.8)}" class="stroke c-chalk" stroke-width="3"/>`; return q; };
+    const trail = (i, x1) => { let q = ''; for (let a = 10; a < x1; a += 26) q += `<path d="${wob([[a, foot(i) + 6], [Math.min(x1, a + 14), foot(i) + 6]], 0.8)}" class="stroke c-chalk trail" data-lane="${i}" data-x="${f(a)}" stroke-width="3"/>`; return q; };
     s += trail(0, x(use) - h * 0.4) + trail(1, x(cover) - h * 0.4);
-    const w = `<g class="fine"${tip(`${use}% of US firms used AI in the two weeks to 13 December 2026`)}>${runner(x(use), foot(0), h, 'c-chalk', 'skin2')}</g><g class="fine"${tip(`OpenAI and Anthropic together bring in ${cover}% of the yearly revenue the build needs on our model`)}>${runner(x(cover), foot(1), h, 'c-sun', 'skin1')}</g><g class="fine"${tip(`Five builders spent $${last.capexTotal}bn on capex against $${last.ocfTotal}bn of operating cash flow in the third quarter of 2026`)}>${roller(x(build) - 2, foot(2) + 6, big ? 92 : 58)}</g>`;
-    const nh = big ? 58 : 38, put = (i, X0, v, l, end) => { const y = t + lh * i + lh * 0.6, w0 = span(v, nh); g += written(v, end ? X0 - w0 : X0, y, nh, 'c-chalk'); return T(X0, y + (big ? 27 : 21), l, { a: end ? 'end' : 'start', c: 'said' }); };
-    const over = T(X, t - 14, 'one full lap, 100%', { a: 'end', c: 'hand' }) + put(0, x(use) + h * 0.5, `${use}%`, 'of US firms use AI') + put(1, x(cover) + h * 0.5, `${cover}%`, big ? 'of the revenue the build needs is coming in' : 'of the needed revenue') + put(2, big ? X - c * 2 - 18 : x(build) - 104, `${Math.round(build)}%`, big ? 'capex as a share of the builders’ cash flow' : 'capex to cash flow', true);
-    return svg(W, H, `Three lanes on one scale. ${use}% of US firms use AI, ${cover}% of the revenue the build needs is coming in, and the builders' capex was ${Math.round(build)}% of their operating cash flow.`, under, s, `${w}<g class="fine">${g}</g>${over}`);
+    // each figure stands at its value. While it moves, page.js flips through its other drawings
+    const act = (i, X1, from, say, one) => { let q = `<g class="act" data-lane="${i}" data-x="${f(X1)}" data-from="${f(from)}"${tip(say)}><g class="fine pose">${one(0)}</g>`; if (live) for (let k = 1; k < 4; k++) q += `<g class="fine pose" style="display:none">${one(k)}</g>`; return q + '</g>'; };
+    const m = big ? 92 : 58, w = act(0, x(use), h * 0.45, `${use}% of US firms used AI in the two weeks to 13 December 2026`, (k) => runner(x(use), foot(0), h, 'c-chalk', 'skin2', k)) + act(1, x(cover), h * 0.45, `OpenAI and Anthropic together bring in ${cover}% of the yearly revenue the build needs on our model`, (k) => runner(x(cover), foot(1), h, 'c-sun', 'skin1', k)) + act(2, end - 2, m * 1.7, `Five builders spent $${last.capexTotal}bn on capex against $${last.ocfTotal}bn of operating cash flow in the third quarter of 2026`, (k) => roller(end - 2, foot(2) + 6, m, k * 0.7));
+    const nh = big ? 58 : 38; let g = '';
+    const put = (i, X0, v, l, right) => { const y = t + lh * i + lh * 0.6, w0 = span(v, nh); g += `<g class="fine num" data-lane="${i}">${written(v, right ? X0 - w0 : X0, y, nh, 'c-chalk')}</g>`; return `<text x="${f(X0)}" y="${f(y + (big ? 27 : 21))}" text-anchor="${right ? 'end' : 'start'}" class="said" data-lane="${i}">${esc(l)}</text>`; };
+    const over = T(X, t - 14, 'one full lap, 100%', { a: 'end', c: 'hand' }) + put(0, x(use) + h * 0.5, `${use}%`, 'of US firms use AI') + put(1, x(cover) + h * 0.5, `${cover}%`, big ? 'of the revenue the build needs is coming in' : 'of the needed revenue') + put(2, big ? X - c * 2 - 18 : end - 104, `${Math.round(build)}%`, big ? 'capex as a share of the builders’ cash flow' : 'capex to cash flow', true);
+    return svg(W, H, `Three lanes on one scale. ${use}% of US firms use AI, ${cover}% of the revenue the build needs is coming in, and the builders' capex was ${Math.round(build)}% of their operating cash flow.`, under, s, `${w}${g}${over}`);
   };
 
   C.use = (D, W) => {
@@ -201,7 +215,7 @@
 
   // coloured in means spent, loosely hatched means guided or our own case
   C.scen = (D, W) => {
-    const B = [['2023', 150, 'c-build'], ['2024', 245, 'c-build'], ['2025', 410, 'c-build'], ['2026', 730, 'c-build', 1], ['Bear', 657, 'c-build', 1], ['Base', 876, 'c-build', 1], ['Bull', 1022, 'c-build', 1]], H = 320, l = 64, r = 4, t = 28, b = 34, g = (W - l - r) / 7, bw = Math.min(72, g * 0.72), y = (v) => H - b - v / 1100 * (H - t - b); let u = '', s = '', o = '';
+    const B = [['2023', 150, 'c-build'], ['2024', 245, 'c-build'], ['2025', 410, 'c-build'], ['2026', 730, 'c-build', 1], ['Bear', 657, 'c-build', 1], ['Base', 876, 'c-build', 1], ['Bull', 1022, 'c-build', 1]], H = 320, l = 72, r = 4, t = 28, b = 34, g = (W - l - r) / 7, bw = Math.min(72, g * 0.72), y = (v) => H - b - v / 1100 * (H - t - b); let u = '', s = '', o = '';
     for (const v of [250, 500, 750, 1000]) u += L(l, y(v), W - r, y(v)) + T(l - 8, y(v) + 4, `$${v.toLocaleString('en-US')}bn`, { a: 'end', c: W < 480 ? 'lab small' : 'lab' });
     u += L(l + g * 4, t - 10, l + g * 4, H - b, 'rule') + T(l + g * 4 + 6, t - 10, '2027, our cases', { c: 'hand' });
     B.forEach((q, i) => { const x = l + g * (i + 0.5); s += box(x - bw / 2, y(q[1]), bw, H - b - y(q[1]), q[2], `${q[0]}: $${q[1].toLocaleString('en-US')}bn`, { loose: !!q[3], edge: q[3] ? 2.4 : 1.7 }); o += T(x, y(q[1]) - 8, q[1].toLocaleString('en-US'), { a: 'middle', c: 'lab strong' }) + T(x, H - 12, q[0], { a: 'middle' }); });
@@ -230,7 +244,7 @@
 
   // every chart starts from its own seed, so the drawing does not depend on what was drawn before it
   Object.keys(C).forEach((k) => { const draw = C[k]; C[k] = (...a) => { seed = [...k].reduce((h, c) => Math.imul(h, 31) + c.charCodeAt(0) | 0, 7); return draw(...a); }; });
-  C.numeral = (n, h) => { seed = 90 + n; const w = span(String(n), h) + h * .16; return `<svg viewBox="0 0 ${f(w)} ${f(h * 1.16)}" width="${f(w)}" height="${f(h * 1.16)}" aria-hidden="true"><g class="wax">${written(String(n), h * .08, h * 1.08, h, 'c-build')}</g></svg>`; };
+  C.numeral = (v, h) => { seed = [...v].reduce((q, c) => Math.imul(q, 31) + c.charCodeAt(0) | 0, 90); const w = span(v, h) + h * .16; return `<svg viewBox="0 0 ${f(w)} ${f(h * 1.16)}" width="${f(w)}" height="${f(h * 1.16)}" aria-hidden="true"><g class="wax">${written(v, h * .08, h * 1.08, h, 'c-build')}</g></svg>`; };
   C.day = day; C.minus = minus; C.esc = esc;
   return C;
 });

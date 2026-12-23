@@ -8,7 +8,7 @@ import { SOURCES } from './sources.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const C = createRequire(import.meta.url)('../../assets/js/ai-race/charts.js');
 const D = JSON.parse(readFileSync(resolve(root, 'updates/ai-race-2026-12-22.json'), 'utf8'));
-const V = '2026-12-23crayon';
+const V = '2026-12-23story';
 const { esc, minus } = C;
 
 // references, numbered in order of first use
@@ -152,7 +152,7 @@ ${P(`The easy reading is that capex growth is about to stop. It fits Nvidia and 
 `A second reading is that weak balance sheets are being punished. Oracle fits, with cash flow far below its capex. Nvidia and Micron do not, because they are rich in cash and also fell hard. A third is the tightening of rules on selling chips to China. Nvidia fell again on 22 December, a day after the House vote,${R('china', 'px')} but Oracle sells cloud capacity and does not make chips.`,
 `No single one covers every company. We think the market is charging for dependence. It marks down companies whose growth rests on a few promises, whether from OpenAI, from regulators or from lenders, and it forgives a big budget where other businesses can pay for it. This is our reading of ten share prices and not a tested result.`)}
 ${H('Who earns the money today')}
-${P(`Share prices suggest that value has moved from chips to models. Profits do not. Nvidia’s operating profit in the quarter to 25 October was $${nvOp.toFixed(1)}bn.${R('nv')} The combined revenue of Anthropic, OpenAI and SpaceX’s AI segment in the quarter to 30 September was about $${labQ}bn. One supplier’s profit was ${r1(nvOp / labQ)} times the sales of three customers. If the rent we described in chapter 7 is counted once, it was ${r1(nvOp / (labQ - 5))} times.`)}
+${P(`Share prices suggest that value has moved from chips to models. Profits do not. Nvidia’s operating profit in the quarter to 25 October was $${nvOp.toFixed(1)}bn.${R('nv')} The combined revenue of Anthropic, OpenAI and SpaceX’s AI segment in the quarter to 30 September was about $${labQ}bn. One supplier’s profit was ${r1(nvOp / labQ)} times the sales of three customers. If SpaceX’s rent from the customer we take to be Anthropic is counted once, it was ${r1(nvOp / (labQ - 5))} times.`)}
 ${table(['Lab', 'Value', 'Against revenue', 'Status'], [
   ['Anthropic', `$${(LV.anthropicNow / 1000).toFixed(2)}tn`, `${LV.antRunRate}x run rate, ${LV.antQ3}x the third quarter times four`, 'Listed, 22 December 2026'],
   ['OpenAI', '$852bn', `${LV.openaiClosed}x run rate`, `Closed round of 31 March 2026${R('deals')}`],
@@ -175,8 +175,25 @@ ${table(['We would say', 'If this happens', 'Where it stands'], [
 ])}
 ${P(`AI is early in use and late in the build. That cannot last. Either customers spend much more or the builders slow down, and because the builders now borrow, their lenders will help decide which.`)}`);
 
+// one figure per chapter, always worked out from the frozen data. Read in order they are the argument
+const STORY = {
+  use: [`${use.share}%`, 'of US firms use AI'],
+  build: [`${Math.round(q.capexTotal / q.ocfTotal * 100)}%`, 'capex to cash flow at the five builders'],
+  gap: [`${pay.cover}%`, 'of the revenue the build needs is coming in'],
+  field: [`${D.releases.length}`, 'flagship models since ChatGPT'],
+  lead: [`${pack}`, 'Arena points between 2nd and 15th place'],
+  camps: [`${Math.round(s26['US closed'] / usN * 100)}%`, 'of US flagships in 2026 are closed'],
+  books: [`${Math.round(D.anthropicQ.at(-1)[2] / D.anthropicQ.at(-1)[1] * 100)}%`, 'of Anthropic’s third-quarter revenue went on compute'],
+  circle: ['$901bn', 'of spending Anthropic has committed to'],
+  price: [`${Math.round(D.prices[0][3] / D.prices.at(-1)[3])}x`, 'gap between the dearest and cheapest output price'],
+  buyers: [`${D.spend[0][2]}%`, 'of Ramp customers’ token spending goes to Anthropic'],
+  value: [`\u2212${-mk.ORCL.off}%`, 'Oracle’s fall from its 52-week high'],
+  next: [`$${Math.round(730 * 1.2)}bn`, 'our base case for Big Four capex in 2027'],
+};
+if (CH.some((c) => !STORY[c.id])) throw new Error('a chapter has no figure');
+
 // ---------- assemble ----------
-const chapters = CH.map((c, i) => `<section class="air-ch wrap" id="${c.id}"><header class="air-head"><span class="air-no">${C.numeral(i + 1, 46)}</span><div><h2>${c.title}</h2><p>${c.deck}</p></div></header><div class="air-body">${c.body}</div></section>`).join('\n');
+const chapters = CH.map((c, i) => `<section class="air-ch wrap" id="${c.id}"><header class="air-head"><p class="air-no"><span class="air-vh">${STORY[c.id][0]}</span>${C.numeral(STORY[c.id][0], 44)}<small>${STORY[c.id][1]}</small></p><div><h2>${c.title}</h2><p>${c.deck}</p></div></header><div class="air-body">${c.body}</div></section>`).join('\n');
 const entry = (id, i, all) => { const [t, links] = SOURCES[id]; return `<li${all ? '' : ` id="s${i + 1}"`}><b>${esc(t)}</b>: ${(all ? links : links.slice(0, 2)).map(([l, u]) => `<a href="${u}">${esc(l)}</a>`).join(', ')}${!all && links.length > 2 ? ` and ${links.length - 2} more` : ''}</li>`; };
 const src = order.map((id, i) => entry(id, i)).join('\n'), every = order.map((id, i) => entry(id, i, true)).join('\n');
 const unused = Object.keys(SOURCES).filter((k) => !order.includes(k)); if (unused.length) console.log('unused sources:', unused.join(', '));
@@ -225,11 +242,11 @@ ${mast}
 <main id="main">
 <header class="market-hero"><p class="market-kicker">Longhand Research, 23 December 2026</p><h1>${TITLE}</h1><p class="market-deck">${DESC}</p></header>
 <div class="air">
-<section class="air-start wrap"><figure class="air-board"><div class="air-chart" data-chart="board">${C.board(D, 1240)}</div><figcaption>Each lane has its own yardstick, and a full lap is 100% of it. Use is the share of US firms that used AI in the two weeks to 13 December 2026.${R('btos')} Money is the latest run rate of OpenAI and Anthropic${R('oai', 'ant')} against the revenue our model says the spending of Amazon, Microsoft, Alphabet and Meta needs, if all of it is for AI. The build is capital spending, or capex, against operating cash flow at those four and Oracle in the third quarter of 2026.${R('big')}</figcaption></figure>
+<section class="air-start wrap"><figure class="air-board"><button type="button" class="air-again" hidden>Run it again</button><div class="air-chart" data-chart="board">${C.board(D, 1240)}</div><figcaption>Each lane has its own yardstick, and a full lap is 100% of it. Use is the share of US firms that used AI in the two weeks to 13 December 2026.${R('btos')} Money is the latest run rate of OpenAI and Anthropic${R('oai', 'ant')} against the revenue our model says the spending of Amazon, Microsoft, Alphabet and Meta needs, if all of it is for AI. The build is capital spending, or capex, against operating cash flow at those four and Oracle in the third quarter of 2026.${R('big')}</figcaption></figure>
 <p class="air-call">The track is being laid faster than anyone can run on it.</p>
 <p class="air-lede">One runner is use, and about a quarter of American firms have got that far. One is the money coming in. The machine ahead of them both is the build, and in the third quarter it cost more than its owners’ businesses earned in cash.</p>
 <p class="air-note">Claude, an AI model made by Anthropic, helped research and write this report, and Anthropic is one of the companies in it. Its figures here come from its SEC filings, and where a flattering number came from one of its investors we say so and show other sources.</p>
-<nav class="air-toc" aria-label="Chapters"><ol>${CH.map((c) => `<li><a href="#${c.id}">${c.title}</a></li>`).join('')}</ol></nav></section>
+<nav class="air-toc" aria-label="Chapters"><h2>The report in twelve numbers</h2><ol>${CH.map((c) => `<li><a href="#${c.id}"><b>${STORY[c.id][0]}</b><span>${STORY[c.id][1]}<small>${c.title}</small></span></a></li>`).join('')}</ol></nav></section>
 ${chapters}
 <section class="air-ch wrap" id="notes"><header class="air-head plain"><div><h2>Notes, table and sources</h2><p>How we worked and where each figure comes from</p></div></header><div class="air-body">
 ${P(`Figures run to 22 December 2026. Filed means a company put the number in a document with the SEC or in its own results. Reported means the press saw it and the company has not confirmed it. All of OpenAI’s financial figures are reported. Arena scores were read from a copy of the board and not from Arena’s own page.`,

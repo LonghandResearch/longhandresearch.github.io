@@ -133,10 +133,15 @@ panels and the owner wanted the crayon of the print draft, fewer cards and fewer
   stand at their values and the road roller of the cover has gone past the line. The numerals are strokes,
   not a font.
 - No panels, badges or side bars. Exhibits sit on cream paper. Text starts under the title of the shared
-  opener, chapter numbers hang in the margin and wide exhibits use the full width.
+  opener, each chapter's own figure hangs in the margin in place of a chapter number, and wide exhibits use the full width.
 - Bars are coloured in with zigzag strokes from a seeded hand, so a chart always comes out the same. Edges
   wobble by about a pixel and values do not move. Coloured in means spent, loose hatching means guided or
   our own case. The grain is one SVG filter per chart.
+- Motion runs at twelve drawings a second, like a flip book. On the scoreboard the runners run from the start to
+  their values in four drawings each, the roller lays its own lane as it drives, and the numerals are then written.
+  Below it lines are pulled, bars are coloured in and dots land in order when an exhibit comes into view, once.
+  Text never moves. The page as served is the finished drawing, so nothing is hidden without script, in print or
+  with reduced motion. "Run it again" replays the scoreboard.
 - Type: Literata for text and titles, Sofia Sans for labels and tables, Caveat only for notes on charts.
 - Sources: at most 20 numbered entries, one per publisher, each with its links. A claim that rests only on a
   minor source comes out with it.
