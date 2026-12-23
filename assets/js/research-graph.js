@@ -97,6 +97,11 @@
   link('asml-2026-12-23', 'country', ['NL'], 'primary', catalogue('asml-2026-12-23'), 'Company initiation / Netherlands research');
   link('asml-2026-12-23', 'company', ['asml'], 'primary', catalogue('asml-2026-12-23'), 'Published company initiation');
   link('asml-2026-12-23', 'sector', ['semiconductors'], 'primary', catalogue('asml-2026-12-23'), 'Sector identified in the catalogue');
+  link('the-ai-race-2026-12-23', 'country', ['US'], 'primary', 'ai-race.html#build', 'American AI labs, builders and suppliers');
+  link('the-ai-race-2026-12-23', 'country', ['CN'], 'material', 'ai-race.html#camps', 'Chinese AI labs, their open weights and their chip supply');
+  link('the-ai-race-2026-12-23', 'sector', ['ai-infrastructure'], 'primary', 'ai-race.html#build', 'Capital spending, funding and payoff of the AI build');
+  link('the-ai-race-2026-12-23', 'sector', ['semiconductors'], 'material', 'ai-race.html#value', 'Chip suppliers and their share prices');
+
   link('nvda-2026-10-25', 'country', ['US'], 'primary', catalogue('nvda-2026-10-25'), 'Company initiation / United States research');
   link('nvda-2026-10-25', 'company', ['nvidia'], 'primary', catalogue('nvda-2026-10-25'), 'Published company initiation');
   link('nvda-2026-10-25', 'sector', ['semiconductors'], 'primary', catalogue('nvda-2026-10-25'), 'Sector identified in the catalogue');

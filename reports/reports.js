@@ -40,6 +40,26 @@
 */
 window.LONGHAND_REPORTS = [
 {
+  "id": "the-ai-race-2026-12-23",
+  "ticker": "",
+  "exchange": "",
+  "company": "Artificial intelligence industry",
+  "sector": "Artificial intelligence",
+  "category": "Sector",
+  "title": "The AI Race: Early in Use, Late in the Build",
+  "date": "2026-12-23",
+  "blurb": "A quarter of US firms use AI, while the five biggest builders now spend more on capex than their businesses earn in cash. We follow the race from ChatGPT to 22 December 2026 and ask who pays for it.",
+  "summary": "In the third quarter of 2026 Amazon, Microsoft, Alphabet, Meta and Oracle spent $230.4bn on capex against $198.6bn of operating cash flow, the first quarter since at least 2024 in which the bill was larger. OpenAI and Anthropic together cover about 17% of the revenue the build needs on our model, if all of that capex is for AI. GPT-6.3 Astra took the lead on Arena in December, two surveys of business buyers put Anthropic first, and Nvidia still earns more in profit than Anthropic, OpenAI and SpaceX's AI arm together take in sales.",
+  "tags": ["AI", "OpenAI", "Anthropic", "Claude", "GPT", "Gemini", "DeepSeek", "xAI", "SpaceX", "Nvidia", "Oracle", "hyperscalers", "capex", "chips", "export controls", "open weights"],
+  "rating": null,
+  "currency": "USD",
+  "price": null,
+  "targetPrice": null,
+  "upside": null,
+  "pdfUrl": "",
+  "page": "ai-race.html"
+},
+{
   "id": "asml-2026-12-23",
   "ticker": "ASML",
   "exchange": "Euronext",
