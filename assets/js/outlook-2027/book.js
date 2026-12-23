@@ -56,15 +56,19 @@
   // Crayon strokes in the chapter and part drawings draw themselves in.
   var drawn = d.querySelectorAll('svg.draw');
   if (!reduce && 'IntersectionObserver' in window) {
+    // Every length is measured before any style is set, so the page is laid out once and not once per stroke.
+    var strokes = [];
     each(drawn, function (svg) {
       each(svg.querySelectorAll('path'), function (p) {
         if (p.getAttribute('stroke') === 'none') return;
         var L = 0;
         try { L = p.getTotalLength(); } catch (e) { L = 0; }
-        if (!L || !isFinite(L)) return;
-        p.style.strokeDasharray = L + ' ' + L;
-        p.style.strokeDashoffset = L;
+        if (L && isFinite(L)) strokes.push([p, L]);
       });
+    });
+    strokes.forEach(function (s) {
+      s[0].style.strokeDasharray = s[1] + ' ' + s[1];
+      s[0].style.strokeDashoffset = s[1];
     });
   }
   function drawIn(svg) { each(svg.querySelectorAll('path'), function (p) { p.style.strokeDashoffset = '0'; }); }

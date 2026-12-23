@@ -403,7 +403,7 @@ const html = keepDates(handDigits(`<!DOCTYPE html>
 <script defer="" src="${v('assets/js/outlook-2027/charts.js')}"></script>
 <script defer="" src="${v('assets/js/outlook-2027/page.js')}"></script>
 <script defer="" src="${v('assets/js/outlook-2027/crayon-map.js')}"></script>
-<script defer="" src="assets/js/outlook-2027/book.js?v=${BOOK_V}"></script>
+<script defer="" src="assets/js/outlook-2027/book.js?v=2026-12-23speed"></script>
 </head>
 <body class="v2-page grove-chrome page-outlook27 page-outlook27book">
 <a class="skip" href="#main">Skip to the book</a>

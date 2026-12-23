@@ -17,8 +17,15 @@
 
   // Start fetching pdf.js straight away, alongside the page, instead of after it
   let pdfjsReady = null;
-  const loadPdfjs = () => pdfjsReady || (pdfjsReady = import(`${PDFJS}pdf.min.mjs`).then((m) => {
-    m.GlobalWorkerOptions.workerSrc = `${PDFJS}pdf.worker.min.mjs`;
+  // The worker is fetched beside it and checked against the version we tested (report.html pins pdf.js itself)
+  const WORKER_HASH = 'sha384-RTiLhGDoA0SEd0K0E9qrg2HwSEEnAo91MwUh79PteR4v01eEByhHOdEkFKxeaeqw';
+  const loadWorker = () => (location.protocol === 'file:' ? Promise.resolve(`${PDFJS}pdf.worker.min.mjs`)
+    : fetch(`${PDFJS}pdf.worker.min.mjs`, { integrity: WORKER_HASH }).then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.blob();
+    }).then((code) => URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))));
+  const loadPdfjs = () => pdfjsReady || (pdfjsReady = Promise.all([import(`${PDFJS}pdf.min.mjs`), loadWorker()]).then(([m, worker]) => {
+    m.GlobalWorkerOptions.workerSrc = worker;
     return m;
   }));
   if (location.protocol !== 'file:' && !(window.LONGHAND_REPORTS || []).some((r) => r.id === id && r.contentUrl)) loadPdfjs().catch(() => { pdfjsReady = null; });
