@@ -92,3 +92,23 @@ test('statements the second fact check found wrong stay fixed', () => {
   assert.ok(!/NaN|undefined/.test(page.replace(/<script[\s\S]*?<\/script>/g, '')), 'no broken number reaches the page');
   assert.ok(!page.includes('cash flow went into the build'), 'a share of cash flow cannot be 116% of itself');
 });
+
+test('motion never stands between the reader and a figure', () => {
+  // the page as served is the finished drawing. Hiding and moving is only ever done by page.js
+  assert.ok(!/class="[^"]*\bwait\b/.test(page), 'nothing waits without the script');
+  assert.equal([...page.matchAll(/class="act"/g)].length, 3);
+  assert.equal([...page.matchAll(/class="fine pose"/g)].length, 3, 'one drawing per figure until it moves');
+  assert.ok(/class="air-again" hidden/.test(page));
+  const js = read('assets/js/ai-race/page.js');
+  assert.ok(js.includes('prefers-reduced-motion: reduce') && js.includes('!calm.matches'));
+  assert.ok(js.includes("addEventListener('beforeprint'"));
+});
+
+test('the twelve numbers are the data and nothing else', () => {
+  const q = D.cash.at(-1), us = D.split['2026'], a = D.anthropicQ.at(-1), orcl = D.market.find((m) => m.t === 'ORCL');
+  const want = [`${D.btos.at(-1).share}%`, `${Math.round(q.capexTotal / q.ocfTotal * 100)}%`, `${D.payoff.cover}%`, `${D.releases.length}`, `${D.arena[1][2] - D.arena[14][2]}`, `${Math.round(us['US closed'] / (us['US closed'] + us['US open']) * 100)}%`,
+    `${Math.round(a[2] / a[1] * 100)}%`, '$901bn', `${Math.round(D.prices[0][3] / D.prices.at(-1)[3])}x`, `${D.spend[0][2]}%`, `\u2212${-orcl.off}%`, '$876bn'];
+  assert.deepEqual([...page.matchAll(/<li><a href="#\w+"><b>([^<]+)<\/b>/g)].map((m) => m[1]), want, 'contents');
+  assert.deepEqual([...page.matchAll(/class="air-vh">([^<]+)</g)].map((m) => m[1]), want, 'chapter margins');
+  assert.ok(text.includes('$900.9bn'), 'the rounded $901bn is given in full in its chapter');
+});
