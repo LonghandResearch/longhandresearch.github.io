@@ -530,6 +530,7 @@ caption.fig-cap { display: table-caption; caption-side: top; padding-bottom: 12p
   .holo .hm.is-on .hm-core, .holo .hm.is-on .hm-hollow { transform-box: fill-box; transform-origin: center; animation: holo-pop 0.5s ease-out; }
   .holo-scan::after { content: ""; position: absolute; left: 0; right: 0; height: 60px; top: -60px; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--gold) 14%, transparent), transparent); animation: holo-scan 5s linear infinite; }
   .holo-svg { animation: holo-flicker 6s steps(1) infinite; }
+  .holo.is-away, .holo.is-away *, .holo.is-away .holo-scan::after { animation-play-state: paused !important; }
 }
 .holo.is-still .hl-main { stroke-dashoffset: 0; fill-opacity: 1; }
 @keyframes holo-draw { to { stroke-dashoffset: 0; } }

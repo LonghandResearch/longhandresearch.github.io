@@ -219,7 +219,7 @@ const html = `<!DOCTYPE html>
 <link href="assets/css/site.css?v=2026-09-29a" rel="stylesheet"/>
 <link href="assets/css/v2.css?v=2026-10-24c" rel="stylesheet"/>
 <link href="assets/css/report-v2.css?v=2026-11-09opener2" rel="stylesheet"/>
-<link href="assets/css/covers.css?v=2026-10-26living" rel="stylesheet"/>
+<link href="assets/css/covers.css?v=2026-12-23speed" rel="stylesheet"/>
 <link href="assets/css/grove-chrome.css?v=2026-11-13s25" rel="stylesheet"/>
 <link href="assets/css/ai-race.css?v=${V}" rel="stylesheet"/>
 <script defer src="reports/reports.js?v=2026-12-23airace"></script>
@@ -229,12 +229,12 @@ const html = `<!DOCTYPE html>
 <script defer src="assets/js/research-art.js?v=${tag('research-art')}"></script>
 <script defer src="assets/js/living-covers-data.js?v=2026-10-27polish"></script>
 <script defer src="assets/js/living-covers.js?v=2026-10-27polish"></script>
-<script defer src="assets/js/report-context.js?v=2026-11-09opener"></script>
+<script defer src="assets/js/report-context.js?v=2026-11-09opener" blocking="render"></script>
 <script defer src="assets/js/ai-race/charts.js?v=${V}"></script>
 <script defer src="assets/js/ai-race/page.js?v=${V}"></script>
 <meta content="article" property="og:type"/><meta content="${TITLE}" property="og:title"/><meta content="Longhand Research" property="og:site_name"/><meta content="${DESC}" property="og:description"/><meta content="https://longhandresearch.github.io/ai-race.html" property="og:url"/><meta content="https://longhandresearch.github.io/assets/img/og.png" property="og:image"/>
 <link href="https://longhandresearch.github.io/ai-race.html" rel="canonical"/><link href="feed.xml" rel="alternate" title="Longhand Research" type="application/rss+xml"/>
-<script async data-goatcounter="https://longhandresearch.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<script async data-goatcounter="https://longhandresearch.goatcounter.com/count" src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </head>
 <body class="v2-page page-airace grove-chrome" data-report-publication>
 <a class="skip" href="#main">Skip to research</a>

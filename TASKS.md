@@ -155,6 +155,7 @@ takeover authorization while Claude is unavailable.
 | RPT-039 | Publish the initiation on ASML (SELL, low confidence, target €1,036), "Stray Light" | Claude | `claude/asml-initiation` | In review | Waiting for the owner's decision to merge. Record in `audits/RPT-039-2026-12-23.md` |
 | RPT-040 | Publish "The AI Race" as a web page in place of the 21 December print draft, with every figure traced again to a filing or a named source, the wrong ones corrected and the payoff model open to the reader | Claude | `claude/ai-race-web` | In review | Waiting for the owner's decision to merge. Record in `audits/RPT-040-2026-12-23.md` |
 | WEB-048 | Make the Library's Outlook 2027 panel clear glass, so it no longer covers the landscape, at the owner's request | Claude | `claude/library-lead-glass` | Done | A compact card at the left of the landscape with the book's cover. The separate crayon drawing and its files are gone. The three calls are a short list |
+| WEB-049 | Make the site lighter and check third-party scripts: read the Outlook charts' colours once, rest the Power Behind AI map and Coal figures off screen, stop report openings from jumping, and pin the outside scripts by hash | Claude | `claude/site-speed-security` | In review | Waiting for the owner's decision to merge |
 | OPS-009 | Add Antigravity and cut the shared rules down to a few safety points, so any agent the owner uses can take any task | Claude | `claude/three-agent-rules` | Done | [PR #167](https://github.com/LonghandResearch/longhandresearch.github.io/pull/167) |
 
 ## Status values

@@ -1444,3 +1444,8 @@
   #coverage-chart svg .value-label { font-size:14px; }
   .company-readout { font-size:13px; }
 }
+
+/* The animation shorthands above reset the play state to running, so the rest
+   state is set again here: nothing moves while its figure is off screen. */
+.coal-object:not(.is-visible) .chain-motion,
+.map-console:not(.is-visible) .map-halo { animation-play-state:paused; }
