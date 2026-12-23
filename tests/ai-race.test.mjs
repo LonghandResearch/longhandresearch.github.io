@@ -59,7 +59,7 @@ test('market drops and multiples follow from close and high', () => {
 test('every reference reaches a source, and every source is used', () => {
   const ids = new Set([...page.matchAll(/<li id="s(\d+)"/g)].map((m) => m[1])), used = new Set([...page.matchAll(/href="#s(\d+)"/g)].map((m) => m[1]));
   assert.deepEqual([...used].sort(), [...ids].sort());
-  assert.ok(ids.size >= 55);
+  assert.ok(ids.size <= 20, 'the owner asked for the core sources only');
 });
 
 test('sources that were dropped or have a stake are handled as agreed', () => {
@@ -71,4 +71,24 @@ test('sources that were dropped or have a stake are handled as agreed', () => {
 test('the copy keeps the house rules', () => {
   assert.ok(!/[\u2013\u2014;\u00b7]/.test(text.replace(/&#?\w+;/g, '')), 'no dashes, semicolons or middle dots');
   assert.ok(!/\bPDF\b/i.test(text));
+});
+
+test('one scoreboard, no panels and no second set of headline numbers', () => {
+  assert.equal([...page.matchAll(/data-chart="board"/g)].length, 1);
+  for (const c of ['market-stats', 'air-figs', 'air-clocks', 'air-lane"']) assert.ok(!page.includes(c), c);
+  const css = read('assets/css/ai-race.css').match(/\.air-ex \{[^}]*\}/)[0];
+  assert.ok(!/background|border|shadow/.test(css), 'exhibits sit on the paper');
+});
+
+test('statements the second fact check found wrong stay fixed', () => {
+  assert.ok(!text.includes('Three in four American firms'), 'no and do not know are two different answers');
+  const worst = D.market.slice().sort((a, b) => a.close / a.high - b.close / b.high).slice(0, 3).map((m) => m.name);
+  assert.deepEqual(worst, ['Oracle', 'Nvidia', 'Micron']);
+  assert.ok(text.includes('Oracle, Nvidia and Micron have fallen furthest'));
+  assert.ok(!text.includes('three to twelve years'));
+  const four = D.cash.filter((c) => c.end.startsWith('2026')).reduce((a, c) => a + c.capexTotal - c.capex.ORCL, 0);
+  near(four, 496.7);
+  assert.ok(text.includes(`the four had spent $${Math.round(four * 10) / 10}bn`));
+  assert.ok(!/NaN|undefined/.test(page.replace(/<script[\s\S]*?<\/script>/g, '')), 'no broken number reaches the page');
+  assert.ok(!page.includes('cash flow went into the build'), 'a share of cash flow cannot be 116% of itself');
 });
