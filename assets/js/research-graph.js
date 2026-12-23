@@ -12,7 +12,7 @@
     { id: 'KR', name: 'South Korea', lat: 36, lon: 128, region: 'Asia', description: 'A recorded destination in Indonesian coal and selected nickel-product trade.' },
     { id: 'MY', name: 'Malaysia', lat: 4, lon: 102, region: 'Asia', description: 'A recorded coal destination, with distinct buyer and delivery requirements.' },
     { id: 'JP', name: 'Japan', lat: 37, lon: 138, region: 'Asia', description: 'Coal procurement and a significant recorded destination for Indonesian nickel matte.' },
-    { id: 'NL', name: 'Netherlands', lat: 52.1, lon: 5.3, region: 'Europe', description: 'A recorded destination for Indonesian ferronickel and nickel matte in 2024; not proof of final consumption.' },
+    { id: 'NL', name: 'Netherlands', lat: 52.1, lon: 5.3, region: 'Europe', description: 'The home of ASML, covered in a company initiation. Also a recorded destination for Indonesian ferronickel and nickel matte in 2024; not proof of final consumption.' },
     { id: 'NO', name: 'Norway', lat: 61, lon: 9, region: 'Europe', description: 'A recorded destination for Indonesian nickel matte in 2024; not mine-level shipment provenance.' },
     { id: 'TW', name: 'Taiwan', lat: 24, lon: 121, region: 'Asia', description: 'A purchasing market in the BPS destination statistics, and the home of TSMC, covered in a company initiation.' },
     { id: 'TH', name: 'Thailand', lat: 15, lon: 101, region: 'Asia', description: 'A recorded ASEAN destination in the coal study’s export series.' },
@@ -50,6 +50,7 @@
     company('bayan-resources', 'Bayan Resources', '', ['coal-mining'], 'A producer case study comparing operating prices, costs and cash economics.', [{ url: 'coal-in-transition.html#bayan-heading', label: 'Bayan Resources / company evidence' }]),
     { ...company('nvidia', 'NVIDIA Corporation', 'NVDA', ['semiconductors', 'ai-infrastructure'], 'Accelerated computing, networking and software, examined in the published company initiation.', [{ url: 'report.html?id=nvda-2026-10-25', label: 'NVDA initiation / catalogue and full report' }]), countryIds: ['US'], listing: { exchange: 'NASDAQ', countryId: 'US' } },
     { ...company('tsmc', 'Taiwan Semiconductor Manufacturing Company', 'TSM', ['semiconductors', 'ai-infrastructure'], 'Leading-edge chip manufacturing, examined in the published company initiation.', [{ url: 'report.html?id=tsm-2026-11-01', label: 'TSM initiation / catalogue and full report' }]), countryIds: ['TW'], listing: { exchange: 'NYSE', countryId: 'US' } },
+    { ...company('asml', 'ASML Holding N.V.', 'ASML', ['semiconductors'], 'Lithography machines for chipmakers and the only maker of EUV systems, examined in the published company initiation.', [{ url: 'report.html?id=asml-2026-12-23', label: 'ASML initiation / catalogue and full report' }]), countryIds: ['NL'], listing: { exchange: 'Euronext', countryId: 'NL' } },
     company('bank-central-asia', 'Bank Central Asia Tbk', 'BBCA', ['banks'], 'Private bank with the largest share of current and savings deposits of the four, examined in the published initiation.', [{ url: 'report.html?id=indonesia-banks-2026-12-22', label: 'Four-bank initiation / catalogue and full report' }]),
     company('bank-rakyat-indonesia', 'Bank Rakyat Indonesia (Persero) Tbk', 'BBRI', ['banks'], 'State bank built on micro lending, examined in the published initiation.', [{ url: 'report.html?id=indonesia-banks-2026-12-22', label: 'Four-bank initiation / catalogue and full report' }]),
     company('bank-mandiri', 'Bank Mandiri (Persero) Tbk', 'BMRI', ['banks'], 'State bank with large corporate lending and a stake in the sharia bank BSI, examined in the published initiation.', [{ url: 'report.html?id=indonesia-banks-2026-12-22', label: 'Four-bank initiation / catalogue and full report' }]),
@@ -93,6 +94,9 @@
   link('indonesia-banks-2026-12-22', 'country', ['ID'], 'primary', catalogue('indonesia-banks-2026-12-22'), 'Company initiation / Indonesia research');
   link('indonesia-banks-2026-12-22', 'company', ['bank-central-asia', 'bank-rakyat-indonesia', 'bank-mandiri', 'bank-negara-indonesia'], 'primary', catalogue('indonesia-banks-2026-12-22'), 'Published company initiation');
   link('indonesia-banks-2026-12-22', 'sector', ['banks'], 'primary', catalogue('indonesia-banks-2026-12-22'), 'Sector identified in the catalogue');
+  link('asml-2026-12-23', 'country', ['NL'], 'primary', catalogue('asml-2026-12-23'), 'Company initiation / Netherlands research');
+  link('asml-2026-12-23', 'company', ['asml'], 'primary', catalogue('asml-2026-12-23'), 'Published company initiation');
+  link('asml-2026-12-23', 'sector', ['semiconductors'], 'primary', catalogue('asml-2026-12-23'), 'Sector identified in the catalogue');
   link('nvda-2026-10-25', 'country', ['US'], 'primary', catalogue('nvda-2026-10-25'), 'Company initiation / United States research');
   link('nvda-2026-10-25', 'company', ['nvidia'], 'primary', catalogue('nvda-2026-10-25'), 'Published company initiation');
   link('nvda-2026-10-25', 'sector', ['semiconductors'], 'primary', catalogue('nvda-2026-10-25'), 'Sector identified in the catalogue');

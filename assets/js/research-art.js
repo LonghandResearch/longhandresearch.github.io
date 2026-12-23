@@ -18,6 +18,7 @@
     'adro-2026-09-03': ['adro-2026-09-03.png', 'Original report · opening page', 'document']
   };
   const covers = {
+    'asml-2026-12-23': ['asml-stray-light', '#ead7ae', 9.6, 'Stray Light:|Fine Work,|Thin Pay', 'A crayon drawing of a beam of light in four coloured stripes that hits a layered mirror and turns down onto a chip wafer. The red stripe misses the wafer. The widths are parts of the share price, drawn to scale'],
     'indonesia-banks-2026-12-22': ['idn-banks', '#14262b', 8.4, 'Above the Book:|Buy Mandiri and|BNI, Sell BCA', 'A crayon drawing of children on top of a giant closed book, flying four kites with the BCA, BRI, Mandiri and BNI logos. The BCA kite is far above the book, BRI and Mandiri are just above it and BNI hangs below the edge, conceptually illustrated'],
     'outlook-2027-2026-12-13': ['outlook-2027', '#14262b', 5.8, 'Outlook 2027:|Cheaper Oil, Dearer Money', 'A dark crayon block with a stock exchange, a crane, an oil rig, a port, a mine, factories, palm trees, office towers and a chip, drawn in code'],
     'tsm-2026-11-01': ['tsmc-fab', '#14262b', 7.6, 'The Price|Arrived Before|the Profits.', 'A TSMC fab building with a red stripe and the tsmc wordmark on a wafer emblem above a grassy hill, where a red sports car has already arrived while a truck of crates is still climbing the lane, conceptually illustrated'],

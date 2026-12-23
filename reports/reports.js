@@ -40,6 +40,62 @@
 */
 window.LONGHAND_REPORTS = [
 {
+  "id": "asml-2026-12-23",
+  "ticker": "ASML",
+  "exchange": "Euronext",
+  "company": "ASML Holding N.V.",
+  "sector": "Semiconductors",
+  "category": "Initiation",
+  "title": "Stray Light: Fine Work, Thin Pay",
+  "date": "2026-12-23",
+  "blurb": "Initiating at SELL with low confidence, target €1,036. ASML's business is strong, but at €1,254 our forecast pays a buyer 8.4% a year and we ask for about 10.4%.",
+  "summary": "We value ASML at €933 a share against a price of €1,254. Our sales are close to consensus to 2028. The gap is in what comes after and in the return a buyer should ask for. We sorted nine sources on that return into five kinds, and each kind gives SELL. The best known single source would give HOLD. We tested the sales the price needs against the chip tool industry's own forecast and against how fast other large companies have grown. The strongest case against us is ASML's own past. SELL needs the shares to fetch less than 22.5 times earnings at the end of 2030, and at year ends since 2013 they were never below 22.6. The method also has a poor record at timing, so our confidence is low. SELL means we would not own the shares at this price. It is not a case for selling short. The price is the close on 22 December 2026.",
+  "tags": [
+    "ASML",
+    "Netherlands",
+    "Semiconductors",
+    "EUV",
+    "Lithography",
+    "AI",
+    "China",
+    "Equity Research"
+  ],
+  "rating": "SELL",
+  "currency": "EUR",
+  "price": 1254,
+  "targetPrice": 1036,
+  "upside": -17.4,
+  "pdfUrl": "reports/ASML_Initiation_Report.pdf",
+  "pages": 23,
+  "fileSize": 11269112,
+  "extra": [
+    [
+      "Confidence",
+      "Low"
+    ],
+    [
+      "Value today, base case",
+      "€933"
+    ],
+    [
+      "Bear and bull value",
+      "€446, €1,423"
+    ],
+    [
+      "12-month total return",
+      "−16.7%"
+    ],
+    [
+      "Market value, diluted",
+      "€480.9bn"
+    ],
+    [
+      "P/E 2027, consensus",
+      "22.0x"
+    ]
+  ]
+},
+{
   "id": "indonesia-banks-2026-12-22",
   "ticker": "",
   "exchange": "IDX",

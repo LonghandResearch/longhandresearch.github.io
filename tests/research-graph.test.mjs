@@ -36,7 +36,7 @@ test('all published reports stay discoverable and market indices are not company
   assert.equal(G.contextFor('sector-2026-09-24').countries.length, 0, 'No geography guessed from chip subject');
 });
 test('country report filters distinguish primary coverage from documented trade context', () => {
-  assert.deepEqual(Array.from(G.entitiesFor('country', { primaryCountriesOnly: true }), c => c.id), ['ID', 'US', 'TW']);
+  assert.deepEqual(Array.from(G.entitiesFor('country', { primaryCountriesOnly: true }), c => c.id), ['ID', 'US', 'NL', 'TW']);
   for (const id of ['CN', 'IN', 'VN']) {
     assert.equal(G.reportsFor({ country: id, primaryCountriesOnly: true }).length, 0);
     assert.equal(G.countryCoverage(id).primary.length, 0);
@@ -45,6 +45,7 @@ test('country report filters distinguish primary coverage from documented trade 
   }
   assert.equal(G.countryCoverage('ID').primary.length, 19);
   assert.equal(G.countryCoverage('US').primary.length, 3);
+  assert.deepEqual(Array.from(G.countryCoverage('NL').primary, r => r.id), ['asml-2026-12-23']);
   assert.equal(G.countryCoverage('unknown').context.length, 0);
   const weekly = G.countryCoverage('ID').primary.find(r => r.id === 'ihsg-weekly-2026-10-09');
   assert.equal(weekly?.page, 'ihsg-weekly.html?week=2026-10-09');
