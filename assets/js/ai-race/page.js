@@ -1,4 +1,4 @@
-/* The AI Race: redraws charts at the reader's width, tooltips, the payoff calculator and the progress runner. */
+/* The AI Race: redraws charts at the reader's width, tooltips and the payoff calculator. */
 (function () {
   'use strict';
   const C = window.AIRaceCharts, node = document.getElementById('air-data');
@@ -32,13 +32,8 @@
       const need = sum * ai * (1 / life + r) / m, cover = Math.round(D.payoff.total / need * 100);
       out('life', `${life} years`); out('margin', `${get('margin')}%`); out('ret', `${get('ret')}%`); out('ai', `${get('ai')}%`);
       calc.querySelector('[data-need]').textContent = `$${Math.round(need).toLocaleString('en-US')}bn`;
-      calc.querySelector('[data-cover]').textContent = `${cover}%`; calc.querySelector('[data-fill]').style.width = `${Math.min(100, cover)}%`;
+      calc.querySelector('[data-cover]').textContent = `${cover}%`; only.meter = cover; draw(calc.querySelector('[data-chart="meter"]'));
     };
     calc.addEventListener('input', run);
   }
-
-  const clocks = document.querySelector('.air-clocks');
-  if (clocks && 'IntersectionObserver' in window) new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { clocks.classList.add('run'); o.disconnect(); } }), { threshold: 0.35 }).observe(clocks);
-  const lane = document.querySelector('.air-progress');
-  if (lane) { let on = false; const move = () => { on = false; const h = document.documentElement.scrollHeight - innerHeight; lane.style.setProperty('--run', `${h > 0 ? scrollY / h * (innerHeight - 22) : 0}px`); }; addEventListener('scroll', () => { if (!on) { on = true; requestAnimationFrame(move); } }, { passive: true }); move(); }
 })();

@@ -198,6 +198,12 @@
   tableView(host.querySelector('.holo-frame'), ['Project', 'Developer', 'Status', 'Date', 'MW', 'Site'],
     projects.map((p) => [p.name, p.who, STATUS[p.status], p.when, p.mw ? nf(p.mw) : 'Not stated', p.place]));
 
+  // The map's sweeps and pulses rest while it is off screen, so they do not slow the rest of the page
+  if (!reduce && 'IntersectionObserver' in window) {
+    host.classList.add('is-away');
+    new IntersectionObserver((es) => host.classList.toggle('is-away', !es[es.length - 1].isIntersecting), { rootMargin: '120px 0px' }).observe(host);
+  }
+
   // Boot sequence the first time the map comes into view
   if (reduce || !('IntersectionObserver' in window)) { host.classList.add('is-booted', 'is-still'); return; }
   // Keep the slider, counts and focusable map markers consistent before the map enters view,

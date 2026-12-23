@@ -6,7 +6,22 @@
   const { el, text, num, pct, signed, linear, logScale, ticks, extent, path, bar, tooltip, row, mount, svgIn, table, xAxis, yAxis } = C;
   const BUNDLE = 'outlook-2027/data/outlook-2027-models.json'; /* one file holding every model, built by scripts/outlook-2027-bundle-models.mjs */
   const FILES = ['garch-ranges', 'oil-forecast-test', 'cape-regression', 'sp-bootstrap', 'recession-probit', 'var-transmission', 'idx-history', 'us-industries', 'growth-market', 'indonesia-policy', 'commodities', 'commodity-forecast', 'scenarios', 'stance'];
-  const css = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
+  /* Reading a colour makes the browser restyle the page if anything was drawn since the last read. The
+     exhibits ask for a colour hundreds of times between drawing steps, so the palette is read once, kept
+     for the task in hand and dropped after it, or as soon as the theme changes. */
+  const PALETTE = ['--o-band', '--o-call', '--o-ink', '--o-ink-3', '--o-paper', '--o-rule-2', '--o-shade', '--viz-1', '--viz-2', '--viz-3', '--viz-4', '--viz-up', '--viz-down', '--viz-up-ink', '--viz-down-ink'];
+  let palette = null, paletteTheme = '';
+  const css = (name) => {
+    const theme = document.documentElement.getAttribute('data-theme');
+    if (!palette || paletteTheme !== theme) {
+      const style = getComputedStyle(document.body);
+      palette = new Map(PALETTE.map((n) => [n, style.getPropertyValue(n).trim()]));
+      paletteTheme = theme;
+      setTimeout(() => { palette = null; }, 0);
+    }
+    if (!palette.has(name)) palette.set(name, getComputedStyle(document.body).getPropertyValue(name).trim());
+    return palette.get(name);
+  };
   const q = (sel) => document.querySelector(sel);
   const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const monthName = (p) => new Date(p + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -317,11 +332,12 @@
   }
 
   /* ---------- Transmission ---------- */
-  function drawIrf(container, resp, label, color) {
+  function drawIrf(container, resp, label, colorName) {
     // the model is linear, so a fall is the mirror image of the estimated rise
     const p = resp.path.map((v) => -v), lo = resp.pathHi.map((v) => -v), hi = resp.pathLo.map((v) => -v);
     const tip = tooltip(container);
     mount(container, (w) => {
+      const color = css(colorName); // read on every draw, so it follows the theme
       const h = Math.round(Math.min(280, Math.max(210, w * 0.55)));
       const L = 50, R = 64, T = 34, B = 30;
       const svg = svgIn(container, w, h, label);
@@ -428,7 +444,7 @@
   function drawOilRatio(container, model) {
     const names = { 1: '1 month', 3: '3 months', 6: '6 months', 12: '12 months', Avg: 'Average of next 12 months' };
     const keys = ['1', '3', '6', '12', 'Avg'];
-    const series = [['Brent', model.results.brent.byHorizon, css('--viz-3')], ['WTI', model.results.wti.byHorizon, css('--viz-1')]];
+    const series = [['Brent', model.results.brent.byHorizon, '--viz-3'], ['WTI', model.results.wti.byHorizon, '--viz-1']];
     const tip = tooltip(container);
     mount(container, (w) => {
       // On a phone the row names sit above each track, so the scale gets the full width
@@ -442,8 +458,8 @@
         const yy = T + i * rowH + rowH / 2 + (sm ? 8 : 0);
         if (sm) text(g, 0, yy - 13, names[k], { class: 'mid' });
         else text(g, 0, yy + 4, names[k], { class: 'mid' });
-        series.forEach(([n, bh, c]) => {
-          const v = bh[k];
+        series.forEach(([n, bh, colorName]) => {
+          const v = bh[k], c = css(colorName);
           const dot = el('circle', { cx: x(v.msleRatio_eiaOverNoChange), cy: yy, r: 5.5, fill: c, class: 'dotring' }, g);
           const hit = el('circle', { cx: x(v.msleRatio_eiaOverNoChange), cy: yy, r: 12, class: 'hit' }, g);
           hit.addEventListener('pointermove', (e) => { const cb = container.getBoundingClientRect(); dot.setAttribute('r', 7); tip.show(`<b>${n}, ${names[k]}</b>${row('Error relative to no change', num(v.msleRatio_eiaOverNoChange, 3), c)}${row('Diebold Mariano t', num(v.dmT_negativeFavoursEIA, 2))}${row('Direction right', pct(v.directionRight, 0))}${row('Releases', String(v.n))}`, e.clientX - cb.left, e.clientY - cb.top); });
@@ -1441,8 +1457,8 @@
         () => drawGarch(at('garch'), m['garch-ranges']),
         () => {
           const s = m['var-transmission'].main.usEquityShock;
-          drawIrf(at('irfIhsg'), s.ihsg, 'IHSG, cumulative %', css('--viz-3'));
-          drawIrf(at('irfIdr'), s.usdidr, 'Rupiah per dollar, cumulative %', css('--viz-1'));
+          drawIrf(at('irfIhsg'), s.ihsg, 'IHSG, cumulative %', '--viz-3');
+          drawIrf(at('irfIdr'), s.usdidr, 'Rupiah per dollar, cumulative %', '--viz-1');
           const rowsT = s.ihsg.path.map((_, i) => [i === 0 ? 'Shock' : `${i}`, signed(-s.ihsg.path[i], 2, '%'), `${signed(-s.ihsg.pathHi[i], 2, '%')} to ${signed(-s.ihsg.pathLo[i], 2, '%')}`, signed(-s.usdidr.path[i], 2, '%'), `${signed(-s.usdidr.pathHi[i], 2, '%')} to ${signed(-s.usdidr.pathLo[i], 2, '%')}`]);
           table(q('[data-table="irf"]'), ['Month', 'IHSG', 'IHSG 90% range', 'Rupiah per dollar', 'Rupiah 90% range'], rowsT, `After a ${num(s.shockSize, 2)}% fall in the Nasdaq Composite.`);
         },
