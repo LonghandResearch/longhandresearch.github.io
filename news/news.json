@@ -1,26 +1,119 @@
 {
- "updated": "2026-12-24T03:21:43.575Z",
+ "updated": "2026-12-24T11:35:46.213Z",
  "items": [
+  {
+   "title": "Oil steadies as Trump eases Iran fears amid tanker attacks",
+   "url": "https://www.investing.com/news/commodities-news/oil-prices-drop-as-supply-fears-recede-after-trump-rules-out-immediate-iran-action-5103601",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-24T11:12:38.000Z"
+  },
+  {
+   "title": "US Treasury finalizes rules for state oversight of stablecoins",
+   "url": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-24T10:56:22.000Z"
+  },
+  {
+   "title": "European gas slides to 4-month lows as Trump’s Iran comments",
+   "url": "https://www.investing.com/news/commodities-news/european-gas-slides-to-4month-lows-as-trumps-iran-comments-5103722",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-24T09:38:03.000Z"
+  },
+  {
+   "title": "Bittime Ungkap Tren Industri Kripto 2027, dari Stablecoin hingga AI",
+   "url": "https://ekonomi.republika.co.id/berita/tqjmf1416/bittime-ungkap-tren-industri-kripto-2027-dari-stablecoin-hingga-ai",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-24T09:30:37.000Z"
+  },
+  {
+   "title": "Bitcoin, Asian stocks find Christmas cheer in US-China trade truce",
+   "url": "https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-24T09:08:08.000Z"
+  },
+  {
+   "title": "Oil extends losses as resilient Hormuz flows offset shipping risks",
+   "url": "https://www.investing.com/news/commodities-news/oil-holds-losses-as-traders-weigh-middle-east-risks-against-resilient-supply-5103605",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-24T09:01:26.000Z"
+  },
+  {
+   "title": "Jelang Libur Nataru, IHSG Ditutup di Level 5.189",
+   "url": "https://ekonomi.republika.co.id/berita/tqjkik502/jelang-libur-nataru-ihsg-ditutup-di-level-5189",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-24T08:49:32.000Z"
+  },
+  {
+   "title": "Gold prices rise as dollar retreats, investors assess U.S. inflation outlook",
+   "url": "https://www.investing.com/news/commodities-news/gold-prices-mixed-as-us-spending-data-fed-rate-outlook-keep-investors-cautious-5103650",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-24T07:50:20.000Z"
+  },
+  {
+   "title": "Talisman Metals signs LoI to acquire Tichka project in Morocco",
+   "url": "https://www.mining-technology.com/news/talisman-metals-signs-loi-to-acquire-tichka-project-in-morocco/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-24T07:48:46.000Z"
+  },
+  {
+   "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
+   "url": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-24T07:41:12.000Z"
+  },
+  {
+   "title": "Experimental crypto projects are ditching decimals to let miners train AI",
+   "url": "https://www.coindesk.com/markets/2026/12/24/experimental-crypto-projects-are-ditching-decimals-to-let-miners-train-ai",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-24T06:12:18.000Z"
+  },
+  {
+   "title": "Here’s what happened in crypto today",
+   "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-24T06:00:00.000Z"
+  },
+  {
+   "title": "A proposed bitcoin quantum fix could take more than 1% of small balances in fees",
+   "url": "https://www.coindesk.com/tech/2026/12/24/a-proposed-bitcoin-quantum-fix-could-take-more-than-1-of-small-balances-in-fees",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-24T05:59:43.000Z"
+  },
+  {
+   "title": "SOL Strategies has sold 35% of its Solana tokens since September to keep its lenders paid",
+   "url": "https://www.coindesk.com/markets/2026/12/24/sol-strategies-has-sold-35-of-its-solana-tokens-since-september-to-keep-its-lenders-paid",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-24T05:28:15.000Z"
+  },
+  {
+   "title": "Over 70% of surveyed Korean banks, brokers eye stablecoin deals",
+   "url": "https://cointelegraph.com/news/over-70-of-surveyed-korean-banks-brokers-eye-stablecoin-deals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-24T04:27:05.000Z"
+  },
   {
    "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
    "url": "https://cointelegraph.com/news/singapore-police-tether-recover-38m-in-stolen-crypto-in-6-hours?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "source": "Cointelegraph",
    "topic": "Crypto",
    "time": "2026-12-24T02:53:07.000Z"
-  },
-  {
-   "title": "Oil holds losses as traders weigh Middle East risks against resilient supply",
-   "url": "https://www.investing.com/news/commodities-news/oil-holds-losses-as-traders-weigh-middle-east-risks-against-resilient-supply-5103605",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-24T02:02:24.000Z"
-  },
-  {
-   "title": "Oil prices drop as supply fears recede after Trump rules out immediate Iran action",
-   "url": "https://www.investing.com/news/commodities-news/oil-prices-drop-as-supply-fears-recede-after-trump-rules-out-immediate-iran-action-5103601",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-24T01:54:21.000Z"
   },
   {
    "title": "Jelang Nataru, BI Minta Industri Tingkatkan Keamanan Sistem Pembayaran",
@@ -108,13 +201,6 @@
    "source": "Investing.com",
    "topic": "Commodities",
    "time": "2026-12-23T21:22:27.000Z"
-  },
-  {
-   "title": "Here’s what happened in crypto today",
-   "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-23T21:19:00.000Z"
   },
   {
    "title": "LNG Glut Pushed Back as Qatar’s Export Disruptions Drag Into 2027",
@@ -279,18 +365,18 @@
    "time": "2026-12-23T15:16:06.000Z"
   },
   {
+   "title": "Suspected Russian Drone Attack Puts Serbia’s Ties With Moscow at Risk",
+   "url": "https://oilprice.com/Geopolitics/Europe/Suspected-Russian-Drone-Attack-Puts-Serbias-Ties-With-Moscow-at-Risk.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-23T15:00:00.000Z"
+  },
+  {
    "title": "Perkembangan AI Dorong Inovasi Aset Digital, Investor Perlu Pahami Risiko",
    "url": "https://ekonomi.republika.co.id/berita/tqi1lk416/perkembangan-ai-dorong-inovasi-aset-digital-investor-perlu-pahami-risiko",
    "source": "Republika",
    "topic": "Macro",
    "lang": "id",
-   "time": "2026-12-23T15:00:00.000Z"
-  },
-  {
-   "title": "Suspected Russian Drone Attack Puts Serbia’s Ties With Moscow at Risk",
-   "url": "https://oilprice.com/Geopolitics/Europe/Suspected-Russian-Drone-Attack-Puts-Serbias-Ties-With-Moscow-at-Risk.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
    "time": "2026-12-23T15:00:00.000Z"
   },
   {
@@ -1665,92 +1751,6 @@
    "source": "OilPrice",
    "topic": "Commodities",
    "time": "2026-12-21T18:00:00.000Z"
-  },
-  {
-   "title": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
-   "url": "https://cointelegraph.com/markets/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-21T17:42:56.000Z"
-  },
-  {
-   "title": "Washington Moves Against Cuba's Solar Supply",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Washington-Moves-Against-Cubas-Solar-Supply.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-21T17:30:00.000Z"
-  },
-  {
-   "title": "The US Microreactor Race Heats Up With $465 Million in Fresh Funding",
-   "url": "https://oilprice.com/Alternative-Energy/Nuclear-Power/The-US-Microreactor-Race-Heats-Up-With-465-Million-in-Fresh-Funding.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-21T17:00:00.000Z"
-  },
-  {
-   "title": "TAC bridge suffers 3rd security breach of 2026 as token plunges 88%",
-   "url": "https://cointelegraph.com/news/tac-bridge-suffers-3rd-security-breach-2026-token-plunges?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-21T16:48:15.000Z"
-  },
-  {
-   "title": "Tom Lee says Bitmine is done buying ether after amassing 5% of its supply",
-   "url": "https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-21T16:45:59.000Z"
-  },
-  {
-   "title": "Russia’s LNG Output Remains Flat at 32.9 Million Tons as EU Ban Looms",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Russias-LNG-Output-Remains-Flat-at-329-Million-Tons-as-EU-Ban-Looms.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-21T16:30:00.000Z"
-  },
-  {
-   "title": "Saham Perusahaan Semen Milik HKI Bakal Diakuisisi",
-   "url": "https://finance.detik.com/energi/d-8808360/saham-perusahaan-semen-milik-hki-bakal-diakuisisi",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-21T16:20:08.000Z"
-  },
-  {
-   "title": "The $500 Billion U.S.-India Deal Targeting China’s Rare Earth Dominance",
-   "url": "https://oilprice.com/Geopolitics/Asia/The-500-Billion-US-India-Deal-Targeting-Chinas-Rare-Earth-Dominance.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-21T16:00:00.000Z"
-  },
-  {
-   "title": "Australia’s Gas Earnings to Top Gold Exports as LNG Prices Soar",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Australias-Gas-Earnings-to-Top-Gold-Exports-as-LNG-Prices-Soar.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-21T15:30:00.000Z"
-  },
-  {
-   "title": "John Crane supplies pump seals for major Nevada lithium project",
-   "url": "https://www.mining-technology.com/news/john-crane-supplies-pump-seals-for-major-nevada-lithium-project/",
-   "source": "Mining Technology",
-   "topic": "Commodities",
-   "time": "2026-12-21T15:28:04.000Z"
-  },
-  {
-   "title": "Ukraine Hits Crimea Bridge as Russia Pounds Power Grid Ahead of Holiday Truce",
-   "url": "https://oilprice.com/Geopolitics/Europe/Ukraine-Hits-Crimea-Bridge-as-Russia-Pounds-Power-Grid-Ahead-of-Holiday-Truce.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-21T15:00:00.000Z"
-  },
-  {
-   "title": "OJK Terbitkan Aturan Akuntansi di Pasar Modal, Ini Isinya",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8808287/ojk-terbitkan-aturan-akuntansi-di-pasar-modal-ini-isinya",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-21T14:55:49.000Z"
   }
  ]
 }
