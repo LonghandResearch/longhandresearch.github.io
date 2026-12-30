@@ -1,6 +1,319 @@
 {
- "updated": "2026-12-30T07:58:38.993Z",
+ "updated": "2026-12-30T16:13:20.767Z",
  "items": [
+  {
+   "title": "Bitcoin price tests $49K as markets brace for Fed minutes",
+   "url": "https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T15:59:01.000Z"
+  },
+  {
+   "title": "US Petroleum Inventories See Major Growth As Year Ends",
+   "url": "https://oilprice.com/Energy/Crude-Oil/US-Petroleum-Inventories-See-Major-Growth-As-Year-Ends.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-30T15:56:00.000Z"
+  },
+  {
+   "title": "Roller Coaster IHSG 2026, OJK dan Bursa Tegaskan akan Berbenah",
+   "url": "https://ekonomi.republika.co.id/berita/tqv7yh490/roller-coaster-ihsg-2026-ojk-dan-bursa-tegaskan-akan-berbenah",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-30T15:49:29.000Z"
+  },
+  {
+   "title": "Nigeria Boosts Oil Production as It Targets 2 Million Bpd Next Year",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Nigeria-Boosts-Oil-Production-as-It-Targets-2-Million-Bpd-Next-Year.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-30T15:30:00.000Z"
+  },
+  {
+   "title": "OJK siapkan relaksasi private placement pada awal 2027",
+   "url": "https://www.antaranews.com/berita/5943608/ojk-siapkan-relaksasi-private-placement-pada-awal-2027",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-30T15:27:16.000Z"
+  },
+  {
+   "title": "Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds",
+   "url": "https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-30T15:11:40.000Z"
+  },
+  {
+   "title": "Crypto Long & Short: 10 crypto predictions for 2027 and a report card for 2026",
+   "url": "https://www.coindesk.com/coindesk-indices/2026/12/30/crypto-long-and-short-10-crypto-predictions-for-2027-and-a-report-card-for-2026",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-30T15:00:53.000Z"
+  },
+  {
+   "title": "Russia Pounds Ukraine’s Power Grid Hours Before New Year Cease-Fire",
+   "url": "https://oilprice.com/Energy/Energy-General/Russia-Pounds-Ukraines-Power-Grid-Hours-Before-New-Year-Cease-Fire.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-30T15:00:00.000Z"
+  },
+  {
+   "title": "OJK sebut tiga tersangka manipulasi saham DSSA masih dalam pengejaran",
+   "url": "https://www.antaranews.com/berita/5943575/ojk-sebut-tiga-tersangka-manipulasi-saham-dssa-masih-dalam-pengejaran",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-30T14:54:30.000Z"
+  },
+  {
+   "title": "Zcash co-founder aims to make privacy proofs quantum-resistant within weeks",
+   "url": "https://cointelegraph.com/news/zcash-co-founder-quantum-proof-private-transactions-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T13:48:57.000Z"
+  },
+  {
+   "title": "Oil falls more than 2% on rising US inventories",
+   "url": "https://www.investing.com/news/commodities-news/oil-prices-dip-despite-fresh-houthi-strikes-on-saudi-energy-facilities-5107009",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-30T13:36:26.000Z"
+  },
+  {
+   "title": "Europe's Gas Prices Sink to Their Lowest Level Since August",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Europes-Gas-Prices-Sink-to-Their-Lowest-Level-Since-August.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-30T13:30:00.000Z"
+  },
+  {
+   "title": "OJK teruskan reformasi pasar modal perkuat transparansi dan pengawasan",
+   "url": "https://www.antaranews.com/video/5943416/ojk-teruskan-reformasi-pasar-modal-perkuat-transparansi-dan-pengawasan",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-30T13:25:57.000Z"
+  },
+  {
+   "title": "Here’s what happened in crypto today",
+   "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T13:20:30.000Z"
+  },
+  {
+   "title": "US judge freezes approvals for stock perps on Coinbase and Kalshi",
+   "url": "https://cointelegraph.com/news/us-judge-cftc-stock-perpetual-coinbase-bitnomial-kalshi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T13:07:52.000Z"
+  },
+  {
+   "title": "Would Bitcoin survive a zombie apocalypse? Big Questions",
+   "url": "https://cointelegraph.com/magazine/would-bitcoin-survive-a-zombie-apocalypse-big-questions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T13:03:00.000Z"
+  },
+  {
+   "title": "Bittensor founder pledges to repay users after reported $36 million TAO hack",
+   "url": "https://www.coindesk.com/tech/2026/12/30/bittensor-founder-pledges-to-repay-users-after-reported-usd36-million-tao-hack",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-30T13:01:01.000Z"
+  },
+  {
+   "title": "OJK Jatuhi Sanksi Denda Rp 2,63 Triliun pada 2026, Terbesar Sepanjang Sejarah",
+   "url": "https://ekonomi.republika.co.id/berita/tquzfw370/ojk-jatuhi-sanksi-denda-rp-263-triliun-pada-2026-terbesar-sepanjang-sejarah",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-30T12:45:32.000Z"
+  },
+  {
+   "title": "Warga RI makin melek investasi, jumlah investor pasar modal tembus 35,9 juta hingga akhir 2026",
+   "url": "https://www.antaranews.com/foto/5943371/warga-ri-makin-melek-investasi-jumlah-investor-pasar-modal-tembus-359-juta-hingga-akhir-2026",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-30T12:44:46.000Z"
+  },
+  {
+   "title": "European gas edges lower near 4-month lows yet caps best year since 2021",
+   "url": "https://www.investing.com/news/commodities-news/european-gas-edges-lower-near-4month-lows-yet-caps-best-year-since-2021-5107274",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-30T12:31:16.000Z"
+  },
+  {
+   "title": "OJK: Tak ada ruang praktik manipulatif di pasar modal RI",
+   "url": "https://www.antaranews.com/berita/5943269/ojk-tak-ada-ruang-praktik-manipulatif-di-pasar-modal-ri",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-30T11:57:27.000Z"
+  },
+  {
+   "title": "Crypto exchanges warn European users of trading, withdrawal restrictions as tax deadline looms",
+   "url": "https://www.coindesk.com/policy/2026/12/30/crypto-exchanges-warn-european-users-of-trading-withdrawal-restrictions-as-tax-deadline-looms",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-30T11:55:26.000Z"
+  },
+  {
+   "title": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
+   "url": "https://cointelegraph.com/news/satoshi-nakamoto-extra-20800-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T11:44:23.000Z"
+  },
+  {
+   "title": "Russia launches around 55 missiles and 350 drones at Ukraine, Zelenskiy says",
+   "url": "https://www.investing.com/news/commodities-news/russia-launches-around-55-missiles-and-350-drones-at-ukraine-zelenskiy-says-5107156",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-30T11:36:19.000Z"
+  },
+  {
+   "title": "Regulasi dan Adopsi Institusi Dorong Perkembangan Aset Kripto di Asia",
+   "url": "https://ekonomi.republika.co.id/berita/tquvz5416/regulasi-dan-adopsi-institusi-dorong-perkembangan-aset-kripto-di-asia",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-30T11:30:41.000Z"
+  },
+  {
+   "title": "Chandra Asri Siapkan Investasi 900 Juta Dolar AS untuk Akuisisi Saham Thai Oil",
+   "url": "https://ekonomi.republika.co.id/berita/tqut20370/chandra-asri-siapkan-investasi-900-juta-dolar-as-untuk-akuisisi-saham-thai-oil",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-30T11:23:00.000Z"
+  },
+  {
+   "title": "Three ways crypto could deepen its ties with Wall Street in 2027",
+   "url": "https://cointelegraph.com/magazine/three-ways-crypto-deepen-ties-wall-street-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T11:00:00.000Z"
+  },
+  {
+   "title": "Houthis Claim Attacks on Saudi Energy Facilities as Tanker Is Hit",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Claim-Attacks-on-Saudi-Energy-Facilities-as-Tanker-Is-Hit.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-30T10:45:00.000Z"
+  },
+  {
+   "title": "Tutup Perdagangan 2026: Rupiah Melemah, IHSG Finis di Level 5.151,49",
+   "url": "https://ekonomi.republika.co.id/berita/tqutgu490/tutup-perdagangan-2026-rupiah-melemah-ihsg-finis-di-level-515149",
+   "source": "Republika",
+   "topic": "Macro",
+   "lang": "id",
+   "time": "2026-12-30T10:36:30.000Z"
+  },
+  {
+   "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play",
+   "url": "https://cointelegraph.com/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T10:25:56.000Z"
+  },
+  {
+   "title": "Iraq says progress made at prime minister’s crisis talks with Iran-backed militia",
+   "url": "https://www.investing.com/news/commodities-news/iraqs-kataib-hezbollah-reaffirms-commitment-to-weapons-agreement-with-government-amid-tensions-5106960",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-30T10:24:20.000Z"
+  },
+  {
+   "title": "South Korea blocks Naver’s $11.3 billion takeover of crypto exchange Upbit’s parent",
+   "url": "https://www.coindesk.com/business/2026/12/30/south-korea-blocks-naver-s-usd11-3-billion-takeover-of-crypto-exchange-upbit-s-parent",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-30T10:15:47.000Z"
+  },
+  {
+   "title": "Venice’s AI token, VVV, extends December gains to nearly 60% as AI sales fund buybacks",
+   "url": "https://www.coindesk.com/markets/2026/12/30/venice-s-ai-token-vvv-extends-december-gains-to-nearly-60-as-ai-sales-fund-buybacks",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-30T10:14:59.000Z"
+  },
+  {
+   "title": "IHSG Rabu sore ditutup menguat 0,60 persen ke posisi 5.151,49",
+   "url": "https://www.antaranews.com/berita/5943035/ihsg-rabu-sore-ditutup-menguat-060-persen-ke-posisi-515149",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-30T10:06:19.000Z"
+  },
+  {
+   "title": "Bittensor stops producing blocks amid suspected crypto exploit",
+   "url": "https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T10:01:06.000Z"
+  },
+  {
+   "title": "Tanker hit by projectile at Saudi Aramco refinery, UKMTO says",
+   "url": "https://www.investing.com/news/commodities-news/saudi-arabia-lifts-jazan-alert-ukmto-says-tanker-hit-at-refinery-5107086",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-30T09:48:19.000Z"
+  },
+  {
+   "title": "Iran Says Two More Oil Tankers Explode Near the Strait of Hormuz",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-30T09:30:00.000Z"
+  },
+  {
+   "title": "GitHub user asks XRP Ledger Foundation to clarify rules for trusted validators",
+   "url": "https://www.coindesk.com/markets/2026/12/30/a-top-xrp-ledger-official-faces-an-ethics-push-over-his-links-to-bot-plagued-trading-apps",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-30T09:18:02.000Z"
+  },
+  {
+   "title": "ACG Metals agrees zinc offtake deal with Mercuria",
+   "url": "https://www.mining-technology.com/news/acg-metals-zinc-offtake-mercuria/",
+   "source": "Mining Technology",
+   "topic": "Commodities",
+   "time": "2026-12-30T08:21:45.000Z"
+  },
+  {
+   "title": "LNG Tankers Change Course After Trump’s Strikes on Cuba",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/LNG-Tankers-Change-Course-After-Trumps-Strikes-on-Cuba.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-30T08:15:00.000Z"
+  },
+  {
+   "title": "OJK rampungkan 49 subprogram reformasi pasar modal",
+   "url": "https://www.antaranews.com/berita/5942762/ojk-rampungkan-49-subprogram-reformasi-pasar-modal",
+   "source": "Antara",
+   "topic": "Markets",
+   "lang": "id",
+   "time": "2026-12-30T08:13:08.000Z"
+  },
+  {
+   "title": "What EU crypto users need to know about the Jan. 1 tax deadline",
+   "url": "https://cointelegraph.com/news/eu-crypto-user-jan-1-dac8-tax-deadline?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T08:09:35.000Z"
+  },
+  {
+   "title": "Oil extends losses as US inventory build deepens pressure on crude prices",
+   "url": "https://www.investing.com/news/commodities-news/oil-falls-as-us-stockpile-build-offsets-hormuz-risks-renewed-iran-tensions-5106980",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-30T07:58:12.000Z"
+  },
   {
    "title": "South Korea blocks Naver Financial’s bid for Upbit operator Dunamu",
    "url": "https://cointelegraph.com/news/south-koreas-ftc-blocks-naver-acquisition-upbit-dunamu?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -15,13 +328,6 @@
    "topic": "Macro",
    "lang": "id",
    "time": "2026-12-30T07:28:49.000Z"
-  },
-  {
-   "title": "Oil falls more than 1% as investors shrug off recent attacks",
-   "url": "https://www.investing.com/news/commodities-news/oil-prices-dip-despite-fresh-houthi-strikes-on-saudi-energy-facilities-5107009",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-30T07:24:21.000Z"
   },
   {
    "title": "KSEI catat jumlah investor pasar modal tembus 35,97 juta pada 2026",
@@ -55,13 +361,6 @@
    "time": "2026-12-30T07:13:10.000Z"
   },
   {
-   "title": "Iran-backed Kataib Hezbollah reaffirms Iraq arms pact in sign of easing tensions",
-   "url": "https://www.investing.com/news/commodities-news/iraqs-kataib-hezbollah-reaffirms-commitment-to-weapons-agreement-with-government-amid-tensions-5106960",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-30T07:06:56.000Z"
-  },
-  {
    "title": "BEI fokus benahi transparansi hingga tata kelola pasar modal pada 2027",
    "url": "https://www.antaranews.com/berita/5942573/bei-fokus-benahi-transparansi-hingga-tata-kelola-pasar-modal-pada-2027",
    "source": "Antara",
@@ -91,25 +390,11 @@
    "time": "2026-12-30T06:00:00.000Z"
   },
   {
-   "title": "Here’s what happened in crypto today",
-   "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-30T06:00:00.000Z"
-  },
-  {
    "title": "Here's how bitcoin and XRP bear markets keep getting deeper",
    "url": "https://www.coindesk.com/markets/2026/12/30/here-s-how-bitcoin-and-xrp-bear-markets-have-become-progressively-worse",
    "source": "CoinDesk",
    "topic": "Crypto",
    "time": "2026-12-30T05:47:16.000Z"
-  },
-  {
-   "title": "Saudi Arabia lifts Jazan alert; UKMTO says tanker hit at refinery",
-   "url": "https://www.investing.com/news/commodities-news/saudi-arabia-lifts-jazan-alert-ukmto-says-tanker-hit-at-refinery-5107086",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-30T05:30:26.000Z"
   },
   {
    "title": "21Shares shuts dogecoin, ether and SOL ETFs as it cuts most of its U.S. lineup",
@@ -162,13 +447,6 @@
    "topic": "Macro",
    "lang": "id",
    "time": "2026-12-30T01:21:55.000Z"
-  },
-  {
-   "title": "Oil falls as U.S. stockpile build offsets Hormuz risks, renewed Iran tensions",
-   "url": "https://www.investing.com/news/commodities-news/oil-falls-as-us-stockpile-build-offsets-hormuz-risks-renewed-iran-tensions-5106980",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-30T00:59:33.000Z"
   },
   {
    "title": "Can Saudi Arabia Secure a Houthi Truce in 2027?",
@@ -1479,153 +1757,6 @@
    "source": "CoinDesk",
    "topic": "Crypto",
    "time": "2026-12-27T19:30:00.000Z"
-  },
-  {
-   "title": "The $10B question: Where is crypto safe after 2026?",
-   "url": "https://cointelegraph.com/magazine/the-10b-question-where-crypto-safe-after-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-27T18:00:00.000Z"
-  },
-  {
-   "title": "Bursa Kripto Coinbase Diretas, Dana Rp 1,59 T Diduga Raib",
-   "url": "https://finance.detik.com/fintech/d-8815879/bursa-kripto-coinbase-diretas-dana-rp-1-59-t-diduga-raib",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-27T15:00:05.000Z"
-  },
-  {
-   "title": "The West is building walls. Build your plan B first",
-   "url": "https://cointelegraph.com/opinion/west-is-building-walls-build-your-plan-b-first?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-27T14:00:00.000Z"
-  },
-  {
-   "title": "Konser BTS di Jakarta Diprediksi Hasilkan Perputaran Ekonomi Rp900 Miliar",
-   "url": "https://finance.detik.com/foto-bisnis/d-8815986/konser-bts-di-jakarta-diprediksi-hasilkan-perputaran-ekonomi-rp900-miliar",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-27T13:51:29.000Z"
-  },
-  {
-   "title": "Bitcoin’s government adoption came with a hefty price tag in 2026",
-   "url": "https://cointelegraph.com/magazine/bitcoins-government-adoption-hefty-price-tag-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-27T12:00:00.000Z"
-  },
-  {
-   "title": "Harga Emas Diprediksi Bergerak di Rp 2,39—Rp 2,51 Juta per Gram di Pengujung 2026",
-   "url": "https://ekonomi.republika.co.id/berita/tqpb9e423/harga-emas-diprediksi-bergerak-di-rp-239rp-251-juta-per-gram-di-pengujung-2026",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-27T11:15:14.000Z"
-  },
-  {
-   "title": "Rupiah Berpeluang Pulih Bertahap pada 2027, Ini Katalisnya",
-   "url": "https://ekonomi.republika.co.id/berita/tqp3ud423/rupiah-berpeluang-pulih-bertahap-pada-2027-ini-katalisnya",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-27T08:35:01.000Z"
-  },
-  {
-   "title": "5 Proyek Tol Baru Ditawarkan ke Investor, Ini Daftarnya",
-   "url": "https://finance.detik.com/infrastruktur/d-8815507/5-proyek-tol-baru-ditawarkan-ke-investor-ini-daftarnya",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-27T07:30:15.000Z"
-  },
-  {
-   "title": "Harga Emas Antam Rontok Dalam Sepekan, Begini Pergerakannya",
-   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8815249/harga-emas-antam-rontok-dalam-sepekan-begini-pergerakannya",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-27T04:30:39.000Z"
-  },
-  {
-   "title": "Iraq puts security forces on highest alert after militia threat",
-   "url": "https://www.investing.com/news/commodities-news/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away-5104146",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-27T00:00:18.000Z"
-  },
-  {
-   "title": "Inside The U.S. Oil Play Unlocking Iraq’s 12 Million Bpd Megafield Reset",
-   "url": "https://oilprice.com/Energy/Crude-Oil/Inside-The-US-Oil-Play-Unlocking-Iraqs-12-Million-Bpd-Megafield-Reset.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-27T00:00:00.000Z"
-  },
-  {
-   "title": "The Hidden Cost of the World’s Nuclear Revival",
-   "url": "https://oilprice.com/Alternative-Energy/Nuclear-Power/The-Hidden-Cost-of-the-Worlds-Nuclear-Revival.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-26T20:00:00.000Z"
-  },
-  {
-   "title": "US crypto regulation: The year in review and what’s at stake in 2027",
-   "url": "https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-26T18:00:00.000Z"
-  },
-  {
-   "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
-   "url": "https://www.coindesk.com/markets/2026/12/26/bitcoin-s-santa-rally-reputation-is-mostly-a-myth-an-11-year-review-finds",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-26T17:30:00.000Z"
-  },
-  {
-   "title": "Russian LNG tankers race to reach EU ports ahead of Jan. 1 ban, Bloomberg reports",
-   "url": "https://www.investing.com/news/commodities-news/russian-lng-tankers-race-to-reach-eu-ports-ahead-of-jan-1-ban-bloomberg-reports-5104159",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-26T16:04:27.000Z"
-  },
-  {
-   "title": "7 Commodities That Could Choke the Clean Energy Boom",
-   "url": "https://oilprice.com/Metals/Commodities/7-Commodities-That-Could-Choke-the-Clean-Energy-Boom.html",
-   "source": "OilPrice",
-   "topic": "Commodities",
-   "time": "2026-12-26T16:00:00.000Z"
-  },
-  {
-   "title": "Seven killed in strike on school in Yemen’s Taiz, medical sources say",
-   "url": "https://www.investing.com/news/commodities-news/seven-killed-in-strike-on-school-in-yemens-taiz-medical-sources-say-5104148",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-26T13:18:04.000Z"
-  },
-  {
-   "title": "AI models built to catch bitcoin criminals look far better on paper than they are",
-   "url": "https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-26T12:30:00.000Z"
-  },
-  {
-   "title": "EU’s MiCA crypto register shows cracks 2 years after rollout",
-   "url": "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-26T12:00:00.000Z"
-  },
-  {
-   "title": "Investasi Asing 2027 Berpotensi Tumbuh, Penyerapan Kerja Disorot",
-   "url": "https://ekonomi.republika.co.id/berita/tqneke370/investasi-asing-2027-berpotensi-tumbuh-penyerapan-kerja-disorot",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-26T10:31:26.000Z"
   }
  ]
 }
