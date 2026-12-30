@@ -1,6 +1,153 @@
 {
- "updated": "2026-12-30T16:13:20.767Z",
+ "updated": "2026-12-30T22:12:19.594Z",
  "items": [
+  {
+   "title": "Fed officials float larger rate hikes as inflation progress stalls",
+   "url": "https://cointelegraph.com/news/fed-officials-float-larger-rate-hikes-asinflation-progress-stalls?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T21:46:13.000Z"
+  },
+  {
+   "title": "'Rough consensus' in sight as Bitcoin developers update initial Waystone quantum upgrade proposal",
+   "url": "https://www.coindesk.com/markets/2026/12/30/rough-consensus-in-sight-as-bitcoin-developers-update-initial-waystone-quantum-upgrade-proposal",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-30T21:43:03.000Z"
+  },
+  {
+   "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
+   "url": "https://www.investing.com/news/commodities-news/saudi-arabia-lifts-jazan-alert-ukmto-says-tanker-hit-at-refinery-5107086",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-30T21:42:04.000Z"
+  },
+  {
+   "title": "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn",
+   "url": "https://cointelegraph.com/news/zcash-nears-1k-back-to-back-annual-gains-despite-crypto-downturn?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T20:04:25.000Z"
+  },
+  {
+   "title": "China’s Diesel Exports Set for 40% Jump in January",
+   "url": "https://oilprice.com/Energy/Energy-General/Chinas-Diesel-Exports-Set-for-40-Jump-in-January.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-30T20:00:00.000Z"
+  },
+  {
+   "title": "Oil down 3% as US inventories rise, prices still up sharply for year",
+   "url": "https://www.investing.com/news/commodities-news/oil-prices-dip-despite-fresh-houthi-strikes-on-saudi-energy-facilities-5107009",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-30T19:54:20.000Z"
+  },
+  {
+   "title": "Prediction market traders are split on rate outlook for 2027",
+   "url": "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html",
+   "source": "CNBC",
+   "topic": "Markets",
+   "time": "2026-12-30T19:47:49.000Z"
+  },
+  {
+   "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+   "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+   "source": "CNBC",
+   "topic": "Markets",
+   "time": "2026-12-30T19:43:41.000Z"
+  },
+  {
+   "title": "New York overhauls stablecoin rules ahead of GENIUS Act rollout",
+   "url": "https://cointelegraph.com/news/new-york-overhauls-stablecoin-rules-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T19:38:27.000Z"
+  },
+  {
+   "title": "FOMC minutes show Fed going full hawk; Nasdaq sinks to session low",
+   "url": "https://www.coindesk.com/markets/2026/12/30/fomc-minutes-show-fed-going-full-hawk-nasdaq-sinks-to-session-low",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-30T19:32:04.000Z"
+  },
+  {
+   "title": "Gold holds losses after Fed minutes show more interest rate hikes likely",
+   "url": "https://www.investing.com/news/commodities-news/gold-holds-losses-as-investors-await-fed-minutes-amid-ratehike-concerns-5106998",
+   "source": "Investing.com",
+   "topic": "Commodities",
+   "time": "2026-12-30T19:26:06.000Z"
+  },
+  {
+   "title": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
+   "url": "https://cointelegraph.com/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T19:09:45.000Z"
+  },
+  {
+   "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+   "source": "Federal Reserve",
+   "topic": "Macro",
+   "time": "2026-12-30T19:00:00.000Z"
+  },
+  {
+   "title": "China Challenges U.S. AI Dominance With New Global Organization",
+   "url": "https://oilprice.com/Geopolitics/Asia/China-Challenges-US-AI-Dominance-With-New-Global-Organization.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-30T19:00:00.000Z"
+  },
+  {
+   "title": "Bittensor co-founder pledges to repay users after $39M hack",
+   "url": "https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T18:25:50.000Z"
+  },
+  {
+   "title": "Russia's Biggest Arctic LNG Plant Slows Before EU Ban",
+   "url": "https://oilprice.com/Energy/Natural-Gas/Russias-Biggest-Arctic-LNG-Plant-Slows-Before-EU-Ban.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-30T18:00:00.000Z"
+  },
+  {
+   "title": "Brazil's Pre-Salt Mero Oilfield Tops 800,000 Barrels a Day",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Brazils-Pre-Salt-Mero-Oilfield-Tops-800000-Barrels-a-Day.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-30T17:30:00.000Z"
+  },
+  {
+   "title": "Recruitment Giant Warns AI Is ‘Devouring’ British Jobs",
+   "url": "https://oilprice.com/Energy/Energy-General/Recruitment-Giant-Warns-AI-Is-Devouring-British-Jobs.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-30T17:00:00.000Z"
+  },
+  {
+   "title": "New York says new stablecoin regime meets GENIUS Act standards",
+   "url": "https://www.coindesk.com/policy/2026/12/30/new-york-says-new-stablecoin-regime-meets-genius-act-standards",
+   "source": "CoinDesk",
+   "topic": "Crypto",
+   "time": "2026-12-30T16:47:55.000Z"
+  },
+  {
+   "title": "Germany Faces Daily Attacks on Its Grids",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Germany-Faces-Daily-Attacks-on-Its-Grids.html",
+   "source": "OilPrice",
+   "topic": "Commodities",
+   "time": "2026-12-30T16:30:00.000Z"
+  },
+  {
+   "title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
+   "url": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "topic": "Crypto",
+   "time": "2026-12-30T16:21:32.000Z"
+  },
   {
    "title": "Bitcoin price tests $49K as markets brace for Fed minutes",
    "url": "https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -73,13 +220,6 @@
    "source": "Cointelegraph",
    "topic": "Crypto",
    "time": "2026-12-30T13:48:57.000Z"
-  },
-  {
-   "title": "Oil falls more than 2% on rising US inventories",
-   "url": "https://www.investing.com/news/commodities-news/oil-prices-dip-despite-fresh-houthi-strikes-on-saudi-energy-facilities-5107009",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-30T13:36:26.000Z"
   },
   {
    "title": "Europe's Gas Prices Sink to Their Lowest Level Since August",
@@ -258,13 +398,6 @@
    "time": "2026-12-30T10:01:06.000Z"
   },
   {
-   "title": "Tanker hit by projectile at Saudi Aramco refinery, UKMTO says",
-   "url": "https://www.investing.com/news/commodities-news/saudi-arabia-lifts-jazan-alert-ukmto-says-tanker-hit-at-refinery-5107086",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-30T09:48:19.000Z"
-  },
-  {
    "title": "Iran Says Two More Oil Tankers Explode Near the Strait of Hormuz",
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html",
    "source": "OilPrice",
@@ -367,13 +500,6 @@
    "topic": "Markets",
    "lang": "id",
    "time": "2026-12-30T06:48:19.000Z"
-  },
-  {
-   "title": "Gold edges higher after two-session slide; Fed minutes in focus",
-   "url": "https://www.investing.com/news/commodities-news/gold-holds-losses-as-investors-await-fed-minutes-amid-ratehike-concerns-5106998",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-30T06:06:31.000Z"
   },
   {
    "title": "India names CoinSwitch in $5 billion crypto foreign exchange investigation",
@@ -1621,142 +1747,6 @@
    "source": "CoinDesk",
    "topic": "Crypto",
    "time": "2026-12-28T05:08:50.000Z"
-  },
-  {
-   "title": "Zero ODOL Berlaku 1 Januari 2027, Biaya Logistik & Inflasi Naik Sementara",
-   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8816485/zero-odol-berlaku-1-januari-2027-biaya-logistik-inflasi-naik-sementara",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-28T04:54:26.000Z"
-  },
-  {
-   "title": "No ‘Merry Christmas’ for crypto as holiday hacks hit record high",
-   "url": "https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-28T04:50:19.000Z"
-  },
-  {
-   "title": "Bitcoin slips under $48,500 as Trump clears way for China chip curbs",
-   "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-slips-under-usd48-500-as-trump-clears-way-for-china-chip-curbs",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-28T04:04:25.000Z"
-  },
-  {
-   "title": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander",
-   "url": "https://www.investing.com/news/commodities-news/israel-launches-wave-of-strikes-on-eastern-lebanon-after-killing-hezbollah-military-commander-5104191",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-28T03:42:34.000Z"
-  },
-  {
-   "title": "Bursa Asia Terkoreksi, IHSG Justru Dibuka Menguat",
-   "url": "https://ekonomi.republika.co.id/berita/tqqkwe416/bursa-asia-terkoreksi-ihsg-justru-dibuka-menguat",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-28T03:41:02.000Z"
-  },
-  {
-   "title": "IHSG menguat terbatas di tengah pelemahan bursa Asia pascalibur Natal",
-   "url": "https://www.antaranews.com/berita/5939348/ihsg-menguat-terbatas-di-tengah-pelemahan-bursa-asia-pascalibur-natal",
-   "source": "Antara",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-28T03:30:49.000Z"
-  },
-  {
-   "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
-   "url": "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-28T03:28:24.000Z"
-  },
-  {
-   "title": "Harga Emas Antam Stagnan, Masih di Rp 2,44 Juta",
-   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8816298/harga-emas-antam-stagnan-masih-di-rp-2-44-juta",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-28T03:11:33.000Z"
-  },
-  {
-   "title": "US asked Iran for direct talks, says senior Iranian official",
-   "url": "https://www.investing.com/news/commodities-news/us-asked-iran-for-direct-talks-says-senior-iranian-official-5104236",
-   "source": "Investing.com",
-   "topic": "Commodities",
-   "time": "2026-12-28T02:42:20.000Z"
-  },
-  {
-   "title": "IHSG Dibuka Menguat ke 5.198 Usai Libur Panjang",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8816221/ihsg-dibuka-menguat-ke-5-198-usai-libur-panjang",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-28T02:19:58.000Z"
-  },
-  {
-   "title": "Dolar AS Masih Betah di Rp 18.420",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8816208/dolar-as-masih-betah-di-rp-18-420",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-28T02:08:28.000Z"
-  },
-  {
-   "title": "IHSG Senin dibuka menguat 7 poin ke posisi 5.196,20",
-   "url": "https://ramadhan.antaranews.com/berita/5939291/ihsg-senin-dibuka-menguat-7-poin-ke-posisi-519620",
-   "source": "Antara",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-28T02:07:30.000Z"
-  },
-  {
-   "title": "Japan’s megabanks are betting billions on India’s credit boom",
-   "url": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
-   "source": "CNBC",
-   "topic": "Macro",
-   "time": "2026-12-28T02:01:54.000Z"
-  },
-  {
-   "title": "Coinbase’s Christmas exploit, Bitcoin’s Santa rally: Hodler’s Digest",
-   "url": "https://cointelegraph.com/magazine/coinbases-christmas-exploit-bitcoins-santa-rally-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "topic": "Crypto",
-   "time": "2026-12-28T01:41:23.000Z"
-  },
-  {
-   "title": "Emas Antam Bertahan Stabil, Cek Daftar Harga Terbaru Hari Ini",
-   "url": "https://ekonomi.republika.co.id/berita/tqqf1r423/emas-antam-bertahan-stabil-cek-daftar-harga-terbaru-hari-ini",
-   "source": "Republika",
-   "topic": "Macro",
-   "lang": "id",
-   "time": "2026-12-28T01:34:39.000Z"
-  },
-  {
-   "title": "BEI Perpanjang Aturan ARB hingga Juni 2027, RISE Ekspansi ke Bromo",
-   "url": "https://finance.detik.com/bursa-dan-valas/d-8816179/bei-perpanjang-aturan-arb-hingga-juni-2027-rise-ekspansi-ke-bromo",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-28T01:25:46.000Z"
-  },
-  {
-   "title": "Proyek Tol Baru Ditawarkan Investor: Ada Pejagan-Cilacap & Bitung-Serpong",
-   "url": "https://finance.detik.com/infrastruktur/d-8815894/proyek-tol-baru-ditawarkan-investor-ada-pejagan-cilacap-bitung-serpong",
-   "source": "detikFinance",
-   "topic": "Markets",
-   "lang": "id",
-   "time": "2026-12-28T00:00:06.000Z"
-  },
-  {
-   "title": "How to talk to journalists: State of Crypto",
-   "url": "https://www.coindesk.com/policy/2026/12/27/how-to-talk-to-journalists-state-of-crypto",
-   "source": "CoinDesk",
-   "topic": "Crypto",
-   "time": "2026-12-27T19:30:00.000Z"
   }
  ]
 }
