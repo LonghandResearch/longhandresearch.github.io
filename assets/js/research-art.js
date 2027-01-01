@@ -71,7 +71,7 @@
       // future catalogue revision changes the title.
       const title = entry[3].replaceAll('|', ' ') === report.title ? entry[3].split('|').map(esc).join('<br>') : esc(report.title);
       const art = this.forReport(report);
-      const variants = [320, 640].map((width) => `${esc(new URL(`covers/${entry[0]}-art-${width}.webp`, base).href)} ${width}w`).join(', ');
+      const variants = [320, 640, 800].map((width) => `${esc(new URL(`covers/${entry[0]}-art-${width}.webp`, base).href)} ${width}w`).join(', ');
       const credit = entry[0] === 'nickel-seaview' ? '<a class="cover-credit" href="more-nickel.html#visual-note" aria-label="About the nickel cover artwork">Artwork note ↗</a>' : '';
       const depth = entry[0] === 'ihsg-trust';
       return `<figure class="research-cover${depth ? ' cover-trust' : ''}${credit ? ' cover-has-credit' : ''}${entry[1] === '#ead7ae' ? ' cover-tone-navy' : entry[1].startsWith('#14') ? ' cover-tone-paper' : ''}" data-report-cover="${esc(report.id)}" style="--cover-ink:${entry[1]};--cover-title-size:${entry[2]}cqw">

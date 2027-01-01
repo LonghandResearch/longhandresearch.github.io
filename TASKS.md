@@ -158,6 +158,7 @@ takeover authorization while Claude is unavailable.
 | WEB-051 | Add motion to The AI Race at the owner's request: a scoreboard that is run and laid, exhibits that draw themselves, tighter spacing and a true figure in place of each chapter number | Claude | `claude/ai-race-motion` | In review | Waiting for the owner's decision to merge. No figure changes |
 | WEB-048 | Make the Library's Outlook 2027 panel clear glass, so it no longer covers the landscape, at the owner's request | Claude | `claude/library-lead-glass` | Done | A compact card at the left of the landscape with the book's cover. The separate crayon drawing and its files are gone. The three calls are a short list |
 | WEB-049 | Make the site lighter and check third-party scripts: read the Outlook charts' colours once, rest the Power Behind AI map and Coal figures off screen, stop report openings from jumping, and pin the outside scripts by hash | Claude | `claude/site-speed-security` | In review | Waiting for the owner's decision to merge |
+| WEB-052 | Fix leftover debug issues, missing favicon, slow mobile loading: self-host fonts, stop render-blocking scripts, serve smaller covers, and fetch report PDFs in ranges | Cursor | `cursor/fix-debug-and-speed-205f` | In review | |
 | OPS-009 | Add Antigravity and cut the shared rules down to a few safety points, so any agent the owner uses can take any task | Claude | `claude/three-agent-rules` | Done | [PR #167](https://github.com/LonghandResearch/longhandresearch.github.io/pull/167) |
 
 ## Status values

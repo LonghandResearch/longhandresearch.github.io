@@ -210,15 +210,19 @@ const html = `<!DOCTYPE html>
 <title>${TITLE} | Longhand Research</title>
 <meta content="${DESC}" name="description"/>
 <meta content="#e8e3d7" name="theme-color"/>
+<link href="favicon.ico" rel="icon" sizes="any"/>
 <link href="assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..700&amp;family=Schibsted+Grotesk:wght@400..700&amp;family=Libre+Franklin:wght@400..600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&amp;family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&amp;family=Sofia+Sans:wght@500..700&amp;family=Caveat:wght@600..700&amp;display=swap" rel="stylesheet"/>
+<link rel="preload" href="assets/fonts/pe0pMI6eKpdGqlF5LANrM--qBP5v.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=2027-01-01">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&amp;family=Sofia+Sans:wght@500..700&amp;family=Caveat:wght@600..700&amp;display=swap" rel="stylesheet"/>
 <script>(function(){let t;try{t=localStorage.getItem('longhand-theme');}catch(e){}document.documentElement.dataset.theme=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';})();</script>
 <link href="assets/css/site.css?v=2026-09-29a" rel="stylesheet"/>
 <link href="assets/css/v2.css?v=2026-10-24c" rel="stylesheet"/>
 <link href="assets/css/report-v2.css?v=2026-11-09opener2" rel="stylesheet"/>
-<link href="assets/css/covers.css?v=2026-12-23speed" rel="stylesheet"/>
+<link href="assets/css/covers.css?v=2027-01-01speed" rel="stylesheet"/>
 <link href="assets/css/grove-chrome.css?v=2026-11-13s25" rel="stylesheet"/>
 <link href="assets/css/ai-race.css?v=${V}" rel="stylesheet"/>
 <script defer src="reports/reports.js?v=2026-12-23crayon"></script>
