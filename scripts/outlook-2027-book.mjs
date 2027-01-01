@@ -389,9 +389,13 @@ const html = keepDates(handDigits(`<!DOCTYPE html>
 <meta content="Longhand Outlook 2027 in one book: the 2027 view, eight markets, 71 predictions, the checks and how every call will be graded." name="description"/>
 <meta content="noindex" name="robots"/>
 <meta content="#fbf8f1" name="theme-color"/>
+<link href="favicon.ico" rel="icon" sizes="any"/>
 <link href="assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link rel="preload" href="assets/fonts/pe0pMI6eKpdGqlF5LANrM--qBP5v.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=2027-01-01">
 <link href="${fontHref}" rel="stylesheet"/>
 <link href="${v('assets/css/site.css')}" rel="stylesheet"/>
 <link href="${v('assets/css/v2.css')}" rel="stylesheet"/>
