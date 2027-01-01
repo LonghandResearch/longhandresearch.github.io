@@ -42,10 +42,13 @@
     if (!h || h === head) return;
     if (io && head) io.unobserve(head);
     head = h;
-    hill = document.createElement('div');
-    hill.className = 'grove-hill';
-    hill.setAttribute('aria-hidden', 'true');
-    head.appendChild(hill);
+    hill = head.querySelector(':scope > .grove-hill');
+    if (!hill) {
+      hill = document.createElement('div');
+      hill.className = 'grove-hill';
+      hill.setAttribute('aria-hidden', 'true');
+      head.appendChild(hill);
+    }
     head.classList.add('has-hill');
     if (!video) {
       video = document.createElement('video');
@@ -59,7 +62,18 @@
     if (!video.canPlayType('video/mp4')) return;
     hill.appendChild(video);
     if (io) io.observe(head);
-    start();
+    // The still hill is the first picture. The wind loop waits until the page
+    // has loaded, so it does not compete with that picture.
+    const begin = () => start();
+    if (document.readyState === 'complete') {
+      if (window.requestIdleCallback) requestIdleCallback(begin, { timeout: 1500 });
+      else setTimeout(begin, 1);
+    } else {
+      window.addEventListener('load', () => {
+        if (window.requestIdleCallback) requestIdleCallback(begin, { timeout: 1500 });
+        else setTimeout(begin, 1);
+      }, { once: true });
+    }
   }
   // Leaving for another page: a hill scrolled out of sight should not fly in
   // from off screen, so it leaves with the page instead of being carried

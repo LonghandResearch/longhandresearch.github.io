@@ -222,7 +222,7 @@
       try {
         this.pdfjs = await loadPdfjs();
         const src = r.blob ? { data: new Uint8Array(await r.blob.arrayBuffer()) } : { url: LH.fileUrl(r) };
-        this.task = this.pdfjs.getDocument({ ...src, isEvalSupported: false });
+        this.task = this.pdfjs.getDocument({ ...src, isEvalSupported: false, disableAutoFetch: true, disableStream: true, rangeChunkSize: 65536 });
         // Show how much has arrived while a large file downloads
         this.task.onProgress = ({ loaded, total }) => {
           if (this.built || this.dead || !total) return;
